@@ -9,6 +9,7 @@ All notable user-facing changes should be documented here.
 - The open island grows from wherever the pill is: down from the top half of the screen, up from the bottom half, and sideways only as far as needed to stay on screen.
 - Added a right-click menu with Settings, Lock position and Reset position.
 - Added an option, on by default, to hide the island while a window is full screen on its monitor.
+- Fixed the first notification only showing up in the island once it had expired.
 - Pop-ups that open by themselves no longer take the keyboard when the pointer passes over them, and Esc closes the island reliably.
 
 ## 0.3.3

@@ -337,6 +337,9 @@ PlasmoidItem {
     }
 
     function notificationRows(limit) {
+        // Read here as well as in rowValue(), which isn't reached while the list is empty.
+        // Otherwise a first notification went unnoticed until it expired.
+        notificationRevision;
         const out = [];
         const maxRows = Math.max(0, Math.round(finiteNumber(limit, 0)));
         for (let i = 0; i < notifications.count; ++i) {
