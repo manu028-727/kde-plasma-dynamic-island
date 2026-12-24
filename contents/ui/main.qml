@@ -1745,10 +1745,6 @@ PlasmoidItem {
         id: enabledConnections
     }
 
-    PlasmaNM.WirelessStatus {
-        id: wirelessStatus
-    }
-
     PlasmaNM.Handler {
         id: networkHandler
     }
@@ -2571,55 +2567,6 @@ PlasmoidItem {
         }
     }
 
-    component IslandBars: Row {
-        id: islandBars
-
-        property bool playing: false
-        property color color: "#c026d3"
-
-        spacing: 4
-
-        Repeater {
-            model: [0.42, 0.88, 0.55, 0.74, 0.36]
-
-            Rectangle {
-                property real level: modelData
-
-                width: 4
-                height: Math.max(5, islandBars.height * level)
-                y: (islandBars.height - height) / 2
-                radius: 2
-                color: islandBars.color
-                opacity: islandBars.playing ? 1 : 0.45
-
-                SequentialAnimation on level {
-                    running: islandBars.playing
-                    loops: Animation.Infinite
-
-                    PauseAnimation {
-                        duration: index * 55
-                    }
-
-                    NumberAnimation {
-                        to: Math.max(0.24, 1 - modelData * 0.35)
-                        duration: 210 + index * 20
-                        easing.type: Easing.InOutSine
-                    }
-
-                    NumberAnimation {
-                        to: modelData
-                        duration: 240 + index * 25
-                        easing.type: Easing.InOutSine
-                    }
-
-                }
-
-            }
-
-        }
-
-    }
-
     component MaskedArtwork: Item {
         id: maskedArtwork
 
@@ -2676,51 +2623,6 @@ PlasmoidItem {
             progress: maskedArtwork.progress
             playing: maskedArtwork.playing
             visible: !maskedArtwork.hasArtwork
-        }
-
-    }
-
-    component StatusChip: MouseArea {
-        id: chip
-
-        property string label: ""
-        property bool active: false
-        property color dotColor: "#777781"
-
-        implicitHeight: 28
-        hoverEnabled: true
-
-        Rectangle {
-            anchors.fill: parent
-            radius: height / 2
-            color: chip.pressed ? "#303039" : chip.containsMouse ? "#24242b" : "#16161d"
-            border.color: chip.active ? "#3a3a44" : "#202027"
-            border.width: 1
-        }
-
-        RowLayout {
-            anchors.fill: parent
-            anchors.leftMargin: 9
-            anchors.rightMargin: 9
-            spacing: 6
-
-            Rectangle {
-                Layout.preferredWidth: 6
-                Layout.preferredHeight: 6
-                radius: 3
-                color: chip.dotColor
-            }
-
-            PlasmaLabel {
-                Layout.fillWidth: true
-                text: chip.label
-                color: "#f4f4f8"
-                font.pixelSize: 9
-                font.weight: Font.DemiBold
-                elide: Text.ElideRight
-                maximumLineCount: 1
-            }
-
         }
 
     }

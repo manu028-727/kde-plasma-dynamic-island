@@ -135,10 +135,10 @@ Build the installable archive with the same script used by CI:
 scripts/package.sh
 ```
 
-The QML test can be run on a Plasma 6 system with `qmltestrunner`:
+The QML tests can be run on a Plasma 6 system with `qmltestrunner`:
 
 ```bash
-qmltestrunner -input tests/tst_NetworkListTile.qml
+qmltestrunner -input tests
 ```
 
 CI runs the Node tests, linting, and package validation on pushes and pull requests. Releases are built from `v*` tags; the numeric part of the tag must match `KPlugin.Version` in `metadata.json` (for example, `v0.3.2-alpha` matches version `0.3.2`). Tags containing a suffix such as `-alpha` are published as prereleases.

@@ -5,7 +5,7 @@ node tests/network-state.test.cjs
 node tests/text-utils.test.cjs
 ```
 
-Run the tile's sizing, live binding, and mouse interaction tests with Qt 6, Qt Quick Test, and the Plasma QML modules installed:
+Run the network tile's sizing, live binding, and mouse interaction tests, and the media tile's text tests, with Qt 6, Qt Quick Test, and the Plasma QML modules installed:
 
 ```bash
 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software /usr/lib/qt6/bin/qmltestrunner -input tests

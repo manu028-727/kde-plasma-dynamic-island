@@ -2,6 +2,11 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.3.3
+
+- Fixed the control center Media tile showing the title and text of a waiting notification or running job instead of the current track.
+- Added regression tests for the Media tile and removed unused components from `main.qml`.
+
 ## 0.3.2
 
 - Added Node regression tests for notification text parsing, entity decoding, and emoji-safe truncation, and included the existing network/QML tests in the repository.
