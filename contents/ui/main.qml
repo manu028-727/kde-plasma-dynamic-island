@@ -18,12 +18,13 @@ import "controlcenter/ModuleRegistry.js" as ModuleRegistry
 import "controlcenter/NetworkState.js" as NetworkState
 import "TextUtils.js" as TextUtils
 import "activities" as Activities
+import "placement"
+import "placement/IslandPlacement.js" as Placement
+import "windows"
 
 PlasmoidItem {
     id: root
 
-    readonly property bool inPanel: [PlasmaCore.Types.TopEdge, PlasmaCore.Types.RightEdge, PlasmaCore.Types.BottomEdge, PlasmaCore.Types.LeftEdge].includes(Plasmoid.location)
-    readonly property bool verticalPanel: [PlasmaCore.Types.LeftEdge, PlasmaCore.Types.RightEdge].includes(Plasmoid.location)
     readonly property var rawPlayer: mprisModel.currentPlayer
     readonly property var player: {
         mediaPlayerRevision;
@@ -48,27 +49,33 @@ PlasmoidItem {
     readonly property string keyboardLayoutLongName: keyboardLayoutNames ? keyboardLayoutNames.longName || keyboardLayoutDisplayName : keyboardLayoutDisplayName
     readonly property int notificationUnreadCount: notifications.unreadNotificationsCount
     readonly property bool hasActivity: keyboardAnnouncementActive || jobActivityEnabled && hasJobs || mediaActivityEnabled && hasPlayer || notificationActivityEnabled && hasNotifications
-    readonly property int panelSlot: inPanel && parent ? Math.max(24, Math.min(36, (verticalPanel ? parent.width : parent.height) - 6)) : 30
-    readonly property int islandHeight: Math.max(24, Math.min(36, panelSlot))
-    readonly property int idleIslandWidth: Math.round(islandHeight * 2.7)
-    readonly property int liveIslandWidth: Math.round(islandHeight * 4.7)
-    readonly property int islandWidth: liveIslandWidth
+    readonly property int islandHeight: 36
+    readonly property int islandWidth: Math.round(islandHeight * 4.7)
     readonly property real compactArtworkSize: Math.max(18, islandHeight - 8)
-    readonly property real realIslandWidth: compactRepresentationItem && compactRepresentationItem.width > 0 ? compactRepresentationItem.width : islandWidth
-    readonly property real realIslandHeight: compactRepresentationItem && compactRepresentationItem.height > 0 ? compactRepresentationItem.height : islandHeight
     readonly property int popupWidth: popupMode === "control" ? (controlEditMode ? 620 : 430) : 294
     readonly property int popupHeight: popupMode === "control" ? (controlEditMode ? 570 : 540) : 104
     readonly property int popupRadius: popupMode === "control" ? 34 : 26
-    readonly property bool islandExpandsUp: Plasmoid.location === PlasmaCore.Types.BottomEdge
-    readonly property bool islandExpandsDown: Plasmoid.location === PlasmaCore.Types.TopEdge
+    readonly property bool inPanel: Plasmoid.formFactor === PlasmaCore.Types.Horizontal || Plasmoid.formFactor === PlasmaCore.Types.Vertical
+    readonly property bool plasmaEditMode: Plasmoid.containment?.corona?.editMode ?? false
+    readonly property var screens: Placement.screensFrom(Application.screens)
+    readonly property string hostScreenName: Placement.nearestScreen(screens, screenGeometry.x + 1, screenGeometry.y + 1)?.name ?? ""
+    readonly property bool hiddenForFullScreen: fullScreenWatch.active
+    readonly property var popupPlace: islandMover.current ? Placement.popup({
+        "x": islandMover.rest.x,
+        "y": islandMover.rest.y,
+        "width": islandWidth,
+        "height": islandHeight
+    }, popupWidth, popupHeight, islandMover.current.screen) : { "x": 0, "y": 0, "pillX": 0, "pillY": 0, "down": true }
+    // The popup window has content. islandOpen is the shape inside it: grown or pill-sized.
     property bool dialogVisible: false
     property bool islandOpen: false
     property bool panelHidden: false
+    // The pill and the popup swap windows while both show the same pill: "opening" waits for the
+    // popup's first frame, "closing" for the pill's, so there is never a gap between them.
+    property string handover: ""
     property bool popupAcceptsFocus: false
     property bool popupMenuOpen: false
     property bool dialogActive: false
-    property real popupCollapsedX: (popupWidth - realIslandWidth) / 2
-    property real popupCollapsedY: islandExpandsUp ? popupHeight - realIslandHeight : islandExpandsDown ? 0 : (popupHeight - realIslandHeight) / 2
     property bool controlEditMode: false
     property int controlLayoutRevision: 0
     property var controlLayoutDraft: []
@@ -86,7 +93,6 @@ PlasmoidItem {
     property string kdeConnectDevicesText: ""
     property string popupMode: "control"
     property string activityPopupMode: "auto"
-    property int clickButton: Qt.NoButton
     property int mediaPlayerRevision: 0
     property int notificationRevision: 0
     property bool keyboardAnnouncementActive: false
@@ -122,6 +128,16 @@ PlasmoidItem {
     readonly property string networkIpCommand: "env LC_ALL=C nmcli --colors no -t -f GENERAL.DEVICE,IP4.ADDRESS,IP6.ADDRESS device show"
     readonly property string kdeConnectCommand: "kdeconnect-cli --list-devices"
 
+    onScreensChanged: windowPositionTimer.startOver()
+    onAvailableScreenRectChanged: {
+        windowPositionTimer.panelsChanged = true;
+        windowPositionTimer.startOver();
+    }
+    onHiddenForFullScreenChanged: {
+        if (hiddenForFullScreen)
+            closeIsland();
+
+    }
     onControlEditModeChanged: {
         if (!controlEditMode)
             resetControlInteractionState();
@@ -130,80 +146,52 @@ PlasmoidItem {
 
     readonly property var controlModules: ModuleRegistry.allModules()
 
-    function screenForPoint(pointX, pointY) {
-        const screens = Application.screens;
-        let nearestScreen = null;
-        let nearestDistance = Number.POSITIVE_INFINITY;
-        for (let i = 0; i < screens.length; ++i) {
-            const screen = screens[i];
-            const left = finiteNumber(screen.virtualX, 0);
-            const top = finiteNumber(screen.virtualY, 0);
-            const width = Math.max(0, finiteNumber(screen.width, 0));
-            const height = Math.max(0, finiteNumber(screen.height, 0));
-            if (width <= 0 || height <= 0)
-                continue;
-
-            const right = left + width;
-            const bottom = top + height;
-            const dx = pointX < left ? left - pointX : pointX > right ? pointX - right : 0;
-            const dy = pointY < top ? top - pointY : pointY > bottom ? pointY - bottom : 0;
-            const distance = dx * dx + dy * dy;
-            if (distance < nearestDistance) {
-                nearestScreen = screen;
-                nearestDistance = distance;
-            }
-        }
-
-        return nearestScreen;
+    // The first position is wherever the widget was dropped. From then on only the saved one
+    // counts, until it is reset.
+    function placeAtHost() {
+        const centre = root.mapToGlobal(root.width / 2, root.height / 2);
+        islandMover.putAt(centre.x, centre.y);
     }
 
-    function positionIslandDialog() {
-        const item = root.compactRepresentationItem || root;
-        if (!item || !item.mapToGlobal)
+    function resetPosition() {
+        closeIsland();
+        placeAtHost();
+    }
+
+    function openSettings() {
+        const action = Plasmoid.internalAction("configure");
+        if (action)
+            action.trigger();
+
+    }
+
+    // Only something the user has clicked open takes the keyboard, for Esc and for closing
+    // when another window is clicked.
+    function openIsland(mode, autoClose, takeFocus) {
+        if (hiddenForFullScreen || !islandMover.placed || islandMover.lifted)
             return ;
 
-        const pos = item.mapToGlobal(0, 0);
-        const collapsedX = pos.x + item.width / 2 - realIslandWidth / 2;
-        const collapsedY = pos.y + item.height / 2 - realIslandHeight / 2;
-        let dialogX = collapsedX - (popupWidth - realIslandWidth) / 2;
-        let dialogY = collapsedY - (popupHeight - realIslandHeight) / 2;
-        if (Plasmoid.location === PlasmaCore.Types.BottomEdge)
-            dialogY = collapsedY - (popupHeight - realIslandHeight);
-        else if (Plasmoid.location === PlasmaCore.Types.TopEdge)
-            dialogY = collapsedY;
-
-        const popupScreen = screenForPoint(collapsedX + realIslandWidth / 2, collapsedY + realIslandHeight / 2);
-        if (popupScreen) {
-            dialogX = clampNumber(dialogX, popupScreen.virtualX, popupScreen.virtualX + popupScreen.width - popupWidth);
-            dialogY = clampNumber(dialogY, popupScreen.virtualY, popupScreen.virtualY + popupScreen.height - popupHeight);
-        }
-
-        islandDialog.x = Math.round(dialogX);
-        islandDialog.y = Math.round(dialogY);
-        popupCollapsedX = collapsedX - islandDialog.x;
-        popupCollapsedY = collapsedY - islandDialog.y;
-    }
-
-    function openIsland(mode, autoClose) {
-        const wasOpen = dialogVisible && islandOpen;
-        closeDialogTimer.stop();
-        openHandoffTimer.stop();
+        const wasMapped = dialogVisible;
         activityPopupTimer.stop();
         popupMode = mode;
-        if (!wasOpen) {
-            popupAcceptsFocus = false;
+        if (!wasMapped) {
             popupMenuOpen = false;
             dialogActive = false;
+            popupAcceptsFocus = false;
         }
-        expanded = false;
+        if (takeFocus)
+            popupAcceptsFocus = true;
+
         dialogVisible = true;
-        Qt.callLater(positionIslandDialog);
-        if (wasOpen) {
+        if (wasMapped && handover !== "opening") {
+            handover = "";
+            handoverTimer.stop();
             panelHidden = true;
             islandOpen = true;
         } else {
-            islandOpen = false;
-            openHandoffTimer.restart();
+            handover = "opening";
+            handoverTimer.restart();
+            popupWindow.requestDrawn();
         }
         if (autoClose)
             activityPopupTimer.restart();
@@ -217,23 +205,81 @@ PlasmoidItem {
         if (popupMode === "control" && controlEditMode)
             cancelControlEdit();
 
+        // The keyboard is given back once the window closes. Asking for it again while it is
+        // still open, because of a quick second click, would confuse KWin.
         activityPopupTimer.stop();
-        openHandoffTimer.stop();
-        popupAcceptsFocus = false;
         popupMenuOpen = false;
         resetControlInteractionState();
-        if (!panelHidden && !islandOpen) {
-            dialogVisible = false;
+        if (handover === "closing")
             return ;
-        }
+
         islandOpen = false;
-        closeDialogTimer.restart();
+        if (handover === "opening" || !panelHidden) {
+            handoverTimer.stop();
+            handover = "";
+            islandClosed();
+        }
+    }
+
+    // The popup now shows a pill exactly on top of the real one: start growing.
+    function popupDrawn() {
+        if (handover !== "opening")
+            return ;
+
+        handoverTimer.stop();
+        handover = "";
+        panelHidden = true;
+        islandOpen = true;
+    }
+
+    // The shape has shrunk back to the pill: bring the real one back underneath.
+    function islandCollapsed() {
+        if (islandOpen || !dialogVisible || handover !== "")
+            return ;
+
+        handover = "closing";
+        panelHidden = false;
+        handoverTimer.restart();
+        pillWindow.requestDrawn();
+    }
+
+    function pillDrawn() {
+        islandMover.landed();
+        if (handover !== "closing")
+            return ;
+
+        handoverTimer.stop();
+        handover = "";
+        islandClosed();
+    }
+
+    function islandClosed() {
+        dialogVisible = false;
+        panelHidden = false;
+        popupAcceptsFocus = false;
+        popupMenuOpen = false;
+        dialogActive = false;
+        Qt.callLater(windowPositionTimer.reopenPill);
+        if (keyboardAnnouncementActive) {
+            keyboardAnnouncementLifetimeTimer.stop();
+            keyboardAnnouncementActive = false;
+        }
+    }
+
+    function pillClicked() {
+        if (dialogVisible) {
+            closeIsland();
+        } else if (hasActivity) {
+            showActivityPopup(false, "auto", true);
+        } else {
+            showControlCenter();
+        }
     }
 
     function focusIslandDialog() {
         popupAcceptsFocus = true;
-        if (islandDialog.requestActivate)
-            islandDialog.requestActivate();
+        if (popupWindow.requestActivate)
+            popupWindow.requestActivate();
     }
 
     function bump(kind) {
@@ -251,9 +297,9 @@ PlasmoidItem {
         showActivityPopup(true, nextMode);
     }
 
-    function showActivityPopup(autoClose, kind) {
+    function showActivityPopup(autoClose, kind, takeFocus) {
         activityPopupMode = resolvedActivityMode(kind || "auto");
-        openIsland("activity", autoClose);
+        openIsland("activity", autoClose, takeFocus);
     }
 
     function showControlCenter() {
@@ -261,16 +307,7 @@ PlasmoidItem {
         keyboardAnnouncementActive = false;
         root.refreshSystemState();
         root.ensureControlLayout();
-        openIsland("control", false);
-        Qt.callLater(root.focusIslandDialog);
-    }
-
-    function toggleActivityPopup(autoClose) {
-        if (islandOpen && popupMode === "activity") {
-            closeIsland();
-            return ;
-        }
-        showActivityPopup(autoClose, "auto");
+        openIsland("control", false, true);
     }
 
     function toggleControlCenter() {
@@ -1396,10 +1433,10 @@ PlasmoidItem {
     }
 
     function beginControlDrag(source, item, mouse, size) {
-        if (!root.controlEditMode || !dialogHost || !source || !item || !mouse || !item.mapToItem)
+        if (!root.controlEditMode || !popupWindow.host || !source || !item || !mouse || !item.mapToItem)
             return ;
 
-        const pos = item.mapToItem(dialogHost, mouse.x, mouse.y);
+        const pos = item.mapToItem(popupWindow.host, mouse.x, mouse.y);
         controlDragSource = source;
         controlDragIcon = moduleIcon(source.moduleId);
         controlDragSize = Math.max(32, Math.min(96, finiteNumber(size, 54)));
@@ -1409,10 +1446,10 @@ PlasmoidItem {
     }
 
     function updateControlDrag(item, mouse) {
-        if (!controlDragActive || !dialogHost || !item || !mouse || !item.mapToItem)
+        if (!controlDragActive || !popupWindow.host || !item || !mouse || !item.mapToItem)
             return ;
 
-        const pos = item.mapToItem(dialogHost, mouse.x, mouse.y);
+        const pos = item.mapToItem(popupWindow.host, mouse.x, mouse.y);
         controlDragX = pos.x - controlDragSize / 2;
         controlDragY = pos.y - controlDragSize / 2;
         if (activeControlPage)
@@ -1420,8 +1457,8 @@ PlasmoidItem {
     }
 
     function endControlDrag(item, mouse, commit) {
-        if (commit && controlDragActive && activeControlPage && dialogHost && item && mouse && item.mapToItem) {
-            const pos = item.mapToItem(dialogHost, mouse.x, mouse.y);
+        if (commit && controlDragActive && activeControlPage && popupWindow.host && item && mouse && item.mapToItem) {
+            const pos = item.mapToItem(popupWindow.host, mouse.x, mouse.y);
             activeControlPage.finishControlDrop(controlDragSource, pos.x, pos.y);
         }
 
@@ -1518,27 +1555,126 @@ PlasmoidItem {
         return batteryControl.percent + "%";
     }
 
-    Layout.minimumWidth: islandWidth
-    Layout.maximumWidth: islandWidth
-    Layout.preferredWidth: islandWidth
-    Layout.minimumHeight: islandHeight
-    Layout.maximumHeight: islandHeight
-    Layout.preferredHeight: islandHeight
-    switchWidth: islandWidth
-    switchHeight: islandHeight
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
     Plasmoid.status: hasActivity ? PlasmaCore.Types.ActiveStatus : PlasmaCore.Types.PassiveStatus
     Plasmoid.title: i18n("Dynamic Island")
-    toolTipMainText: primaryText()
-    toolTipSubText: secondaryText()
-    compactRepresentation: islandComponent
-    fullRepresentation: emptyFullRepresentation
-    preferredRepresentation: compactRepresentation
-    hideOnWindowDeactivate: true
-    onExpandedChanged: function() {
-        if (expanded)
-            expanded = false;
+    // The tooltip belongs to the pill, not to the invisible widget.
+    toolTipMainText: ""
+    toolTipSubText: ""
+    preferredRepresentation: fullRepresentation
 
+    fullRepresentation: HostPlaceholder {
+        editing: root.plasmaEditMode
+        inPanel: root.inPanel
+    }
+
+    Plasmoid.contextualActions: [
+        PlasmaCore.Action {
+            text: i18n("Reset Island Position")
+            icon.name: "edit-undo"
+            onTriggered: root.resetPosition()
+        }
+    ]
+
+    IslandMover {
+        id: islandMover
+
+        screens: root.screens
+        homeScreen: root.hostScreenName
+        savedText: Plasmoid.configuration.islandPosition
+        pillWidth: root.islandWidth
+        pillHeight: root.islandHeight
+        copyReady: dragWindow.onScreen
+        onPhaseChanged: {
+            if (phase === "landing")
+                pillWindow.requestDrawn();
+            else if (phase === "")
+                Qt.callLater(windowPositionTimer.reopenPill);
+
+        }
+        onPositionChosen: (text) => {
+            Plasmoid.configuration.islandPosition = text;
+        }
+    }
+
+    // Plasma restores where the widget sits a moment after creating it.
+    Timer {
+        interval: 600
+        running: !islandMover.placed && root.screens.length > 0 && root.width > 0
+        onTriggered: root.placeAtHost()
+    }
+
+    // KWin rearranges windows some time after the screens or panels have changed, so the
+    // island is put back once shortly afterwards and once more when things have calmed down.
+    // A new panel would cover the pill, so then its window is opened again on top.
+    Timer {
+        id: windowPositionTimer
+
+        property bool again: false
+        property bool panelsChanged: false
+
+        function reopenPill() {
+            // While the island is open or being moved, this waits until it is done.
+            if (!panelsChanged || root.dialogVisible || islandMover.lifted)
+                return ;
+
+            panelsChanged = false;
+            pillWindow.reopen();
+        }
+
+        function startOver() {
+            again = true;
+            interval = 400;
+            restart();
+        }
+
+        onTriggered: {
+            pillWindow.holdPosition();
+            popupWindow.holdPosition();
+            if (again) {
+                again = false;
+                interval = 1200;
+                restart();
+            } else {
+                reopenPill();
+            }
+        }
+    }
+
+    FullScreenWatch {
+        id: fullScreenWatch
+
+        screen: islandMover.screen
+        watching: Plasmoid.configuration.hideInFullScreen
+    }
+
+    PillWindow {
+        id: pillWindow
+
+        app: root
+        controller: activityController
+        mover: islandMover
+        wanted: islandMover.placed && !root.hiddenForFullScreen
+        shown: !root.panelHidden
+        replaced: dragWindow.onScreen && islandMover.phase !== "landing"
+        onDrawn: root.pillDrawn()
+    }
+
+    DragWindow {
+        id: dragWindow
+
+        app: root
+        controller: activityController
+        mover: islandMover
+    }
+
+    PopupWindow {
+        id: popupWindow
+
+        app: root
+        place: root.popupPlace
+        content: popupComponent
+        onDrawn: root.popupDrawn()
     }
 
     NotificationManager.Notifications {
@@ -1874,53 +2010,12 @@ PlasmoidItem {
         onTriggered: root.keyboardAnnouncementActive = false
     }
 
+    // Only needed if a window never draws, for example because its screen is off.
     Timer {
-        id: closeDialogTimer
+        id: handoverTimer
 
-        interval: 360
-        repeat: false
-        onTriggered: {
-            if (!root.islandOpen) {
-                root.dialogVisible = false;
-                root.panelHidden = false;
-                if (root.keyboardAnnouncementActive) {
-                    keyboardAnnouncementLifetimeTimer.stop();
-                    root.keyboardAnnouncementActive = false;
-                }
-            }
-        }
-    }
-
-    Timer {
-        id: openHandoffTimer
-
-        interval: 18
-        repeat: false
-        onTriggered: {
-            root.panelHidden = true;
-            root.islandOpen = true;
-        }
-    }
-
-    Timer {
-        id: clickTimer
-
-        interval: 210
-        repeat: false
-        onTriggered: {
-            if (root.clickButton === Qt.MiddleButton && root.player)
-                root.mediaPlayPause();
-            else if (root.islandOpen)
-                root.closeIsland();
-            else if (root.dialogVisible)
-                root.closeIsland();
-            else if (root.hasActivity) {
-                root.showActivityPopup(false);
-                Qt.callLater(root.focusIslandDialog);
-            } else {
-                root.showControlCenter();
-            }
-        }
+        interval: 600
+        onTriggered: root.handover === "opening" ? root.popupDrawn() : root.pillDrawn()
     }
 
     Timer {
@@ -1950,88 +2045,6 @@ PlasmoidItem {
         interval: 900
         repeat: false
         onTriggered: root.refreshWifiNetworks()
-    }
-
-    PlasmaCore.Dialog {
-        id: islandDialog
-
-        appletInterface: root
-        location: PlasmaCore.Types.Floating
-        type: PlasmaCore.Dialog.Dock
-        flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | (root.popupAcceptsFocus ? 0 : Qt.WindowDoesNotAcceptFocus)
-        backgroundHints: PlasmaCore.Dialog.NoBackground
-        hideOnWindowDeactivate: false
-        visible: root.dialogVisible
-        onVisibleChanged: {
-            if (visible) {
-                Qt.callLater(root.positionIslandDialog);
-            } else {
-                root.popupAcceptsFocus = false;
-                root.popupMenuOpen = false;
-                root.dialogActive = false;
-            }
-        }
-        onActiveChanged: {
-            if (active) {
-                root.dialogActive = true;
-                return;
-            }
-            const shouldClose = root.dialogActive && root.dialogVisible && root.islandOpen && !root.popupMenuOpen;
-            root.dialogActive = false;
-            if (shouldClose)
-                root.closeIsland();
-        }
-        onWidthChanged: root.positionIslandDialog()
-        onHeightChanged: root.positionIslandDialog()
-
-        mainItem: Item {
-            id: dialogHost
-
-            width: root.popupWidth
-            height: root.popupHeight
-
-            Loader {
-                id: dialogLoader
-
-                anchors.fill: parent
-                active: root.dialogVisible
-                sourceComponent: popupComponent
-            }
-
-            Rectangle {
-                id: controlDragPreview
-
-                width: root.controlDragSize
-                height: root.controlDragSize
-                x: root.controlDragX
-                y: root.controlDragY
-                radius: 17
-                visible: root.controlEditMode && (root.controlDragActive || opacity > 0)
-                opacity: root.controlDragActive ? 0.92 : 0
-                color: "#20212a"
-                border.color: "#8e8eff"
-                border.width: 1
-                z: 1000
-
-                Drag.active: root.controlDragActive
-                Drag.source: root.controlDragSource
-                Drag.hotSpot.x: width / 2
-                Drag.hotSpot.y: height / 2
-
-                Behavior on opacity {
-                    NumberAnimation { duration: 90 }
-                }
-
-                Kirigami.Icon {
-                    anchors.centerIn: parent
-                    width: Math.min(30, parent.width - 18)
-                    height: width
-                    source: root.controlDragIcon
-                    color: "#f8f8fb"
-                }
-            }
-        }
-
     }
 
     Timer {
@@ -2162,141 +2175,26 @@ PlasmoidItem {
     }
 
     Component {
-        id: islandComponent
-
-        Item {
-            id: island
-
-            width: root.islandWidth
-            height: root.islandHeight
-            scale: 1
-            opacity: root.panelHidden ? 0 : 1
-
-            MouseArea {
-                id: mouseArea
-
-                anchors.fill: parent
-                hoverEnabled: true
-                acceptedButtons: Qt.LeftButton | Qt.MiddleButton
-                Accessible.role: Accessible.Button
-                Accessible.name: i18n("Dynamic Island")
-                Accessible.description: root.primaryText() + ". " + root.secondaryText()
-                Accessible.onPressAction: root.toggleControlCenter()
-                onClicked: (mouse) => {
-                    root.clickButton = mouse.button;
-                    clickTimer.restart();
-                }
-                onDoubleClicked: (mouse) => {
-                    clickTimer.stop();
-                    root.toggleControlCenter();
-                }
-                onWheel: (wheel) => {
-                    if (root.player && root.player.changeVolume)
-                        root.player.changeVolume(wheel.angleDelta.y > 0 ? 0.04 : -0.04, true);
-                    else
-                        root.adjustSystemVolume(wheel.angleDelta.y > 0);
-                }
-            }
-
-            Rectangle {
-                id: capsule
-
-                anchors.fill: parent
-                radius: height / 2
-                color: "#030304"
-                border.color: "#16161b"
-                border.width: 1
-
-                Rectangle {
-                    anchors.left: parent.left
-                    anchors.right: parent.right
-                    anchors.top: parent.top
-                    anchors.margins: 1
-                    height: Math.max(1, parent.height * 0.38)
-                    radius: capsule.radius
-                    color: "#22222a"
-                    opacity: 0.12
-                }
-
-            }
-
-            RowLayout {
-                anchors.fill: parent
-                anchors.leftMargin: 6
-                anchors.rightMargin: 6
-                anchors.topMargin: 4
-                anchors.bottomMargin: 4
-                spacing: 5
-
-                Rectangle {
-                    Layout.preferredWidth: root.compactArtworkSize
-                    Layout.preferredHeight: root.compactArtworkSize
-                    color: "transparent"
-
-                    Loader {
-                        anchors.fill: parent
-                        sourceComponent: activityController.visualComponentFor(root.activityMode())
-                    }
-
-                }
-
-                Item {
-                    Layout.fillWidth: true
-                    Layout.fillHeight: true
-                    clip: true
-
-                    Loader {
-                        anchors.fill: parent
-                        active: root.hasActivity
-                        sourceComponent: activityController.compactComponentFor(root.activityMode())
-                    }
-
-                }
-
-                Rectangle {
-                    visible: !root.hasActivity
-                    Layout.preferredWidth: 5
-                    Layout.preferredHeight: 5
-                    radius: 3
-                    color: root.hasJobs ? "#42d77d" : root.isPlaying ? "#5ac8fa" : root.hasNotifications ? "#ff9f0a" : "#27272d"
-                    opacity: 0.95
-                }
-
-            }
-
-        }
-
-    }
-
-    Component {
-        id: emptyFullRepresentation
-
-        Item {
-            implicitWidth: root.islandWidth
-            implicitHeight: root.islandHeight
-            width: implicitWidth
-            height: implicitHeight
-            visible: false
-        }
-
-    }
-
-    Component {
         id: popupComponent
 
         MouseArea {
             id: popupRoot
 
             property real morph: root.islandOpen ? 1 : 0
+            onMorphChanged: {
+                if (morph === 0)
+                    root.islandCollapsed();
+
+            }
             readonly property real contentOpacity: Math.max(0, Math.min(1, (morph - 0.42) / 0.58))
             readonly property real compactOpacity: Math.max(0, Math.min(1, (0.34 - morph) / 0.34))
-            readonly property real collapsedWidth: root.realIslandWidth
-            readonly property real collapsedHeight: root.realIslandHeight
+            readonly property real collapsedWidth: root.islandWidth
+            readonly property real collapsedHeight: root.islandHeight
             readonly property real panelWidth: collapsedWidth + (root.popupWidth - collapsedWidth) * morph
             readonly property real panelHeight: collapsedHeight + (root.popupHeight - collapsedHeight) * morph
             readonly property real panelRadius: collapsedHeight / 2 + (root.popupRadius - collapsedHeight / 2) * morph
-            readonly property real panelX: root.popupCollapsedX * (1 - morph)
-            readonly property real panelY: root.popupCollapsedY * (1 - morph)
+            readonly property real panelX: root.popupPlace.pillX * (1 - morph)
+            readonly property real panelY: root.popupPlace.pillY * (1 - morph)
 
             implicitWidth: root.popupWidth
             implicitHeight: root.popupHeight
@@ -2326,15 +2224,6 @@ PlasmoidItem {
                     root.closeIsland();
 
                 event.accepted = true;
-            }
-            onEntered: {
-                // Allow the popup to receive keyboard focus without stealing it
-                // from the active window just because the pointer passed over it.
-                root.popupAcceptsFocus = true;
-            }
-            onExited: {
-                if (!root.dialogActive)
-                    root.popupAcceptsFocus = false;
             }
             onClicked: (mouse) => {
                 root.closeIsland();
@@ -2547,7 +2436,7 @@ PlasmoidItem {
         ControlCenterModuleCard {
             anchors.fill: parent
             app: root
-            hostItem: dialogHost
+            hostItem: popupWindow.host
             notificationsSource: notifications
             batterySource: batteryControl
             connectionsSource: enabledConnections
@@ -2562,7 +2451,7 @@ PlasmoidItem {
 
         ControlCenterEditor {
             app: root
-            hostItem: dialogHost
+            hostItem: popupWindow.host
             moduleCardDelegate: controlModuleCardDelegate
         }
     }

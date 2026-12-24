@@ -1,8 +1,9 @@
-Run the network parser, state, and text helper tests with Node.js 18 or later:
+Run the network parser, state, text helper, and island placement tests with Node.js 18 or later:
 
 ```bash
 node tests/network-state.test.cjs
 node tests/text-utils.test.cjs
+node tests/island-placement.test.cjs
 ```
 
 Run the network tile's sizing, live binding, and mouse interaction tests, and the media tile's text tests, with Qt 6, Qt Quick Test, and the Plasma QML modules installed:

@@ -24,6 +24,7 @@ jobs:
         run: |
           node tests/network-state.test.cjs
           node tests/text-utils.test.cjs
+          node tests/island-placement.test.cjs
 
       - name: Install QML linter
         run: |
@@ -40,12 +41,15 @@ jobs:
           # modules that are unavailable in Ubuntu's Qt 6.4 packages.
           for file in contents/ui/*.qml \
                       contents/ui/activities/*.qml \
-                      contents/ui/controlcenter/*.qml; do
+                      contents/ui/controlcenter/*.qml \
+                      contents/ui/pill/*.qml \
+                      contents/ui/placement/*.qml \
+                      contents/ui/windows/*.qml; do
             qmlformat "$file" > /dev/null
           done
 
           # qmllint cannot process multiple JavaScript files in one invocation.
-          for file in contents/ui/*.js contents/ui/controlcenter/*.js; do
+          for file in contents/ui/*.js contents/ui/controlcenter/*.js contents/ui/placement/*.js; do
             qmllint "$file"
           done
 

@@ -5,6 +5,8 @@ import org.kde.kirigami as Kirigami
 KCM.SimpleKCM {
     id: configPage
 
+    property alias cfg_positionLocked: positionLocked.checked
+    property alias cfg_hideInFullScreen: hideInFullScreen.checked
     property alias cfg_mediaActivityEnabled: mediaActivityEnabled.checked
     property alias cfg_notificationActivityEnabled: notificationActivityEnabled.checked
     property alias cfg_jobActivityEnabled: jobActivityEnabled.checked
@@ -16,6 +18,23 @@ KCM.SimpleKCM {
     property alias cfg_ongoingPopupDurationSeconds: ongoingPopupDurationSeconds.value
 
     Kirigami.FormLayout {
+        PlasmaCheckBox {
+            id: positionLocked
+
+            Kirigami.FormData.label: i18n("Island:")
+            text: i18n("Lock position")
+        }
+
+        PlasmaCheckBox {
+            id: hideInFullScreen
+
+            text: i18n("Hide while a window is full screen")
+        }
+
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
+        }
+
         PlasmaCheckBox {
             id: mediaActivityEnabled
 

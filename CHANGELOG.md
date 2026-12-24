@@ -2,6 +2,15 @@
 
 All notable user-facing changes should be documented here.
 
+## Unreleased
+
+- **Breaking:** the island no longer lives in a panel. Add the widget to the desktop once and it floats above other windows in its own window; remove the old Dynamic Island panel. If the widget is still in a panel, it acts as an invisible host.
+- Press and hold the island to move it. It snaps to the horizontal centre and the top edge, and its position is saved per screen, relative to the screen size.
+- The open island grows from wherever the pill is: down from the top half of the screen, up from the bottom half, and sideways only as far as needed to stay on screen.
+- Added a right-click menu with Settings, Lock position and Reset position.
+- Added an option, on by default, to hide the island while a window is full screen on its monitor.
+- Pop-ups that open by themselves no longer take the keyboard when the pointer passes over them, and Esc closes the island reliably.
+
 ## 0.3.3
 
 - Fixed the control center Media tile showing the title and text of a waiting notification or running job instead of the current track.

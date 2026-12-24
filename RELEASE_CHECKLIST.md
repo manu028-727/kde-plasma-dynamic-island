@@ -9,12 +9,16 @@ Use this before publishing a new GitHub release or KDE Store update.
    ```bash
    node tests/network-state.test.cjs
    node tests/text-utils.test.cjs
+   node tests/island-placement.test.cjs
    for file in contents/ui/*.qml \
                contents/ui/activities/*.qml \
-               contents/ui/controlcenter/*.qml; do
+               contents/ui/controlcenter/*.qml \
+               contents/ui/pill/*.qml \
+               contents/ui/placement/*.qml \
+               contents/ui/windows/*.qml; do
      qmlformat "$file" > /dev/null
    done
-   for file in contents/ui/*.js contents/ui/controlcenter/*.js; do
+   for file in contents/ui/*.js contents/ui/controlcenter/*.js contents/ui/placement/*.js; do
      qmllint "$file"
    done
    scripts/package.sh

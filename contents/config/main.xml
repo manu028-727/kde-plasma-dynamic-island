@@ -8,6 +8,16 @@
         <entry name="controlCenterLayoutJson" type="String">
             <default></default>
         </entry>
+        <!-- Where the island floats, per screen. Written by placement/IslandPlacement.js. -->
+        <entry name="islandPosition" type="String">
+            <default></default>
+        </entry>
+        <entry name="positionLocked" type="Bool">
+            <default>false</default>
+        </entry>
+        <entry name="hideInFullScreen" type="Bool">
+            <default>true</default>
+        </entry>
         <entry name="mediaActivityEnabled" type="Bool">
             <default>true</default>
         </entry>

@@ -112,6 +112,7 @@ The JavaScript parser and text helpers have Node tests that do not need a runnin
 ```bash
 node tests/network-state.test.cjs
 node tests/text-utils.test.cjs
+node tests/island-placement.test.cjs
 ```
 
 QML and JavaScript syntax can be checked with the Qt 6 declarative tools. `qmlformat` validates QML syntax without requiring a Plasma session or the Plasma QML modules; `qmllint` checks the JavaScript helpers one file at a time:
@@ -119,10 +120,13 @@ QML and JavaScript syntax can be checked with the Qt 6 declarative tools. `qmlfo
 ```bash
 for file in contents/ui/*.qml \
             contents/ui/activities/*.qml \
-            contents/ui/controlcenter/*.qml; do
+            contents/ui/controlcenter/*.qml \
+            contents/ui/pill/*.qml \
+            contents/ui/placement/*.qml \
+            contents/ui/windows/*.qml; do
   qmlformat "$file" > /dev/null
 done
-for file in contents/ui/*.js contents/ui/controlcenter/*.js; do
+for file in contents/ui/*.js contents/ui/controlcenter/*.js contents/ui/placement/*.js; do
   qmllint "$file"
 done
 ```
