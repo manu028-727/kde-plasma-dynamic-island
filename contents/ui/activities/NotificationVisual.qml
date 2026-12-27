@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Effects
 import org.kde.kirigami as Kirigami
+import "../theme"
 
 Item {
     id: visual
@@ -16,8 +17,8 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: visual.cornerRadius
-        color: "#101015"
-        border.color: "#262631"
+        color: Theme.card
+        border.color: Theme.edge
         border.width: 1
     }
 
@@ -42,7 +43,7 @@ Item {
                     width: notificationIcon.width
                     height: notificationIcon.height
                     radius: visual.cornerRadius
-                    color: "#ffffff"
+                    color: "white"
                 }
             }
         }

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import ".."
+import "../theme"
 
 Item {
     id: jobCompact
@@ -20,8 +21,8 @@ Item {
             PlasmaLabel {
                 Layout.fillWidth: true
                 text: jobCompact.jobs.title
-                color: "#e8f7ec"
-                font.pixelSize: 9
+                color: Theme.text
+                font.pixelSize: Theme.fontSmall
                 font.weight: Font.DemiBold
                 elide: Text.ElideRight
                 maximumLineCount: 1
@@ -30,8 +31,8 @@ Item {
             PlasmaLabel {
                 visible: jobCompact.jobs.percentage >= 0
                 text: jobCompact.jobs.percentage + "%"
-                color: "#c7f9d4"
-                font.pixelSize: 9
+                color: Theme.text
+                font.pixelSize: Theme.fontSmall
                 font.weight: Font.Bold
             }
         }
@@ -42,7 +43,7 @@ Item {
             from: 0
             to: 100
             value: Math.max(0, jobCompact.jobs.percentage)
-            accent: "#42d77d"
+            accent: Theme.green
         }
     }
 }

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import ".."
+import "../theme"
 import "LayoutMath.js" as LayoutMath
 import "ModuleRegistry.js" as ModuleRegistry
 
@@ -49,8 +50,8 @@ Item {
         PlasmaLabel {
             Layout.fillWidth: true
             text: !page.layout.editing ? i18n("Control center") : page.layout.changed ? i18n("Edit control center *") : i18n("Edit control center")
-            color: "#f8f8fb"
-            font.pixelSize: 13
+            color: Theme.text
+            font.pixelSize: Theme.fontHeading
             font.weight: Font.Bold
             verticalAlignment: Text.AlignVCenter
             elide: Text.ElideRight
@@ -60,8 +61,8 @@ Item {
             visible: page.layout.editing
             Layout.maximumWidth: 150
             text: page.layout.changed ? i18n("Unsaved") : i18n("Saved")
-            color: page.layout.changed ? "#ffd60a" : "#8f9099"
-            font.pixelSize: 10
+            color: page.layout.changed ? Theme.yellow : Theme.textMuted
+            font.pixelSize: Theme.fontBody
             font.weight: Font.Bold
             elide: Text.ElideRight
         }
@@ -109,7 +110,7 @@ Item {
         anchors.right: editPalette.visible ? editPalette.left : parent.right
         anchors.rightMargin: editPalette.visible ? 10 : 0
         anchors.top: header.bottom
-        anchors.topMargin: 8
+        anchors.topMargin: Theme.gap
         anchors.bottom: parent.bottom
         clip: true
         interactive: !page.drag.busy
@@ -119,7 +120,7 @@ Item {
         Item {
             id: grid
 
-            readonly property int gap: 8
+            readonly property int gap: Theme.gap
             readonly property real cell: Math.max(1, Math.floor((width - gap * (LayoutMath.COLUMNS - 1)) / LayoutMath.COLUMNS))
             readonly property real pitch: cell + gap
             readonly property var packed: LayoutMath.pack(page.drag.previewTiles)

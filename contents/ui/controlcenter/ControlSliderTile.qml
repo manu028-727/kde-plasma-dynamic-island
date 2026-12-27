@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import ".."
+import "../theme"
 
 Item {
     id: controlSlider
@@ -12,7 +13,7 @@ Item {
     property string valueText: ""
     property real value: 0
     property real toValue: 100
-    property color accent: "#5ac8fa"
+    property color accent: Theme.blue
     property string actionIconName: ""
     property string secondaryActionIconName: ""
     property string actionTooltip: ""
@@ -53,9 +54,9 @@ Item {
 
     Rectangle {
         anchors.fill: parent
-        radius: Math.min(18, Math.min(width, height) / 2)
-        color: "#15161d"
-        border.color: controlSlider.activeFocus ? "#8e8eff" : "#2a2b35"
+        radius: Math.min(Theme.radiusCard, Math.min(width, height) / 2)
+        color: Theme.tile
+        border.color: controlSlider.activeFocus ? Theme.focus : Theme.edge
         border.width: 1
 
         Rectangle {
@@ -67,15 +68,15 @@ Item {
             color: controlSlider.accent
             opacity: controlSlider.sliderAvailable ? (app.layout.editing ? 0.72 : 0.92) : 0.16
 
-            Behavior on width { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
-            Behavior on height { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
+            Behavior on width { NumberAnimation { duration: Theme.quickDuration; easing.type: Easing.OutCubic } }
+            Behavior on height { NumberAnimation { duration: Theme.quickDuration; easing.type: Easing.OutCubic } }
         }
 
         Rectangle {
             anchors.fill: parent
             radius: parent.radius
             color: "transparent"
-            border.color: "#31323d"
+            border.color: Theme.edge
             border.width: 1
         }
     }
@@ -85,7 +86,7 @@ Item {
         width: Math.max(16, Math.min(34, parent.width - 14, parent.height - 14))
         height: width
         source: controlSlider.iconName
-        color: "#f8f8fb"
+        color: Theme.text
         opacity: controlSlider.sliderAvailable ? 1 : 0.42
     }
 
@@ -95,8 +96,8 @@ Item {
         anchors.top: parent.top
         anchors.margins: 10
         text: controlSlider.valueText
-        color: "#f8f8fb"
-        font.pixelSize: 11
+        color: Theme.text
+        font.pixelSize: Theme.fontLabel
         font.weight: Font.Bold
     }
 
@@ -164,8 +165,8 @@ Item {
         anchors.top: parent.top
         anchors.margins: 10
         text: controlSlider.valueText
-        color: "#f8f8fb"
-        font.pixelSize: 11
+        color: Theme.text
+        font.pixelSize: Theme.fontLabel
         font.weight: Font.Bold
     }
 }

@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import ".."
+import "../theme"
 
 Item {
     id: jobPage
@@ -16,9 +17,9 @@ Item {
             Layout.preferredWidth: 58
             Layout.preferredHeight: 58
             Layout.alignment: Qt.AlignVCenter
-            radius: 16
-            color: "#101714"
-            border.color: "#243a2b"
+            radius: Theme.radiusPicture
+            color: Theme.card
+            border.color: Theme.edge
             border.width: 1
 
             Kirigami.Icon {
@@ -37,8 +38,8 @@ Item {
             PlasmaLabel {
                 Layout.fillWidth: true
                 text: jobPage.jobs.title
-                color: "#ffffff"
-                font.pixelSize: 12
+                color: Theme.text
+                font.pixelSize: Theme.fontTitle
                 font.weight: Font.Bold
                 elide: Text.ElideRight
                 maximumLineCount: 1
@@ -47,8 +48,8 @@ Item {
             PlasmaLabel {
                 Layout.fillWidth: true
                 text: jobPage.jobs.subtitle
-                color: "#a7aaa9"
-                font.pixelSize: 9
+                color: Theme.textMuted
+                font.pixelSize: Theme.fontSmall
                 elide: Text.ElideRight
                 maximumLineCount: 1
             }
@@ -63,14 +64,14 @@ Item {
                     from: 0
                     to: 100
                     value: Math.max(0, jobPage.jobs.percentage)
-                    accent: jobPage.jobs.suspended ? "#ff9f0a" : "#42d77d"
+                    accent: jobPage.jobs.suspended ? Theme.orange : Theme.green
                 }
 
                 PlasmaLabel {
                     visible: jobPage.jobs.percentage >= 0
                     text: jobPage.jobs.percentage + "%"
-                    color: jobPage.jobs.suspended ? "#ffd7a1" : "#c7f9d4"
-                    font.pixelSize: 9
+                    color: jobPage.jobs.suspended ? Theme.orange : Theme.text
+                    font.pixelSize: Theme.fontSmall
                     font.weight: Font.Bold
                 }
             }
@@ -78,8 +79,8 @@ Item {
             PlasmaLabel {
                 Layout.fillWidth: true
                 text: jobPage.jobs.statusText
-                color: "#777f7a"
-                font.pixelSize: 8
+                color: Theme.textFaint
+                font.pixelSize: Theme.fontTiny
                 elide: Text.ElideRight
                 maximumLineCount: 1
             }

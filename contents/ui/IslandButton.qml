@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls as QQC2
+import "theme"
 
 Item {
     id: control
@@ -30,8 +31,8 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: height / 2
-        color: mouse.pressed ? "#484852" : mouse.containsMouse || control.emphasized ? "#2d2d35" : "#17171d"
-        border.color: control.activeFocus ? "#8e8eff" : "#34343c"
+        color: mouse.pressed ? Theme.buttonPressed : mouse.containsMouse || control.emphasized ? Theme.buttonHover : Theme.button
+        border.color: control.activeFocus ? Theme.focus : Theme.edge
         border.width: 1
     }
 
@@ -71,8 +72,8 @@ Item {
             const w = width;
             const h = height;
             ctx.reset();
-            ctx.fillStyle = "#ffffff";
-            ctx.strokeStyle = "#ffffff";
+            ctx.fillStyle = Theme.text;
+            ctx.strokeStyle = Theme.text;
             ctx.lineWidth = Math.max(1.6, w * 0.12);
             ctx.lineCap = "round";
             ctx.lineJoin = "round";
@@ -118,9 +119,9 @@ Item {
                 ctx.lineTo(w * 0.8, h * 0.42);
                 ctx.stroke();
                 roundFill(ctx, w * 0.28, h * 0.44, w * 0.44, h * 0.32, w * 0.05);
-                ctx.fillStyle = "#17171d";
+                ctx.fillStyle = Theme.button;
                 roundFill(ctx, w * 0.43, h * 0.56, w * 0.14, h * 0.2, w * 0.03);
-                ctx.fillStyle = "#ffffff";
+                ctx.fillStyle = Theme.text;
                 ctx.beginPath();
                 ctx.arc(w * 0.68, h * 0.66, w * 0.18, Math.PI * 0.25, Math.PI * 1.58);
                 ctx.stroke();

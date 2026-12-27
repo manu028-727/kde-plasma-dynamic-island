@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import ".."
+import "../theme"
 
 Item {
     id: notificationCompact
@@ -17,8 +18,8 @@ Item {
         PlasmaLabel {
             Layout.fillWidth: true
             text: notificationCompact.notifications.title(notificationCompact.notifications.latest)
-            color: "#f2f2f7"
-            font.pixelSize: 9
+            color: Theme.text
+            font.pixelSize: Theme.fontSmall
             font.weight: Font.DemiBold
             elide: Text.ElideRight
             maximumLineCount: 1
@@ -35,11 +36,11 @@ Item {
                 width: parent.width
                 height: parent.height
                 radius: height / 2
-                color: "#ff9f0a"
+                color: Theme.orange
                 opacity: 0.16
 
                 SequentialAnimation on scale {
-                    running: notificationCompact.unreadCount > 0
+                    running: notificationCompact.unreadCount > 0 && Theme.animated
                     loops: Animation.Infinite
                     NumberAnimation { to: 1.12; duration: 520; easing.type: Easing.InOutSine }
                     NumberAnimation { to: 1; duration: 520; easing.type: Easing.InOutSine }
@@ -49,8 +50,8 @@ Item {
             Rectangle {
                 anchors.fill: parent
                 radius: height / 2
-                color: "#2a1c0c"
-                border.color: "#73480d"
+                color: Qt.alpha(Theme.orange, 0.16)
+                border.color: Qt.alpha(Theme.orange, 0.45)
                 border.width: 1
             }
 
@@ -59,8 +60,8 @@ Item {
 
                 anchors.centerIn: parent
                 text: notificationCompact.unreadCount > 0 ? String(notificationCompact.unreadCount) : "!"
-                color: "#ffd7a1"
-                font.pixelSize: 9
+                color: Theme.orange
+                font.pixelSize: Theme.fontSmall
                 font.weight: Font.Bold
             }
         }

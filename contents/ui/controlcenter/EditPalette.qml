@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import ".."
+import "../theme"
 
 // The list of all tiles next to the grid in edit mode. Tiles are dragged from here into the
 // grid, and dropped here to hide them.
@@ -11,36 +12,36 @@ Rectangle {
     required property var app
     readonly property TileDrag drag: app.tileDrag
 
-    radius: 20
-    color: drag.overPalette ? "#171824" : "#0d0e14"
-    border.color: drag.overPalette ? "#8e8eff" : "#282933"
+    radius: Theme.radiusCard
+    color: drag.overPalette ? Theme.tileActive : Theme.card
+    border.color: drag.overPalette ? Theme.focus : Theme.edge
     border.width: drag.overPalette ? 2 : 1
     clip: true
 
     Behavior on color {
         ColorAnimation {
-            duration: 120
+            duration: Theme.quickDuration
         }
     }
 
     ColumnLayout {
         anchors.fill: parent
-        anchors.margins: 10
+        anchors.margins: Theme.paddingTile
         spacing: 8
 
         PlasmaLabel {
             Layout.fillWidth: true
             text: i18n("Modules")
-            color: "#f8f8fb"
-            font.pixelSize: 12
+            color: Theme.text
+            font.pixelSize: Theme.fontTitle
             font.weight: Font.Bold
         }
 
         PlasmaLabel {
             Layout.fillWidth: true
             text: editPalette.drag.overPalette ? i18n("Release to hide this tile.") : i18n("Drag into the grid. Drop here to hide.")
-            color: editPalette.drag.overPalette ? "#d8d8ff" : "#8f9099"
-            font.pixelSize: 9
+            color: editPalette.drag.overPalette ? Theme.text : Theme.textMuted
+            font.pixelSize: Theme.fontSmall
             wrapMode: Text.WordWrap
         }
 
@@ -81,9 +82,9 @@ Rectangle {
 
         Layout.fillWidth: true
         implicitHeight: 42
-        radius: 13
-        color: dragArea.pressed ? "#2b2c35" : editPalette.drag.overPalette ? "#25263a" : "#171820"
-        border.color: dragArea.activeFocus || editPalette.drag.overPalette ? "#8e8eff" : "#2a2b35"
+        radius: Theme.radiusRow
+        color: dragArea.pressed || editPalette.drag.overPalette ? Theme.tilePressed : Theme.tile
+        border.color: dragArea.activeFocus || editPalette.drag.overPalette ? Theme.focus : Theme.edge
         border.width: 1
         opacity: editPalette.drag.active && editPalette.drag.source === entry ? 0.48 : 1
 
@@ -97,14 +98,14 @@ Rectangle {
                 Layout.preferredWidth: 18
                 Layout.preferredHeight: 18
                 source: editPalette.app.moduleIcon(entry.moduleId)
-                color: "#f1f1f6"
+                color: Theme.text
             }
 
             PlasmaLabel {
                 Layout.fillWidth: true
                 text: entry.modelData.name
-                color: "#f1f1f6"
-                font.pixelSize: 10
+                color: Theme.text
+                font.pixelSize: Theme.fontBody
                 font.weight: Font.Bold
                 elide: Text.ElideRight
             }

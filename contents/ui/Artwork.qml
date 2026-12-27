@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Effects
+import "theme"
 
 // A picture with rounded corners, or a drawn symbol while there is none.
 Item {
@@ -21,8 +22,8 @@ Item {
     Rectangle {
         anchors.fill: parent
         radius: artwork.cornerRadius
-        color: "#101015"
-        border.color: "#262631"
+        color: Theme.card
+        border.color: Theme.edge
         border.width: artwork.bordered ? 1 : 0
     }
 
@@ -47,7 +48,7 @@ Item {
                     width: image.width
                     height: image.height
                     radius: artwork.cornerRadius
-                    color: "#ffffff"
+                    color: "white"
                 }
             }
         }

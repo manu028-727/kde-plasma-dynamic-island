@@ -14,7 +14,10 @@ All notable user-facing changes should be documented here.
 - Fixed the brightness tile changing the second screen instead of the first when both can be adjusted.
 - Fixed the volume tile showing at most 100% while the volume was higher.
 - The island closes when the last thing it was showing is over, instead of switching to a placeholder.
-- The island also loads when a private Plasma module is missing, as in Plasma 6.0 and 6.1 or without the volume or network widget. Only the tiles that need it are unavailable.
+- The island also loads when a private Plasma module is missing, for example without the volume or network widget. Only the tiles that need it are unavailable.
+- Fixed `bluetoothctl` processes that never ended on computers where the Bluetooth service is off.
+- Animations follow the animation speed set in Plasma, including switched off.
+- Colours, font sizes, corners, distances and durations are in one theme file. Near-identical shades have been merged.
 - Split `main.qml` into one file per system integration, activity, tile and window, and added tests for the control center's layout, command output, and opening and closing.
 - Pop-ups that open by themselves no longer take the keyboard when the pointer passes over them, and Esc closes the island reliably.
 

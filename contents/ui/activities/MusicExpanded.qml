@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import ".."
+import "../theme"
 
 Item {
     id: musicPage
@@ -16,7 +17,7 @@ Item {
             Layout.preferredHeight: 58
             Layout.alignment: Qt.AlignVCenter
             source: musicPage.media.artwork
-            cornerRadius: 16
+            cornerRadius: Theme.radiusPicture
             bordered: true
             playing: musicPage.media.playing
         }
@@ -28,8 +29,8 @@ Item {
             PlasmaLabel {
                 Layout.fillWidth: true
                 text: musicPage.media.title
-                color: "#ffffff"
-                font.pixelSize: 13
+                color: Theme.text
+                font.pixelSize: Theme.fontHeading
                 font.weight: Font.Bold
                 elide: Text.ElideRight
                 maximumLineCount: 1
@@ -42,8 +43,8 @@ Item {
                 PlasmaLabel {
                     Layout.fillWidth: true
                     text: musicPage.media.subtitle
-                    color: "#9d9da7"
-                    font.pixelSize: 9
+                    color: Theme.textMuted
+                    font.pixelSize: Theme.fontSmall
                     elide: Text.ElideRight
                     maximumLineCount: 1
                 }
@@ -63,15 +64,15 @@ Item {
                 from: 0
                 to: 1
                 value: musicPage.media.progress
-                accent: "#5ac8fa"
+                accent: Theme.blue
             }
 
             PlasmaLabel {
                 Layout.fillWidth: true
                 visible: musicPage.media.length > 0
                 text: musicPage.media.formatTime(musicPage.media.position) + " / " + musicPage.media.formatTime(musicPage.media.length)
-                color: "#777781"
-                font.pixelSize: 8
+                color: Theme.textFaint
+                font.pixelSize: Theme.fontTiny
                 horizontalAlignment: Text.AlignRight
             }
         }

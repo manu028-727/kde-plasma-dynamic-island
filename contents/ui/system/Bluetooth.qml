@@ -33,12 +33,13 @@ Item {
     }
 
     function refresh() {
-        commands.run("bluetoothctl show", (text) => controller = BluetoothCtl.parseController(text));
-        commands.run("bluetoothctl devices Connected", (text) => devices = BluetoothCtl.parseDevices(text));
+        // Without the Bluetooth service, bluetoothctl waits for it forever.
+        commands.run("timeout 3 bluetoothctl show", (text) => controller = BluetoothCtl.parseController(text));
+        commands.run("timeout 3 bluetoothctl devices Connected", (text) => devices = BluetoothCtl.parseDevices(text));
     }
 
     function togglePower() {
-        commands.run(powered ? "bluetoothctl power off" : "bluetoothctl power on");
+        commands.run("timeout 5 bluetoothctl power " + (powered ? "off" : "on"));
         refreshTimer.restart();
     }
 

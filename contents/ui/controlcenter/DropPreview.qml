@@ -1,5 +1,6 @@
 import QtQuick
 import org.kde.kirigami as Kirigami
+import "../theme"
 
 // The outline in the grid of where a dragged tile would go.
 Rectangle {
@@ -8,43 +9,43 @@ Rectangle {
     property string iconName: ""
     property bool refused: false
 
-    radius: Math.min(18, Math.min(width, height) / 2)
-    color: refused ? "#211516" : "#171824"
-    border.color: refused ? "#ff453a" : "#8e8eff"
+    radius: Math.min(Theme.radiusCard, Math.min(width, height) / 2)
+    color: refused ? Qt.alpha(Theme.red, 0.12) : Theme.tileActive
+    border.color: refused ? Theme.red : Theme.focus
     border.width: 2
     opacity: 0.92
 
     Behavior on x {
         NumberAnimation {
-            duration: 105
+            duration: Theme.quickDuration
             easing.type: Easing.OutCubic
         }
     }
 
     Behavior on y {
         NumberAnimation {
-            duration: 105
+            duration: Theme.quickDuration
             easing.type: Easing.OutCubic
         }
     }
 
     Behavior on width {
         NumberAnimation {
-            duration: 105
+            duration: Theme.quickDuration
             easing.type: Easing.OutCubic
         }
     }
 
     Behavior on height {
         NumberAnimation {
-            duration: 105
+            duration: Theme.quickDuration
             easing.type: Easing.OutCubic
         }
     }
 
     Behavior on border.color {
         ColorAnimation {
-            duration: 110
+            duration: Theme.quickDuration
         }
     }
 
@@ -53,7 +54,7 @@ Rectangle {
         anchors.margins: 5
         radius: Math.max(1, parent.radius - 5)
         color: "transparent"
-        border.color: preview.refused ? "#693234" : "#3e4052"
+        border.color: preview.refused ? Qt.alpha(Theme.red, 0.4) : Theme.edgeStrong
         border.width: 1
         opacity: 0.85
     }
@@ -63,7 +64,7 @@ Rectangle {
         width: Math.max(16, Math.min(30, parent.width - 18, parent.height - 18))
         height: width
         source: preview.iconName
-        color: preview.refused ? "#ffb4ae" : "#d8d8ff"
+        color: preview.refused ? Theme.red : Theme.text
         opacity: 0.62
     }
 }

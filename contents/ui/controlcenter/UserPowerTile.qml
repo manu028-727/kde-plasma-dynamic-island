@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Effects
 import org.kde.kirigami as Kirigami
 import ".."
+import "../theme"
 
 Item {
     id: userPowerContent
@@ -26,7 +27,7 @@ Item {
         x: userPowerContent.narrow ? Math.round((parent.width - width) / 2) : userPowerContent.pad
         y: userPowerContent.narrow && !userPowerContent.shortTile ? userPowerContent.pad : Math.round((parent.height - height) / 2)
         radius: width / 2
-        color: "#24252e"
+        color: Theme.tilePressed
         clip: true
 
         Image {
@@ -46,7 +47,7 @@ Item {
                         width: profileAvatarImage.width
                         height: profileAvatarImage.height
                         radius: Math.min(width, height) / 2
-                        color: "#ffffff"
+                        color: "white"
                     }
                 }
             }
@@ -57,7 +58,7 @@ Item {
             width: 22
             height: 22
             source: "user-identity"
-            color: "#f8f8fb"
+            color: Theme.text
             visible: !profileAvatarImage.visible
         }
     }
@@ -73,8 +74,8 @@ Item {
         PlasmaLabel {
             width: parent.width
             text: app.session.userName || i18n("User")
-            color: "#f8f8fb"
-            font.pixelSize: userPowerContent.shortTile ? 10 : userPowerContent.compact ? 11 : 13
+            color: Theme.text
+            font.pixelSize: userPowerContent.shortTile ? Theme.fontBody : userPowerContent.compact ? Theme.fontLabel : Theme.fontHeading
             font.weight: Font.Bold
             elide: Text.ElideRight
             maximumLineCount: 1
@@ -84,8 +85,8 @@ Item {
             visible: !userPowerContent.compact || userPowerContent.height >= 34
             width: parent.width
             text: app.session.hostName || i18n("KDE Plasma")
-            color: "#8f9099"
-            font.pixelSize: userPowerContent.shortTile ? 8 : userPowerContent.compact ? 9 : 10
+            color: Theme.textMuted
+            font.pixelSize: userPowerContent.shortTile ? Theme.fontTiny : userPowerContent.compact ? Theme.fontSmall : Theme.fontBody
             elide: Text.ElideRight
             maximumLineCount: 1
         }

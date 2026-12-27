@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
+import "../theme"
 
 // What is inside the pill: a round picture and the rest of the current activity. The closed
 // island and the open one while it grows both use this, so nothing jumps between them.
@@ -40,6 +41,6 @@ RowLayout {
         Layout.preferredWidth: 5
         Layout.preferredHeight: 5
         radius: 3
-        color: "#27272d"
+        color: Theme.placeholder
     }
 }

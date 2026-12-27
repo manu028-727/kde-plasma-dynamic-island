@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import ".."
+import "../theme"
 
 MouseArea {
     id: kdeTile
@@ -33,16 +34,16 @@ MouseArea {
 
     Rectangle {
         anchors.fill: parent
-        radius: Math.min(18, Math.min(width, height) / 2)
-        color: kdeTile.pressed ? "#242630" : kdeTile.containsMouse ? "#1a1b24" : kdeTile.hasDevices ? "#171821" : "#15161d"
-        border.color: kdeTile.activeFocus ? "#8e8eff" : kdeTile.hasDevices && !kdeTile.iconOnly ? Qt.rgba(0.35, 0.78, 0.98, 0.42) : "#2a2b35"
+        radius: Math.min(Theme.radiusCard, Math.min(width, height) / 2)
+        color: kdeTile.pressed ? Theme.tilePressed : kdeTile.containsMouse ? Theme.tileHover : kdeTile.hasDevices ? Theme.tileActive : Theme.tile
+        border.color: kdeTile.activeFocus ? Theme.focus : kdeTile.hasDevices && !kdeTile.iconOnly ? Qt.alpha(Theme.blue, 0.42) : Theme.edge
         border.width: 1
     }
 
     ColumnLayout {
         visible: !kdeTile.iconOnly
         anchors.fill: parent
-        anchors.margins: 10
+        anchors.margins: Theme.paddingTile
         spacing: 7
 
         RowLayout {
@@ -53,7 +54,7 @@ MouseArea {
                 Layout.preferredWidth: 19
                 Layout.preferredHeight: 19
                 source: "kdeconnect"
-                color: kdeTile.reachableDevices > 0 ? "#5ac8fa" : kdeTile.hasDevices ? "#8e8eff" : "#8f9099"
+                color: kdeTile.reachableDevices > 0 ? Theme.blue : kdeTile.hasDevices ? Theme.focus : Theme.textMuted
             }
 
             ColumnLayout {
@@ -63,8 +64,8 @@ MouseArea {
                 PlasmaLabel {
                     Layout.fillWidth: true
                     text: i18n("KDE Connect")
-                    color: "#f8f8fb"
-                    font.pixelSize: 11
+                    color: Theme.text
+                    font.pixelSize: Theme.fontLabel
                     font.weight: Font.Bold
                     elide: Text.ElideRight
                     maximumLineCount: 1
@@ -73,8 +74,8 @@ MouseArea {
                 PlasmaLabel {
                     Layout.fillWidth: true
                     text: kdeTile.reachableDevices > 0 ? i18np("%1 reachable device", "%1 reachable devices", kdeTile.reachableDevices) : kdeTile.kdeConnect.summary
-                    color: "#8f9099"
-                    font.pixelSize: 9
+                    color: Theme.textMuted
+                    font.pixelSize: Theme.fontSmall
                     elide: Text.ElideRight
                     maximumLineCount: 1
                 }
@@ -108,9 +109,9 @@ MouseArea {
 
                 Layout.fillWidth: true
                 Layout.preferredHeight: kdeTile.detailed ? 42 : 30
-                radius: 12
-                color: "#11121a"
-                border.color: modelData.reachable ? Qt.rgba(0.35, 0.78, 0.98, 0.32) : "#242631"
+                radius: Theme.radiusRow
+                color: Theme.card
+                border.color: modelData.reachable ? Qt.alpha(Theme.blue, 0.32) : Theme.edge
                 border.width: 1
 
                 RowLayout {
@@ -122,7 +123,7 @@ MouseArea {
                         Layout.preferredWidth: 7
                         Layout.preferredHeight: 7
                         radius: 4
-                        color: modelData.reachable ? "#34c759" : modelData.paired ? "#8e8eff" : "#777884"
+                        color: modelData.reachable ? Theme.green : modelData.paired ? Theme.focus : Theme.textFaint
                     }
 
                     ColumnLayout {
@@ -132,8 +133,8 @@ MouseArea {
                         PlasmaLabel {
                             Layout.fillWidth: true
                             text: modelData.name
-                            color: "#f4f4f8"
-                            font.pixelSize: 10
+                            color: Theme.text
+                            font.pixelSize: Theme.fontBody
                             font.weight: Font.Bold
                             elide: Text.ElideRight
                             maximumLineCount: 1
@@ -143,8 +144,8 @@ MouseArea {
                             visible: kdeTile.detailed
                             Layout.fillWidth: true
                             text: modelData.status
-                            color: "#8f9099"
-                            font.pixelSize: 9
+                            color: Theme.textMuted
+                            font.pixelSize: Theme.fontSmall
                             elide: Text.ElideRight
                             maximumLineCount: 1
                         }
@@ -191,8 +192,8 @@ MouseArea {
             Layout.fillWidth: true
             Layout.fillHeight: true
             text: i18n("No devices found")
-            color: "#777884"
-            font.pixelSize: 10
+            color: Theme.textFaint
+            font.pixelSize: Theme.fontBody
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
         }
@@ -201,8 +202,8 @@ MouseArea {
             visible: kdeTile.hasDevices && kdeTile.totalDevices > kdeTile.devices.length
             Layout.fillWidth: true
             text: i18n("+%1 more", kdeTile.totalDevices - kdeTile.devices.length)
-            color: "#777884"
-            font.pixelSize: 9
+            color: Theme.textFaint
+            font.pixelSize: Theme.fontSmall
             horizontalAlignment: Text.AlignRight
         }
     }
@@ -213,7 +214,7 @@ MouseArea {
         width: Math.max(20, Math.min(36, parent.width - 14, parent.height - 14))
         height: width
         source: "kdeconnect"
-        color: kdeTile.reachableDevices > 0 ? "#5ac8fa" : kdeTile.hasDevices ? "#8e8eff" : "#8f9099"
+        color: kdeTile.reachableDevices > 0 ? Theme.blue : kdeTile.hasDevices ? Theme.focus : Theme.textMuted
     }
 
     Rectangle {
@@ -224,7 +225,7 @@ MouseArea {
         width: 8
         height: 8
         radius: 4
-        color: kdeTile.reachableDevices > 0 ? "#34c759" : "#8e8eff"
+        color: kdeTile.reachableDevices > 0 ? Theme.green : Theme.focus
     }
 
     QQC2.ToolTip.visible: kdeTile.containsMouse || kdeTile.activeFocus

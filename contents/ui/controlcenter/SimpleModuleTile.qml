@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import ".."
+import "../theme"
 
 MouseArea {
     id: simpleTile
@@ -12,7 +13,7 @@ MouseArea {
     property string title: ""
     property string subtitle: ""
     property bool active: false
-    property color accent: "#5ac8fa"
+    property color accent: Theme.blue
     property real progress: -1
     property string detailText: ""
     property string footerText: ""
@@ -44,9 +45,9 @@ MouseArea {
 
     Rectangle {
         anchors.fill: parent
-        radius: Math.min(18, Math.min(width, height) / 2)
-        color: !simpleTile.available ? "#12131a" : simpleTile.pressed ? "#242630" : simpleTile.containsMouse ? "#1a1b24" : simpleTile.active ? "#171821" : "#15161d"
-        border.color: simpleTile.activeFocus ? "#8e8eff" : simpleTile.active && !simpleTile.iconOnly ? Qt.rgba(simpleTile.accent.r, simpleTile.accent.g, simpleTile.accent.b, 0.42) : "#2a2b35"
+        radius: Math.min(Theme.radiusCard, Math.min(width, height) / 2)
+        color: !simpleTile.available ? Theme.card : simpleTile.pressed ? Theme.tilePressed : simpleTile.containsMouse ? Theme.tileHover : simpleTile.active ? Theme.tileActive : Theme.tile
+        border.color: simpleTile.activeFocus ? Theme.focus : simpleTile.active && !simpleTile.iconOnly ? Qt.alpha(simpleTile.accent, 0.42) : Theme.edge
         border.width: 1
     }
 
@@ -56,7 +57,7 @@ MouseArea {
         anchors.bottom: parent.bottom
         width: parent.width
         height: parent.height * simpleTile.safeProgress / 100
-        radius: Math.min(18, Math.min(parent.width, parent.height) / 2)
+        radius: Math.min(Theme.radiusCard, Math.min(parent.width, parent.height) / 2)
         color: simpleTile.accent
         opacity: 0.18
     }
@@ -72,7 +73,7 @@ MouseArea {
             Layout.preferredWidth: Math.max(18, Math.min(simpleTile.detailed ? 30 : 34, simpleTile.width - simpleTile.contentMargin * 2, simpleTile.height - simpleTile.contentMargin * 2))
             Layout.preferredHeight: Layout.preferredWidth
             source: simpleTile.iconName
-            color: simpleTile.active ? simpleTile.accent : "#9c9da8"
+            color: simpleTile.active ? simpleTile.accent : Theme.textMuted
             opacity: simpleTile.available ? 1 : 0.45
         }
 
@@ -84,8 +85,8 @@ MouseArea {
             PlasmaLabel {
                 Layout.fillWidth: true
                 text: simpleTile.title
-                color: "#f8f8fb"
-                font.pixelSize: simpleTile.tiny ? 10 : 11
+                color: Theme.text
+                font.pixelSize: simpleTile.tiny ? Theme.fontBody : Theme.fontLabel
                 font.weight: Font.Bold
                 elide: Text.ElideRight
                 maximumLineCount: 1
@@ -94,8 +95,8 @@ MouseArea {
             PlasmaLabel {
                 Layout.fillWidth: true
                 text: simpleTile.subtitle
-                color: "#8f9099"
-                font.pixelSize: 9
+                color: Theme.textMuted
+                font.pixelSize: Theme.fontSmall
                 elide: Text.ElideRight
                 maximumLineCount: 1
             }
@@ -104,8 +105,8 @@ MouseArea {
                 visible: simpleTile.detailed && simpleTile.detailText.length > 0
                 Layout.fillWidth: true
                 text: simpleTile.detailText
-                color: "#c9c9d2"
-                font.pixelSize: 10
+                color: Theme.textSoft
+                font.pixelSize: Theme.fontBody
                 elide: Text.ElideRight
                 maximumLineCount: 1
             }
@@ -115,7 +116,7 @@ MouseArea {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 4
                 radius: 2
-                color: "#2a2b35"
+                color: Theme.edge
 
                 Rectangle {
                     anchors.left: parent.left
@@ -125,7 +126,7 @@ MouseArea {
                     radius: parent.radius
                     color: simpleTile.accent
 
-                    Behavior on width { NumberAnimation { duration: 120; easing.type: Easing.OutCubic } }
+                    Behavior on width { NumberAnimation { duration: Theme.quickDuration; easing.type: Easing.OutCubic } }
                 }
             }
 
@@ -133,8 +134,8 @@ MouseArea {
                 visible: simpleTile.detailed && simpleTile.footerText.length > 0
                 Layout.fillWidth: true
                 text: simpleTile.footerText
-                color: "#777884"
-                font.pixelSize: 9
+                color: Theme.textFaint
+                font.pixelSize: Theme.fontSmall
                 elide: Text.ElideRight
                 maximumLineCount: 1
             }

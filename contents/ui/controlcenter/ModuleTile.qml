@@ -1,4 +1,5 @@
 import QtQuick
+import "../theme"
 
 // What is inside a card. The ids are the ones in ModuleRegistry.js.
 Loader {
@@ -47,7 +48,7 @@ Loader {
             valueText: audio.muted ? i18n("Muted") : audio.percent + "%"
             value: audio.percent
             toValue: audio.maximum
-            accent: "#5ac8fa"
+            accent: Theme.blue
             sliderEnabled: audio.available
             actionIconName: audio.muted ? "audio-volume-high" : "audio-volume-muted"
             actionTooltip: audio.muted ? i18n("Unmute") : i18n("Mute")
@@ -70,7 +71,7 @@ Loader {
             iconName: value <= 1 ? "brightness-low" : value < 55 ? "brightness-medium" : "brightness-high"
             valueText: control.available ? control.percent + "%" : "--"
             value: control.percent
-            accent: "#f5d64a"
+            accent: Theme.yellow
             sliderEnabled: control.available
             actionIconName: "video-display"
             actionTooltip: i18n("Display settings")
@@ -94,7 +95,7 @@ Loader {
             subtitle: network.overview.wifiSummary
             active: network.wifiEnabled
             available: network.wifiAvailable
-            accent: "#0a84ff"
+            accent: Theme.strongBlue
             progress: Math.max(0, network.overview.wifiSignal)
             detailText: !network.wifiAvailable ? i18n("Unavailable") : network.wifiEnabled ? i18n("On") : i18n("Off")
             footerText: !network.wifiAvailable ? i18n("No adapter") : network.wifiEnabled ? i18n("Click to turn off") : i18n("Click to turn on")
@@ -124,7 +125,7 @@ Loader {
             subtitle: adapter.summary
             active: adapter.powered && adapter.available
             available: adapter.available
-            accent: "#0a84ff"
+            accent: Theme.strongBlue
             detailText: adapter.detail
             footerText: !adapter.available ? i18n("Open settings") : adapter.powered ? i18n("Click to turn off") : i18n("Click to turn on")
             actionIconName: "settings"
@@ -145,7 +146,7 @@ Loader {
             subtitle: adapter.summary
             active: adapter.powered && adapter.available
             available: adapter.available
-            accent: "#5ac8fa"
+            accent: Theme.blue
             detailText: adapter.detail
             footerText: adapter.available ? i18n("Open Bluetooth") : i18n("Open settings")
             onTriggered: app.session.openSettings("bluetooth")
@@ -171,7 +172,7 @@ Loader {
             title: !power.hasBattery ? i18n("Power") : power.pluggedIn ? i18n("Charging") : i18n("Battery")
             subtitle: power.hasBattery ? power.text : i18n("Desktop")
             active: power.pluggedIn
-            accent: power.low ? "#ff453a" : "#34c759"
+            accent: power.low ? Theme.red : Theme.green
             progress: power.hasBattery ? power.percent : 100
             detailText: power.text
             footerText: !power.hasBattery ? i18n("AC power") : power.pluggedIn ? i18n("Plugged in") : i18n("Discharging")
@@ -191,7 +192,7 @@ Loader {
             title: power.text
             subtitle: !power.hasBattery ? i18n("Power") : power.pluggedIn ? i18n("Charging") : i18n("Remaining")
             active: power.pluggedIn
-            accent: power.low ? "#ff453a" : "#34c759"
+            accent: power.low ? Theme.red : Theme.green
             progress: power.hasBattery ? power.percent : 100
             detailText: power.pluggedIn ? i18n("Charging") : i18n("Power")
             actionIconName: "settings"
@@ -210,7 +211,7 @@ Loader {
             title: power.profileTitle
             subtitle: i18n("Power mode")
             active: true
-            accent: "#ffd60a"
+            accent: Theme.yellow
             detailText: power.profiles.length > 1 ? i18n("Click to cycle") : i18n("Current profile")
             footerText: power.profileTitle
             actionIconName: "settings"
@@ -230,7 +231,7 @@ Loader {
             title: !control.darkModeAvailable ? i18n("Appearance") : control.dark ? i18n("Dark") : i18n("Light")
             subtitle: control.darkModeAvailable ? i18n("Appearance") : i18n("Global themes")
             active: control.dark
-            accent: "#bf5af2"
+            accent: Theme.purple
             detailText: i18n("Desktop color scheme")
             footerText: control.darkModeAvailable ? i18n("Click to switch") : i18n("Open settings")
             onTriggered: control.darkModeAvailable ? control.toggleDark() : app.session.openSettings("appearance")
@@ -245,7 +246,7 @@ Loader {
             iconName: "preferences-desktop-theme-global"
             title: i18n("Theme")
             subtitle: i18n("Global themes")
-            accent: "#bf5af2"
+            accent: Theme.purple
             detailText: i18n("Open KDE themes")
             onTriggered: app.session.openSettings("appearance")
         }
@@ -275,7 +276,7 @@ Loader {
             iconName: "systemsettings"
             title: i18n("Settings")
             subtitle: i18n("System")
-            accent: "#8e8eff"
+            accent: Theme.focus
             detailText: i18n("Open System Settings")
             onTriggered: app.session.openSettings("all")
         }

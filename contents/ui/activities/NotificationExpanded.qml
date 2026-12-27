@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import ".."
+import "../theme"
 
 Item {
     id: notificationPage
@@ -21,7 +22,7 @@ Item {
             source: notificationPage.app.settings.notificationImagesEnabled ? notificationPage.notifications.image(notificationPage.row) : null
             fallbackSource: notificationPage.notifications.icon(notificationPage.row)
             fallbackColor: notificationPage.notifications.accent(notificationPage.row)
-            cornerRadius: 16
+            cornerRadius: Theme.radiusPicture
         }
 
         ColumnLayout {
@@ -42,8 +43,8 @@ Item {
                 PlasmaLabel {
                     Layout.fillWidth: true
                     text: notificationPage.notifications.appName(notificationPage.row)
-                    color: "#a6a6af"
-                    font.pixelSize: 9
+                    color: Theme.textMuted
+                    font.pixelSize: Theme.fontSmall
                     elide: Text.ElideRight
                     maximumLineCount: 1
                 }
@@ -59,8 +60,8 @@ Item {
             PlasmaLabel {
                 Layout.fillWidth: true
                 text: notificationPage.notifications.title(notificationPage.row)
-                color: "#ffffff"
-                font.pixelSize: 12
+                color: Theme.text
+                font.pixelSize: Theme.fontTitle
                 font.weight: Font.Bold
                 elide: Text.ElideRight
                 maximumLineCount: 1
@@ -72,8 +73,8 @@ Item {
                 visible: text.length > 0
                 text: notificationPage.notifications.body(notificationPage.row)
                 textFormat: Text.PlainText
-                color: "#b3b3bd"
-                font.pixelSize: 9
+                color: Theme.textSoft
+                font.pixelSize: Theme.fontSmall
                 wrapMode: Text.Wrap
                 elide: Text.ElideRight
                 maximumLineCount: notificationPage.app.settings.notificationBodyLines

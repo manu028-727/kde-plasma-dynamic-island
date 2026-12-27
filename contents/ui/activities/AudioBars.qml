@@ -1,10 +1,11 @@
 import QtQuick
+import "../theme"
 
 Row {
     id: bars
 
     property bool playing: false
-    property color barColor: "#c026d3"
+    property color barColor: Theme.pink
     property int barWidth: 3
     readonly property int minimumBarHeight: barWidth + 1
 
@@ -26,7 +27,7 @@ Row {
             opacity: bars.playing ? 1 : 0.48
 
             SequentialAnimation on level {
-                running: bars.playing
+                running: bars.playing && Theme.animated
                 loops: Animation.Infinite
 
                 PauseAnimation {

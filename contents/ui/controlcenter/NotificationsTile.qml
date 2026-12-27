@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import ".."
 import "../activities" as Activities
+import "../theme"
 
 Item {
     id: notificationsContent
@@ -24,7 +25,7 @@ Item {
     ColumnLayout {
         visible: !notificationsContent.iconOnly
         anchors.fill: parent
-        anchors.margins: 10
+        anchors.margins: Theme.paddingTile
         spacing: 7
 
         RowLayout {
@@ -35,7 +36,7 @@ Item {
                 Layout.preferredWidth: 18
                 Layout.preferredHeight: 18
                 source: notificationsContent.notificationTotal > 0 ? "notifications" : "notifications-disabled"
-                color: notificationsContent.notificationTotal > 0 ? "#ff9f0a" : "#8f9099"
+                color: notificationsContent.notificationTotal > 0 ? Theme.orange : Theme.textMuted
             }
 
             ColumnLayout {
@@ -45,8 +46,8 @@ Item {
                 PlasmaLabel {
                     Layout.fillWidth: true
                     text: i18n("Notifications")
-                    color: "#f8f8fb"
-                    font.pixelSize: 12
+                    color: Theme.text
+                    font.pixelSize: Theme.fontTitle
                     font.weight: Font.Bold
                     elide: Text.ElideRight
                     maximumLineCount: 1
@@ -55,8 +56,8 @@ Item {
                 PlasmaLabel {
                     Layout.fillWidth: true
                     text: notificationsContent.notifications.statusText
-                    color: "#8f9099"
-                    font.pixelSize: 9
+                    color: Theme.textMuted
+                    font.pixelSize: Theme.fontSmall
                     elide: Text.ElideRight
                     maximumLineCount: 1
                 }
@@ -110,9 +111,9 @@ Item {
 
                 Rectangle {
                     anchors.fill: parent
-                    radius: 12
-                    color: rowArea.pressed ? "#242630" : rowArea.containsMouse ? "#1a1b24" : "#11121a"
-                    border.color: rowArea.activeFocus ? "#8e8eff" : rowArea.containsMouse ? "#343542" : "#242631"
+                    radius: Theme.radiusRow
+                    color: rowArea.pressed ? Theme.tilePressed : rowArea.containsMouse ? Theme.tileHover : Theme.card
+                    border.color: rowArea.activeFocus ? Theme.focus : rowArea.containsMouse ? Theme.edge : Theme.edge
                     border.width: 1
                 }
 
@@ -124,15 +125,15 @@ Item {
                     Rectangle {
                         Layout.preferredWidth: notificationsContent.detailed ? 34 : 22
                         Layout.preferredHeight: Layout.preferredWidth
-                        radius: Math.min(10, width / 2)
-                        color: Qt.rgba(1, 1, 1, 0.05)
+                        radius: Math.min(Theme.radiusRow, width / 2)
+                        color: Qt.alpha(Theme.text, 0.05)
 
                         Activities.NotificationVisual {
                             anchors.fill: parent
                             source: notificationsContent.detailed && app.settings.notificationImagesEnabled ? rowArea.notifications.image(rowArea.modelData) : rowArea.notifications.appIcon(rowArea.modelData)
                             fallbackSource: rowArea.notifications.icon(rowArea.modelData)
                             fallbackColor: rowArea.notifications.accent(rowArea.modelData)
-                            cornerRadius: Math.min(10, width / 2)
+                            cornerRadius: Math.min(Theme.radiusRow, width / 2)
                         }
                     }
 
@@ -147,8 +148,8 @@ Item {
                             PlasmaLabel {
                                 Layout.fillWidth: true
                                 text: rowArea.notifications.title(rowArea.modelData)
-                                color: "#f4f4f8"
-                                font.pixelSize: notificationsContent.detailed ? 11 : 10
+                                color: Theme.text
+                                font.pixelSize: notificationsContent.detailed ? Theme.fontLabel : Theme.fontBody
                                 font.weight: Font.Bold
                                 elide: Text.ElideRight
                                 maximumLineCount: 1
@@ -167,8 +168,8 @@ Item {
                             Layout.fillWidth: true
                             text: notificationsContent.detailed && rowArea.notifications.body(rowArea.modelData).length > 0 ? rowArea.notifications.body(rowArea.modelData) : rowArea.notifications.appName(rowArea.modelData)
                             textFormat: Text.PlainText
-                            color: "#9b9ca6"
-                            font.pixelSize: 9
+                            color: Theme.textMuted
+                            font.pixelSize: Theme.fontSmall
                             wrapMode: Text.Wrap
                             elide: Text.ElideRight
                             maximumLineCount: notificationsContent.detailed ? Math.min(2, app.settings.notificationBodyLines) : 1
@@ -194,8 +195,8 @@ Item {
             Layout.fillWidth: true
             Layout.fillHeight: true
             text: i18n("Quiet")
-            color: "#777884"
-            font.pixelSize: 10
+            color: Theme.textFaint
+            font.pixelSize: Theme.fontBody
             horizontalAlignment: Text.AlignHCenter
             verticalAlignment: Text.AlignVCenter
         }
@@ -204,8 +205,8 @@ Item {
             visible: notificationsContent.notificationTotal > 0 && notificationsContent.overflowCount > 0
             Layout.fillWidth: true
             text: i18n("+%1 more", notificationsContent.overflowCount)
-            color: "#777884"
-            font.pixelSize: 9
+            color: Theme.textFaint
+            font.pixelSize: Theme.fontSmall
             horizontalAlignment: Text.AlignRight
         }
     }
@@ -216,7 +217,7 @@ Item {
         width: Math.max(20, Math.min(34, parent.width - 14, parent.height - 14))
         height: width
         source: notificationsContent.notificationTotal > 0 ? "notifications" : "notifications-disabled"
-        color: notificationsContent.notificationTotal > 0 ? "#ff9f0a" : "#8f9099"
+        color: notificationsContent.notificationTotal > 0 ? Theme.orange : Theme.textMuted
     }
 
     Rectangle {
@@ -227,15 +228,15 @@ Item {
         width: Math.max(16, countLabel.implicitWidth + 8)
         height: 16
         radius: 8
-        color: "#ff453a"
+        color: Theme.red
 
         PlasmaLabel {
             id: countLabel
 
             anchors.centerIn: parent
             text: notificationsContent.notificationTotal
-            color: "#ffffff"
-            font.pixelSize: 9
+            color: Theme.text
+            font.pixelSize: Theme.fontSmall
             font.weight: Font.Bold
         }
     }

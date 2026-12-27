@@ -1,6 +1,7 @@
 import QtQuick
 import org.kde.notificationmanager as NotificationManager
 import "../TextUtils.js" as TextUtils
+import "../theme"
 
 // Plasma's notifications and jobs. Both live in one model, newest first; rows of it are what
 // the functions here take. Jobs.qml picks out the running job.
@@ -97,7 +98,7 @@ Item {
 
     function accent(row) {
         const urgency = value(row, NotificationManager.Notifications.UrgencyRole, NotificationManager.Notifications.NormalUrgency);
-        return urgency === NotificationManager.Notifications.CriticalUrgency ? "#ff453a" : urgency === NotificationManager.Notifications.LowUrgency ? "#8f9099" : "#ff9f0a";
+        return urgency === NotificationManager.Notifications.CriticalUrgency ? Theme.red : urgency === NotificationManager.Notifications.LowUrgency ? Theme.textMuted : Theme.orange;
     }
 
     // What clicking the notification in Plasma would do.

@@ -2,6 +2,7 @@ import QtQuick
 import org.kde.kirigami as Kirigami
 import "../pill"
 import "../placement"
+import "../theme"
 
 // The picked-up pill. It ignores the mouse and follows the pointer during a drag, while the
 // window that was pressed stays still underneath (see PillWindow).
@@ -51,7 +52,7 @@ FloatingWindow {
                 anchors.fill: parent
                 radius: height / 2
                 color: "transparent"
-                border.color: "#8e8eff"
+                border.color: Theme.focus
                 border.width: 1
                 opacity: dragWindow.mover.phase === "dragging" ? 0.75 : 0
 

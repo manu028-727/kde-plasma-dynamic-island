@@ -1,4 +1,5 @@
 import QtQuick
+import "theme"
 
 Item {
     id: glyph
@@ -42,16 +43,16 @@ Item {
             ctx.lineCap = "round";
             ctx.lineJoin = "round";
             if (glyph.mode === "job") {
-                ctx.strokeStyle = "rgba(255,255,255,.16)";
+                ctx.strokeStyle = Qt.alpha(Theme.text, 0.16);
                 ctx.lineWidth = 2.5;
                 ctx.beginPath();
                 ctx.arc(cx, cy, r, -Math.PI / 2, Math.PI * 1.5);
                 ctx.stroke();
-                ctx.strokeStyle = "#42d77d";
+                ctx.strokeStyle = Theme.green;
                 ctx.beginPath();
                 ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * Math.max(0.02, glyph.safeProgress));
                 ctx.stroke();
-                ctx.fillStyle = "#42d77d";
+                ctx.fillStyle = Theme.green;
                 ctx.fillRect(cx - 2, cy - 7, 4, 10);
                 ctx.beginPath();
                 ctx.moveTo(cx - 6, cy);
@@ -61,7 +62,7 @@ Item {
                 return ;
             }
             if (glyph.mode === "media") {
-                ctx.fillStyle = "#5ac8fa";
+                ctx.fillStyle = Theme.blue;
                 const bars = [0.42, 0.78, 0.58];
                 for (let i = 0; i < 3; ++i) {
                     const bw = w / 7;
@@ -73,18 +74,18 @@ Item {
                 return ;
             }
             if (glyph.mode === "notice") {
-                ctx.fillStyle = "#ff9f0a";
+                ctx.fillStyle = Theme.orange;
                 ctx.beginPath();
                 ctx.arc(cx, cy, r * 0.76, 0, Math.PI * 2);
                 ctx.fill();
-                ctx.fillStyle = "#050507";
+                ctx.fillStyle = Theme.island;
                 ctx.font = "bold " + Math.floor(h * 0.64) + "px sans-serif";
                 ctx.textAlign = "center";
                 ctx.textBaseline = "middle";
                 ctx.fillText("!", cx, cy + 0.5);
                 return ;
             }
-            ctx.fillStyle = "#303039";
+            ctx.fillStyle = Theme.placeholder;
             ctx.beginPath();
             ctx.arc(cx, cy, r * 0.52, 0, Math.PI * 2);
             ctx.fill();

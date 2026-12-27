@@ -114,6 +114,7 @@ kpackagetool6 --type Plasma/LayoutTemplate --upgrade extras/layout-template/com.
 | `system/` | What is going on: media, notifications, jobs, volume, brightness, network, Bluetooth, KDE Connect, power and the session. Private Plasma modules are loaded from `system/backends/`, so a missing one only costs that feature. |
 | `activities/` | What the pill can show. To add an activity, write a provider like `MediaActivity.qml` and list it in `main.qml`. |
 | `controlcenter/` | The grid of tiles, its edit mode and its layout. |
+| `theme/` | Every colour, font size, corner, distance and duration. |
 | `island/` | Whether the island is open, the shape that grows, and the settings. |
 | `placement/` | Where the island is, and moving it. |
 | `pill/`, `windows/` | The closed island, its gestures and menu, and the windows on screen. |
@@ -184,7 +185,7 @@ Planned and possible directions for the project. Items are not guaranteed and ma
 
 - **Localization (i18n)** — user-facing QML strings now call `i18n`; translated catalogs and the remaining JavaScript-provided labels (network states and module names) still need work.
 - **Accessibility** — core controls now expose accessible names, roles, keyboard activation, and focus indicators; broader screen-reader QA is still planned.
-- **Theming options** — configurable pill appearance (corner radius, width, accent color) exposed in the widget configuration, and replacing the remaining hardcoded visual sizes with theme units.
+- **Theming options** — configurable pill appearance (corner radius, width, accent color) exposed in the widget configuration.
 
 ## License
 

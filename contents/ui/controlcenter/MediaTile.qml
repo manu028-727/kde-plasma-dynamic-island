@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Layouts
 import ".."
 import "../activities"
+import "../theme"
 
 // What is playing, whatever else the pill shows.
 Item {
@@ -25,7 +26,7 @@ Item {
             Layout.preferredWidth: tile.artSize
             Layout.preferredHeight: tile.artSize
             source: tile.media.active ? tile.media.artwork : ""
-            cornerRadius: tile.compact ? 12 : 16
+            cornerRadius: tile.compact ? Theme.radiusRow : Theme.radiusPicture
             glyphSize: tile.compact ? 28 : 36
             mode: tile.media.active ? "media" : "idle"
             playing: tile.media.playing
@@ -47,8 +48,8 @@ Item {
                     PlasmaLabel {
                         Layout.fillWidth: true
                         text: tile.media.active ? tile.media.title : i18n("Nothing playing")
-                        color: "#ffffff"
-                        font.pixelSize: tile.compact ? 12 : 15
+                        color: Theme.text
+                        font.pixelSize: tile.compact ? Theme.fontTitle : Theme.fontLarge
                         font.weight: Font.Bold
                         elide: Text.ElideRight
                         maximumLineCount: 1
@@ -57,8 +58,8 @@ Item {
                     PlasmaLabel {
                         Layout.fillWidth: true
                         text: tile.media.active ? tile.media.subtitle : ""
-                        color: "#9b9ba6"
-                        font.pixelSize: tile.compact ? 10 : 11
+                        color: Theme.textMuted
+                        font.pixelSize: tile.compact ? Theme.fontBody : Theme.fontLabel
                         elide: Text.ElideRight
                         maximumLineCount: 1
                     }
@@ -70,7 +71,7 @@ Item {
                     Layout.preferredHeight: 28
                     barWidth: 4
                     spacing: 4
-                    barColor: "#5ac8fa"
+                    barColor: Theme.blue
                     playing: tile.media.playing
                 }
             }
@@ -82,7 +83,7 @@ Item {
                 from: 0
                 to: 1
                 value: tile.media.progress
-                accent: "#5ac8fa"
+                accent: Theme.blue
             }
 
             RowLayout {
@@ -118,8 +119,8 @@ Item {
                 PlasmaLabel {
                     Layout.fillWidth: true
                     text: tile.media.identity || i18n("Media player")
-                    color: "#8f9099"
-                    font.pixelSize: 10
+                    color: Theme.textMuted
+                    font.pixelSize: Theme.fontBody
                     horizontalAlignment: Text.AlignRight
                     elide: Text.ElideRight
                 }
@@ -133,7 +134,7 @@ Item {
         width: tile.artSize
         height: width
         source: tile.media.active ? tile.media.artwork : ""
-        cornerRadius: 10
+        cornerRadius: Theme.radiusRow
         glyphSize: width * 0.7
         mode: tile.media.active ? "media" : "idle"
         playing: tile.media.playing
@@ -148,7 +149,7 @@ Item {
         height: 20
         barWidth: 4
         spacing: 2
-        barColor: "#5ac8fa"
+        barColor: Theme.blue
         playing: visible
     }
 }

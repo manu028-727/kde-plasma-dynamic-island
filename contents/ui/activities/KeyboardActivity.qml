@@ -1,5 +1,6 @@
 import QtQuick
 import ".."
+import "../theme"
 
 ActivityProvider {
     id: provider
@@ -16,15 +17,15 @@ ActivityProvider {
     visualComponent: Component {
         Rectangle {
             radius: Math.min(width, height) / 2
-            color: "#1b1b25"
-            border.color: "#3d3d50"
+            color: Theme.tile
+            border.color: Theme.edge
             border.width: 1
 
             PlasmaLabel {
                 anchors.centerIn: parent
                 text: provider.layouts.shortName.toUpperCase()
-                color: "#e2e2ed"
-                font.pixelSize: Math.max(8, Math.min(11, parent.height * 0.42))
+                color: Theme.text
+                font.pixelSize: Math.max(Theme.fontTiny, Math.min(Theme.fontLabel, parent.height * 0.42))
                 font.weight: Font.Bold
             }
         }

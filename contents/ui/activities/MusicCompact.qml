@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import ".."
+import "../theme"
 
 Item {
     id: musicCompact
@@ -21,8 +22,8 @@ Item {
             PlasmaLabel {
                 Layout.fillWidth: true
                 text: musicCompact.media.title
-                color: "#e9e9ef"
-                font.pixelSize: 9
+                color: Theme.text
+                font.pixelSize: Theme.fontSmall
                 font.weight: Font.DemiBold
                 elide: Text.ElideRight
                 maximumLineCount: 1
@@ -35,7 +36,7 @@ Item {
                 from: 0
                 to: 1
                 value: musicCompact.media.progress
-                accent: "#5ac8fa"
+                accent: Theme.blue
             }
         }
 

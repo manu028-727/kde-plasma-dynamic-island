@@ -1,5 +1,6 @@
 import QtQuick
 import ".."
+import "../theme"
 import "ModuleRegistry.js" as ModuleRegistry
 
 // The frame around one tile. In edit mode it can be dragged, and resized by its corner.
@@ -18,9 +19,9 @@ Rectangle {
     readonly property TileDrag drag: app.tileDrag
     readonly property bool editing: app.layout.editing
 
-    radius: 18
-    color: "#101116"
-    border.color: editing ? "#4b4c58" : "#202129"
+    radius: Theme.radiusCard
+    color: Theme.card
+    border.color: editing ? Theme.edgeStrong : Theme.cardEdge
     border.width: 1
     clip: true
     opacity: drag.active && drag.source === card ? 0 : 1
@@ -28,7 +29,7 @@ Rectangle {
 
     Behavior on opacity {
         NumberAnimation {
-            duration: 100
+            duration: Theme.quickDuration
             easing.type: Easing.OutCubic
         }
     }
@@ -37,7 +38,7 @@ Rectangle {
         enabled: card.editing
 
         NumberAnimation {
-            duration: 105
+            duration: Theme.quickDuration
             easing.type: Easing.OutCubic
         }
     }
@@ -46,7 +47,7 @@ Rectangle {
         enabled: card.editing
 
         NumberAnimation {
-            duration: 105
+            duration: Theme.quickDuration
             easing.type: Easing.OutCubic
         }
     }
@@ -55,7 +56,7 @@ Rectangle {
         enabled: card.editing
 
         NumberAnimation {
-            duration: 105
+            duration: Theme.quickDuration
             easing.type: Easing.OutCubic
         }
     }
@@ -64,7 +65,7 @@ Rectangle {
         enabled: card.editing
 
         NumberAnimation {
-            duration: 105
+            duration: Theme.quickDuration
             easing.type: Easing.OutCubic
         }
     }
@@ -89,7 +90,7 @@ Rectangle {
             Rectangle {
                 anchors.fill: parent
                 color: "transparent"
-                border.color: "#7a7b88"
+                border.color: Theme.edgeStrong
                 border.width: 1
                 radius: card.radius
             }
@@ -114,9 +115,9 @@ Rectangle {
                 anchors.left: parent.left
                 anchors.top: parent.top
                 anchors.margins: 7
-                radius: 9
-                color: "#1b1c24"
-                border.color: "#42434d"
+                radius: Theme.radiusLabel
+                color: Theme.tileHover
+                border.color: Theme.edge
                 border.width: 1
                 width: moduleLabel.implicitWidth + 16
                 height: 22
@@ -126,8 +127,8 @@ Rectangle {
 
                     anchors.centerIn: parent
                     text: ModuleRegistry.info(card.moduleId).name
-                    color: "#d8d8e2"
-                    font.pixelSize: 9
+                    color: Theme.textSoft
+                    font.pixelSize: Theme.fontSmall
                     font.weight: Font.Bold
                 }
             }
@@ -171,7 +172,7 @@ Rectangle {
                     onPaint: {
                         const ctx = getContext("2d");
                         ctx.reset();
-                        ctx.strokeStyle = "#8e8eff";
+                        ctx.strokeStyle = Theme.focus;
                         ctx.lineWidth = 2;
                         for (let i = 0; i < 3; ++i) {
                             ctx.beginPath();

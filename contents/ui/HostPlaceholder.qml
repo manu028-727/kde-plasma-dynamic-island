@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
+import "theme"
 
 // What the widget itself looks like where it was added: nothing, because the island floats in
 // its own window. In Plasma's edit mode it shows up, so it can be selected, moved and removed.
@@ -25,8 +26,8 @@ Item {
         height: Math.min(parent.height, Math.round(width * 0.5))
         visible: placeholder.editing
         radius: height / 2
-        color: "#030304"
-        border.color: "#8e8eff"
+        color: Theme.island
+        border.color: Theme.focus
         border.width: 1
 
         Kirigami.Icon {
@@ -34,7 +35,7 @@ Item {
             width: Math.min(Kirigami.Units.iconSizes.small, parent.height - 4)
             height: width
             source: "transform-move"
-            color: "#f8f8fb"
+            color: Theme.text
         }
     }
 }

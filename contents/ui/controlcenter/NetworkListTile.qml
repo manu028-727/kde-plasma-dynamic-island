@@ -3,6 +3,7 @@ import QtQuick.Controls as QQC2
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import ".."
+import "../theme"
 
 MouseArea {
     id: networkList
@@ -28,16 +29,16 @@ MouseArea {
 
     Rectangle {
         anchors.fill: parent
-        radius: Math.min(18, Math.min(width, height) / 2)
-        color: networkList.pressed ? "#242630" : networkList.containsMouse ? "#1a1b24" : networkList.networkStatus.connected ? "#171821" : "#15161d"
-        border.color: networkList.activeFocus ? "#8e8eff" : networkList.networkStatus.connected && !networkList.iconOnly ? Qt.rgba(0.35, 0.78, 0.98, 0.36) : "#2a2b35"
+        radius: Math.min(Theme.radiusCard, Math.min(width, height) / 2)
+        color: networkList.pressed ? Theme.tilePressed : networkList.containsMouse ? Theme.tileHover : networkList.networkStatus.connected ? Theme.tileActive : Theme.tile
+        border.color: networkList.activeFocus ? Theme.focus : networkList.networkStatus.connected && !networkList.iconOnly ? Qt.alpha(Theme.blue, 0.36) : Theme.edge
         border.width: 1
     }
 
     ColumnLayout {
         visible: !networkList.iconOnly
         anchors.fill: parent
-        anchors.margins: 10
+        anchors.margins: Theme.paddingTile
         spacing: 5
 
         RowLayout {
@@ -47,22 +48,22 @@ MouseArea {
                 Layout.preferredWidth: 18
                 Layout.preferredHeight: 18
                 source: networkList.networkStatus.icon
-                color: networkList.networkStatus.connected ? "#5ac8fa" : "#8f9099"
+                color: networkList.networkStatus.connected ? Theme.blue : Theme.textMuted
             }
             PlasmaLabel {
                 Layout.fillWidth: true
                 text: networkList.networkStatus.title
                 textFormat: Text.PlainText
-                color: "#f8f8fb"
-                font.pixelSize: 11
+                color: Theme.text
+                font.pixelSize: Theme.fontLabel
                 font.weight: Font.Bold
                 elide: Text.ElideRight
             }
             PlasmaLabel {
                 visible: networkList.width >= 156 && networkList.networkStatus.signal >= 0
                 text: networkList.networkStatus.signal + "%"
-                color: "#5ac8fa"
-                font.pixelSize: 10
+                color: Theme.blue
+                font.pixelSize: Theme.fontBody
                 font.weight: Font.Bold
             }
             IslandButton {
@@ -91,8 +92,8 @@ MouseArea {
             Layout.fillWidth: true
             text: networkList.networkStatus.summary
             textFormat: Text.PlainText
-            color: "#f8f8fb"
-            font.pixelSize: networkList.compact ? 10 : 12
+            color: Theme.text
+            font.pixelSize: networkList.compact ? Theme.fontBody : Theme.fontTitle
             font.weight: Font.Bold
             elide: Text.ElideRight
             maximumLineCount: 1
@@ -103,8 +104,8 @@ MouseArea {
             Layout.fillWidth: true
             text: networkList.networkStatus.detailLine
             textFormat: Text.PlainText
-            color: "#8f9099"
-            font.pixelSize: 10
+            color: Theme.textMuted
+            font.pixelSize: Theme.fontBody
             elide: Text.ElideRight
             maximumLineCount: 1
         }
@@ -123,14 +124,14 @@ MouseArea {
                 Layout.preferredWidth: 7
                 Layout.preferredHeight: 7
                 radius: 4
-                color: networkList.networkStatus.connected ? "#34c759" : "#ff453a"
+                color: networkList.networkStatus.connected ? Theme.green : Theme.red
             }
 
             PlasmaLabel {
                 Layout.fillWidth: true
                 text: networkList.networkStatus.footer
-                color: "#777884"
-                font.pixelSize: 9
+                color: Theme.textFaint
+                font.pixelSize: Theme.fontSmall
                 elide: Text.ElideRight
                 maximumLineCount: 1
             }
@@ -143,7 +144,7 @@ MouseArea {
         width: Math.max(20, Math.min(36, parent.width - 14, parent.height - 14))
         height: width
         source: networkList.networkStatus.icon
-        color: networkList.networkStatus.connected ? "#5ac8fa" : "#8f9099"
+        color: networkList.networkStatus.connected ? Theme.blue : Theme.textMuted
     }
 
     QQC2.ToolTip {

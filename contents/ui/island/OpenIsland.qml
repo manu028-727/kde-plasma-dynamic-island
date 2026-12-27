@@ -1,6 +1,7 @@
 import QtQuick
 import "../controlcenter"
 import "../pill"
+import "../theme"
 
 // The shape in the open island's window. It starts as the pill, exactly on top of the real
 // one, and grows into the activity or the control center.
@@ -43,7 +44,7 @@ MouseArea {
 
     Behavior on morph {
         NumberAnimation {
-            duration: 340
+            duration: Theme.morphDuration
             easing.type: Easing.BezierSpline
             easing.bezierCurve: [0.2, 0.82, 0.18, 1, 1, 1]
         }
@@ -54,15 +55,15 @@ MouseArea {
         y: openIsland.between(openIsland.pillY, 0)
         width: openIsland.between(openIsland.app.pillWidth, openIsland.width)
         height: openIsland.between(openIsland.app.pillHeight, openIsland.height)
-        radius: openIsland.between(openIsland.app.pillHeight / 2, openIsland.showsControlCenter ? 34 : 26)
-        color: "#050507"
-        border.color: "#202027"
+        radius: openIsland.between(openIsland.app.pillHeight / 2, openIsland.showsControlCenter ? Theme.radiusControlCenter : Theme.radiusActivity)
+        color: Theme.island
+        border.color: Theme.islandEdge
         border.width: 1
         clip: true
 
         Loader {
             anchors.fill: parent
-            anchors.margins: openIsland.showsControlCenter ? 14 : 12
+            anchors.margins: openIsland.showsControlCenter ? Theme.paddingControlCenter : Theme.paddingActivity
             opacity: Math.max(0, (openIsland.morph - 0.42) / 0.58)
             visible: opacity > 0
             sourceComponent: openIsland.showsControlCenter ? controlCenter : openIsland.app.activities.expandedComponentFor(openIsland.island.activity)
