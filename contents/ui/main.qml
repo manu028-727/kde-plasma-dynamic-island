@@ -96,7 +96,6 @@ PlasmoidItem {
     property int mediaPlayerRevision: 0
     property int notificationRevision: 0
     property bool keyboardAnnouncementActive: false
-    property int lastUnreadNotificationsCount: 0
     property int lastActiveJobsCount: 0
     property string screenBrightnessDisplayName: ""
     property int screenBrightnessValue: 0
@@ -417,15 +416,15 @@ PlasmoidItem {
 
     function notificationAccent(row) {
         const urgency = notificationUrgency(row);
-        if (urgency >= 2)
+        if (urgency === NotificationManager.Notifications.CriticalUrgency)
             return "#ff453a";
-        if (urgency <= 0)
+        if (urgency === NotificationManager.Notifications.LowUrgency)
             return "#8f9099";
         return "#ff9f0a";
     }
 
     function notificationUrgency(row) {
-        return finiteNumber(rowValue(row, NotificationManager.Notifications.UrgencyRole, 1), 1);
+        return rowValue(row, NotificationManager.Notifications.UrgencyRole, NotificationManager.Notifications.NormalUrgency);
     }
 
     function notificationLatestRow() {
@@ -1741,7 +1740,7 @@ PlasmoidItem {
             Activities.ActivityProvider {
                 key: "notice"
                 active: root.notificationActivityEnabled && root.hasNotifications
-                priority: root.notificationUrgency(root.notificationLatestRow()) >= 2 ? 400 : 200
+                priority: root.notificationUrgency(root.notificationLatestRow()) === NotificationManager.Notifications.CriticalUrgency ? 400 : 200
                 title: root.notificationTitle(root.notificationLatestRow())
                 subtitle: root.notificationBody(root.notificationLatestRow())
                 artwork: root.notificationMainImage(root.notificationLatestRow())
@@ -1930,7 +1929,6 @@ PlasmoidItem {
     Component.onCompleted: {
         root.ensureControlLayout();
         root.refreshSystemState();
-        root.lastUnreadNotificationsCount = notifications.unreadNotificationsCount;
         root.lastActiveJobsCount = notifications.activeJobsCount;
     }
 
@@ -1981,13 +1979,6 @@ PlasmoidItem {
             if (count > root.lastActiveJobsCount)
                 root.bump("job");
             root.lastActiveJobsCount = count;
-        }
-
-        function onUnreadNotificationsCountChanged() {
-            const count = notifications.unreadNotificationsCount;
-            if (count > root.lastUnreadNotificationsCount)
-                root.bump("notice");
-            root.lastUnreadNotificationsCount = count;
         }
 
         target: notifications

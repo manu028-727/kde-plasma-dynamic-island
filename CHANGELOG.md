@@ -10,6 +10,7 @@ All notable user-facing changes should be documented here.
 - Added a right-click menu with Settings, Lock position and Reset position.
 - Added an option, on by default, to hide the island while a window is full screen on its monitor.
 - Fixed the first notification only showing up in the island once it had expired.
+- Fixed ordinary notifications being treated as critical: they were shown in red and took the place of downloads and keyboard layout changes.
 - Pop-ups that open by themselves no longer take the keyboard when the pointer passes over them, and Esc closes the island reliably.
 
 ## 0.3.3
