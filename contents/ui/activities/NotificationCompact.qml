@@ -5,9 +5,8 @@ import ".."
 Item {
     id: notificationCompact
 
-    property var app: null
-    readonly property int row: app ? app.notificationLatestRow() : -1
-    readonly property int unreadCount: app ? app.notificationUnreadCount : 0
+    required property var notifications
+    readonly property int unreadCount: notifications.unreadCount
 
     RowLayout {
         anchors.fill: parent
@@ -17,7 +16,7 @@ Item {
 
         PlasmaLabel {
             Layout.fillWidth: true
-            text: notificationCompact.row >= 0 ? notificationCompact.app.notificationTitle(notificationCompact.row) : i18n("Notification")
+            text: notificationCompact.notifications.title(notificationCompact.notifications.latest)
             color: "#f2f2f7"
             font.pixelSize: 9
             font.weight: Font.DemiBold

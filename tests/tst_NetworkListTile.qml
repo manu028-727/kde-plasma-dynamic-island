@@ -1,25 +1,35 @@
 import QtQuick
 import QtTest
 import "../contents/ui/controlcenter" as Tiles
-import "../contents/ui/controlcenter/NetworkState.js" as NetworkState
+import "../contents/ui/system/NetworkState.js" as NetworkState
 
 Item {
     id: testRoot
     width: 500
     height: 400
 
+    // Stands in for main.qml.
     QtObject {
         id: testApp
-        property bool controlEditMode: false
         property bool networkingEnabled: true
         property int settingsOpened: 0
         property int refreshes: 0
-        readonly property var networkState: NetworkState.summarize(
-            NetworkState.parseDevices("wifi:wlan0:connected:<b>A very long network name</b>"),
-            NetworkState.parseAddresses("GENERAL.DEVICE:wlan0\nIP4.ADDRESS[1]:192.0.2.1/24"),
-            NetworkState.parseWifi("*:Example:100:wlan0"), networkingEnabled, true)
-        function launchNetworkSettings() { settingsOpened++; }
-        function refreshWifiNetworks() { refreshes++; }
+        readonly property QtObject layout: QtObject {
+            property bool editing: false
+        }
+        readonly property QtObject network: QtObject {
+            readonly property var overview: NetworkState.summarize(
+                NetworkState.parseDevices("wifi:wlan0:connected:<b>A very long network name</b>"),
+                NetworkState.parseAddresses("GENERAL.DEVICE:wlan0\nIP4.ADDRESS[1]:192.0.2.1/24"),
+                NetworkState.parseWifi("*:Example:100:wlan0"), testApp.networkingEnabled, true)
+            function refresh() { testApp.refreshes++; }
+        }
+        readonly property QtObject session: QtObject {
+            function openSettings(page) {
+                if (page === "network")
+                    testApp.settingsOpened++;
+            }
+        }
     }
 
     Component {
@@ -29,6 +39,7 @@ Item {
             height: 140
             Tiles.NetworkListTile {
                 objectName: "networkTile"
+                anchors.fill: parent
                 app: testApp
             }
         }
@@ -43,7 +54,7 @@ Item {
         }
 
         function init() {
-            testApp.controlEditMode = false;
+            testApp.layout.editing = false;
             testApp.networkingEnabled = true;
             testApp.settingsOpened = 0;
             testApp.refreshes = 0;
@@ -124,7 +135,7 @@ Item {
             compare(testApp.settingsOpened, 1);
             mouseClick(settings, settings.width / 2, settings.height / 2);
             compare(testApp.settingsOpened, 2);
-            testApp.controlEditMode = true;
+            testApp.layout.editing = true;
             mouseClick(tile, 30, tile.height - 20);
             mouseClick(refresh, refresh.width / 2, refresh.height / 2);
             compare(testApp.settingsOpened, 2);

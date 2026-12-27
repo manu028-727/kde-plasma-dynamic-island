@@ -37,6 +37,12 @@ function allModules() {
     });
 }
 
+function has(id) {
+    return modules.some(function(module) {
+        return module.id === id;
+    });
+}
+
 function info(id) {
     for (let i = 0; i < modules.length; ++i) {
         if (modules[i].id === id)

@@ -6,6 +6,7 @@ Row {
     property bool playing: false
     property color barColor: "#c026d3"
     property int barWidth: 3
+    readonly property int minimumBarHeight: barWidth + 1
 
     spacing: 3
 
@@ -18,7 +19,7 @@ Row {
             property real level: modelData
 
             width: bars.barWidth
-            height: Math.max(4, bars.height * level)
+            height: Math.max(bars.minimumBarHeight, bars.height * level)
             anchors.verticalCenter: parent.verticalCenter
             radius: width / 2
             color: bars.barColor

@@ -1,5 +1,6 @@
 import QtQuick
 
+// Decides which of the providers the island shows. The idle one is always active.
 QtObject {
     id: controller
 
@@ -7,65 +8,53 @@ QtObject {
 
     readonly property var currentProvider: highestPriorityProvider()
     readonly property string currentKey: currentProvider ? currentProvider.key : "idle"
-
-    function providerByKey(key) {
-        for (let i = 0; i < providers.length; ++i) {
-            const provider = providers[i];
-            if (provider && provider.key === key)
-                return provider;
-        }
-        return null;
-    }
+    readonly property bool busy: currentKey !== "idle"
+    readonly property string title: currentProvider ? currentProvider.title : ""
+    readonly property string subtitle: currentProvider ? currentProvider.subtitle : ""
 
     function highestPriorityProvider() {
         let selected = null;
         for (let i = 0; i < providers.length; ++i) {
             const candidate = providers[i];
-            if (!candidate || !candidate.active)
-                continue;
-            if (!selected || candidate.priority > selected.priority)
+            if (candidate && candidate.active && (!selected || candidate.priority > selected.priority))
                 selected = candidate;
+
         }
         return selected;
     }
 
-    function providerFor(requestedKey) {
-        if (requestedKey && requestedKey !== "auto") {
-            const requested = providerByKey(requestedKey);
-            if (requested && requested.active)
-                return requested;
+    // The requested provider if it is active, else the current one. "auto" is the current one.
+    function providerFor(key) {
+        for (let i = 0; i < providers.length; ++i) {
+            const provider = providers[i];
+            if (provider && provider.key === key && provider.active)
+                return provider;
+
         }
         return currentProvider;
     }
 
-    function keyFor(requestedKey) {
-        const provider = providerFor(requestedKey);
-        return provider ? provider.key : "idle";
+    function keyFor(key) {
+        return providerFor(key)?.key ?? "idle";
     }
 
-    function priorityFor(requestedKey) {
-        const provider = providerFor(requestedKey);
-        return provider ? provider.priority : 0;
+    function priorityFor(key) {
+        return providerFor(key)?.priority ?? 0;
     }
 
-    function visualComponentFor(requestedKey) {
-        const provider = providerFor(requestedKey);
-        return provider ? provider.visualComponent : null;
+    function visualComponentFor(key) {
+        return providerFor(key)?.visualComponent ?? null;
     }
 
-    function compactComponentFor(requestedKey) {
-        const provider = providerFor(requestedKey);
-        return provider ? provider.compactComponent : null;
+    function compactComponentFor(key) {
+        return providerFor(key)?.compactComponent ?? null;
     }
 
-    function expandedComponentFor(requestedKey) {
-        const provider = providerFor(requestedKey);
-        return provider ? provider.expandedComponent : null;
+    function expandedComponentFor(key) {
+        return providerFor(key)?.expandedComponent ?? null;
     }
 
-    function autoCloseMsFor(requestedKey) {
-        const provider = providerFor(requestedKey);
-        const ms = provider ? Number(provider.autoCloseMs) : 3000;
-        return isFinite(ms) ? Math.max(1000, ms) : 3000;
+    function autoCloseMsFor(key) {
+        return Math.max(1000, providerFor(key)?.autoCloseMs ?? 3000);
     }
 }

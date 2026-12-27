@@ -1,14 +1,8 @@
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
 const { test } = require('node:test');
+const { load, plain } = require('./load-qml-js.cjs');
 
-// Run the same Qt JavaScript helper without requiring a Plasma session.
-const source = fs.readFileSync(path.join(__dirname, '../contents/ui/placement/IslandPlacement.js'), 'utf8');
-const p = vm.createContext({});
-vm.runInContext(source.replace(/^\.pragma library\s*/, ''), p);
-const plain = (value) => JSON.parse(JSON.stringify(value));
+const p = load('placement/IslandPlacement.js');
 
 const GAP = 6;
 const W = 169;

@@ -7,25 +7,20 @@ Use this before publishing a new GitHub release or KDE Store update.
 3. Run the automated checks:
 
    ```bash
-   node tests/network-state.test.cjs
-   node tests/text-utils.test.cjs
-   node tests/island-placement.test.cjs
-   for file in contents/ui/*.qml \
-               contents/ui/activities/*.qml \
-               contents/ui/controlcenter/*.qml \
-               contents/ui/pill/*.qml \
-               contents/ui/placement/*.qml \
-               contents/ui/windows/*.qml; do
+   for test in tests/*.test.cjs; do
+     node "$test"
+   done
+   for file in $(find contents -name '*.qml'); do
      qmlformat "$file" > /dev/null
    done
-   for file in contents/ui/*.js contents/ui/controlcenter/*.js contents/ui/placement/*.js; do
+   for file in $(find contents -name '*.js'); do
      qmllint "$file"
    done
    scripts/package.sh
    unzip -t dynamic-island-*.plasmoid
    ```
 
-   On a Plasma 6 system, also run the QML test:
+   On a Plasma 6 system, also run the QML tests:
 
    ```bash
    qmltestrunner -input tests

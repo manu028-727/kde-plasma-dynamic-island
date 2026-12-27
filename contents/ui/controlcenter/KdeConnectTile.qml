@@ -8,36 +8,28 @@ MouseArea {
     id: kdeTile
 
     required property var app
-    readonly property var devices: app.kdeConnectDevices(rowLimit)
-    readonly property int totalDevices: app.kdeConnectDevices(0).length
-    readonly property int reachableDevices: app.kdeConnectReachableCount()
+    readonly property var kdeConnect: app.kdeConnect
+    readonly property var devices: kdeConnect.devices.slice(0, rowLimit)
+    readonly property int totalDevices: kdeConnect.devices.length
+    readonly property int reachableDevices: kdeConnect.reachableCount
     readonly property bool hasDevices: totalDevices > 0
     readonly property bool iconOnly: width < 92 || height < 54
     readonly property bool compact: width < 160 || height < 110
     readonly property bool detailed: width >= 220 && height >= 145
     readonly property int rowLimit: compact ? 1 : Math.max(1, Math.floor((height - 54) / 44))
-    readonly property int visibleDeviceCount: devices ? devices.length : 0
 
-    function deviceText(device, key, fallbackValue) {
-        if (!device || device[key] === undefined || device[key] === null)
-            return fallbackValue;
-
-        return app.cleanText(device[key]);
-    }
-
-    anchors.fill: parent
     hoverEnabled: true
-    enabled: !app.controlEditMode
+    enabled: !app.layout.editing
     activeFocusOnTab: enabled
     Accessible.role: Accessible.Button
     Accessible.name: "KDE Connect"
-    Accessible.description: app.kdeConnectSummary()
-    Accessible.onPressAction: app.launchKdeConnectSettings()
-    Keys.onSpacePressed: app.launchKdeConnectSettings()
-    Keys.onReturnPressed: app.launchKdeConnectSettings()
-    Keys.onEnterPressed: app.launchKdeConnectSettings()
+    Accessible.description: kdeConnect.summary
+    Accessible.onPressAction: app.session.openSettings("kdeconnect")
+    Keys.onSpacePressed: app.session.openSettings("kdeconnect")
+    Keys.onReturnPressed: app.session.openSettings("kdeconnect")
+    Keys.onEnterPressed: app.session.openSettings("kdeconnect")
     onPressed: kdeTile.forceActiveFocus()
-    onClicked: app.launchKdeConnectSettings()
+    onClicked: app.session.openSettings("kdeconnect")
 
     Rectangle {
         anchors.fill: parent
@@ -80,7 +72,7 @@ MouseArea {
 
                 PlasmaLabel {
                     Layout.fillWidth: true
-                    text: kdeTile.reachableDevices > 0 ? i18np("%1 reachable device", "%1 reachable devices", kdeTile.reachableDevices) : app.kdeConnectSummary()
+                    text: kdeTile.reachableDevices > 0 ? i18np("%1 reachable device", "%1 reachable devices", kdeTile.reachableDevices) : kdeTile.kdeConnect.summary
                     color: "#8f9099"
                     font.pixelSize: 9
                     elide: Text.ElideRight
@@ -94,7 +86,7 @@ MouseArea {
                 iconName: "view-refresh"
                 tooltipText: i18n("Refresh devices")
                 compact: true
-                onClicked: app.refreshKdeConnectDevices()
+                onClicked: kdeTile.kdeConnect.search()
             }
 
             IslandButton {
@@ -104,7 +96,7 @@ MouseArea {
                 iconName: "settings"
                 tooltipText: i18n("Open KDE Connect")
                 compact: true
-                onClicked: app.launchKdeConnectSettings()
+                onClicked: app.session.openSettings("kdeconnect")
             }
         }
 
@@ -112,11 +104,13 @@ MouseArea {
             model: kdeTile.devices
 
             delegate: Rectangle {
+                required property var modelData
+
                 Layout.fillWidth: true
                 Layout.preferredHeight: kdeTile.detailed ? 42 : 30
                 radius: 12
                 color: "#11121a"
-                border.color: modelData && modelData.reachable ? Qt.rgba(0.35, 0.78, 0.98, 0.32) : "#242631"
+                border.color: modelData.reachable ? Qt.rgba(0.35, 0.78, 0.98, 0.32) : "#242631"
                 border.width: 1
 
                 RowLayout {
@@ -128,7 +122,7 @@ MouseArea {
                         Layout.preferredWidth: 7
                         Layout.preferredHeight: 7
                         radius: 4
-                        color: modelData && modelData.reachable ? "#34c759" : modelData && modelData.paired ? "#8e8eff" : "#777884"
+                        color: modelData.reachable ? "#34c759" : modelData.paired ? "#8e8eff" : "#777884"
                     }
 
                     ColumnLayout {
@@ -137,7 +131,7 @@ MouseArea {
 
                         PlasmaLabel {
                             Layout.fillWidth: true
-                            text: kdeTile.deviceText(modelData, "name", i18n("Device"))
+                            text: modelData.name
                             color: "#f4f4f8"
                             font.pixelSize: 10
                             font.weight: Font.Bold
@@ -148,7 +142,7 @@ MouseArea {
                         PlasmaLabel {
                             visible: kdeTile.detailed
                             Layout.fillWidth: true
-                            text: kdeTile.deviceText(modelData, "status", i18n("available"))
+                            text: modelData.status
                             color: "#8f9099"
                             font.pixelSize: 9
                             elide: Text.ElideRight
@@ -157,7 +151,7 @@ MouseArea {
                     }
 
                     Row {
-                        visible: kdeTile.deviceText(modelData, "id", "").length > 0 && kdeTile.detailed
+                        visible: modelData.id.length > 0 && kdeTile.detailed
                         spacing: 5
 
                         IslandButton {
@@ -166,7 +160,7 @@ MouseArea {
                             iconName: "dialog-information"
                             tooltipText: i18n("Ping device")
                             compact: true
-                            onClicked: app.runKdeConnectDeviceAction(kdeTile.deviceText(modelData, "id", ""), "ping")
+                            onClicked: kdeTile.kdeConnect.send(modelData.id, "ping")
                         }
 
                         IslandButton {
@@ -175,7 +169,7 @@ MouseArea {
                             iconName: "notifications"
                             tooltipText: i18n("Ring device")
                             compact: true
-                            onClicked: app.runKdeConnectDeviceAction(kdeTile.deviceText(modelData, "id", ""), "ring")
+                            onClicked: kdeTile.kdeConnect.send(modelData.id, "ring")
                         }
 
                         IslandButton {
@@ -185,7 +179,7 @@ MouseArea {
                             iconName: "folder"
                             tooltipText: i18n("Mount files")
                             compact: true
-                            onClicked: app.runKdeConnectDeviceAction(kdeTile.deviceText(modelData, "id", ""), "mount")
+                            onClicked: kdeTile.kdeConnect.send(modelData.id, "mount")
                         }
                     }
                 }
@@ -204,9 +198,9 @@ MouseArea {
         }
 
         PlasmaLabel {
-            visible: kdeTile.hasDevices && kdeTile.totalDevices > kdeTile.visibleDeviceCount
+            visible: kdeTile.hasDevices && kdeTile.totalDevices > kdeTile.devices.length
             Layout.fillWidth: true
-            text: i18n("+%1 more", kdeTile.totalDevices - kdeTile.visibleDeviceCount)
+            text: i18n("+%1 more", kdeTile.totalDevices - kdeTile.devices.length)
             color: "#777884"
             font.pixelSize: 9
             horizontalAlignment: Text.AlignRight
@@ -234,6 +228,6 @@ MouseArea {
     }
 
     QQC2.ToolTip.visible: kdeTile.containsMouse || kdeTile.activeFocus
-    QQC2.ToolTip.text: kdeTile.hasDevices ? app.kdeConnectSummary() : i18n("No reachable KDE Connect devices")
+    QQC2.ToolTip.text: kdeTile.hasDevices ? kdeConnect.summary : i18n("No reachable KDE Connect devices")
     QQC2.ToolTip.delay: 350
 }

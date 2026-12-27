@@ -107,26 +107,30 @@ kpackagetool6 --type Plasma/LayoutTemplate --upgrade extras/layout-template/com.
 
 ## Development and testing
 
-The JavaScript parser and text helpers have Node tests that do not need a running Plasma session:
+`contents/ui/main.qml` only creates the parts of the island and connects them:
+
+| Folder | What is in it |
+| --- | --- |
+| `system/` | What is going on: media, notifications, jobs, volume, brightness, network, Bluetooth, KDE Connect, power and the session. Private Plasma modules are loaded from `system/backends/`, so a missing one only costs that feature. |
+| `activities/` | What the pill can show. To add an activity, write a provider like `MediaActivity.qml` and list it in `main.qml`. |
+| `controlcenter/` | The grid of tiles, its edit mode and its layout. |
+| `island/` | Whether the island is open, the shape that grows, and the settings. |
+| `placement/` | Where the island is, and moving it. |
+| `pill/`, `windows/` | The closed island, its gestures and menu, and the windows on screen. |
+
+The parsers, the placement and the layout maths are plain JavaScript with Node tests that do not need a running Plasma session:
 
 ```bash
-node tests/network-state.test.cjs
-node tests/text-utils.test.cjs
-node tests/island-placement.test.cjs
+for test in tests/*.test.cjs; do node "$test"; done
 ```
 
 QML and JavaScript syntax can be checked with the Qt 6 declarative tools. `qmlformat` validates QML syntax without requiring a Plasma session or the Plasma QML modules; `qmllint` checks the JavaScript helpers one file at a time:
 
 ```bash
-for file in contents/ui/*.qml \
-            contents/ui/activities/*.qml \
-            contents/ui/controlcenter/*.qml \
-            contents/ui/pill/*.qml \
-            contents/ui/placement/*.qml \
-            contents/ui/windows/*.qml; do
+for file in $(find contents -name '*.qml'); do
   qmlformat "$file" > /dev/null
 done
-for file in contents/ui/*.js contents/ui/controlcenter/*.js contents/ui/placement/*.js; do
+for file in $(find contents -name '*.js'); do
   qmllint "$file"
 done
 ```
@@ -159,7 +163,7 @@ KDE Store installs only the plasmoid package itself. The optional panel preset i
 
 ## Notes
 
-This targets Plasma 6 and uses the modules:
+This targets Plasma 6 and uses the modules below. Those from `brightnesscontrolplugin` on are optional: without one, only its tiles are unavailable.
 
 - `org.kde.plasma.private.mpris`
 - `org.kde.notificationmanager`
@@ -178,7 +182,6 @@ The control center layout is stored in Plasma configuration as JSON and is reset
 
 Planned and possible directions for the project. Items are not guaranteed and may change.
 
-- **Maintainability** — continue splitting the remaining control and integration logic out of the monolithic `main.qml`. Text and notification parsing helpers are now isolated and covered by Node tests.
 - **Localization (i18n)** — user-facing QML strings now call `i18n`; translated catalogs and the remaining JavaScript-provided labels (network states and module names) still need work.
 - **Accessibility** — core controls now expose accessible names, roles, keyboard activation, and focus indicators; broader screen-reader QA is still planned.
 - **Theming options** — configurable pill appearance (corner radius, width, accent color) exposed in the widget configuration, and replacing the remaining hardcoded visual sizes with theme units.

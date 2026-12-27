@@ -350,7 +350,7 @@ Item {
         onClicked: control.clicked()
     }
 
-    QQC2.ToolTip.visible: (mouse.containsMouse || control.activeFocus) && control.tooltipText.length > 0
+    QQC2.ToolTip.visible: control.visible && (mouse.containsMouse || control.activeFocus) && control.tooltipText.length > 0
     QQC2.ToolTip.text: control.tooltipText
     QQC2.ToolTip.delay: 350
 

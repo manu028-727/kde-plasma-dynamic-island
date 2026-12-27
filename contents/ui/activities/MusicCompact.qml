@@ -5,8 +5,7 @@ import ".."
 Item {
     id: musicCompact
 
-    property var app: null
-    readonly property bool hasPlayer: app && app.hasPlayer
+    required property var media
 
     RowLayout {
         anchors.fill: parent
@@ -21,7 +20,7 @@ Item {
 
             PlasmaLabel {
                 Layout.fillWidth: true
-                text: musicCompact.hasPlayer ? musicCompact.app.player.track || musicCompact.app.player.identity || i18n("Media") : i18n("Media")
+                text: musicCompact.media.title
                 color: "#e9e9ef"
                 font.pixelSize: 9
                 font.weight: Font.DemiBold
@@ -32,10 +31,10 @@ Item {
             ProgressBar {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 3
-                visible: musicCompact.hasPlayer && musicCompact.app.player.length > 0
+                visible: musicCompact.media.length > 0
                 from: 0
-                to: Math.max(1, musicCompact.hasPlayer ? musicCompact.app.player.length : 1)
-                value: musicCompact.hasPlayer ? musicCompact.app.player.position : 0
+                to: 1
+                value: musicCompact.media.progress
                 accent: "#5ac8fa"
             }
         }
@@ -44,7 +43,7 @@ Item {
             Layout.preferredWidth: 27
             Layout.preferredHeight: Math.max(14, musicCompact.height - 6)
             Layout.alignment: Qt.AlignVCenter
-            playing: musicCompact.hasPlayer && musicCompact.app.isPlaying
+            playing: musicCompact.media.playing
         }
     }
 }

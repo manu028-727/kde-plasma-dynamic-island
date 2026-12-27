@@ -1,16 +1,18 @@
 import QtQuick
 import QtQuick.Effects
-import ".."
 
+// A picture with rounded corners, or a drawn symbol while there is none.
 Item {
     id: artwork
 
     property var source: ""
     property real cornerRadius: Math.min(width, height) / 2
-    property string fallbackMode: "media"
+    // The symbol, see IslandGlyph.qml.
+    property string mode: "media"
     property real progress: 0
     property bool playing: false
-    property real glyphSize: width * 0.7
+    property real glyphSize: width * 0.74
+    property bool bordered: false
 
     readonly property bool hasSource: source !== undefined && source !== null && String(source).length > 0
     readonly property bool ready: hasSource && image.status === Image.Ready
@@ -21,7 +23,7 @@ Item {
         radius: artwork.cornerRadius
         color: "#101015"
         border.color: "#262631"
-        border.width: 1
+        border.width: artwork.bordered ? 1 : 0
     }
 
     Image {
@@ -55,7 +57,7 @@ Item {
         anchors.centerIn: parent
         width: artwork.glyphSize
         height: width
-        mode: artwork.fallbackMode
+        mode: artwork.mode
         progress: artwork.safeProgress
         playing: artwork.playing
         visible: !artwork.ready

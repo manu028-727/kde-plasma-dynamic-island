@@ -26,8 +26,8 @@ MouseArea {
     cursorShape: mover.lifted ? Qt.ClosedHandCursor : Qt.ArrowCursor
     Accessible.role: Accessible.Button
     Accessible.name: i18n("Dynamic Island")
-    Accessible.description: app.primaryText() + ". " + app.secondaryText()
-    Accessible.onPressAction: app.toggleControlCenter()
+    Accessible.description: app.activities.title + ". " + app.activities.subtitle
+    Accessible.onPressAction: app.island.toggleControlCenter()
 
     onPressed: (mouse) => {
         dragged = false;
@@ -65,24 +65,25 @@ MouseArea {
             return ;
 
         if (mouse.button === Qt.MiddleButton)
-            app.mediaPlayPause();
+            app.media.playPause();
         else if (mouse.button === Qt.LeftButton)
             clickTimer.restart();
     }
     onDoubleClicked: (mouse) => {
         if (mouse.button === Qt.MiddleButton) {
-            app.mediaPlayPause();
+            app.media.playPause();
         } else if (mouse.button === Qt.LeftButton) {
             holdTimer.stop();
             clickTimer.stop();
-            app.toggleControlCenter();
+            app.island.toggleControlCenter();
         }
     }
     onWheel: (wheel) => {
-        if (app.player && app.player.changeVolume)
-            app.player.changeVolume(wheel.angleDelta.y > 0 ? 0.04 : -0.04, true);
+        // Of the player if there is one, else of the system.
+        if (app.media.active)
+            app.media.stepVolume(wheel.angleDelta.y > 0);
         else
-            app.adjustSystemVolume(wheel.angleDelta.y > 0);
+            app.audio.step(wheel.angleDelta.y > 0);
     }
 
     Timer {
@@ -104,6 +105,6 @@ MouseArea {
         id: clickTimer
 
         interval: 210
-        onTriggered: gestures.app.pillClicked()
+        onTriggered: gestures.app.island.pillClicked()
     }
 }

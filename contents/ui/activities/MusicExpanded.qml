@@ -5,22 +5,20 @@ import ".."
 Item {
     id: musicPage
 
-    property var app: null
-    readonly property bool hasPlayer: app && app.hasPlayer
+    required property var media
 
     RowLayout {
         anchors.fill: parent
         spacing: 10
 
-        ArtworkVisual {
+        Artwork {
             Layout.preferredWidth: 58
             Layout.preferredHeight: 58
             Layout.alignment: Qt.AlignVCenter
-            source: musicPage.hasPlayer ? musicPage.app.player.artUrl : ""
+            source: musicPage.media.artwork
             cornerRadius: 16
-            fallbackMode: "media"
-            progress: musicPage.hasPlayer ? musicPage.app.player.position / Math.max(1, musicPage.app.player.length) : 0
-            playing: musicPage.hasPlayer && musicPage.app.isPlaying
+            bordered: true
+            playing: musicPage.media.playing
         }
 
         ColumnLayout {
@@ -29,7 +27,7 @@ Item {
 
             PlasmaLabel {
                 Layout.fillWidth: true
-                text: musicPage.hasPlayer ? musicPage.app.player.track || musicPage.app.player.identity || i18n("Media") : i18n("Media")
+                text: musicPage.media.title
                 color: "#ffffff"
                 font.pixelSize: 13
                 font.weight: Font.Bold
@@ -43,7 +41,7 @@ Item {
 
                 PlasmaLabel {
                     Layout.fillWidth: true
-                    text: musicPage.hasPlayer ? musicPage.app.player.artist || musicPage.app.player.album || musicPage.app.player.identity || "" : ""
+                    text: musicPage.media.subtitle
                     color: "#9d9da7"
                     font.pixelSize: 9
                     elide: Text.ElideRight
@@ -53,7 +51,7 @@ Item {
                 AudioBars {
                     Layout.preferredWidth: 27
                     Layout.preferredHeight: 12
-                    playing: musicPage.hasPlayer && musicPage.app.isPlaying
+                    playing: musicPage.media.playing
                     barWidth: 3
                 }
             }
@@ -61,17 +59,17 @@ Item {
             ProgressBar {
                 Layout.fillWidth: true
                 Layout.preferredHeight: 5
-                visible: musicPage.hasPlayer && musicPage.app.player.length > 0
+                visible: musicPage.media.length > 0
                 from: 0
-                to: Math.max(1, musicPage.hasPlayer ? musicPage.app.player.length : 1)
-                value: musicPage.hasPlayer ? musicPage.app.player.position : 0
+                to: 1
+                value: musicPage.media.progress
                 accent: "#5ac8fa"
             }
 
             PlasmaLabel {
                 Layout.fillWidth: true
-                visible: musicPage.hasPlayer && musicPage.app.player.length > 0
-                text: musicPage.hasPlayer ? musicPage.app.formatMediaProgress(musicPage.app.player.position, musicPage.app.player.length) : ""
+                visible: musicPage.media.length > 0
+                text: musicPage.media.formatTime(musicPage.media.position) + " / " + musicPage.media.formatTime(musicPage.media.length)
                 color: "#777781"
                 font.pixelSize: 8
                 horizontalAlignment: Text.AlignRight
@@ -85,25 +83,25 @@ Item {
                 iconName: "media-skip-backward"
                 compact: true
                 tooltipText: i18n("Previous")
-                enabled: musicPage.hasPlayer && musicPage.app.player.canGoPrevious
-                onClicked: musicPage.app.mediaPrevious()
+                enabled: musicPage.media.canGoPrevious
+                onClicked: musicPage.media.previous()
             }
 
             IslandButton {
-                iconName: musicPage.hasPlayer && musicPage.app.isPlaying ? "media-playback-pause" : "media-playback-start"
+                iconName: musicPage.media.playing ? "media-playback-pause" : "media-playback-start"
                 compact: true
                 emphasized: true
-                tooltipText: musicPage.hasPlayer && musicPage.app.isPlaying ? i18n("Pause") : i18n("Play")
-                enabled: musicPage.hasPlayer && (musicPage.app.player.canPlay || musicPage.app.player.canPause)
-                onClicked: musicPage.app.mediaPlayPause()
+                tooltipText: musicPage.media.playing ? i18n("Pause") : i18n("Play")
+                enabled: musicPage.media.canPlayPause
+                onClicked: musicPage.media.playPause()
             }
 
             IslandButton {
                 iconName: "media-skip-forward"
                 compact: true
                 tooltipText: i18n("Next")
-                enabled: musicPage.hasPlayer && musicPage.app.player.canGoNext
-                onClicked: musicPage.app.mediaNext()
+                enabled: musicPage.media.canGoNext
+                onClicked: musicPage.media.next()
             }
         }
     }

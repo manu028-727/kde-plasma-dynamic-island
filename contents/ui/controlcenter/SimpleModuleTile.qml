@@ -24,14 +24,13 @@ MouseArea {
     readonly property bool hasAction: actionIconName.length > 0
     readonly property bool showProgressFill: progress >= 0 && !iconOnly && detailed
     readonly property real contentMargin: iconOnly ? 6 : 8
-    readonly property real safeProgress: app.clampNumber(progress, 0, 100)
+    readonly property real safeProgress: Math.max(0, Math.min(100, progress))
 
     signal triggered()
     signal actionTriggered()
 
-    anchors.fill: parent
     hoverEnabled: true
-    enabled: !app.controlEditMode
+    enabled: !app.layout.editing
     activeFocusOnTab: enabled
     Accessible.role: Accessible.Button
     Accessible.name: simpleTile.title.length > 0 ? simpleTile.title : simpleTile.iconName

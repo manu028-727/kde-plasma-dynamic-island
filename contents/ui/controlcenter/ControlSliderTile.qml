@@ -21,8 +21,8 @@ Item {
     // settings action buttons in the corner of the tile.
     property bool sliderEnabled: true
     readonly property bool sliderAvailable: enabled && sliderEnabled
-    readonly property real safeToValue: Math.max(1, app.finiteNumber(toValue, 100))
-    readonly property real safeValue: Math.max(0, Math.min(safeToValue, app.finiteNumber(value, 0)))
+    readonly property real safeToValue: Math.max(1, toValue)
+    readonly property real safeValue: Math.max(0, Math.min(safeToValue, value))
     readonly property real ratio: safeValue / safeToValue
     readonly property real fillRatio: ratio
     readonly property bool vertical: height > width * 1.25
@@ -65,7 +65,7 @@ Item {
             height: controlSlider.vertical ? parent.height * controlSlider.fillRatio : parent.height
             radius: parent.radius
             color: controlSlider.accent
-            opacity: controlSlider.sliderAvailable ? (app.controlEditMode ? 0.72 : 0.92) : 0.16
+            opacity: controlSlider.sliderAvailable ? (app.layout.editing ? 0.72 : 0.92) : 0.16
 
             Behavior on width { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
             Behavior on height { NumberAnimation { duration: 90; easing.type: Easing.OutCubic } }
@@ -108,7 +108,7 @@ Item {
         id: hoverArea
         anchors.fill: parent
         hoverEnabled: true
-        enabled: controlSlider.sliderAvailable && !app.controlEditMode
+        enabled: controlSlider.sliderAvailable && !app.layout.editing
         preventStealing: true
 
         function valueFromMouse(mouse) {

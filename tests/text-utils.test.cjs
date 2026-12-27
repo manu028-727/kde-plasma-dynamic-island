@@ -1,13 +1,8 @@
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
 const { test } = require('node:test');
+const { load } = require('./load-qml-js.cjs');
 
-// Run the same Qt JavaScript helper without requiring a Plasma session.
-const source = fs.readFileSync(path.join(__dirname, '../contents/ui/TextUtils.js'), 'utf8');
-const text = vm.createContext({});
-vm.runInContext(source.replace(/^\.pragma library\s*/, ''), text);
+const text = load('TextUtils.js');
 
 test('cleanText strips markup and decodes entities', () => {
     assert.equal(text.cleanText('<b>Tom &amp; Jerry</b>'), 'Tom & Jerry');

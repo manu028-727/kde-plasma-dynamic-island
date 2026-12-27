@@ -11,6 +11,11 @@ All notable user-facing changes should be documented here.
 - Added an option, on by default, to hide the island while a window is full screen on its monitor.
 - Fixed the first notification only showing up in the island once it had expired.
 - Fixed ordinary notifications being treated as critical: they were shown in red and took the place of downloads and keyboard layout changes.
+- Fixed the brightness tile changing the second screen instead of the first when both can be adjusted.
+- Fixed the volume tile showing at most 100% while the volume was higher.
+- The island closes when the last thing it was showing is over, instead of switching to a placeholder.
+- The island also loads when a private Plasma module is missing, as in Plasma 6.0 and 6.1 or without the volume or network widget. Only the tiles that need it are unavailable.
+- Split `main.qml` into one file per system integration, activity, tile and window, and added tests for the control center's layout, command output, and opening and closing.
 - Pop-ups that open by themselves no longer take the keyboard when the pointer passes over them, and Esc closes the island reliably.
 
 ## 0.3.3

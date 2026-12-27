@@ -8,24 +8,23 @@ MouseArea {
     id: networkList
 
     required property var app
-    readonly property var networkStatus: app.networkState
+    readonly property var networkStatus: app.network.overview
     readonly property bool compact: width < 150 || height < 86
     readonly property bool iconOnly: width < 96 || height < 58
     readonly property bool detailed: width >= 190 && height >= 112
 
-    anchors.fill: parent
     hoverEnabled: true
-    enabled: !app.controlEditMode
+    enabled: !app.layout.editing
     activeFocusOnTab: enabled
     Accessible.role: Accessible.Button
     Accessible.name: networkList.networkStatus.title + " " + networkList.networkStatus.summary
     Accessible.description: networkList.networkStatus.detail
-    Accessible.onPressAction: app.launchNetworkSettings()
-    Keys.onSpacePressed: app.launchNetworkSettings()
-    Keys.onReturnPressed: app.launchNetworkSettings()
-    Keys.onEnterPressed: app.launchNetworkSettings()
+    Accessible.onPressAction: app.session.openSettings("network")
+    Keys.onSpacePressed: app.session.openSettings("network")
+    Keys.onReturnPressed: app.session.openSettings("network")
+    Keys.onEnterPressed: app.session.openSettings("network")
     onPressed: networkList.forceActiveFocus()
-    onClicked: app.launchNetworkSettings()
+    onClicked: app.session.openSettings("network")
 
     Rectangle {
         anchors.fill: parent
@@ -74,7 +73,7 @@ MouseArea {
                 iconName: "view-refresh"
                 tooltipText: typeof i18n === "function" ? i18n("Refresh network status") : "Refresh network status"
                 compact: true
-                onClicked: networkList.app.refreshWifiNetworks()
+                onClicked: networkList.app.network.refresh()
             }
             IslandButton {
                 visible: !networkList.compact && networkList.width >= 230
@@ -84,7 +83,7 @@ MouseArea {
                 iconName: "settings"
                 tooltipText: typeof i18n === "function" ? i18n("Network settings") : "Network settings"
                 compact: true
-                onClicked: networkList.app.launchNetworkSettings()
+                onClicked: networkList.app.session.openSettings("network")
             }
         }
 

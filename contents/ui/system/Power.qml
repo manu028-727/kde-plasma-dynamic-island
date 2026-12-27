@@ -1,0 +1,34 @@
+import QtQuick
+
+// The battery and the power profile.
+Item {
+    id: power
+
+    readonly property bool hasBattery: battery.item?.hasInternalBatteries ?? false
+    readonly property bool pluggedIn: battery.item?.pluggedIn ?? false
+    readonly property int percent: battery.item?.percent ?? 0
+    readonly property bool low: hasBattery && percent <= 20
+    readonly property string text: hasBattery ? percent + "%" : pluggedIn ? i18n("AC") : i18n("Power")
+
+    readonly property var profiles: profileControl.item?.profiles ?? []
+    readonly property string profile: profileControl.item?.activeProfile ?? ""
+    readonly property string profileIcon: profile === "performance" ? "battery-profile-performance" : profile === "power-saver" ? "battery-profile-powersave" : "battery-profile-balanced"
+    readonly property string profileTitle: profile === "performance" ? i18n("Performance") : profile === "power-saver" ? i18n("Saver") : i18n("Balanced")
+
+    function cycleProfile() {
+        if (profiles.length > 0)
+            profileControl.item.setProfile(profiles[(Math.max(0, profiles.indexOf(profile)) + 1) % profiles.length]);
+    }
+
+    Optional {
+        id: battery
+
+        backend: "Battery"
+    }
+
+    Optional {
+        id: profileControl
+
+        backend: "PowerProfiles"
+    }
+}

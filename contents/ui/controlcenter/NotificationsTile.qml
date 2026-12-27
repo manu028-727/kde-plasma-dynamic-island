@@ -1,7 +1,6 @@
 import QtQuick
 import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
-import org.kde.notificationmanager as NotificationManager
 import ".."
 import "../activities" as Activities
 
@@ -9,26 +8,15 @@ Item {
     id: notificationsContent
 
     required property var app
-    required property var notificationsSource
-    readonly property int notificationTotal: app.notificationCount()
+    readonly property var notifications: app.notifications
+    readonly property int notificationTotal: notifications.count
     readonly property bool iconOnly: width < 100 || height < 62
     readonly property bool compact: width < 170 || height < 118
     readonly property bool detailed: width >= 230 && height >= 150
     readonly property int rowHeight: detailed ? 52 : 30
     readonly property int rowLimit: compact ? 1 : Math.max(1, Math.floor((height - 56) / rowHeight))
-    readonly property int overflowCount: app.notificationOverflowCount(rowLimit)
+    readonly property int overflowCount: Math.max(0, notificationTotal - rowLimit)
 
-    function closeRow(row) {
-        if (row < 0 || row >= notificationsSource.count)
-            return;
-
-        if (!app.rowValue(row, NotificationManager.Notifications.ClosableRole, true))
-            return;
-
-        notificationsSource.close(notificationsSource.index(row, 0));
-    }
-
-    anchors.fill: parent
     activeFocusOnTab: false
     Accessible.role: Accessible.Grouping
     Accessible.name: i18n("Notifications")
@@ -66,7 +54,7 @@ Item {
 
                 PlasmaLabel {
                     Layout.fillWidth: true
-                    text: app.notificationStatusText()
+                    text: notificationsContent.notifications.statusText
                     color: "#8f9099"
                     font.pixelSize: 9
                     elide: Text.ElideRight
@@ -82,7 +70,7 @@ Item {
                 tooltipText: i18n("Clear notifications")
                 compact: true
                 enabled: notificationsContent.notificationTotal > 0
-                onClicked: app.clearNotifications()
+                onClicked: notificationsContent.notifications.clear()
             }
 
             IslandButton {
@@ -92,30 +80,33 @@ Item {
                 iconName: "settings"
                 tooltipText: i18n("Notification settings")
                 compact: true
-                onClicked: app.launchNotificationSettings()
+                onClicked: app.session.openSettings("notifications")
             }
         }
 
         Repeater {
-            model: app.notificationRows(notificationsContent.rowLimit)
+            model: notificationsContent.notifications.rows(notificationsContent.rowLimit)
 
             delegate: MouseArea {
                 id: rowArea
 
+                required property int modelData
+                readonly property var notifications: notificationsContent.notifications
+
                 Layout.fillWidth: true
                 Layout.preferredHeight: notificationsContent.rowHeight
                 hoverEnabled: true
-                enabled: !app.controlEditMode
+                enabled: !app.layout.editing
                 activeFocusOnTab: enabled
                 Accessible.role: Accessible.Button
-                Accessible.name: app.notificationTitle(modelData)
-                Accessible.description: app.notificationAppName(modelData)
-                Accessible.onPressAction: app.openNotification(modelData)
-                Keys.onSpacePressed: app.openNotification(modelData)
-                Keys.onReturnPressed: app.openNotification(modelData)
-                Keys.onEnterPressed: app.openNotification(modelData)
+                Accessible.name: rowArea.notifications.title(rowArea.modelData)
+                Accessible.description: rowArea.notifications.appName(rowArea.modelData)
+                Accessible.onPressAction: rowArea.notifications.open(rowArea.modelData)
+                Keys.onSpacePressed: rowArea.notifications.open(rowArea.modelData)
+                Keys.onReturnPressed: rowArea.notifications.open(rowArea.modelData)
+                Keys.onEnterPressed: rowArea.notifications.open(rowArea.modelData)
                 onPressed: rowArea.forceActiveFocus()
-                onClicked: app.openNotification(modelData)
+                onClicked: rowArea.notifications.open(rowArea.modelData)
 
                 Rectangle {
                     anchors.fill: parent
@@ -138,9 +129,9 @@ Item {
 
                         Activities.NotificationVisual {
                             anchors.fill: parent
-                            source: notificationsContent.detailed && app.notificationImagesEnabled ? app.notificationMainImage(modelData) : app.notificationAppIcon(modelData)
-                            fallbackSource: app.notificationMainIcon(modelData)
-                            fallbackColor: app.notificationAccent(modelData)
+                            source: notificationsContent.detailed && app.settings.notificationImagesEnabled ? rowArea.notifications.image(rowArea.modelData) : rowArea.notifications.appIcon(rowArea.modelData)
+                            fallbackSource: rowArea.notifications.icon(rowArea.modelData)
+                            fallbackColor: rowArea.notifications.accent(rowArea.modelData)
                             cornerRadius: Math.min(10, width / 2)
                         }
                     }
@@ -155,7 +146,7 @@ Item {
 
                             PlasmaLabel {
                                 Layout.fillWidth: true
-                                text: app.notificationTitle(modelData)
+                                text: rowArea.notifications.title(rowArea.modelData)
                                 color: "#f4f4f8"
                                 font.pixelSize: notificationsContent.detailed ? 11 : 10
                                 font.weight: Font.Bold
@@ -168,19 +159,19 @@ Item {
                                 Layout.preferredWidth: 6
                                 Layout.preferredHeight: 6
                                 radius: 3
-                                color: app.notificationAccent(modelData)
+                                color: rowArea.notifications.accent(rowArea.modelData)
                             }
                         }
 
                         PlasmaLabel {
                             Layout.fillWidth: true
-                            text: notificationsContent.detailed && app.notificationBody(modelData).length > 0 ? app.notificationBody(modelData) : app.notificationAppName(modelData)
+                            text: notificationsContent.detailed && rowArea.notifications.body(rowArea.modelData).length > 0 ? rowArea.notifications.body(rowArea.modelData) : rowArea.notifications.appName(rowArea.modelData)
                             textFormat: Text.PlainText
                             color: "#9b9ca6"
                             font.pixelSize: 9
                             wrapMode: Text.Wrap
                             elide: Text.ElideRight
-                            maximumLineCount: notificationsContent.detailed ? Math.min(2, app.notificationBodyLines) : 1
+                            maximumLineCount: notificationsContent.detailed ? Math.min(2, app.settings.notificationBodyLines) : 1
                         }
                     }
 
@@ -191,8 +182,8 @@ Item {
                         iconName: "window-close"
                         tooltipText: i18n("Dismiss")
                         compact: true
-                        enabled: app.rowValue(modelData, NotificationManager.Notifications.ClosableRole, true)
-                        onClicked: notificationsContent.closeRow(modelData)
+                        enabled: rowArea.notifications.isClosable(rowArea.modelData)
+                        onClicked: rowArea.notifications.close(rowArea.modelData)
                     }
                 }
             }

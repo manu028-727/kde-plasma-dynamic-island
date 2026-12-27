@@ -1,13 +1,8 @@
 const assert = require('node:assert/strict');
-const fs = require('node:fs');
-const path = require('node:path');
-const vm = require('node:vm');
 const { test } = require('node:test');
+const { load } = require('./load-qml-js.cjs');
 
-// Run the same Qt JavaScript helper without requiring a Plasma session.
-const source = fs.readFileSync(path.join(__dirname, '../contents/ui/controlcenter/NetworkState.js'), 'utf8');
-const network = vm.createContext({});
-vm.runInContext(source.replace(/^\.pragma library\s*/, ''), network);
+const network = load('system/NetworkState.js');
 const state = (devices = '', addresses = '', wifi = '', enabled = true, wireless = true) => network.summarize(
     network.parseDevices(devices), network.parseAddresses(addresses), network.parseWifi(wifi), enabled, wireless);
 

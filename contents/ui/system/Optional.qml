@@ -1,0 +1,20 @@
+import QtQuick
+
+// Something from backends/ that only works on some systems. Plasma's private modules come and
+// go between versions and distribution packages, and a file that imports a missing one doesn't
+// load. Loaded through here, that costs one feature instead of the whole island.
+QtObject {
+    id: optional
+
+    // The file's name, without .qml.
+    required property string backend
+    property QtObject item: null
+
+    Component.onCompleted: {
+        const component = Qt.createComponent("backends/" + backend + ".qml");
+        if (component.status === Component.Ready)
+            item = component.createObject(optional);
+        else
+            console.info("Dynamic Island:", backend, "is not available here:", component.errorString().trim());
+    }
+}

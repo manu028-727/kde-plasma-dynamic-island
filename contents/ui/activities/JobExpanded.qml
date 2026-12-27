@@ -6,11 +6,7 @@ import ".."
 Item {
     id: jobPage
 
-    property var app: null
-    readonly property int row: app ? app.activeJobRow() : -1
-    readonly property var details: app ? app.jobDetails(row) : null
-    readonly property int percentage: app ? app.jobPercentage(row) : -1
-    readonly property bool suspended: app ? app.jobIsSuspended(row) : false
+    required property var jobs
 
     RowLayout {
         anchors.fill: parent
@@ -29,7 +25,7 @@ Item {
                 anchors.centerIn: parent
                 width: 34
                 height: 34
-                source: jobPage.row >= 0 ? jobPage.app.jobIcon(jobPage.row) : "folder-download"
+                source: jobPage.jobs.icon
                 fallback: "folder-download"
             }
         }
@@ -40,7 +36,7 @@ Item {
 
             PlasmaLabel {
                 Layout.fillWidth: true
-                text: jobPage.row >= 0 ? jobPage.app.jobTitle(jobPage.row) : i18n("Working")
+                text: jobPage.jobs.title
                 color: "#ffffff"
                 font.pixelSize: 12
                 font.weight: Font.Bold
@@ -50,7 +46,7 @@ Item {
 
             PlasmaLabel {
                 Layout.fillWidth: true
-                text: jobPage.row >= 0 ? jobPage.app.jobText(jobPage.row) : ""
+                text: jobPage.jobs.subtitle
                 color: "#a7aaa9"
                 font.pixelSize: 9
                 elide: Text.ElideRight
@@ -66,14 +62,14 @@ Item {
                     Layout.preferredHeight: 5
                     from: 0
                     to: 100
-                    value: Math.max(0, jobPage.percentage)
-                    accent: jobPage.suspended ? "#ff9f0a" : "#42d77d"
+                    value: Math.max(0, jobPage.jobs.percentage)
+                    accent: jobPage.jobs.suspended ? "#ff9f0a" : "#42d77d"
                 }
 
                 PlasmaLabel {
-                    visible: jobPage.percentage >= 0
-                    text: jobPage.percentage + "%"
-                    color: jobPage.suspended ? "#ffd7a1" : "#c7f9d4"
+                    visible: jobPage.jobs.percentage >= 0
+                    text: jobPage.jobs.percentage + "%"
+                    color: jobPage.jobs.suspended ? "#ffd7a1" : "#c7f9d4"
                     font.pixelSize: 9
                     font.weight: Font.Bold
                 }
@@ -81,7 +77,7 @@ Item {
 
             PlasmaLabel {
                 Layout.fillWidth: true
-                text: jobPage.row >= 0 ? jobPage.app.jobDetailsText(jobPage.row) : ""
+                text: jobPage.jobs.statusText
                 color: "#777f7a"
                 font.pixelSize: 8
                 elide: Text.ElideRight
@@ -93,20 +89,20 @@ Item {
             spacing: 5
 
             IslandButton {
-                visible: jobPage.row >= 0 && jobPage.app.jobSuspendable(jobPage.row)
-                iconName: jobPage.suspended ? "media-playback-start" : "media-playback-pause"
-                tooltipText: jobPage.suspended ? i18n("Resume") : i18n("Pause")
+                visible: jobPage.jobs.canSuspend
+                iconName: jobPage.jobs.suspended ? "media-playback-start" : "media-playback-pause"
+                tooltipText: jobPage.jobs.suspended ? i18n("Resume") : i18n("Pause")
                 compact: true
-                emphasized: jobPage.suspended
-                onClicked: jobPage.app.toggleJobSuspended(jobPage.row)
+                emphasized: jobPage.jobs.suspended
+                onClicked: jobPage.jobs.toggleSuspended()
             }
 
             IslandButton {
-                visible: jobPage.row >= 0 && jobPage.app.jobKillable(jobPage.row)
+                visible: jobPage.jobs.canCancel
                 iconName: "process-stop"
                 tooltipText: i18n("Cancel")
                 compact: true
-                onClicked: jobPage.app.cancelJob(jobPage.row)
+                onClicked: jobPage.jobs.cancel()
             }
         }
     }

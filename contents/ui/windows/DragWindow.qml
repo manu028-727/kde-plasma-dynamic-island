@@ -1,6 +1,7 @@
 import QtQuick
 import org.kde.kirigami as Kirigami
 import "../pill"
+import "../placement"
 
 // The picked-up pill. It ignores the mouse and follows the pointer during a drag, while the
 // window that was pressed stays still underneath (see PillWindow).
@@ -8,8 +9,7 @@ FloatingWindow {
     id: dragWindow
 
     required property var app
-    required property var controller
-    required property var mover
+    required property IslandMover mover
     // Room for the slightly enlarged pill.
     readonly property int padding: 10
     // Whether the copy is on screen, so the original can be hidden without a gap.
@@ -37,7 +37,6 @@ FloatingWindow {
 
             anchors.centerIn: parent
             app: dragWindow.app
-            controller: dragWindow.controller
             live: dragWindow.visible
             scale: dragWindow.onScreen && dragWindow.mover.phase === "dragging" ? 1.07 : 1
 

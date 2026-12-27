@@ -5,9 +5,7 @@ import ".."
 Item {
     id: jobCompact
 
-    property var app: null
-    readonly property int row: app ? app.activeJobRow() : -1
-    readonly property int percentage: app ? app.jobPercentage(row) : -1
+    required property var jobs
 
     ColumnLayout {
         anchors.fill: parent
@@ -21,7 +19,7 @@ Item {
 
             PlasmaLabel {
                 Layout.fillWidth: true
-                text: jobCompact.row >= 0 ? jobCompact.app.jobTitle(jobCompact.row) : i18n("Working")
+                text: jobCompact.jobs.title
                 color: "#e8f7ec"
                 font.pixelSize: 9
                 font.weight: Font.DemiBold
@@ -30,8 +28,8 @@ Item {
             }
 
             PlasmaLabel {
-                visible: jobCompact.percentage >= 0
-                text: jobCompact.percentage + "%"
+                visible: jobCompact.jobs.percentage >= 0
+                text: jobCompact.jobs.percentage + "%"
                 color: "#c7f9d4"
                 font.pixelSize: 9
                 font.weight: Font.Bold
@@ -43,7 +41,7 @@ Item {
             Layout.preferredHeight: 3
             from: 0
             to: 100
-            value: Math.max(0, jobCompact.percentage)
+            value: Math.max(0, jobCompact.jobs.percentage)
             accent: "#42d77d"
         }
     }
