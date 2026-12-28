@@ -2,44 +2,58 @@
 
 All notable user-facing changes should be documented here.
 
-## Unreleased
+## 0.4.0
 
-- The pill shows a slim bar when the volume, the microphone or a brightness changes, and short alerts for the charger, a low battery, a connected Bluetooth device and the power mode.
-- Notifications have their buttons, for as long as Plasma lets the application answer.
-- Added a focus timer with a ring that counts down in the pill, and breaks. It is started from the island's right-click menu or its new control center tile, and goes on after a restart.
-- A small dot in the pill shows that the microphone is in use.
-- Added settings for the size, the text size and the transparency of the island, and for hiding it while nothing is going on. A shortcut from the widget's settings opens the control center.
-- Optional, and off by default: switch Plasma's own pop-ups for notifications, or for volume and brightness, off while the island shows them. Everything is put back when this is switched off or the widget is removed.
-- Plasma's "Do not disturb" keeps the island from opening by itself, except for critical notifications.
-- Bluetooth is followed live instead of being asked for with `bluetoothctl`.
-- New look in the colours of the project's logo, with its own symbols, so it is the same with every icon theme. The text in the pill is larger.
-- The pill is as wide as what it shows. When nothing is going on it shows the time, and the battery or the date.
-- A ring around the picture in the pill shows how far a song or a download is.
-- The island is one shape that opens around its content, with a slight spring. The pill reacts to the first click at once; a second click still opens the control center.
-- Music takes its colour from the album art.
-- Swipe a notification sideways to dismiss it, in the pill or open.
-- An island that opened by itself stays open while the pointer is on it, and one you opened yourself stays until you close it.
-- New control center: calmer tiles, lists for notifications and phones, and an edit mode that keeps the size of the tiles, with a tray for the hidden ones. Saved layouts keep working.
-- New events no longer close an open control center.
-- Clicking a button that is switched off no longer closes the island.
-- Fixed KDE Connect showing its "devices found" line as a device.
-- Clearer settings page, with a way back to the default tiles.
-- **Breaking:** the island no longer lives in a panel. Add the widget to the desktop once and it floats above other windows in its own window; remove the old Dynamic Island panel. If the widget is still in a panel, it acts as an invisible host.
+The island floats above your windows in its own window, and has a new look.
+
+### Breaking
+
+- The island no longer lives in a panel. Add the widget to the desktop once and drag the island where you want it, then remove the old Dynamic Island panel. If the widget is still in a panel, the island floats all the same, with your settings and tiles as they were.
+- Removed the optional panel preset. Panel Colorizer is not needed any more. The README says how to remove an installed preset.
+
+### New
+
 - Press and hold the island to move it. It snaps to the horizontal centre and the top edge, and its position is saved per screen, relative to the screen size.
 - The open island grows from wherever the pill is: down from the top half of the screen, up from the bottom half, and sideways only as far as needed to stay on screen.
-- Added a right-click menu with Settings, Lock position and Reset position.
-- Added an option, on by default, to hide the island while a window is full screen on its monitor.
-- Fixed the first notification only showing up in the island once it had expired.
-- Fixed ordinary notifications being treated as critical: they were shown in red and took the place of downloads and keyboard layout changes.
-- Fixed the brightness tile changing the second screen instead of the first when both can be adjusted.
-- Fixed the volume tile showing at most 100% while the volume was higher.
+- A right-click menu with the control center, the focus timer, Settings, Lock position and Reset position.
+- The pill shows a slim bar when the volume, the microphone or a brightness changes, and short alerts for the charger, a low battery, a connected Bluetooth device and the power mode.
+- Notifications have their buttons, for as long as Plasma lets the application answer. Swipe a notification sideways to dismiss it, in the pill or open.
+- A focus timer with breaks and a ring that counts down in the pill. It is started from the right-click menu or its control center tile, and goes on after a restart.
+- A small dot in the pill while the microphone is in use.
+- Settings for the size, the text size and the transparency of the island, and for hiding it while nothing is going on. A shortcut from the widget's settings opens the control center.
+- The island hides while a window is full screen on its monitor. This can be switched off.
+- Optional, and off by default: switch Plasma's own pop-ups for notifications, or for volume and brightness, off while the island shows them. Everything is put back when this is switched off or the widget is removed.
+
+### Changed
+
+- New look in the colours of the project's logo, with its own symbols, so it is the same with every icon theme. The text in the pill is larger.
+- The island is one shape that opens around its content, with a slight spring. The pill reacts to the first click at once; a second click still opens the control center.
+- The pill is as wide as what it shows. When nothing is going on it shows the time, and the battery or the date.
+- A ring around the picture in the pill shows how far a song or a download is. Music takes its colour from the album art.
+- New control center: calmer tiles, lists for notifications and phones, and an edit mode that keeps the size of the tiles, with a tray for the hidden ones. Saved layouts keep working.
+- Clearer settings page, with a way back to the default tiles.
+- An island that opened by itself stays open while the pointer is on it, and one you opened yourself stays until you close it. New events no longer close an open control center.
 - The island closes when the last thing it was showing is over, instead of switching to a placeholder.
-- The island also loads when a private Plasma module is missing, for example without the volume or network widget. Only the tiles that need it are unavailable.
-- Fixed `bluetoothctl` processes that never ended on computers where the Bluetooth service is off. It is not used any more.
+- Plasma's "Do not disturb" keeps the island from opening by itself, except for critical notifications.
 - Animations follow the animation speed set in Plasma, including switched off.
-- Colours, font sizes, corners, distances and durations are in one theme file. Near-identical shades have been merged.
-- Split `main.qml` into one file per system integration, activity, tile and window, and added tests for the control center's layout, command output, and opening and closing.
-- Pop-ups that open by themselves no longer take the keyboard when the pointer passes over them, and Esc closes the island reliably.
+- The island also loads when a private Plasma module is missing, for example without the volume or network widget. Only what needs it is unavailable.
+
+### Fixed
+
+- The first notification only showed up in the island once it had expired.
+- Ordinary notifications were treated as critical: they were shown in red and took the place of downloads and keyboard layout changes.
+- The brightness tile changed the second screen instead of the first when both can be adjusted.
+- The volume tile showed at most 100% while the volume was higher.
+- KDE Connect showed its "devices found" line as a device.
+- The keyboard layout was sometimes announced when Plasma started, without a change.
+- Clicking a button that is switched off closed the island.
+- Pop-ups that open by themselves took the keyboard when the pointer passed over them, and Esc did not always close the island.
+- `bluetoothctl` processes never ended on computers where the Bluetooth service is off. Bluetooth is now followed live, without `bluetoothctl`.
+
+### For developers
+
+- Split `main.qml` into one file per system integration, activity, tile and window. Colours, font sizes, corners, distances and durations are in one theme file.
+- Added tests for the island's placement and motion, the control center's layout, command output, opening and closing, and the focus timer.
 
 ## 0.3.3
 

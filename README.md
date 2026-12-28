@@ -18,92 +18,123 @@
   <a href="https://doc.qt.io/qt-6/qmlapplications.html"><img src="https://img.shields.io/badge/built%20with-QML-41cd52?style=flat-square&logo=qt&logoColor=white" alt="Built with QML"></a>
 </p>
 
-A KDE Plasma 6 widget inspired by the iOS/macOS Dynamic Island: a compact black pill for live activity plus a dark floating control-center popup.
+A KDE Plasma 6 widget inspired by the iOS/macOS Dynamic Island. You add it to the desktop once, and a small black pill floats above your windows, exactly where you put it. It shows what is going on, opens when something happens, and holds a control center.
 
-## Instability warning
+## Alpha
 
-This package is in alpha state. It is usable, but bugs, visual glitches, missing edge cases, or Plasma-version-specific issues may happen while the widget is still evolving.
+This is alpha software. It is usable, but expect bugs and visual glitches, and differences between Plasma versions.
 
 ## Features
 
-- Dedicated compact and expanded activity pills with priority-based switching between music, notifications, downloads/jobs, and keyboard-layout announcements.
-- Real MPRIS media controls: previous, play/pause, next, album art, animated audio bars, track/artist, playback progress, and player volume when exposed.
-- Plasma notification integration with app icons, images and thumbnails, multi-line previews, an animated unread indicator, and retained notification history.
-- Job/download activity progress with status details and pause/resume/cancel when the source job supports it.
-- Full-name keyboard-layout switch announcements in an expanded pill.
-- Compact panel pill with black glass styling, masked artwork, and concise live activity text that expands into the activity or control-center views.
-- New activity opens a temporary floating activity popup for a configurable duration.
-- Single-click idle opens the control center popup; single-click during activity reopens the activity popup; double-click opens control center.
-- Middle-click toggles media playback.
-- Scroll over the island to adjust the active player's volume.
-- Screen-aware popup placement keeps the expanded pill and control center within the nearest display while preserving the morph animation.
-- A General configuration page controls activity providers, notification previews and images, and popup durations.
-- Modular control center with a JSON-backed persistent layout, graphical edit mode, drag-to-swap tiles, corner resizing, a side module palette, and a fallback default module layout.
-- Control center modules include user/host/power options, media summary, notifications, volume control, brightness control, Wi-Fi, Bluetooth, battery, power mode, light/dark appearance, Theme shortcut, KDE Connect, and Settings.
-- The Network module shows an active connection and its address, with signal strength for connected Wi-Fi. Its indicator describes a network connection; it does not check Internet reachability.
+**In the pill**
+
+- Music and videos with album art, a ring for the progress, and an accent colour taken from the art.
+- Notifications with their icon, picture, text and buttons. Swipe sideways to dismiss one.
+- Downloads and file transfers with their progress, and pause, resume and cancel when the application allows it.
+- A slim bar when the volume, the microphone or a brightness changes.
+- Short alerts: charger connected or removed, low battery, Bluetooth device connected, power mode changed.
+- A focus timer with breaks and a ring that counts down.
+- Keyboard layout changes, and a small dot while the microphone is in use.
+- When nothing is going on: the time, and the battery or the date.
+
+**Around it**
+
+- Hold and drag it anywhere. Its position is saved per screen and survives restarts and changes of resolution or scale.
+- It hides while a window is full screen on its monitor, and only takes the keyboard when you click into it.
+- It follows Plasma's animation speed, including no animations.
+
+**Control center**
+
+- A grid of tiles that you can move, resize and hide: user and power, media, volume, brightness, network, Bluetooth, notifications, KDE Connect, battery, power mode, light and dark, theme, focus timer and settings.
+- The network tiles show the active connection and its address, and the signal strength for Wi-Fi. They show that there is a network, not whether the Internet can be reached.
 
 ## Install
 
-For the best visual result, install **Panel Colorizer** (`luisbocanegra.panel.colorizer`) first.
+1. Install **Dynamic Island** from Plasma's **Get New Widgets**, or [from GitHub](#from-github).
+2. Add it to the desktop: right-click the desktop, open the widget list and drag **Dynamic Island** onto it. Add it only once, also with several monitors: you can drag the island from one to another.
+3. The island appears where you dropped the widget. Press and hold it, then drag it where you want. It snaps to the middle and to the top edge of the screen.
 
-Dynamic Island can run without Panel Colorizer in a normal Plasma panel, but Panel Colorizer is required for the included **Dynamic Island Panel** preset because the preset uses it to make the panel background fully transparent.
+The widget on the desktop is invisible, because the island floats in its own window. In the desktop's edit mode it shows up as a small outline, so you can select and remove it.
 
-### KDE Store
-
-Install **Dynamic Island** from Plasma's **Get New Widgets** flow, then add it from the widget picker.
-
-For the best result, put it alone in a small centered top panel:
-
-1. Add a new empty panel.
-2. Move it to the top edge.
-3. Set the panel length to fit content.
-4. Set alignment to center.
-5. Set height to about `50 px`. (the widget self adjusts but in my experience it looks best at 50px).
-6. Add only **Dynamic Island** to that panel.
-7. Set the panel opacity to translucent, or use Panel Colorizer for a fully invisible panel background.
-
-Dynamic Island still works in a normal panel; the dedicated transparent panel is only the intended visual setup.
-
-### Manual Install
-
-Clone the repository and move into the project folder:
+### From GitHub
 
 ```bash
 git clone https://github.com/manu028-727/kde-plasma-dynamic-island.git
 cd kde-plasma-dynamic-island
-```
-
-From this folder:
-
-```bash
 kpackagetool6 --type Plasma/Applet --install .
 ```
 
-If you reinstall after edits:
+To update, run `git pull` and then:
 
 ```bash
 kpackagetool6 --type Plasma/Applet --upgrade .
+systemctl --user restart plasma-plasmashell.service
 ```
 
-Then add **Dynamic Island** from Plasma's widget picker.
+### Coming from 0.3 or older
 
-#### Optional Panel Preset
+The island no longer lives in a panel, and Panel Colorizer is not needed any more.
 
-This repository includes an optional Plasma panel preset in extras/for users installing from cloning the GitHub repository. It is not shipped in the .plasmoid release or in KDE Store because it requires Panel Colorizer (`luisbocanegra.panel.colorizer`) for the intended transparent panel setup. To install it, from the root of the project folder:
+- **To start afresh:** add the widget to the desktop as above and remove the old Dynamic Island panel. The new widget starts with the default settings and tiles.
+- **To keep your settings and tiles:** leave the widget in its panel. The island floats from there as well. A panel with nothing else in it stays visible as a small empty square, unless it is transparent.
+
+If you installed the old panel preset, remove it with:
 
 ```bash
-kpackagetool6 --type Plasma/LayoutTemplate --install extras/layout-template/com.manu028.dynamicisland.panel
+kpackagetool6 --type Plasma/LayoutTemplate --remove com.manu028.dynamicisland.panel
 ```
 
-You can either install it this way or follow the instructions in the KDE Store section to DIY.
+## Using it
 
-After installing it, use Plasma's **Add Panel** menu and choose **Dynamic Island Panel**. The preset creates a small centered top panel, adds this widget, adds Panel Colorizer, hides Panel Colorizer's own widget during normal use, and disables the native panel background for a transparent island panel.
+| Do this | And this happens |
+| --- | --- |
+| Click | Opens what the pill is showing, or the control center when nothing is going on |
+| Double-click | Opens the control center |
+| Middle-click | Plays or pauses |
+| Scroll | Changes the volume of the player |
+| Swipe sideways | Dismisses a notification |
+| Hold and drag | Moves the island |
+| Right-click | Control center, focus timer, settings, lock position, reset position |
+| Esc, or click elsewhere | Closes it |
 
-If you edit the preset, upgrade it with:
+To arrange the tiles, open the control center and click the pencil. Drag a tile onto another one to swap them, use its corner to resize it, and drag it to the tray at the bottom to hide it.
 
-```bash
-kpackagetool6 --type Plasma/LayoutTemplate --upgrade extras/layout-template/com.manu028.dynamicisland.panel
-```
+The settings cover the island's size, text size and transparency, hiding it while nothing is going on, what it shows and for how long, and the lengths of the focus timer. A shortcut on the **Keyboard Shortcuts** page opens the control center.
+
+### Instead of Plasma's own pop-ups
+
+Two settings, both off by default, switch off the pop-ups that the island replaces. Plasma has no finer switches for them, so they do a little more than that:
+
+- **Notifications:** this turns on Plasma's Do not disturb, so notifications make no sound either.
+- **Volume and brightness:** this also hides Plasma's other messages of that kind, such as the one for the touchpad.
+
+Both are put back when you untick them or remove the widget.
+
+## Good to know
+
+- The buttons of a notification work until Plasma files the notification away, which is after about five seconds while its own pop-ups are on.
+- Downloads appear when the application reports them to Plasma, as file copies and Plasma's browser integration do.
+- It is developed on Wayland. X11 has not been tested.
+
+## Requirements
+
+Plasma 6. The island uses these parts of it, which most distributions install with the desktop:
+
+- `org.kde.plasma.plasmoid`, `org.kde.plasma.core`, `org.kde.plasma.extras`, `org.kde.plasma.plasma5support`
+- `org.kde.plasma.private.mpris`, `org.kde.notificationmanager`, `org.kde.taskmanager`, `org.kde.plasma.workspace.keyboardlayout`
+- `org.kde.kirigami`, `org.kde.coreaddons`, `org.kde.kcmutils`
+
+These are optional. Without one, only what needs it is unavailable:
+
+| Module | Used for |
+| --- | --- |
+| `org.kde.plasma.private.volume` | Volume, and the microphone dot |
+| `org.kde.plasma.private.brightnesscontrolplugin` | Brightness, light and dark |
+| `org.kde.plasma.private.battery`, `org.kde.plasma.private.batterymonitor` | Battery, power mode |
+| `org.kde.plasma.networkmanagement` and `nmcli` | Network |
+| `org.kde.bluezqt` | Bluetooth |
+| `org.kde.plasma.clock` | The time in the pill, without a timer of its own |
+| `kdeconnect-cli` | KDE Connect |
 
 ## Development and testing
 
@@ -150,35 +181,11 @@ The QML tests can be run on a Plasma 6 system with `qmltestrunner`:
 qmltestrunner -input tests
 ```
 
-CI runs the Node tests, linting, and package validation on pushes and pull requests. Releases are built from `v*` tags; the numeric part of the tag must match `KPlugin.Version` in `metadata.json` (for example, `v0.3.2-alpha` matches version `0.3.2`). Tags containing a suffix such as `-alpha` are published as prereleases.
+CI runs the Node tests, linting, and package validation on pushes and pull requests. Releases are built from `v*` tags; the numeric part of the tag must match `KPlugin.Version` in `metadata.json` (for example, `v0.4.0-alpha` matches version `0.4.0`). Tags containing a suffix such as `-alpha` are published as prereleases.
 
 ## Releases
 
 See [CHANGELOG.md](CHANGELOG.md) for release notes.
-
-## Intended Panel Setup
-
-Dynamic Island is designed to sit by itself on a fully transparent, always on top, floating Plasma panel whose width is set to fit its contents. For the intended look and behavior, make the panel content-wide, enable floating mode, set the height to about `50 px`, remove any panel background/opacity, and keep Dynamic Island as the only visible widget on that panel.
-
-KDE Store installs only the plasmoid package itself. The optional panel preset in this repository is provided for manual/GitHub installs because Plasma applets and panel layout templates are separate KDE package types.
-
-## Notes
-
-This targets Plasma 6 and uses the modules below. Those from `brightnesscontrolplugin` on are optional: without one, only its tiles are unavailable.
-
-- `org.kde.plasma.private.mpris`
-- `org.kde.notificationmanager`
-- `org.kde.plasma.plasmoid`
-- `org.kde.plasma.private.brightnesscontrolplugin`
-- `org.kde.plasma.private.batterymonitor`
-- `org.kde.plasma.private.battery`
-- `org.kde.plasma.private.volume`
-- `org.kde.plasma.networkmanagement`
-- `org.kde.bluezqt`
-
-Downloads appear when the app reports them as Plasma jobs, such as file copies or browser/download integrations that use KDE notifications.
-
-The control center layout is stored in Plasma configuration as JSON and is reset automatically to a default layout when no saved layout exists. In edit mode, drag tiles onto each other to swap placement, use the corner handle to resize, drag items from the side palette to add them, or drop existing tiles onto the palette to hide them.
 
 ## Roadmap
 
@@ -186,7 +193,7 @@ Planned and possible directions for the project. Items are not guaranteed and ma
 
 - **Localization (i18n)** — user-facing QML strings now call `i18n`; translated catalogs and the remaining JavaScript-provided labels (network states and module names) still need work.
 - **Accessibility** — core controls now expose accessible names, roles, keyboard activation, and focus indicators; broader screen-reader QA is still planned.
-- **Theming options** — configurable pill appearance (corner radius, width, accent color) exposed in the widget configuration.
+- **Theming options** — the size, text size and transparency can be set; corners and accent colours may follow.
 
 ## Credits
 

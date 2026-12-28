@@ -45,26 +45,43 @@ Use this before publishing a new GitHub release or KDE Store update.
    systemctl --user restart plasma-plasmashell.service
    ```
 
-7. Test:
+7. Test the island:
 
-   - compact idle pill
+   - adding the widget to an empty desktop: the island appears where it was dropped
+   - moving it, locking it, resetting its position, and its position after a restart
+   - opening it near each corner, and clicking beside it: the window below gets the click
+   - a widget that is still in a panel, and an upgrade from the last release with a saved layout
+   - hiding behind a full-screen window, and hiding while idle
+   - a second monitor, plugged in and out, and a fractional scale
+   - animations switched off in Plasma
+   - Wayland and X11
+
+8. Test what it shows:
+
    - media playback start, pause, previous, next
-   - notification popup and rounded notification image
-   - control center open/close, click-to-focus, and outside-click dismissal
+   - a notification with a picture, one with buttons, and swiping one away
+   - a download or a large file copy
+   - volume keys, brightness keys, charger, Bluetooth device, and the microphone dot
+   - focus timer: start, pause, end, break
+   - both "Instead of Plasma's own pop-ups" settings: on, off, and removing the widget while they are on
+
+9. Test the control center:
+
+   - open and close, click-to-focus, and outside-click dismissal
    - power menu opens without closing the control center
    - edit mode save/cancel/reset
-   - drag, drop-to-hide, palette add, resize
+   - drag, drop-to-hide, adding from the tray, resize
    - brightness and volume sliders, including a missing audio sink/backlight
    - network tile: connected/disconnected Ethernet and Wi-Fi, networking disabled, multiple adapters, IPv6, refresh/settings buttons, and compact sizes
    - Bluetooth and KDE Connect lists with more than three devices
 
-8. Create a tag matching the metadata version, optionally with a prerelease suffix:
+10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
-   ```bash
-   git tag v0.3.3-alpha
-   git push origin v0.3.3-alpha
-   ```
+    ```bash
+    git tag v0.4.0-alpha
+    git push origin v0.4.0-alpha
+    ```
 
-   CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.
+    CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.
 
-9. Copy the GitHub release notes/changelog into KDE Store.
+11. Copy the GitHub release notes/changelog into KDE Store. Replace its screenshots when the look has changed.

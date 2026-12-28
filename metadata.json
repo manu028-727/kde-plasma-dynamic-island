@@ -8,13 +8,13 @@
             }
         ],
         "Category": "Multimedia",
-        "Description": "A Dynamic Island style pill for Plasma with media, jobs, and notifications.",
+        "Description": "An island that floats above your windows, with music, notifications, downloads, alerts and a control center.",
         "EnabledByDefault": false,
         "Icon": "media-playback-start",
         "Id": "com.manu028.dynamicisland",
         "License": "GPL-3.0-or-later",
         "Name": "Dynamic Island",
-        "Version": "0.3.3",
+        "Version": "0.4.0",
         "Website": "https://github.com/manu028-727/kde-plasma-dynamic-island",
         "BugReportUrl": "https://github.com/manu028-727/kde-plasma-dynamic-island/issues"
     },
