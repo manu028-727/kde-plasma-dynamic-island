@@ -1,4 +1,6 @@
 import QtQuick
+import QtQuick.Controls as QQC2
+import QtQuick.Layouts
 import org.kde.kcmutils as KCM
 import org.kde.kirigami as Kirigami
 
@@ -16,30 +18,54 @@ KCM.SimpleKCM {
     property alias cfg_notificationBodyLineLimit: notificationBodyLineLimit.value
     property alias cfg_notificationPopupDurationSeconds: notificationPopupDurationSeconds.value
     property alias cfg_ongoingPopupDurationSeconds: ongoingPopupDurationSeconds.value
+    property string cfg_controlCenterLayoutJson: ""
 
     Kirigami.FormLayout {
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Island")
+        }
+
         PlasmaCheckBox {
             id: positionLocked
 
-            Kirigami.FormData.label: i18n("Island:")
-            text: i18n("Lock position")
+            Kirigami.FormData.label: i18n("Position:")
+            text: i18n("Lock it")
+        }
+
+        Hint {
+            text: i18n("Press and hold the island to move it. To put it back over the widget, right-click it and choose Reset position.")
         }
 
         PlasmaCheckBox {
             id: hideInFullScreen
 
-            text: i18n("Hide while a window is full screen")
+            Kirigami.FormData.label: i18n("Full screen:")
+            text: i18n("Hide while a window is full screen on its monitor")
         }
 
         Kirigami.Separator {
             Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("What it shows")
         }
 
         PlasmaCheckBox {
             id: mediaActivityEnabled
 
-            Kirigami.FormData.label: i18n("Activity providers:")
-            text: i18n("Music playback")
+            Kirigami.FormData.label: i18n("Show:")
+            text: i18n("Music and videos")
+        }
+
+        PlasmaCheckBox {
+            id: jobActivityEnabled
+
+            text: i18n("Downloads and file transfers")
+        }
+
+        PlasmaCheckBox {
+            id: keyboardLayoutActivityEnabled
+
+            text: i18n("Keyboard layout changes")
         }
 
         PlasmaCheckBox {
@@ -48,77 +74,94 @@ KCM.SimpleKCM {
             text: i18n("Notifications")
         }
 
-        PlasmaCheckBox {
-            id: jobActivityEnabled
+        SecondsBox {
+            id: ongoingPopupDurationSeconds
 
-            text: i18n("Downloads and jobs")
+            Kirigami.FormData.label: i18n("Open by itself for:")
         }
 
-        PlasmaCheckBox {
-            id: keyboardLayoutActivityEnabled
-
-            text: i18n("Keyboard layout announcements")
+        Hint {
+            text: i18n("For music, downloads and keyboard layouts. It stays open longer while the pointer is on it.")
         }
 
         Kirigami.Separator {
             Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Notifications")
         }
 
-        PlasmaCheckBox {
-            id: notificationShowImages
+        SecondsBox {
+            id: notificationPopupDurationSeconds
 
-            Kirigami.FormData.label: i18n("Notifications:")
-            text: i18n("Show images and thumbnails")
-        }
-
-        PlasmaSpinBox {
-            id: notificationBodyCharacterLimit
-
-            Kirigami.FormData.label: i18n("Body length:")
-            from: 40
-            to: 1000
-            stepSize: 20
-            editable: true
-            textFromValue: (value, locale) => i18np("%1 character", "%1 characters", value)
-            valueFromText: (text, locale) => {
-                const parsed = parseInt(text);
-                return isFinite(parsed) ? Math.max(from, Math.min(to, parsed)) : from;
-            }
+            Kirigami.FormData.label: i18n("Open by itself for:")
+            enabled: notificationActivityEnabled.checked
         }
 
         PlasmaSpinBox {
             id: notificationBodyLineLimit
 
-            Kirigami.FormData.label: i18n("Preview lines:")
+            Kirigami.FormData.label: i18n("Text, at most:")
+            enabled: notificationActivityEnabled.checked
             from: 1
             to: 6
+            textFromValue: (value, locale) => i18np("%1 line", "%1 lines", value)
+            valueFromText: (text, locale) => configPage.numberIn(text, from, to)
+        }
+
+        PlasmaSpinBox {
+            id: notificationBodyCharacterLimit
+
+            enabled: notificationActivityEnabled.checked
+            from: 40
+            to: 1000
+            stepSize: 20
             editable: true
+            textFromValue: (value, locale) => i18np("%1 character", "%1 characters", value)
+            valueFromText: (text, locale) => configPage.numberIn(text, from, to)
         }
 
-        PlasmaSpinBox {
-            id: notificationPopupDurationSeconds
+        PlasmaCheckBox {
+            id: notificationShowImages
 
-            Kirigami.FormData.label: i18n("Popup duration:")
-            from: 2
-            to: 15
-            textFromValue: (value, locale) => i18np("%1 second", "%1 seconds", value)
-            valueFromText: (text, locale) => {
-                const parsed = parseInt(text);
-                return isFinite(parsed) ? Math.max(from, Math.min(to, parsed)) : from;
-            }
+            Kirigami.FormData.label: i18n("Pictures:")
+            text: i18n("Show them")
         }
 
-        PlasmaSpinBox {
-            id: ongoingPopupDurationSeconds
-
-            Kirigami.FormData.label: i18n("Other announcements:")
-            from: 2
-            to: 15
-            textFromValue: (value, locale) => i18np("%1 second", "%1 seconds", value)
-            valueFromText: (text, locale) => {
-                const parsed = parseInt(text);
-                return isFinite(parsed) ? Math.max(from, Math.min(to, parsed)) : from;
-            }
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Control center")
         }
+
+        QQC2.Button {
+            Kirigami.FormData.label: i18n("Tiles:")
+            text: i18n("Back to the default layout")
+            icon.name: "edit-undo"
+            font.family: Kirigami.Theme.defaultFont.family
+            enabled: configPage.cfg_controlCenterLayoutJson.length > 0
+            onClicked: configPage.cfg_controlCenterLayoutJson = ""
+        }
+
+        Hint {
+            text: i18n("To arrange the tiles, double-click the island and then click the pencil.")
+        }
+    }
+
+    function numberIn(text, from, to) {
+        const number = parseInt(text);
+        return isFinite(number) ? Math.max(from, Math.min(to, number)) : from;
+    }
+
+    component Hint: PlasmaLabel {
+        Layout.fillWidth: true
+        Layout.maximumWidth: Kirigami.Units.gridUnit * 22
+        wrapMode: Text.Wrap
+        font.pointSize: Kirigami.Theme.smallFont.pointSize
+        opacity: 0.75
+    }
+
+    component SecondsBox: PlasmaSpinBox {
+        from: 2
+        to: 15
+        textFromValue: (value, locale) => i18np("%1 second", "%1 seconds", value)
+        valueFromText: (text, locale) => configPage.numberIn(text, from, to)
     }
 }
