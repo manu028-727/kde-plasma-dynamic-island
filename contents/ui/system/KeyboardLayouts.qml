@@ -24,12 +24,18 @@ Item {
     KeyboardLayout.KeyboardLayout {
         id: layout
 
-        // The first change is just the current layout being read.
-        property bool ready: false
+        // Empty until the current layout has been read, which arrives as a change as well. So
+        // does editing the list of layouts, even when the current one stays the same.
+        property string known: ""
 
-        Component.onCompleted: Qt.callLater(() => ready = true)
         onLayoutChanged: {
-            if (!ready || !layouts.announcesChanges)
+            const names = layoutsList[layout.layout];
+            if (!names)
+                return ;
+
+            const before = known;
+            known = [names.shortName, names.displayName, names.longName].join();
+            if (before === "" || before === known || !layouts.announcesChanges)
                 return ;
 
             layouts.announcing = true;
