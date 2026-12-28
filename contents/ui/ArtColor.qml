@@ -40,7 +40,12 @@ Canvas {
             loadImage(source);
 
     }
-    onImageLoaded: requestPaint()
+    onImageLoaded: {
+        if (isImageError(source))
+            picked("transparent");
+        else
+            requestPaint();
+    }
     onPaint: {
         if (source.length === 0 || !isImageLoaded(source))
             return ;

@@ -40,6 +40,11 @@ The island floats above your windows in its own window, and has a new look.
 
 ### Fixed
 
+- The progress of a song stood still with players that only report it now and then, such as Plexamp. The island now counts by itself and follows the player when it says something new.
+- With two downloads at once, the island kept showing the finished one while the other was still running.
+- A notification that was updated with a new message did not open the island, and stayed behind newer ones.
+- The play button did nothing for players that say they can't pause while they are paused.
+- Films and other long tracks show hours.
 - The first notification only showed up in the island once it had expired.
 - Ordinary notifications were treated as critical: they were shown in red and took the place of downloads and keyboard layout changes.
 - The brightness tile changed the second screen instead of the first when both can be adjusted.

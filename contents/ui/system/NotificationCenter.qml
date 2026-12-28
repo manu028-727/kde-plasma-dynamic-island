@@ -11,14 +11,39 @@ Item {
     property int bodyCharacters: 240
 
     readonly property int count: rows(0).length
-    readonly property int latest: rows(1)[0] ?? -1
+    // The one that arrived or was updated last.
+    readonly property int latest: rows(0).reduce((best, row) => best < 0 || timeOf(row) > timeOf(best) ? row : best, -1)
     readonly property string statusText: count === 0 ? i18n("Quiet") : i18np("%1 notification", "%1 notifications", count)
 
     // The model is read through functions, which bindings can't see into. Reading this makes
     // them run again whenever it changes.
     property int revision: 0
 
+    // A new one, or one that says something new.
     signal arrived()
+
+    function timeOf(row) {
+        const updated = value(row, NotificationManager.Notifications.UpdatedRole, null)?.getTime();
+        return updated || (value(row, NotificationManager.Notifications.CreatedRole, null)?.getTime() ?? 0);
+    }
+
+    // What each of them says, by its number. Chats often put a new message into the old
+    // notification. Without the digits, so that a progress in percent isn't news every time.
+    property var texts: ({})
+
+    function compareTexts() {
+        const now = {};
+        let changed = false;
+        for (const row of rows(0)) {
+            const id = value(row, NotificationManager.Notifications.IdRole, 0);
+            now[id] = (title(row) + "\n" + body(row)).replace(/\d+/g, "");
+            changed = changed || id in texts && texts[id] !== now[id] && !value(row, NotificationManager.Notifications.ExpiredRole, true);
+        }
+        texts = now;
+        return changed;
+    }
+
+    Component.onCompleted: compareTexts()
 
     function value(row, role, fallback) {
         revision;
@@ -45,14 +70,22 @@ Item {
         return found;
     }
 
+    // The newest job that still runs, or else the newest one.
     function firstJob() {
         revision;
+        let first = -1;
         for (let row = 0; row < model.count; ++row) {
-            if (typeOf(row) === NotificationManager.Notifications.JobType)
+            if (typeOf(row) !== NotificationManager.Notifications.JobType)
+                continue;
+
+            if (value(row, NotificationManager.Notifications.JobStateRole, NotificationManager.Notifications.JobStateStopped) !== NotificationManager.Notifications.JobStateStopped)
                 return row;
 
+            if (first < 0)
+                first = row;
+
         }
-        return -1;
+        return first;
     }
 
     function appName(row) {
@@ -174,6 +207,7 @@ Item {
     Connections {
         function onRowsInserted(parent, first, last) {
             center.revision++;
+            center.compareTexts();
             for (let row = first; row <= last; ++row) {
                 if (center.typeOf(row) === NotificationManager.Notifications.NotificationType) {
                     center.arrived();
@@ -188,6 +222,9 @@ Item {
 
         function onDataChanged() {
             center.revision++;
+            if (center.compareTexts())
+                center.arrived();
+
         }
 
         function onModelReset() {

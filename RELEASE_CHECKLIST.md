@@ -58,9 +58,9 @@ Use this before publishing a new GitHub release or KDE Store update.
 
 8. Test what it shows:
 
-   - media playback start, pause, previous, next
+   - media playback start, pause, previous, next, and the progress bar when the next song starts by itself, with more than one player
    - a notification with a picture, one with buttons, and swiping one away
-   - a download or a large file copy
+   - a download or a large file copy, and two at once
    - volume keys, brightness keys, charger, Bluetooth device, and the microphone dot
    - focus timer: start, pause, end, break
    - both "Instead of Plasma's own pop-ups" settings: on, off, and removing the widget while they are on
