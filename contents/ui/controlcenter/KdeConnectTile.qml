@@ -1,79 +1,83 @@
 import QtQuick
-import QtQuick.Controls as QQC2
-import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
 import ".."
 import "../theme"
 
-MouseArea {
-    id: kdeTile
+// Phones and what can be done with them.
+ListTile {
+    id: tile
 
     required property var app
     readonly property var kdeConnect: app.kdeConnect
-    readonly property var devices: kdeConnect.devices.slice(0, rowLimit)
-    readonly property int totalDevices: kdeConnect.devices.length
-    readonly property int reachableDevices: kdeConnect.reachableCount
-    readonly property bool hasDevices: totalDevices > 0
-    readonly property bool iconOnly: width < 92 || height < 54
-    readonly property bool compact: width < 160 || height < 110
-    readonly property bool detailed: width >= 220 && height >= 145
-    readonly property int rowLimit: compact ? 1 : Math.max(1, Math.floor((height - 54) / 44))
 
-    hoverEnabled: true
-    enabled: !app.layout.editing
-    activeFocusOnTab: enabled
-    Accessible.role: Accessible.Button
-    Accessible.name: "KDE Connect"
-    Accessible.description: kdeConnect.summary
-    Accessible.onPressAction: app.session.openSettings("kdeconnect")
-    Keys.onSpacePressed: app.session.openSettings("kdeconnect")
-    Keys.onReturnPressed: app.session.openSettings("kdeconnect")
-    Keys.onEnterPressed: app.session.openSettings("kdeconnect")
-    onPressed: kdeTile.forceActiveFocus()
-    onClicked: app.session.openSettings("kdeconnect")
+    glyph: "phone"
+    title: i18n("KDE Connect")
+    status: kdeConnect.summary
+    active: kdeConnect.reachableCount > 0
+    count: kdeConnect.devices.length
+    emptyText: i18n("No devices found")
+    rowHeight: 40
+    actions: [
+        {
+            "glyph": "refresh",
+            "text": i18n("Refresh devices"),
+            "run": () => kdeConnect.search()
+        },
+        {
+            "glyph": "settings",
+            "text": i18n("Open KDE Connect"),
+            "run": () => app.session.openSettings("kdeconnect")
+        }
+    ]
+    Accessible.role: Accessible.Grouping
+    Accessible.name: title
+    Accessible.description: status
 
-    Rectangle {
-        anchors.fill: parent
-        radius: Math.min(Theme.radiusCard, Math.min(width, height) / 2)
-        color: kdeTile.pressed ? Theme.tilePressed : kdeTile.containsMouse ? Theme.tileHover : kdeTile.hasDevices ? Theme.tileActive : Theme.tile
-        border.color: kdeTile.activeFocus ? Theme.focus : kdeTile.hasDevices && !kdeTile.iconOnly ? Qt.alpha(Theme.blue, 0.42) : Theme.edge
-        border.width: 1
-    }
+    Repeater {
+        model: tile.kdeConnect.devices.slice(0, tile.capacity)
 
-    ColumnLayout {
-        visible: !kdeTile.iconOnly
-        anchors.fill: parent
-        anchors.margins: Theme.paddingTile
-        spacing: 7
+        Rectangle {
+            id: row
 
-        RowLayout {
-            Layout.fillWidth: true
-            spacing: 7
+            required property var modelData
 
-            Kirigami.Icon {
-                Layout.preferredWidth: 19
-                Layout.preferredHeight: 19
-                source: "kdeconnect"
-                color: kdeTile.reachableDevices > 0 ? Theme.blue : kdeTile.hasDevices ? Theme.focus : Theme.textMuted
+            width: parent.width
+            height: tile.rowHeight
+            radius: Theme.radiusRow
+            color: Theme.tileHover
+
+            Rectangle {
+                id: dot
+
+                x: 12
+                anchors.verticalCenter: parent.verticalCenter
+                width: 8
+                height: 8
+                radius: 4
+                color: row.modelData.reachable ? Theme.mint : Theme.textFaint
             }
 
-            ColumnLayout {
-                Layout.fillWidth: true
-                spacing: -1
+            Column {
+                anchors.left: dot.right
+                anchors.leftMargin: 10
+                anchors.right: buttons.left
+                anchors.rightMargin: 6
+                anchors.verticalCenter: parent.verticalCenter
 
                 PlasmaLabel {
-                    Layout.fillWidth: true
-                    text: i18n("KDE Connect")
+                    width: parent.width
+                    text: row.modelData.name
+                    textFormat: Text.PlainText
                     color: Theme.text
-                    font.pixelSize: Theme.fontLabel
-                    font.weight: Font.Bold
+                    font.pixelSize: Theme.fontBody
+                    font.weight: Font.DemiBold
                     elide: Text.ElideRight
                     maximumLineCount: 1
                 }
 
                 PlasmaLabel {
-                    Layout.fillWidth: true
-                    text: kdeTile.reachableDevices > 0 ? i18np("%1 reachable device", "%1 reachable devices", kdeTile.reachableDevices) : kdeTile.kdeConnect.summary
+                    width: parent.width
+                    text: row.modelData.status
+                    textFormat: Text.PlainText
                     color: Theme.textMuted
                     font.pixelSize: Theme.fontSmall
                     elide: Text.ElideRight
@@ -81,154 +85,46 @@ MouseArea {
                 }
             }
 
-            IslandButton {
-                Layout.preferredWidth: 24
-                Layout.preferredHeight: 24
-                iconName: "view-refresh"
-                tooltipText: i18n("Refresh devices")
-                compact: true
-                onClicked: kdeTile.kdeConnect.search()
-            }
+            Row {
+                id: buttons
 
-            IslandButton {
-                visible: !kdeTile.compact
-                Layout.preferredWidth: 24
-                Layout.preferredHeight: 24
-                iconName: "settings"
-                tooltipText: i18n("Open KDE Connect")
-                compact: true
-                onClicked: app.session.openSettings("kdeconnect")
-            }
-        }
+                anchors.right: parent.right
+                anchors.rightMargin: 6
+                anchors.verticalCenter: parent.verticalCenter
+                visible: row.modelData.id.length > 0 && row.modelData.reachable && tile.width >= 220
+                spacing: 2
 
-        Repeater {
-            model: kdeTile.devices
-
-            delegate: Rectangle {
-                required property var modelData
-
-                Layout.fillWidth: true
-                Layout.preferredHeight: kdeTile.detailed ? 42 : 30
-                radius: Theme.radiusRow
-                color: Theme.card
-                border.color: modelData.reachable ? Qt.alpha(Theme.blue, 0.32) : Theme.edge
-                border.width: 1
-
-                RowLayout {
-                    anchors.fill: parent
-                    anchors.margins: 7
-                    spacing: 7
-
-                    Rectangle {
-                        Layout.preferredWidth: 7
-                        Layout.preferredHeight: 7
-                        radius: 4
-                        color: modelData.reachable ? Theme.green : modelData.paired ? Theme.focus : Theme.textFaint
-                    }
-
-                    ColumnLayout {
-                        Layout.fillWidth: true
-                        spacing: -1
-
-                        PlasmaLabel {
-                            Layout.fillWidth: true
-                            text: modelData.name
-                            color: Theme.text
-                            font.pixelSize: Theme.fontBody
-                            font.weight: Font.Bold
-                            elide: Text.ElideRight
-                            maximumLineCount: 1
+                Repeater {
+                    model: [
+                        {
+                            "glyph": "message",
+                            "text": i18n("Ping device"),
+                            "action": "ping"
+                        },
+                        {
+                            "glyph": "bell",
+                            "text": i18n("Ring device"),
+                            "action": "ring"
+                        },
+                        {
+                            "glyph": "folder",
+                            "text": i18n("Mount files"),
+                            "action": "mount"
                         }
+                    ]
 
-                        PlasmaLabel {
-                            visible: kdeTile.detailed
-                            Layout.fillWidth: true
-                            text: modelData.status
-                            color: Theme.textMuted
-                            font.pixelSize: Theme.fontSmall
-                            elide: Text.ElideRight
-                            maximumLineCount: 1
-                        }
-                    }
+                    IslandButton {
+                        required property var modelData
 
-                    Row {
-                        visible: modelData.id.length > 0 && kdeTile.detailed
-                        spacing: 5
-
-                        IslandButton {
-                            width: 22
-                            height: 22
-                            iconName: "dialog-information"
-                            tooltipText: i18n("Ping device")
-                            compact: true
-                            onClicked: kdeTile.kdeConnect.send(modelData.id, "ping")
-                        }
-
-                        IslandButton {
-                            width: 22
-                            height: 22
-                            iconName: "notifications"
-                            tooltipText: i18n("Ring device")
-                            compact: true
-                            onClicked: kdeTile.kdeConnect.send(modelData.id, "ring")
-                        }
-
-                        IslandButton {
-                            visible: kdeTile.width >= 285
-                            width: 22
-                            height: 22
-                            iconName: "folder"
-                            tooltipText: i18n("Mount files")
-                            compact: true
-                            onClicked: kdeTile.kdeConnect.send(modelData.id, "mount")
-                        }
+                        bare: true
+                        size: 30
+                        enabled: !tile.app.layout.editing
+                        glyph: modelData.glyph
+                        tooltipText: modelData.text
+                        onClicked: tile.kdeConnect.send(row.modelData.id, modelData.action)
                     }
                 }
             }
         }
-
-        PlasmaLabel {
-            visible: !kdeTile.hasDevices
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            text: i18n("No devices found")
-            color: Theme.textFaint
-            font.pixelSize: Theme.fontBody
-            horizontalAlignment: Text.AlignHCenter
-            verticalAlignment: Text.AlignVCenter
-        }
-
-        PlasmaLabel {
-            visible: kdeTile.hasDevices && kdeTile.totalDevices > kdeTile.devices.length
-            Layout.fillWidth: true
-            text: i18n("+%1 more", kdeTile.totalDevices - kdeTile.devices.length)
-            color: Theme.textFaint
-            font.pixelSize: Theme.fontSmall
-            horizontalAlignment: Text.AlignRight
-        }
     }
-
-    Kirigami.Icon {
-        visible: kdeTile.iconOnly
-        anchors.centerIn: parent
-        width: Math.max(20, Math.min(36, parent.width - 14, parent.height - 14))
-        height: width
-        source: "kdeconnect"
-        color: kdeTile.reachableDevices > 0 ? Theme.blue : kdeTile.hasDevices ? Theme.focus : Theme.textMuted
-    }
-
-    Rectangle {
-        visible: kdeTile.iconOnly && kdeTile.hasDevices
-        anchors.right: parent.right
-        anchors.top: parent.top
-        anchors.margins: 7
-        width: 8
-        height: 8
-        radius: 4
-        color: kdeTile.reachableDevices > 0 ? Theme.green : Theme.focus
-    }
-
-    QQC2.ToolTip.visible: kdeTile.containsMouse || kdeTile.activeFocus
-    QQC2.ToolTip.text: kdeTile.hasDevices ? kdeConnect.summary : i18n("No reachable KDE Connect devices")
-    QQC2.ToolTip.delay: 350
 }

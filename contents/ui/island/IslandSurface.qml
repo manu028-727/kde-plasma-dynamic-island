@@ -1,0 +1,118 @@
+import QtQuick
+import ".."
+import "../controlcenter"
+import "../pill"
+import "../theme"
+
+// The island as it is right now, drawn in one of the stage windows. Everything in it has its
+// final place on the desktop from the start; the shape opens around it.
+Item {
+    id: surface
+
+    required property var app
+    required property var stage
+    readonly property IslandState island: app.island
+    readonly property IslandShape shape: island.shape
+
+    focus: true
+    Accessible.role: Accessible.Grouping
+    Accessible.name: i18n("Dynamic Island")
+    Accessible.description: app.activities.title + ". " + app.activities.subtitle
+    Keys.onEscapePressed: {
+        if (app.tileDrag.busy)
+            app.tileDrag.reset();
+        else if (app.layout.editing)
+            app.layout.cancelEdit();
+        else
+            island.close();
+    }
+
+    Rectangle {
+        id: outline
+
+        x: surface.shape.left - surface.stage.area.x
+        y: surface.shape.top - surface.stage.area.y
+        width: surface.shape.width
+        height: surface.shape.height
+        radius: Math.min(height / 2, surface.island.view === "control" ? Theme.radiusControlCenter : Theme.radiusActivity)
+        color: Theme.island
+        border.color: Theme.islandEdge
+        border.width: 1
+
+        SwipeArea {
+            anchors.fill: parent
+            app: surface.app
+            onClicked: {
+                if (!swiped)
+                    surface.island.click();
+            }
+        }
+
+        HoverHandler {
+            onHoveredChanged: surface.island.hovered = hovered
+        }
+
+        // Clips the content to a rectangle that stays clear of the round corners.
+        Item {
+            id: opening
+
+            anchors.fill: parent
+            anchors.margins: Math.ceil(outline.radius * 0.3)
+            clip: true
+
+            // Moves against the outline, so what is in it keeps still.
+            Item {
+                x: -outline.x - opening.x - surface.stage.area.x
+                y: -outline.y - opening.y - surface.stage.area.y
+
+                Fader {
+                    x: surface.island.pillRect.x
+                    y: surface.island.pillRect.y
+                    width: surface.island.pillRect.width
+                    height: surface.island.pillRect.height
+                    shown: surface.island.view === "pill"
+
+                    PillFace {
+                        anchors.fill: parent
+                        app: surface.app
+                        live: parent.visible
+                    }
+                }
+
+                Repeater {
+                    model: surface.stage.views
+
+                    Fader {
+                        id: page
+
+                        required property string modelData
+                        readonly property rect place: surface.island.rectOf(modelData)
+                        readonly property real swipe: surface.app.activities.providerByKey(modelData)?.dismissable ? surface.island.swipe : 0
+
+                        x: place.x + swipe
+                        y: place.y
+                        width: place.width
+                        height: place.height
+                        shown: surface.island.view === modelData
+                        focus: shown
+                        opacity: presence * (1 - Math.min(1, Math.abs(swipe) / width))
+
+                        Loader {
+                            anchors.fill: parent
+                            focus: true
+                            sourceComponent: page.modelData === "control" ? controlCenter : surface.app.activities.providerByKey(page.modelData)?.expandedComponent ?? null
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    Component {
+        id: controlCenter
+
+        ControlCenterPage {
+            app: surface.app
+        }
+    }
+}

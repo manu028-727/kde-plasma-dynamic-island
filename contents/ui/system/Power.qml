@@ -10,9 +10,11 @@ Item {
     readonly property bool low: hasBattery && percent <= 20
     readonly property string text: hasBattery ? percent + "%" : pluggedIn ? i18n("AC") : i18n("Power")
 
+    readonly property string description: !hasBattery ? "" : pluggedIn ? i18n("Battery %1%, charging", percent) : i18n("Battery %1%", percent)
+
     readonly property var profiles: profileControl.item?.profiles ?? []
     readonly property string profile: profileControl.item?.activeProfile ?? ""
-    readonly property string profileIcon: profile === "performance" ? "battery-profile-performance" : profile === "power-saver" ? "battery-profile-powersave" : "battery-profile-balanced"
+    readonly property string profileGlyph: profile === "performance" ? "gauge-high" : profile === "power-saver" ? "leaf" : "gauge"
     readonly property string profileTitle: profile === "performance" ? i18n("Performance") : profile === "power-saver" ? i18n("Saver") : i18n("Balanced")
 
     function cycleProfile() {

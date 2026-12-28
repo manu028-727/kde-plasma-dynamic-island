@@ -9,6 +9,8 @@ QtObject {
     // The file's name, without .qml.
     required property string backend
     property QtObject item: null
+    // Whether it has been tried.
+    property bool ready: false
 
     Component.onCompleted: {
         const component = Qt.createComponent("backends/" + backend + ".qml");
@@ -16,5 +18,6 @@ QtObject {
             item = component.createObject(optional);
         else
             console.info("Dynamic Island:", backend, "is not available here:", component.errorString().trim());
+        ready = true;
     }
 }

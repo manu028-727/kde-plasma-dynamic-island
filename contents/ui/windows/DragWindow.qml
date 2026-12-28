@@ -52,9 +52,9 @@ FloatingWindow {
                 anchors.fill: parent
                 radius: height / 2
                 color: "transparent"
-                border.color: Theme.focus
-                border.width: 1
-                opacity: dragWindow.mover.phase === "dragging" ? 0.75 : 0
+                border.color: Theme.sea
+                border.width: 1.5
+                opacity: dragWindow.mover.phase === "dragging" ? 0.9 : 0
 
                 Behavior on opacity {
                     NumberAnimation {

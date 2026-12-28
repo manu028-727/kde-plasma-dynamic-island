@@ -6,11 +6,11 @@ QtObject {
 
     property list<ActivityProvider> providers
 
-    readonly property var currentProvider: highestPriorityProvider()
-    readonly property string currentKey: currentProvider ? currentProvider.key : "idle"
+    readonly property ActivityProvider currentProvider: highestPriorityProvider()
+    readonly property string currentKey: currentProvider?.key ?? "idle"
     readonly property bool busy: currentKey !== "idle"
-    readonly property string title: currentProvider ? currentProvider.title : ""
-    readonly property string subtitle: currentProvider ? currentProvider.subtitle : ""
+    readonly property string title: currentProvider?.title ?? ""
+    readonly property string subtitle: currentProvider?.subtitle ?? ""
 
     function highestPriorityProvider() {
         let selected = null;
@@ -23,38 +23,24 @@ QtObject {
         return selected;
     }
 
-    // The requested provider if it is active, else the current one. "auto" is the current one.
-    function providerFor(key) {
+    function providerByKey(key) {
         for (let i = 0; i < providers.length; ++i) {
-            const provider = providers[i];
-            if (provider && provider.key === key && provider.active)
-                return provider;
+            if (providers[i] && providers[i].key === key)
+                return providers[i];
 
         }
-        return currentProvider;
+        return null;
     }
 
-    function keyFor(key) {
-        return providerFor(key)?.key ?? "idle";
+    function isActive(key) {
+        return providerByKey(key)?.active ?? false;
     }
 
-    function priorityFor(key) {
-        return providerFor(key)?.priority ?? 0;
+    function priorityOf(key) {
+        return providerByKey(key)?.priority ?? 0;
     }
 
-    function visualComponentFor(key) {
-        return providerFor(key)?.visualComponent ?? null;
-    }
-
-    function compactComponentFor(key) {
-        return providerFor(key)?.compactComponent ?? null;
-    }
-
-    function expandedComponentFor(key) {
-        return providerFor(key)?.expandedComponent ?? null;
-    }
-
-    function autoCloseMsFor(key) {
-        return Math.max(1000, providerFor(key)?.autoCloseMs ?? 3000);
+    function autoCloseMsOf(key) {
+        return Math.max(1000, providerByKey(key)?.autoCloseMs ?? 3000);
     }
 }

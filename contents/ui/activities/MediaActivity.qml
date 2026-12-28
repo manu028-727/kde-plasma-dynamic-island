@@ -1,5 +1,6 @@
 import QtQuick
 import ".."
+import "../theme"
 
 ActivityProvider {
     id: provider
@@ -12,19 +13,35 @@ ActivityProvider {
     priority: 100
     title: media.title
     subtitle: media.subtitle
+    accent: media.accent
     autoCloseMs: app.settings.ongoingPopupMs
     visualComponent: Component {
-        Artwork {
-            source: provider.media.artwork
-            mode: "media"
-            playing: provider.media.playing
+        Ring {
+            value: provider.media.length > 0 ? provider.media.progress : -1
+            color: provider.media.accent
+
+            Artwork {
+                anchors.fill: parent
+                anchors.margins: parent.value >= 0 ? 3.5 : 0
+                source: provider.media.artwork
+                glyph: "music"
+                glyphColor: provider.media.accent
+            }
         }
     }
-    compactComponent: Component {
-        MusicCompact {
-            media: provider.media
+    trailingWidth: 16
+    trailingComponent: Component {
+        Item {
+            AudioBars {
+                anchors.verticalCenter: parent.verticalCenter
+                width: parent.width
+                height: 14
+                playing: provider.media.playing
+                color: provider.media.accent
+            }
         }
     }
+    expandedSize: Qt.size(360, media.length > 0 ? 158 : 146)
     expandedComponent: Component {
         MusicExpanded {
             media: provider.media

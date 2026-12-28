@@ -12,7 +12,6 @@ Item {
 
     readonly property int count: rows(0).length
     readonly property int latest: rows(1)[0] ?? -1
-    readonly property int unreadCount: model.unreadNotificationsCount
     readonly property string statusText: count === 0 ? i18n("Quiet") : i18np("%1 notification", "%1 notifications", count)
 
     // The model is read through functions, which bindings can't see into. Reading this makes
@@ -98,7 +97,7 @@ Item {
 
     function accent(row) {
         const urgency = value(row, NotificationManager.Notifications.UrgencyRole, NotificationManager.Notifications.NormalUrgency);
-        return urgency === NotificationManager.Notifications.CriticalUrgency ? Theme.red : urgency === NotificationManager.Notifications.LowUrgency ? Theme.textMuted : Theme.orange;
+        return urgency === NotificationManager.Notifications.CriticalUrgency ? Theme.coral : urgency === NotificationManager.Notifications.LowUrgency ? Theme.textMuted : Theme.sand;
     }
 
     // What clicking the notification in Plasma would do.

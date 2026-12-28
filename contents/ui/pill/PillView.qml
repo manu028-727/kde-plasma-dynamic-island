@@ -1,8 +1,8 @@
 import QtQuick
 import "../theme"
 
-// The closed island: the black pill with the current activity inside.
-Item {
+// The closed island.
+Rectangle {
     id: pillView
 
     required property var app
@@ -10,18 +10,16 @@ Item {
     // content is unloaded there.
     property bool live: true
 
-    width: app.pillWidth
-    height: app.pillHeight
+    width: app.island.pillWidth
+    height: Theme.pillHeight
+    radius: height / 2
+    color: Theme.island
+    border.color: Theme.islandEdge
+    border.width: 1
+    clip: true
 
-    Rectangle {
+    PillFace {
         anchors.fill: parent
-        radius: height / 2
-        color: Theme.island
-        border.color: Theme.islandEdge
-        border.width: 1
-    }
-
-    PillContent {
         app: pillView.app
         live: pillView.live
     }

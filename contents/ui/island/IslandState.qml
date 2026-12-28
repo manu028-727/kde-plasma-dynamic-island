@@ -1,194 +1,429 @@
 import QtQuick
 import "../activities"
+import "../placement"
+import "../placement/IslandPlacement.js" as Placement
+import "../theme"
 
-// Whether the island is open and what it shows.
+// What the island shows and how it gets there.
 //
-// The closed and the open island are two windows, which swap places while both show the same
-// pill. Opening waits for the first frame of the open one, closing for the first frame of the
-// closed one, so there is never a gap between them.
+// On screen the island is always one shape (IslandShape.qml), but the windows it is drawn in
+// must fit it closely, or they would swallow clicks around it, and must not be resized while
+// it moves, or it would flicker. So there are three windows: the closed island has its own,
+// and there are two "stages" for everything else. To go somewhere that doesn't fit the
+// window in front, another one opens with room for the whole movement. It shows exactly the
+// same picture, takes over with its first frame, and only then the shape starts to move.
 Item {
     id: island
 
     required property ActivityController activities
+    required property IslandMover mover
     // Nothing opens now: the island is being moved, hidden, or not placed yet.
     property bool blocked: false
+    property size controlCenterSize: Qt.size(440, 560)
 
-    // "activity" or "control"
-    property string page: "control"
-    property string requestedActivity: "auto"
-    readonly property string activity: activities.keyFor(requestedActivity)
+    // ---- What it shows ----
 
-    // The shape is, or is becoming, the open one.
-    property bool open: false
-    // The open island's window exists. It does from before the shape grows until it has shrunk.
-    property bool mapped: false
-    property bool pillHidden: false
-    // "opening" or "closing" while waiting for the other window's frame.
-    property string handover: ""
+    // "pill", "control", or the key of an activity.
+    property string view: "pill"
+    // Where it goes as soon as the next window is ready; "" if there is nothing to wait for.
+    property string nextView: ""
+    readonly property string goal: nextView || view
+    readonly property bool open: goal !== "pill"
+    // Opened by a click, so it stays until it is closed. Otherwise it closes by itself.
+    property bool openedByUser: false
+    property bool hovered: false
+
+    // The activity in the pill and the pill's width. They change together with the shape, not
+    // as soon as something happens.
+    property string pillKey: "idle"
+    property int pillWidth: 120
+    readonly property rect pillRect: Qt.rect(mover.rest.x, mover.rest.y, pillWidth, Theme.pillHeight)
+    readonly property string wantedKey: activities.currentKey
+    readonly property int wantedWidth: activities.currentProvider?.pillWidth ?? pillWidth
+
+    // How far a notification has been pushed aside, in pixels. What was pushed away stays there
+    // until something else has taken its place.
+    property real swipe: 0
+
+    function settleSwipe() {
+        const name = open ? view : pillKey;
+        if (activities.isActive(name) || !activities.providerByKey(name))
+            swipe = 0;
+        else
+            swipeTimer.restart();
+    }
+
+    Timer {
+        id: swipeTimer
+
+        interval: 1000
+        onTriggered: island.swipe = 0
+    }
+
+    // ---- The windows ----
+
+    // 0 is the closed island's own window, 1 and 2 are the stages.
+    property int front: 0
+    property int nextFront: 0
+    // The closed island's window is coming back.
+    property bool pillReturning: false
+    readonly property bool pillShown: front === 0 || pillReturning
+    readonly property var stages: [firstStage, secondStage]
 
     property bool takesFocus: false
-    property bool focused: false
     property bool menuOpen: false
 
-    // Asks for popupDrawn() and pillDrawn(), once that window shows the pill.
-    signal popupFrameNeeded()
+    // Asks for pillDrawn(), once that window shows the pill.
     signal pillFrameNeeded()
     signal closing()
     signal closed()
 
-    // Only something the user has clicked open takes the keyboard, for Esc and for closing
-    // when another window is clicked.
-    function show(newPage, autoClose, takeFocus) {
+    component Stage: QtObject {
+        property bool mapped: false
+        property rect area: Qt.rect(0, 0, 1, 1)
+        // What it can show besides the pill.
+        property var views: []
+        // Only the pill changes its width. Its own window still gets the clicks.
+        readonly property bool onlyPill: views.length === 0
+
+        // Asks for stageDrawn(), once the window shows the current picture.
+        signal frameNeeded()
+    }
+
+    Stage {
+        id: firstStage
+    }
+
+    Stage {
+        id: secondStage
+    }
+
+    readonly property IslandShape shape: IslandShape {
+        onSettled: island.arrived()
+    }
+
+    // ---- Opening and closing ----
+
+    function rectOf(name) {
+        if (name === "pill" || !mover.screen)
+            return pillRect;
+
+        const size = name === "control" ? controlCenterSize : activities.providerByKey(name).expandedSize;
+        const place = Placement.over(pillRect, size.width, size.height, mover.screen);
+        return Qt.rect(place.x, place.y, place.width, place.height);
+    }
+
+    function go(name) {
+        if (name === goal)
+            return ;
+
+        const views = [view, name].filter((entry, i, all) => entry !== "pill" && all.indexOf(entry) === i);
+        const stage = front > 0 ? stages[front - 1] : null;
+        if (!stage || !Placement.holds(stage.area, rectOf(name)) || !views.every((entry) => stage.views.includes(entry))) {
+            changeStage(name, views);
+            return ;
+        }
+        // It fits the window in front.
+        if (nextFront > 0)
+            stages[nextFront - 1].mapped = false;
+
+        nextFront = 0;
+        view = name;
+        nextView = "";
+        pillReturning = false;
+        waitTimer.stop();
+        arrive(name);
+    }
+
+    function changeStage(name, views) {
+        if (front === 0 && nextFront === 0)
+            shape.jumpTo(pillRect);
+
+        const now = Placement.around(shape.target, Qt.rect(shape.left, shape.top, shape.width, shape.height), 0);
+        const area = Placement.around(now, rectOf(name), shape.overshoot + 1);
+        nextFront = front === 1 ? 2 : 1;
+        nextView = name;
+        const stage = stages[nextFront - 1];
+        stage.views = views;
+        stage.area = Qt.rect(area.x, area.y, area.width, area.height);
+        stage.mapped = true;
+        waitTimer.restart();
+        stage.frameNeeded();
+    }
+
+    // The new window shows the same picture as the old one, exactly on top of it.
+    function stageDrawn(stage) {
+        if (nextFront === 0 || stages[nextFront - 1] !== stage)
+            return ;
+
+        const old = front;
+        const name = nextView;
+        waitTimer.stop();
+        front = nextFront;
+        nextFront = 0;
+        // In this order, so that the goal doesn't change.
+        view = name;
+        nextView = "";
+        pillReturning = false;
+        if (old > 0)
+            stages[old - 1].mapped = false;
+
+        arrive(name);
+    }
+
+    function arrive(name) {
+        view = name;
+        if (name === "pill")
+            takePill();
+
+        moveShape();
+    }
+
+    function moveShape() {
+        const rect = rectOf(view);
+        // It has become larger than the window was made for, for example because a longer
+        // notification has come in the meantime.
+        if (!Placement.holds(stages[front - 1].area, rect)) {
+            changeStage(view, view === "pill" ? [] : [view]);
+            return ;
+        }
+        shape.moveTo(rect, rect.height > shape.height || rect.width > shape.width);
+    }
+
+    function arrived() {
+        if (front === 0 || nextFront !== 0)
+            return ;
+
+        if (view === "pill") {
+            pillReturning = true;
+            waitTimer.restart();
+            pillFrameNeeded();
+            return ;
+        }
+        // It has become smaller and would swallow clicks around it.
+        const stage = stages[front - 1];
+        const spare = 2 * (shape.overshoot + 1);
+        if (stage.area.width > shape.target.width + spare || stage.area.height > shape.target.height + spare)
+            changeStage(view, [view]);
+
+    }
+
+    // The closed island is back underneath.
+    function pillDrawn() {
+        if (pillReturning)
+            finish();
+
+    }
+
+    function finish() {
+        const wasOpen = takesFocus || front > 0 && !stages[front - 1].onlyPill;
+        waitTimer.stop();
+        view = "pill";
+        nextView = "";
+        front = 0;
+        nextFront = 0;
+        pillReturning = false;
+        firstStage.mapped = false;
+        secondStage.mapped = false;
+        takesFocus = false;
+        openedByUser = false;
+        menuOpen = false;
+        hovered = false;
+        shape.jumpTo(pillRect);
+        if (wasOpen)
+            closed();
+
+        Qt.callLater(updatePill);
+    }
+
+    function show(name, byUser) {
         if (blocked)
             return ;
 
-        const wasMapped = mapped;
-        autoCloseTimer.stop();
-        page = newPage;
-        if (!wasMapped) {
-            menuOpen = false;
-            focused = false;
-            takesFocus = false;
-        }
-        if (takeFocus)
+        if (byUser) {
             takesFocus = true;
-
-        mapped = true;
-        if (wasMapped && handover !== "opening") {
-            handover = "";
-            handoverTimer.stop();
-            pillHidden = true;
-            open = true;
-        } else {
-            handover = "opening";
-            handoverTimer.restart();
-            popupFrameNeeded();
+            openedByUser = true;
+        } else if (!open) {
+            openedByUser = false;
         }
-        if (autoClose)
-            autoCloseTimer.restart();
-
-    }
-
-    function showActivity(key, autoClose, takeFocus) {
-        requestedActivity = activities.keyFor(key);
-        show("activity", autoClose, takeFocus);
+        go(name);
+        autoCloseTimer.restart();
     }
 
     function showControlCenter() {
-        show("control", false, true);
+        show("control", true);
     }
 
     function toggleControlCenter() {
-        if (open && page === "control")
+        if (goal === "control")
             close();
         else
             showControlCenter();
     }
 
-    function pillClicked() {
-        if (mapped)
+    function close() {
+        if (!open)
+            return ;
+
+        // The keyboard is given back once the window closes. Asking for it again while it is
+        // still open, because of a quick second click, would confuse KWin.
+        menuOpen = false;
+        closing();
+        if (front === 0)
+            finish();
+        else
+            go("pill");
+    }
+
+    // Without any movement, when the island has to be gone at once.
+    function vanish() {
+        if (front === 0 && nextFront === 0)
+            return ;
+
+        closing();
+        finish();
+    }
+
+    // A click anywhere on the island that nothing else wanted. The first one acts at once. If
+    // a second one follows, together they open the control center.
+    property double lastClick: 0
+    property string viewBeforeClick: ""
+
+    function click() {
+        const now = Date.now();
+        if (now - lastClick < Qt.styleHints.mouseDoubleClickInterval) {
+            lastClick = 0;
+            if (viewBeforeClick !== "control")
+                showControlCenter();
+
+            return ;
+        }
+        lastClick = now;
+        viewBeforeClick = goal;
+        if (open)
             close();
         else if (activities.busy)
-            showActivity("auto", false, true);
+            show(activities.currentKey, true);
         else
             showControlCenter();
     }
 
     // Something has happened: show it for a moment, unless something more important is there.
     function announce(key) {
-        if (activities.keyFor(key) !== key)
+        if (!activities.isActive(key) || goal === "control")
             return ;
 
-        if (open && page === "activity" && autoCloseTimer.running && activities.priorityFor(key) < activities.priorityFor(requestedActivity))
+        if (open && activities.priorityOf(key) < activities.priorityOf(goal))
             autoCloseTimer.restart();
         else
-            showActivity(key, true, false);
+            show(key, false);
     }
 
-    function takeFocus() {
-        takesFocus = true;
-    }
+    // What is shown needs more or less room, for example for a longer notification.
+    readonly property rect goalRect: rectOf(goal)
+    onGoalRectChanged: Qt.callLater(fitShape)
 
-    function close() {
-        if (!mapped)
+    function fitShape() {
+        if (front === 0 || nextFront > 0 || !open || shape.target === goalRect)
             return ;
 
-        // The keyboard is given back once the window closes. Asking for it again while it is
-        // still open, because of a quick second click, would confuse KWin.
-        autoCloseTimer.stop();
-        menuOpen = false;
-        closing();
-        if (handover === "closing")
+        moveShape();
+    }
+
+    // What was shown is over.
+    readonly property bool gone: goal !== "pill" && goal !== "control" && !activities.isActive(goal)
+    onGoneChanged: {
+        if (gone)
+            Qt.callLater(leaveEnded);
+
+    }
+
+    function leaveEnded() {
+        if (!gone)
             return ;
 
-        open = false;
-        if (handover === "opening" || !pillHidden)
-            finish();
-
-    }
-
-    // The open window shows a pill exactly on top of the real one: start growing.
-    function popupDrawn() {
-        if (handover !== "opening")
-            return ;
-
-        handoverTimer.stop();
-        handover = "";
-        pillHidden = true;
-        open = true;
-    }
-
-    // The shape has shrunk back to the pill: bring the real one back underneath.
-    function shrunk() {
-        if (open || !mapped || handover !== "")
-            return ;
-
-        handover = "closing";
-        pillHidden = false;
-        handoverTimer.restart();
-        pillFrameNeeded();
-    }
-
-    function pillDrawn() {
-        if (handover === "closing")
-            finish();
-
-    }
-
-    function finish() {
-        handoverTimer.stop();
-        handover = "";
-        mapped = false;
-        pillHidden = false;
-        takesFocus = false;
-        menuOpen = false;
-        focused = false;
-        closed();
-    }
-
-    // The last activity is over while it was being shown.
-    onActivityChanged: {
-        if (page === "activity" && activity === "idle")
+        if (activities.busy && openedByUser)
+            go(activities.currentKey);
+        else
             close();
-
     }
 
     Timer {
         id: autoCloseTimer
 
-        interval: island.activities.autoCloseMsFor(island.requestedActivity)
+        interval: island.activities.autoCloseMsOf(island.goal)
+        // Not while the pointer is on it: somebody is reading, or aiming at a button.
+        running: false
         onTriggered: {
-            if (island.page === "activity")
+            if (!island.openedByUser && island.goal !== "control" && !island.hovered)
                 island.close();
 
         }
     }
 
+    onHoveredChanged: {
+        if (!hovered && open && !openedByUser)
+            autoCloseTimer.restart();
+
+    }
+
+    // ---- The pill ----
+
+    onWantedKeyChanged: Qt.callLater(updatePill)
+    onWantedWidthChanged: Qt.callLater(updatePill)
+    onBlockedChanged: {
+        // Picked up while its width was changing: the copy that is dragged takes over.
+        if (blocked && front > 0 && !open)
+            finish();
+
+        Qt.callLater(updatePill);
+    }
+
+    function takePill() {
+        pillKey = wantedKey;
+        pillWidth = wantedWidth;
+    }
+
+    // Another activity, or a longer text: the pill moves to its new width.
+    function updatePill() {
+        if (mover.lifted || pillKey === wantedKey && pillWidth === wantedWidth)
+            return ;
+
+        if (front > 0 && view === "pill" && nextFront === 0) {
+            // On its way there already.
+            takePill();
+            pillReturning = false;
+            moveShape();
+        } else if (front > 0 || nextFront > 0) {
+            // It will when the island closes.
+            return ;
+        } else if (blocked || !Theme.animated || pillWidth === wantedWidth) {
+            takePill();
+            shape.jumpTo(pillRect);
+        } else {
+            const place = mover.restFor(wantedWidth);
+            shape.jumpTo(pillRect);
+            const area = Placement.around(pillRect, Qt.rect(place.x, place.y, wantedWidth, Theme.pillHeight), shape.overshoot + 1);
+            nextFront = 1;
+            nextView = "pill";
+            firstStage.views = [];
+            firstStage.area = Qt.rect(area.x, area.y, area.width, area.height);
+            firstStage.mapped = true;
+            waitTimer.restart();
+            firstStage.frameNeeded();
+        }
+    }
+
     // Only needed if a window never draws, for example because its screen is off.
     Timer {
-        id: handoverTimer
+        id: waitTimer
 
         interval: 600
-        onTriggered: island.handover === "opening" ? island.popupDrawn() : island.pillDrawn()
+        onTriggered: {
+            if (island.nextFront > 0)
+                island.stageDrawn(island.stages[island.nextFront - 1]);
+            else
+                island.pillDrawn();
+        }
     }
 }

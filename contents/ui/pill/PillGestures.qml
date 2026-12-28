@@ -1,4 +1,5 @@
 import QtQuick
+import "../island"
 
 // Everything the pointer can do to the closed island:
 //   click          open the current activity, or the control center when idle
@@ -7,19 +8,20 @@ import QtQuick
 //   right-click    menu
 //   scroll         volume
 //   hold and drag  move the island
-MouseArea {
+//   swipe          push a notification aside
+SwipeArea {
     id: gestures
 
-    required property var app
     required property var mover
     property bool locked: false
 
     signal menuRequested()
 
-    property point pressPoint: Qt.point(0, 0)
     // Set once a press has turned into a drag, so letting go is not also a click.
     property bool dragged: false
     readonly property int holdSlop: 6
+
+    canSwipe: !dragged
 
     hoverEnabled: true
     acceptedButtons: Qt.LeftButton | Qt.MiddleButton | Qt.RightButton
@@ -35,10 +37,9 @@ MouseArea {
             menuRequested();
             return ;
         }
-        if (mouse.button === Qt.LeftButton && !locked) {
-            pressPoint = Qt.point(mouse.x, mouse.y);
+        if (mouse.button === Qt.LeftButton && !locked)
             holdTimer.restart();
-        }
+
     }
     onPositionChanged: (mouse) => {
         // No button held means the release never arrived; the drag ends here.
@@ -61,22 +62,20 @@ MouseArea {
         mover.cancel();
     }
     onClicked: (mouse) => {
-        if (dragged)
+        if (dragged || swiped)
             return ;
 
         if (mouse.button === Qt.MiddleButton)
             app.media.playPause();
         else if (mouse.button === Qt.LeftButton)
-            clickTimer.restart();
+            app.island.click();
     }
+    // Comes instead of the second click. The island knows how long ago the first one was.
     onDoubleClicked: (mouse) => {
-        if (mouse.button === Qt.MiddleButton) {
+        if (mouse.button === Qt.MiddleButton)
             app.media.playPause();
-        } else if (mouse.button === Qt.LeftButton) {
-            holdTimer.stop();
-            clickTimer.stop();
-            app.island.toggleControlCenter();
-        }
+        else if (mouse.button === Qt.LeftButton)
+            app.island.click();
     }
     onWheel: (wheel) => {
         // Of the player if there is one, else of the system.
@@ -95,16 +94,7 @@ MouseArea {
                 return ;
 
             gestures.dragged = true;
-            clickTimer.stop();
             gestures.mover.lift(gestures.mapToGlobal(gestures.pressPoint.x, gestures.pressPoint.y));
         }
-    }
-
-    // Waits to see whether a second click follows.
-    Timer {
-        id: clickTimer
-
-        interval: 210
-        onTriggered: gestures.app.island.pillClicked()
     }
 }

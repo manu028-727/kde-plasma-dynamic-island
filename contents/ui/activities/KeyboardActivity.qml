@@ -12,27 +12,33 @@ ActivityProvider {
     active: layouts.announcing
     priority: 350
     title: layouts.longName
-    subtitle: layouts.displayName
+    subtitle: i18n("Keyboard layout")
     autoCloseMs: app.settings.ongoingPopupMs
     visualComponent: Component {
         Rectangle {
-            radius: Math.min(width, height) / 2
-            color: Theme.tile
-            border.color: Theme.edge
-            border.width: 1
+            radius: height / 2
+            color: Theme.sea
 
             PlasmaLabel {
                 anchors.centerIn: parent
                 text: provider.layouts.shortName.toUpperCase()
-                color: Theme.text
-                font.pixelSize: Math.max(Theme.fontTiny, Math.min(Theme.fontLabel, parent.height * 0.42))
+                color: Theme.ink
+                font.pixelSize: Math.min(Theme.fontSmall, 22 / Math.max(1, text.length))
                 font.weight: Font.Bold
             }
         }
     }
+    expandedSize: Qt.size(Math.max(240, Math.min(360, Math.ceil(nameMetrics.advanceWidth) + 2 * Theme.padding + 44 + 12 + 8)), 76)
     expandedComponent: Component {
         KeyboardLayoutExpanded {
             layouts: provider.layouts
         }
+    }
+
+    readonly property TextMetrics nameMetrics: TextMetrics {
+        font.family: provider.metrics.font.family
+        font.pixelSize: Theme.fontLarge
+        font.weight: Font.DemiBold
+        text: provider.layouts.longName
     }
 }

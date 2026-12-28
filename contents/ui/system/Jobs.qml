@@ -17,6 +17,8 @@ Item {
     readonly property string subtitle: read("text", NotificationManager.Notifications.BodyRole) || appName
     readonly property string appName: read("applicationName", NotificationManager.Notifications.ApplicationNameRole)
     readonly property var icon: details?.applicationIconName || notifications.value(row, NotificationManager.Notifications.ApplicationIconNameRole, "") || read("desktopEntry", NotificationManager.Notifications.DesktopEntryRole) || "folder-download"
+    // Of the file it writes, or of the folder if there are several.
+    readonly property string fileName: decodeURIComponent(String(details?.descriptionUrl || details?.effectiveDestUrl || "").replace(/\/+$/, "").split("/").pop())
     // -1 while it is not known.
     readonly property int percentage: Math.max(-1, Math.min(100, details?.percentage ?? notifications.value(row, NotificationManager.Notifications.PercentageRole, -1)))
     readonly property bool suspended: (details?.state ?? notifications.value(row, NotificationManager.Notifications.JobStateRole, 0)) === NotificationManager.Notifications.JobStateSuspended

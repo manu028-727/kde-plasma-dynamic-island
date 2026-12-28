@@ -24,6 +24,12 @@ QtObject {
     readonly property bool placed: current !== null
     readonly property var screen: current ? current.screen : null
     readonly property var rest: current ? Placement.place(current.spot, current.screen, pillWidth, pillHeight) : { "x": 0, "y": 0 }
+
+    // Where the pill would rest if it had another width.
+    function restFor(width) {
+        return current ? Placement.place(current.spot, current.screen, width, pillHeight) : { "x": 0, "y": 0 };
+    }
+
     readonly property bool inTopHalf: !screen || rest.y + pillHeight / 2 <= screen.y + screen.height / 2
 
     // Set once the copy that follows the pointer is on screen. It must not move before the

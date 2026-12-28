@@ -227,15 +227,34 @@ function settle(x, y, width, height, screens) {
 
 // --- Opening
 
-// The open island: centred on the pill, moved sideways only as far as needed to stay on
-// the screen, growing down from the top half and up from the bottom half. pillX and pillY
-// say where the pill is inside it, so the shape can start exactly on top of the pill.
-function popup(pill, width, height, screen) {
+// Where something larger opens over the pill: centred on it, moved sideways only as far as
+// needed to stay on the screen, down from the top half and up from the bottom half.
+function over(pill, width, height, screen) {
     const a = area(screen);
     const down = pill.y + pill.height / 2 <= screen.y + screen.height / 2;
-    const x = Math.round(clamp(pill.x + (pill.width - width) / 2, a.left, a.right - width));
-    const y = Math.round(clamp(down ? pill.y : pill.y + pill.height - height, a.top, a.bottom - height));
-    return { "x": x, "y": y, "pillX": pill.x - x, "pillY": pill.y - y, "down": down };
+    return {
+        "x": Math.round(clamp(pill.x + (pill.width - width) / 2, a.left, a.right - width)),
+        "y": Math.round(clamp(down ? pill.y : pill.y + pill.height - height, a.top, a.bottom - height)),
+        "width": width,
+        "height": height
+    };
+}
+
+// The window for a movement between two shapes, with room for the shape to swing past the
+// edges that move. Clicks in that room don't get through, so it is kept to a minimum.
+function around(from, to, room) {
+    const left = Math.min(from.x, to.x) - (from.x === to.x ? 0 : room);
+    const top = Math.min(from.y, to.y) - (from.y === to.y ? 0 : room);
+    const right = Math.max(from.x + from.width, to.x + to.width) + (from.x + from.width === to.x + to.width ? 0 : room);
+    const bottom = Math.max(from.y + from.height, to.y + to.height) + (from.y + from.height === to.y + to.height ? 0 : room);
+    const x = Math.floor(left);
+    const y = Math.floor(top);
+    return { "x": x, "y": y, "width": Math.ceil(right) - x, "height": Math.ceil(bottom) - y };
+}
+
+function holds(outer, inner) {
+    return inner.x >= outer.x && inner.y >= outer.y && inner.x + inner.width <= outer.x + outer.width
+        && inner.y + inner.height <= outer.y + outer.height;
 }
 
 // --- Full screen

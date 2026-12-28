@@ -1,85 +1,55 @@
 import QtQuick
-import QtQuick.Layouts
-import org.kde.kirigami as Kirigami
 import ".."
 import "../theme"
 
 Item {
-    id: keyboardPage
+    id: page
 
     required property var layouts
 
-    RowLayout {
-        anchors.fill: parent
-        spacing: 12
+    Rectangle {
+        id: code
 
-        Rectangle {
-            Layout.preferredWidth: 58
-            Layout.preferredHeight: 58
-            Layout.alignment: Qt.AlignVCenter
-            radius: Theme.radiusPicture
-            color: Theme.card
-            border.color: Theme.edge
-            border.width: 1
+        anchors.left: parent.left
+        anchors.leftMargin: Theme.padding
+        anchors.verticalCenter: parent.verticalCenter
+        width: 44
+        height: 44
+        radius: 22
+        color: Theme.sea
 
-            Kirigami.Icon {
-                anchors.centerIn: parent
-                width: 32
-                height: 32
-                source: "input-keyboard"
-            }
+        PlasmaLabel {
+            anchors.centerIn: parent
+            text: page.layouts.shortName.toUpperCase()
+            color: Theme.ink
+            font.pixelSize: Theme.fontLarge
+            font.weight: Font.Bold
+        }
+    }
+
+    Column {
+        anchors.left: code.right
+        anchors.leftMargin: 12
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.padding
+        anchors.verticalCenter: parent.verticalCenter
+
+        PlasmaLabel {
+            width: parent.width
+            text: i18n("Keyboard layout")
+            color: Theme.textMuted
+            font.pixelSize: Theme.fontSmall
+            elide: Text.ElideRight
         }
 
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: 3
-
-            PlasmaLabel {
-                Layout.fillWidth: true
-                text: i18n("Keyboard layout")
-                color: Theme.textMuted
-                font.pixelSize: Theme.fontSmall
-                font.weight: Font.DemiBold
-            }
-
-            PlasmaLabel {
-                Layout.fillWidth: true
-                text: keyboardPage.layouts.longName
-                color: Theme.text
-                font.pixelSize: Theme.fontLarge
-                font.weight: Font.Bold
-                elide: Text.ElideRight
-                maximumLineCount: 1
-            }
-
-            PlasmaLabel {
-                Layout.fillWidth: true
-                text: keyboardPage.layouts.displayName
-                visible: text.length > 0 && text !== keyboardPage.layouts.longName
-                color: Theme.textMuted
-                font.pixelSize: Theme.fontBody
-                elide: Text.ElideRight
-                maximumLineCount: 1
-            }
-        }
-
-        Rectangle {
-            Layout.preferredWidth: Math.max(40, layoutCode.implicitWidth + 18)
-            Layout.preferredHeight: 32
-            radius: Theme.radiusRow
-            color: Theme.tilePressed
-            border.color: Theme.edgeStrong
-            border.width: 1
-
-            PlasmaLabel {
-                id: layoutCode
-
-                anchors.centerIn: parent
-                text: keyboardPage.layouts.shortName.toUpperCase()
-                color: Theme.text
-                font.pixelSize: Theme.fontLabel
-                font.weight: Font.Bold
-            }
+        PlasmaLabel {
+            width: parent.width
+            text: page.layouts.longName
+            color: Theme.text
+            font.pixelSize: Theme.fontLarge
+            font.weight: Font.DemiBold
+            elide: Text.ElideRight
+            maximumLineCount: 1
         }
     }
 }

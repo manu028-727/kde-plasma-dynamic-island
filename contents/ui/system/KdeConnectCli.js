@@ -9,11 +9,11 @@ function tidy(text) {
 
 function parseLine(line) {
     let text = tidy(line);
-    if (text.length === 0 || text.indexOf("0 devices found") !== -1 || text.indexOf("No devices") !== -1)
+    // The last line only says how many there are, in the user's language.
+    if (text.indexOf("- ") !== 0 && !/\(id:/i.test(text))
         return null;
 
-    if (text.indexOf("- ") === 0)
-        text = text.slice(2);
+    text = text.replace(/^- /, "");
 
     let name = text;
     let id = "";

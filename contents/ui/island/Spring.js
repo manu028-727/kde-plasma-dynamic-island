@@ -1,0 +1,37 @@
+.pragma library
+
+// A spring that can be asked where it will be after any time step. It keeps its speed when
+// the target changes, so a movement can be turned around halfway without a hitch.
+
+// How much to damp a movement over a distance so that it swings past the target by
+// `ratio` of it, but never by more than `limit`.
+function dampingFor(distance, ratio, limit) {
+    const overshoot = Math.min(ratio, limit / Math.max(1, Math.abs(distance)));
+    if (overshoot <= 0)
+        return 1;
+
+    const log = Math.log(overshoot);
+    return Math.min(1, -log / Math.sqrt(Math.PI * Math.PI + log * log));
+}
+
+// state is { x, v }. swing is the time of one full oscillation, in seconds.
+function advance(state, target, seconds, swing, damping) {
+    const w = 2 * Math.PI / swing;
+    const d = state.x - target;
+    const v = state.v;
+    if (damping >= 1) {
+        const e = Math.exp(-w * seconds);
+        const b = v + w * d;
+        return { "x": target + (d + b * seconds) * e, "v": (v - w * b * seconds) * e };
+    }
+    const wd = w * Math.sqrt(1 - damping * damping);
+    const e = Math.exp(-damping * w * seconds);
+    const b = (v + damping * w * d) / wd;
+    const c = Math.cos(wd * seconds);
+    const s = Math.sin(wd * seconds);
+    return { "x": target + e * (d * c + b * s), "v": e * (v * c - (d * wd + damping * w * b) * s) };
+}
+
+function atRest(state, target) {
+    return Math.abs(state.x - target) < 0.3 && Math.abs(state.v) < 12;
+}

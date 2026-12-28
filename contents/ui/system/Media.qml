@@ -1,5 +1,6 @@
 import QtQuick
 import org.kde.plasma.private.mpris as Mpris
+import "../theme"
 
 // What is playing. Plasma picks the player: the one that plays, else the one used last.
 Item {
@@ -12,20 +13,41 @@ Item {
     readonly property int status: current?.playbackStatus ?? Mpris.PlaybackStatus.Unknown
     readonly property bool playing: status === Mpris.PlaybackStatus.Playing
     // Browsers and idle players stay registered with nothing to show.
-    readonly property bool hasMetadata: track.length > 0 || artistName.length > 0 || album.length > 0 || String(artwork).length > 0 || length > 0
+    readonly property bool hasMetadata: track.length > 0 || artistName.length > 0 || album.length > 0 || artwork.length > 0 || length > 0
     readonly property bool active: current !== null && (playing || status !== Mpris.PlaybackStatus.Stopped && hasMetadata)
 
-    readonly property string track: current?.track ?? ""
-    readonly property string artistName: current?.artist ?? ""
-    readonly property string album: current?.album ?? ""
-    readonly property string identity: current?.identity ?? ""
+    // These keep what was there last when the player quits, so the island can fade out with it.
+    property string track: ""
+    property string artistName: ""
+    property string album: ""
+    property string identity: ""
+    property string artwork: ""
+    // In microseconds.
+    property real length: 0
+    property real position: 0
+    readonly property var details: !current ? null : {
+        "track": current.track ?? "",
+        "artistName": current.artist ?? "",
+        "album": current.album ?? "",
+        "identity": current.identity ?? "",
+        "artwork": String(current.artUrl ?? ""),
+        "length": current.length ?? 0,
+        "position": current.position ?? 0
+    }
+
+    onDetailsChanged: {
+        if (details)
+            Object.assign(media, details);
+
+    }
+
     readonly property string title: track || identity || i18n("Media")
     readonly property string subtitle: artistName || album || identity
-    readonly property var artwork: current?.artUrl ?? ""
 
-    // In microseconds.
-    readonly property real length: current?.length ?? 0
-    readonly property real position: current?.position ?? 0
+    // Taken from the picture, by ArtColor.qml.
+    property color artworkColor: "transparent"
+    readonly property color accent: artworkColor.a > 0 ? artworkColor : Theme.sea
+
     readonly property real progress: length > 0 ? Math.max(0, Math.min(1, position / length)) : 0
 
     readonly property bool canGoPrevious: current?.canGoPrevious ?? false

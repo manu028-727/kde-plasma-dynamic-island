@@ -1,137 +1,167 @@
 import QtQuick
 import QtQuick.Controls as QQC2
-import QtQuick.Effects
-import org.kde.kirigami as Kirigami
 import ".."
 import "../theme"
 
+// Who is logged in, and the ways to leave.
 Item {
-    id: userPowerContent
+    id: tile
 
     required property var app
-    readonly property bool narrow: width < 82
-    readonly property bool compact: width < 150 || height < 74
-    readonly property bool shortTile: height < 62
-    readonly property bool micro: narrow || width < 108
-    readonly property real pad: compact ? 7 : 10
-    readonly property real avatarSize: Math.max(18, Math.min(compact ? 34 : 38, height - pad * 2, narrow ? width - pad * 2 : width * 0.36))
-    readonly property real buttonSize: Math.max(22, Math.min(compact ? 30 : 34, width - pad * 2, height - pad * 2))
+    readonly property var session: app.session
+    readonly property bool narrow: width < 92
+    readonly property bool roomy: width >= 210 && height >= 140
+    readonly property bool showsButton: narrow ? height >= 96 : width >= 92 && height >= 44
+    readonly property int faceSize: Math.max(24, Math.min(44, height - 16, width - 16))
 
     Accessible.role: Accessible.Grouping
-    Accessible.name: (app.session.userName || i18n("User")) + ". " + (app.session.hostName || i18n("KDE Plasma"))
+    Accessible.name: (session.userName || i18n("User")) + ". " + (session.hostName || i18n("KDE Plasma"))
 
-    Rectangle {
-        id: profileAvatarFrame
-        width: userPowerContent.avatarSize
+    Artwork {
+        id: face
+
+        x: tile.narrow ? (tile.width - width) / 2 : tile.height < 60 ? 8 : Theme.tilePadding + 2
+        y: tile.narrow && tile.showsButton ? 10 : tile.roomy ? Theme.tilePadding + 2 : (tile.height - height) / 2
+        width: tile.faceSize
         height: width
-        x: userPowerContent.narrow ? Math.round((parent.width - width) / 2) : userPowerContent.pad
-        y: userPowerContent.narrow && !userPowerContent.shortTile ? userPowerContent.pad : Math.round((parent.height - height) / 2)
-        radius: width / 2
-        color: Theme.tilePressed
-        clip: true
+        source: tile.session.face
+        glyph: "user"
 
-        Image {
-            id: profileAvatarImage
+        // The button doesn't fit, so the picture opens the menu.
+        MouseArea {
             anchors.fill: parent
-            source: app.session.face
-            fillMode: Image.PreserveAspectCrop
-            visible: status === Image.Ready
-            layer.enabled: visible
-            layer.effect: MultiEffect {
-                maskEnabled: true
-                maskSpreadAtMax: 1
-                maskSpreadAtMin: 1
-                maskThresholdMin: 0.5
-                maskSource: ShaderEffectSource {
-                    sourceItem: Rectangle {
-                        width: profileAvatarImage.width
-                        height: profileAvatarImage.height
-                        radius: Math.min(width, height) / 2
-                        color: "white"
-                    }
-                }
-            }
-        }
-
-        Kirigami.Icon {
-            anchors.centerIn: parent
-            width: 22
-            height: 22
-            source: "user-identity"
-            color: Theme.text
-            visible: !profileAvatarImage.visible
+            enabled: !tile.showsButton && !tile.app.layout.editing
+            onClicked: menu.popup()
         }
     }
 
     Column {
-        id: profileTextColumn
-        visible: !userPowerContent.micro || userPowerContent.shortTile && userPowerContent.width >= 92
-        x: userPowerContent.shortTile ? profileAvatarFrame.x + profileAvatarFrame.width + 8 : userPowerContent.compact ? userPowerContent.pad : profileAvatarFrame.x + profileAvatarFrame.width + 10
-        y: userPowerContent.shortTile ? Math.round((parent.height - height) / 2) : userPowerContent.compact ? profileAvatarFrame.y + profileAvatarFrame.height + 6 : Math.round((parent.height - height) / 2)
-        width: userPowerContent.shortTile ? Math.max(1, (powerButton.visible ? powerButton.x - x - 8 : parent.width - x - userPowerContent.pad)) : userPowerContent.compact ? Math.max(1, parent.width - userPowerContent.pad * 2) : Math.max(1, powerButton.x - x - 10)
-        spacing: userPowerContent.shortTile ? -1 : 1
+        visible: !tile.narrow && width > 30
+        anchors.left: face.right
+        anchors.leftMargin: 12
+        anchors.right: power.visible ? power.left : parent.right
+        anchors.rightMargin: 8
+        anchors.verticalCenter: face.verticalCenter
 
         PlasmaLabel {
             width: parent.width
-            text: app.session.userName || i18n("User")
+            text: tile.session.userName || i18n("User")
             color: Theme.text
-            font.pixelSize: userPowerContent.shortTile ? Theme.fontBody : userPowerContent.compact ? Theme.fontLabel : Theme.fontHeading
-            font.weight: Font.Bold
+            font.pixelSize: tile.height < 60 ? Theme.fontBody : Theme.fontTitle
+            font.weight: Font.DemiBold
             elide: Text.ElideRight
             maximumLineCount: 1
         }
 
         PlasmaLabel {
-            visible: !userPowerContent.compact || userPowerContent.height >= 34
             width: parent.width
-            text: app.session.hostName || i18n("KDE Plasma")
+            visible: tile.height >= 60
+            text: tile.session.hostName || i18n("KDE Plasma")
             color: Theme.textMuted
-            font.pixelSize: userPowerContent.shortTile ? Theme.fontTiny : userPowerContent.compact ? Theme.fontSmall : Theme.fontBody
+            font.pixelSize: Theme.fontSmall
             elide: Text.ElideRight
             maximumLineCount: 1
         }
     }
 
     IslandButton {
-        id: powerButton
-        x: userPowerContent.narrow ? Math.round((parent.width - width) / 2) : parent.width - width - userPowerContent.pad
-        y: userPowerContent.narrow ? parent.height - height - userPowerContent.pad : userPowerContent.compact ? userPowerContent.pad : Math.round((parent.height - height) / 2)
-        width: userPowerContent.buttonSize
-        height: width
-        visible: !userPowerContent.shortTile && (!userPowerContent.narrow || parent.height >= profileAvatarFrame.height + height + userPowerContent.pad * 3)
-        iconName: "system-shutdown"
-        compact: true
-        tooltipText: i18n("Power options")
-        onClicked: powerMenu.open()
+        id: power
 
-        QQC2.Menu {
-            id: powerMenu
-            onAboutToShow: app.island.menuOpen = true
-            onAboutToHide: {
-                app.island.menuOpen = false;
-                if (app.island.mapped)
-                    app.island.takeFocus();
-            }
-            PlasmaMenuItem { text: i18n("Lock"); icon.name: "system-lock-screen"; onTriggered: app.session.leave("lock") }
-            PlasmaMenuItem { text: i18n("Logout"); icon.name: "system-log-out"; onTriggered: app.session.leave("logout") }
-            PlasmaMenuItem { text: i18n("Sleep"); icon.name: "system-suspend"; onTriggered: app.session.leave("sleep") }
-            PlasmaMenuItem { text: i18n("Hibernate"); icon.name: "system-suspend-hibernate"; onTriggered: app.session.leave("hibernate") }
-            QQC2.MenuSeparator {}
-            PlasmaMenuItem { text: i18n("Reboot"); icon.name: "system-reboot"; onTriggered: app.session.leave("reboot") }
-            PlasmaMenuItem { text: i18n("Shutdown"); icon.name: "system-shutdown"; onTriggered: app.session.leave("shutdown") }
-        }
+        visible: tile.showsButton
+        x: tile.narrow ? (tile.width - width) / 2 : tile.width - width - (tile.height < 60 ? 6 : Theme.tilePadding)
+        y: tile.narrow ? tile.height - height - 10 : face.y + (face.height - height) / 2
+        size: Math.min(36, tile.width - 16, tile.height - 12)
+        glyph: "power"
+        enabled: !tile.app.layout.editing
+        tooltipText: i18n("Power options")
+        onClicked: menu.popup(power, 0, power.height + 4)
     }
 
     Row {
-        visible: !userPowerContent.compact && userPowerContent.width >= 210 && userPowerContent.height >= 116
-        x: profileTextColumn.x
-        y: parent.height - height - userPowerContent.pad
-        spacing: 7
+        visible: tile.roomy
+        x: Theme.tilePadding
+        y: tile.height - height - Theme.tilePadding
+        spacing: 8
 
-        IslandButton { width: 28; height: 28; iconName: "system-lock-screen"; compact: true; tooltipText: i18n("Lock"); onClicked: app.session.leave("lock") }
-        IslandButton { width: 28; height: 28; iconName: "system-suspend"; compact: true; tooltipText: i18n("Sleep"); onClicked: app.session.leave("sleep") }
-        IslandButton { width: 28; height: 28; iconName: "preferences-desktop-theme-global"; compact: true; tooltipText: i18n("Appearance"); onClicked: app.session.openSettings("appearance") }
-        IslandButton { width: 28; height: 28; iconName: "systemsettings"; compact: true; tooltipText: i18n("System Settings"); onClicked: app.session.openSettings("all") }
+        Repeater {
+            model: [
+                {
+                    "glyph": "lock",
+                    "text": i18n("Lock"),
+                    "run": () => tile.session.leave("lock")
+                },
+                {
+                    "glyph": "moon",
+                    "text": i18n("Sleep"),
+                    "run": () => tile.session.leave("sleep")
+                },
+                {
+                    "glyph": "palette",
+                    "text": i18n("Appearance"),
+                    "run": () => tile.session.openSettings("appearance")
+                },
+                {
+                    "glyph": "settings",
+                    "text": i18n("System Settings"),
+                    "run": () => tile.session.openSettings("all")
+                }
+            ]
+
+            IslandButton {
+                required property var modelData
+
+                size: 36
+                glyph: modelData.glyph
+                enabled: !tile.app.layout.editing
+                tooltipText: modelData.text
+                onClicked: modelData.run()
+            }
+        }
+    }
+
+    QQC2.Menu {
+        id: menu
+
+        onAboutToShow: tile.app.island.menuOpen = true
+        onAboutToHide: tile.app.island.menuOpen = false
+
+        PlasmaMenuItem {
+            text: i18n("Lock")
+            icon.name: "system-lock-screen"
+            onTriggered: tile.session.leave("lock")
+        }
+
+        PlasmaMenuItem {
+            text: i18n("Logout")
+            icon.name: "system-log-out"
+            onTriggered: tile.session.leave("logout")
+        }
+
+        PlasmaMenuItem {
+            text: i18n("Sleep")
+            icon.name: "system-suspend"
+            onTriggered: tile.session.leave("sleep")
+        }
+
+        PlasmaMenuItem {
+            text: i18n("Hibernate")
+            icon.name: "system-suspend-hibernate"
+            onTriggered: tile.session.leave("hibernate")
+        }
+
+        QQC2.MenuSeparator {
+        }
+
+        PlasmaMenuItem {
+            text: i18n("Reboot")
+            icon.name: "system-reboot"
+            onTriggered: tile.session.leave("reboot")
+        }
+
+        PlasmaMenuItem {
+            text: i18n("Shutdown")
+            icon.name: "system-shutdown"
+            onTriggered: tile.session.leave("shutdown")
+        }
     }
 }
-

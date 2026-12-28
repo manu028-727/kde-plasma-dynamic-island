@@ -1,46 +1,58 @@
 import QtQuick
-import QtQuick.Layouts
+import ".."
 import "../theme"
 
-// What is inside the pill: a round picture and the rest of the current activity. The closed
-// island and the open one while it grows both use this, so nothing jumps between them.
-RowLayout {
+// One activity in the pill: a round picture, a text, and something small at the end. How wide
+// that makes the pill is worked out in ActivityProvider.qml.
+Item {
     id: content
 
     required property var app
+    property string key: "idle"
     property bool live: true
-
-    anchors.fill: parent
-    anchors.leftMargin: 6
-    anchors.rightMargin: 6
-    anchors.topMargin: 4
-    anchors.bottomMargin: 4
-    spacing: 5
+    // Not one that is fading out: it keeps its text.
+    property bool current: true
+    readonly property var provider: app.activities.providerByKey(key)
 
     Loader {
-        Layout.preferredWidth: content.app.pillHeight - 8
-        Layout.preferredHeight: content.app.pillHeight - 8
+        id: visual
+
+        x: Theme.pillInset
+        y: Theme.pillInset
+        width: Theme.pillHeight - 2 * Theme.pillInset
+        height: width
         active: content.live
-        sourceComponent: content.app.activities.visualComponentFor("auto")
+        sourceComponent: content.provider?.visualComponent ?? null
     }
 
-    Item {
-        Layout.fillWidth: true
-        Layout.fillHeight: true
-        clip: true
+    PlasmaLabel {
+        anchors.left: parent.left
+        anchors.leftMargin: visual.item ? Theme.pillHeight - Theme.pillInset + Theme.pillGap : Theme.pillPadding
+        anchors.right: trailing.item ? trailing.left : parent.right
+        anchors.rightMargin: trailing.item ? Theme.pillGap : Theme.pillPadding
+        height: parent.height
+        color: Theme.text
+        font.pixelSize: Theme.fontPill
+        font.weight: Font.DemiBold
+        elide: Text.ElideRight
+        maximumLineCount: 1
+        verticalAlignment: Text.AlignVCenter
 
-        Loader {
-            anchors.fill: parent
-            active: content.live
-            sourceComponent: content.app.activities.compactComponentFor("auto")
+        Binding on text {
+            when: content.current
+            value: content.provider?.shownText ?? ""
+            restoreMode: Binding.RestoreNone
         }
     }
 
-    Rectangle {
-        visible: !content.app.activities.busy
-        Layout.preferredWidth: 5
-        Layout.preferredHeight: 5
-        radius: 3
-        color: Theme.placeholder
+    Loader {
+        id: trailing
+
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.pillPadding
+        width: content.provider?.trailingWidth ?? 0
+        height: parent.height
+        active: content.live
+        sourceComponent: content.provider?.trailingComponent ?? null
     }
 }

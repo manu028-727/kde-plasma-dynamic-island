@@ -116,31 +116,27 @@ test('the open island stays on screen and always covers the pill', () => {
             const at = p.place({ x: spot[0], y: spot[1] }, s, W, H);
             const pill = { x: at.x, y: at.y, width: W, height: H };
             for (const [w, h] of [[294, 104], [430, 540], [620, 570]]) {
-                const open = p.popup(pill, w, h, s);
-                assert.ok(inside({ x: open.x, y: open.y, width: w, height: h }, s), `${s.name} ${spot} ${w}x${h}`);
-                assert.equal(open.x + open.pillX, pill.x);
-                assert.equal(open.y + open.pillY, pill.y);
-                assert.ok(open.pillX >= 0 && open.pillX + W <= w && open.pillY >= 0 && open.pillY + H <= h);
+                const open = p.over(pill, w, h, s);
+                assert.ok(inside(open, s), `${s.name} ${spot} ${w}x${h}`);
+                assert.ok(p.holds(open, pill), 'it opens around the pill');
             }
         }
     }
 });
 
 test('it grows down from the top half and up from the bottom half', () => {
-    const top = p.popup({ x: 800, y: 6, width: W, height: H }, 430, 540, left);
-    assert.equal(top.down, true);
-    assert.equal(top.pillY, 0);
-    const bottom = p.popup({ x: 800, y: 1038, width: W, height: H }, 430, 540, left);
-    assert.equal(bottom.down, false);
-    assert.equal(bottom.pillY, 540 - H);
+    const top = p.over({ x: 800, y: 6, width: W, height: H }, 430, 540, left);
+    assert.equal(top.y, 6);
+    const bottom = p.over({ x: 800, y: 1038, width: W, height: H }, 430, 540, left);
+    assert.equal(bottom.y + 540, 1038 + H);
     // On a second screen the halves belong to that screen, not to the whole desktop.
     const lower = { name: 'B', x: 0, y: 1080, width: 1920, height: 1080 };
-    assert.equal(p.popup({ x: 800, y: 1100, width: W, height: H }, 430, 540, lower).down, true);
+    assert.equal(p.over({ x: 800, y: 1100, width: W, height: H }, 430, 540, lower).y, 1100);
 });
 
 test('an island larger than its screen is centred instead of pushed out on one side', () => {
     const tiny = { name: 'T', x: 100, y: 0, width: 400, height: 300 };
-    const open = p.popup({ x: 200, y: 6, width: W, height: H }, 430, 540, tiny);
+    const open = p.over({ x: 200, y: 6, width: W, height: H }, 430, 540, tiny);
     assert.equal(open.x + 215, 300);
     assert.equal(open.y + 270, 150);
 });
@@ -153,4 +149,16 @@ test('only a full-screen window on top of the stack hides the island', () => {
     assert.equal(p.fullScreenOnTop([film, { ...editor, minimized: true }]), true);
     assert.equal(p.fullScreenOnTop([{ ...film, minimized: true }]), false);
     assert.equal(p.fullScreenOnTop([]), false);
+});
+
+test('the window for a movement only leaves room where an edge moves', () => {
+    const pill = { x: 800, y: 6, width: 130, height: 36 };
+    const open = { x: 685, y: 6, width: 360, height: 104 };
+    // The upper edge stays, so nothing above it may swallow clicks.
+    assert.deepEqual(plain(p.around(pill, open, 6)), { x: 679, y: 6, width: 372, height: 110 });
+    assert.deepEqual(plain(p.around(open, open, 6)), open);
+    // Shapes on their way have edges between pixels.
+    assert.deepEqual(plain(p.around({ x: 10.4, y: 5.5, width: 20.2, height: 10 }, { x: 12, y: 6, width: 4, height: 4 }, 0)), { x: 10, y: 5, width: 21, height: 11 });
+    assert.equal(p.holds(open, pill), true);
+    assert.equal(p.holds(pill, open), false);
 });

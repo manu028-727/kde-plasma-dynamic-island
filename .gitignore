@@ -1,5 +1,6 @@
 .agents/
 .codex/
+opencode.json
 
 # Local development backups
 *.backup

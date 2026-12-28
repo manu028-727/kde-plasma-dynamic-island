@@ -115,9 +115,9 @@ kpackagetool6 --type Plasma/LayoutTemplate --upgrade extras/layout-template/com.
 | `activities/` | What the pill can show. To add an activity, write a provider like `MediaActivity.qml` and list it in `main.qml`. |
 | `controlcenter/` | The grid of tiles, its edit mode and its layout. |
 | `theme/` | Every colour, font size, corner, distance and duration. |
-| `island/` | Whether the island is open, the shape that grows, and the settings. |
+| `island/` | What the island shows, how it moves there, and the settings. |
 | `placement/` | Where the island is, and moving it. |
-| `pill/`, `windows/` | The closed island, its gestures and menu, and the windows on screen. |
+| `pill/`, `windows/` | The closed island, its gestures and menu, and the three windows it is drawn in. |
 
 The parsers, the placement and the layout maths are plain JavaScript with Node tests that do not need a running Plasma session:
 
@@ -186,6 +186,10 @@ Planned and possible directions for the project. Items are not guaranteed and ma
 - **Localization (i18n)** — user-facing QML strings now call `i18n`; translated catalogs and the remaining JavaScript-provided labels (network states and module names) still need work.
 - **Accessibility** — core controls now expose accessible names, roles, keyboard activation, and focus indicators; broader screen-reader QA is still planned.
 - **Theming options** — configurable pill appearance (corner radius, width, accent color) exposed in the widget configuration.
+
+## Credits
+
+Reading the accent colour of the album art with a canvas, because `Kirigami.ImageColors` could crash Plasma, is an idea from [KDE Dynamic Island](https://github.com/eslam733/kde-dynamic-island) by Eslam Mohamed (GPL-2.0-or-later). So is hiding the island behind full-screen windows.
 
 ## License
 

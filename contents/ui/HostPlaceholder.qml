@@ -27,7 +27,7 @@ Item {
         visible: placeholder.editing
         radius: height / 2
         color: Theme.island
-        border.color: Theme.focus
+        border.color: Theme.sea
         border.width: 1
 
         Kirigami.Icon {

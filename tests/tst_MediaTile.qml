@@ -23,6 +23,7 @@ Item {
         property string subtitle: "Artist"
         property string identity: "Player"
         property string artwork: ""
+        property color accent: "#26b8ff"
         property real length: 0
         property real progress: 0
         property bool canGoPrevious: true
@@ -47,8 +48,8 @@ Item {
         id: tileComponent
 
         Tiles.MediaTile {
-            width: 320
-            height: 180
+            width: 304
+            height: 148
             media: testMedia
         }
     }
@@ -80,7 +81,7 @@ Item {
         }
 
         function button(item, icon) {
-            if (item.iconName === icon)
+            if (item.visible && item.glyph === icon && item.clicked)
                 return item;
             for (let i = 0; i < item.children.length; ++i) {
                 const found = button(item.children[i], icon);
@@ -105,11 +106,20 @@ Item {
             compare(tile.Accessible.name, "No activity");
         }
 
+        // A small tile has no buttons, so its picture is one.
+        function test_smallTile() {
+            const tile = createTemporaryObject(tileComponent, testRoot, { "width": 96, "height": 96 });
+            wait(30);
+            compare(visibleTexts(tile), []);
+            mouseClick(tile);
+            compare(testMedia.calls, ["playPause"]);
+        }
+
         function test_buttons() {
             const tile = createTemporaryObject(tileComponent, testRoot);
             wait(30);
             testMedia.canGoNext = false;
-            for (const icon of ["media-skip-backward", "media-playback-start", "media-skip-forward"])
+            for (const icon of ["previous", "play", "next"])
                 mouseClick(button(tile, icon));
             compare(testMedia.calls, ["previous", "playPause"]);
         }

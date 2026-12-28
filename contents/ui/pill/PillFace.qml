@@ -1,0 +1,45 @@
+import QtQuick
+import ".."
+
+// What is in the pill now. When the activity changes, the old one fades into the new one.
+Item {
+    id: face
+
+    required property var app
+    property bool live: true
+    readonly property string key: app.island.pillKey
+    property var keys: [key, ""]
+    property int current: 0
+
+    onKeyChanged: {
+        const next = 1 - current;
+        keys = next === 0 ? [key, keys[1]] : [keys[0], key];
+        current = next;
+    }
+
+    Repeater {
+        model: 2
+
+        Fader {
+            id: slot
+
+            required property int index
+            readonly property string key: face.keys[index]
+            readonly property real swipe: face.app.activities.providerByKey(key)?.dismissable ? face.app.island.swipe : 0
+
+            x: swipe
+            width: face.width
+            height: face.height
+            shown: face.current === index
+            opacity: presence * (1 - Math.min(1, Math.abs(swipe) / Math.max(1, width)))
+
+            PillContent {
+                anchors.fill: parent
+                app: face.app
+                key: slot.key
+                current: slot.shown
+                live: face.live && slot.visible
+            }
+        }
+    }
+}

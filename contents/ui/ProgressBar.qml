@@ -2,41 +2,31 @@ import QtQuick
 import "theme"
 
 Item {
-    id: control
+    id: bar
 
-    property real from: 0
-    property real to: 100
+    // 0 to 1
     property real value: 0
-    property color accent: Theme.blue
-    readonly property real safeFrom: isFinite(Number(from)) ? Number(from) : 0
-    readonly property real safeTo: isFinite(Number(to)) ? Number(to) : safeFrom + 1
-    readonly property real safeValue: isFinite(Number(value)) ? Number(value) : safeFrom
-    readonly property real amount: Math.max(0, Math.min(1, (safeValue - safeFrom) / Math.max(1, safeTo - safeFrom)))
+    property color color: Theme.sea
 
-    implicitHeight: 8
+    implicitHeight: 4
 
     Rectangle {
         anchors.fill: parent
         radius: height / 2
-        color: Theme.track
+        color: Theme.raised
     }
 
     Rectangle {
-        anchors.left: parent.left
-        anchors.top: parent.top
-        anchors.bottom: parent.bottom
-        width: Math.max(parent.height, parent.width * control.amount)
+        width: Math.max(height, parent.width * Math.max(0, Math.min(1, bar.value)))
+        height: parent.height
         radius: height / 2
-        color: control.accent
+        color: bar.color
 
         Behavior on width {
             NumberAnimation {
                 duration: Theme.progressDuration
                 easing.type: Easing.OutCubic
             }
-
         }
-
     }
-
 }

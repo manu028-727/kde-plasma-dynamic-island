@@ -1,5 +1,4 @@
 import QtQuick
-import QtQuick.Layouts
 import ".."
 import "../theme"
 import "LayoutMath.js" as LayoutMath
@@ -26,7 +25,7 @@ Item {
 
     // Called while a tile is dragged, with a point in the window.
     function dropTargetAt(x, y) {
-        if (contains(editPalette, x, y))
+        if (contains(hiddenTiles, x, y))
             return { "palette": true };
         if (!contains(gridView, x, y))
             return null;
@@ -38,68 +37,77 @@ Item {
         return col + size.w <= LayoutMath.COLUMNS ? { "col": col, "row": row } : { "refused": true };
     }
 
-    RowLayout {
-        id: header
+    // A click between the tiles closes the island, but not while they are edited.
+    MouseArea {
+        anchors.fill: parent
+        enabled: page.layout.editing
+    }
 
-        anchors.left: parent.left
+    MouseArea {
+        anchors.fill: buttons
+        anchors.margins: -6
+    }
+
+    PlasmaLabel {
+        id: heading
+
+        x: 20
+        y: 12
+        height: 36
+        text: page.layout.editing ? i18n("Edit tiles") : i18n("Control center")
+        color: Theme.text
+        font.pixelSize: Theme.fontLarge
+        font.weight: Font.DemiBold
+        verticalAlignment: Text.AlignVCenter
+    }
+
+    Row {
+        id: buttons
+
         anchors.right: parent.right
-        anchors.top: parent.top
-        height: 34
-        spacing: 8
+        anchors.rightMargin: Theme.padding
+        anchors.verticalCenter: heading.verticalCenter
+        spacing: 6
 
         PlasmaLabel {
-            Layout.fillWidth: true
-            text: !page.layout.editing ? i18n("Control center") : page.layout.changed ? i18n("Edit control center *") : i18n("Edit control center")
-            color: Theme.text
-            font.pixelSize: Theme.fontHeading
-            font.weight: Font.Bold
-            verticalAlignment: Text.AlignVCenter
-            elide: Text.ElideRight
-        }
-
-        PlasmaLabel {
-            visible: page.layout.editing
-            Layout.maximumWidth: 150
-            text: page.layout.changed ? i18n("Unsaved") : i18n("Saved")
-            color: page.layout.changed ? Theme.yellow : Theme.textMuted
+            visible: page.layout.changed
+            height: parent.height
+            rightPadding: 6
+            text: i18n("Not saved")
+            color: Theme.sand
             font.pixelSize: Theme.fontBody
-            font.weight: Font.Bold
-            elide: Text.ElideRight
-        }
-
-        IslandButton {
-            visible: !page.layout.editing
-            iconName: "document-edit"
-            compact: true
-            tooltipText: i18n("Edit layout")
-            onClicked: page.layout.beginEdit()
+            verticalAlignment: Text.AlignVCenter
         }
 
         IslandButton {
             visible: page.layout.editing
-            iconName: "dialog-cancel"
-            compact: true
-            emphasized: page.layout.changed
+            glyph: "reset"
+            tooltipText: i18n("Back to the default layout")
+            onClicked: page.layout.resetToDefault()
+        }
+
+        IslandButton {
+            visible: page.layout.editing
+            glyph: "close"
             tooltipText: page.layout.changed ? i18n("Cancel changes") : i18n("Exit edit mode")
             onClicked: page.layout.cancelEdit()
         }
 
         IslandButton {
             visible: page.layout.editing
-            iconName: "restore-defaults"
-            compact: true
-            tooltipText: i18n("Reset draft to default")
-            onClicked: page.layout.resetToDefault()
-        }
-
-        IslandButton {
-            visible: page.layout.editing
-            iconName: "dialog-ok-apply"
-            compact: true
+            glyph: "check"
             enabled: page.layout.changed
             emphasized: page.layout.changed
             tooltipText: page.layout.changed ? i18n("Save layout") : i18n("No changes")
             onClicked: page.layout.saveEdit()
+        }
+
+        IslandButton {
+            visible: !page.layout.editing
+            glyph: "pencil"
+            bare: true
+            tooltipText: i18n("Edit layout")
+            onClicked: page.layout.beginEdit()
         }
     }
 
@@ -107,11 +115,14 @@ Item {
         id: gridView
 
         anchors.left: parent.left
-        anchors.right: editPalette.visible ? editPalette.left : parent.right
-        anchors.rightMargin: editPalette.visible ? 10 : 0
-        anchors.top: header.bottom
-        anchors.topMargin: Theme.gap
-        anchors.bottom: parent.bottom
+        anchors.right: parent.right
+        anchors.top: heading.bottom
+        anchors.bottom: hiddenTiles.visible ? hiddenTiles.top : parent.bottom
+        anchors.leftMargin: Theme.padding
+        anchors.rightMargin: Theme.padding
+        anchors.topMargin: 8
+        anchors.bottomMargin: hiddenTiles.visible ? Theme.gap : Theme.padding
+        boundsBehavior: Flickable.StopAtBounds
         clip: true
         interactive: !page.drag.busy
         contentWidth: width
@@ -137,7 +148,7 @@ Item {
                 y: (place?.row ?? 0) * grid.pitch
                 width: (place?.w ?? 1) * grid.pitch - grid.gap
                 height: (place?.h ?? 1) * grid.pitch - grid.gap
-                iconName: page.drag.source ? ModuleRegistry.info(page.drag.source.moduleId).icon : ""
+                glyph: page.drag.source ? ModuleRegistry.info(page.drag.source.moduleId).glyph : ""
                 refused: page.drag.dropRefused
             }
 
@@ -165,14 +176,43 @@ Item {
         }
     }
 
-    EditPalette {
-        id: editPalette
+    // There is more below.
+    Rectangle {
+        anchors.left: gridView.left
+        anchors.right: gridView.right
+        anchors.bottom: gridView.bottom
+        height: 28
+        opacity: gridView.atYEnd ? 0 : 1
+        visible: opacity > 0
+
+        gradient: Gradient {
+            GradientStop {
+                position: 0
+                color: Qt.alpha(Theme.island, 0)
+            }
+
+            GradientStop {
+                position: 1
+                color: Theme.island
+            }
+        }
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Theme.quickDuration
+            }
+        }
+    }
+
+    HiddenTiles {
+        id: hiddenTiles
 
         visible: page.layout.editing
+        anchors.left: parent.left
         anchors.right: parent.right
-        anchors.top: gridView.top
         anchors.bottom: parent.bottom
-        width: 150
+        anchors.margins: Theme.padding
+        height: 122
         app: page.app
     }
 }

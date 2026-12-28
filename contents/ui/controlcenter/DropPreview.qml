@@ -1,70 +1,49 @@
 import QtQuick
-import org.kde.kirigami as Kirigami
+import ".."
 import "../theme"
 
-// The outline in the grid of where a dragged tile would go.
+// The place in the grid where a dragged tile would go.
 Rectangle {
     id: preview
 
-    property string iconName: ""
+    property string glyph: ""
     property bool refused: false
+    readonly property color accent: refused ? Theme.coral : Theme.sea
 
-    radius: Math.min(Theme.radiusCard, Math.min(width, height) / 2)
-    color: refused ? Qt.alpha(Theme.red, 0.12) : Theme.tileActive
-    border.color: refused ? Theme.red : Theme.focus
-    border.width: 2
-    opacity: 0.92
+    radius: Math.min(Theme.radiusTile, width / 2, height / 2)
+    color: Qt.alpha(accent, 0.14)
+    border.color: accent
+    border.width: 1.5
+
+    component Glide: NumberAnimation {
+        duration: Theme.quickDuration
+        easing.type: Easing.OutCubic
+    }
 
     Behavior on x {
-        NumberAnimation {
-            duration: Theme.quickDuration
-            easing.type: Easing.OutCubic
+        Glide {
         }
     }
 
     Behavior on y {
-        NumberAnimation {
-            duration: Theme.quickDuration
-            easing.type: Easing.OutCubic
+        Glide {
         }
     }
 
     Behavior on width {
-        NumberAnimation {
-            duration: Theme.quickDuration
-            easing.type: Easing.OutCubic
+        Glide {
         }
     }
 
     Behavior on height {
-        NumberAnimation {
-            duration: Theme.quickDuration
-            easing.type: Easing.OutCubic
+        Glide {
         }
     }
 
-    Behavior on border.color {
-        ColorAnimation {
-            duration: Theme.quickDuration
-        }
-    }
-
-    Rectangle {
-        anchors.fill: parent
-        anchors.margins: 5
-        radius: Math.max(1, parent.radius - 5)
-        color: "transparent"
-        border.color: preview.refused ? Qt.alpha(Theme.red, 0.4) : Theme.edgeStrong
-        border.width: 1
-        opacity: 0.85
-    }
-
-    Kirigami.Icon {
+    Glyph {
         anchors.centerIn: parent
-        width: Math.max(16, Math.min(30, parent.width - 18, parent.height - 18))
-        height: width
-        source: preview.iconName
-        color: preview.refused ? Theme.red : Theme.text
-        opacity: 0.62
+        name: preview.glyph
+        size: Math.min(24, parent.width * 0.5, parent.height * 0.5)
+        color: preview.accent
     }
 }

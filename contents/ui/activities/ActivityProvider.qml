@@ -1,18 +1,65 @@
 import QtQuick
+import org.kde.kirigami as Kirigami
+import "../theme"
 
 // Something the island can show. While active, the one with the highest priority is in the
 // pill. To add one, make a file like MediaActivity.qml and list it in main.qml.
 QtObject {
+    id: provider
+
     property string key: ""
     property bool active: false
     property int priority: 0
+    // For the tooltip and screen readers.
     property string title: ""
     property string subtitle: ""
+    property color accent: Theme.sea
+
+    // ---- In the pill, from left to right: a round picture, a text, and something small ----
+
+    property Component visualComponent: null
+    property string compactText: title
+    // What is on screen. It stays as it was when the activity is over, so it can fade out.
+    property string shownText: ""
+
+    function keepText() {
+        if (active)
+            shownText = compactText;
+
+    }
+
+    // Later, because the end of an activity and the loss of its text come in any order.
+    onCompactTextChanged: Qt.callLater(keepText)
+    onActiveChanged: Qt.callLater(keepText)
+    Component.onCompleted: keepText()
+
+    property Component trailingComponent: null
+    property int trailingWidth: 0
+    // The pill is as wide as this needs. The text is what gets shortened.
+    readonly property int pillWidth: {
+        const leading = visualComponent ? Theme.pillHeight - Theme.pillInset + Theme.pillGap : Theme.pillPadding;
+        const text = Math.min(Theme.pillTextMaximum, Math.ceil(metrics.advanceWidth) + 1);
+        const trailing = trailingComponent ? Theme.pillGap + trailingWidth : 0;
+        // Even, so that it can be exactly in the middle of the screen.
+        return 2 * Math.ceil((leading + text + trailing + Theme.pillPadding) / 2);
+    }
+
+    // ---- Open ----
+
+    property Component expandedComponent: null
+    property size expandedSize: Qt.size(360, 104)
     // How long it stays open when it opens by itself.
     property int autoCloseMs: 3000
+    // Whether it can be pushed aside with a swipe.
+    property bool dismissable: false
 
-    // The round picture on the left of the pill, the rest of the pill, and the open island.
-    property Component visualComponent
-    property Component compactComponent
-    property Component expandedComponent
+    function dismiss() {
+    }
+
+    property TextMetrics metrics: TextMetrics {
+        font.family: Kirigami.Theme.defaultFont.family
+        font.pixelSize: Theme.fontPill
+        font.weight: Font.DemiBold
+        text: provider.shownText
+    }
 }

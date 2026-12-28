@@ -1,22 +1,22 @@
 .pragma library
 
 const modules = [
-    { "id": "userPower", "name": "User + Power", "icon": "user-identity", "defaultW": 6, "defaultH": 2, "maxH": 3 },
-    { "id": "volume", "name": "Volume", "icon": "audio-volume-high", "defaultW": 1, "defaultH": 4 },
-    { "id": "brightness", "name": "Brightness", "icon": "brightness-high", "defaultW": 1, "defaultH": 4 },
-    { "id": "wifi", "name": "Wi-Fi", "icon": "network-wireless-on", "disabledIcon": "network-wireless-off", "defaultW": 2, "defaultH": 2 },
-    { "id": "wifiDevices", "name": "Network", "icon": "network-wireless-acquiring", "defaultW": 4, "defaultH": 3 },
-    { "id": "bluetooth", "name": "Bluetooth", "icon": "preferences-system-bluetooth", "defaultW": 2, "defaultH": 2 },
-    { "id": "bluetoothDiscovery", "name": "Bluetooth Discovery", "icon": "preferences-system-bluetooth", "defaultW": 4, "defaultH": 3 },
-    { "id": "notifications", "name": "Notifications", "icon": "notifications", "defaultW": 8, "defaultH": 6, "minW": 2, "minH": 2 },
-    { "id": "batteryStatus", "name": "Battery Status", "icon": "battery", "chargingIcon": "battery-charging", "defaultW": 2, "defaultH": 2 },
-    { "id": "batteryPercent", "name": "Battery %", "icon": "battery", "chargingIcon": "battery-charging", "defaultW": 2, "defaultH": 2 },
-    { "id": "powerMode", "name": "Power Mode", "icon": "battery-profile-balanced", "defaultW": 2, "defaultH": 2 },
-    { "id": "appearanceMode", "name": "Light / Dark", "icon": "preferences-desktop-theme", "defaultW": 2, "defaultH": 2 },
-    { "id": "theme", "name": "Theme", "icon": "preferences-desktop-theme-global", "defaultW": 2, "defaultH": 2 },
-    { "id": "media", "name": "Media", "icon": "multimedia-player", "defaultW": 6, "defaultH": 3, "minW": 2, "minH": 2 },
-    { "id": "kdeConnect", "name": "KDE Connect", "icon": "kdeconnect", "defaultW": 8, "defaultH": 4 },
-    { "id": "settings", "name": "Settings", "icon": "systemsettings", "defaultW": 2, "defaultH": 1 }
+    { "id": "userPower", "name": "User + Power", "glyph": "user", "defaultW": 6, "defaultH": 2, "maxH": 3 },
+    { "id": "volume", "name": "Volume", "glyph": "speaker", "defaultW": 1, "defaultH": 4 },
+    { "id": "brightness", "name": "Brightness", "glyph": "brightness", "defaultW": 1, "defaultH": 4 },
+    { "id": "wifi", "name": "Wi-Fi", "glyph": "wifi", "defaultW": 2, "defaultH": 2 },
+    { "id": "wifiDevices", "name": "Network", "glyph": "network", "defaultW": 4, "defaultH": 3 },
+    { "id": "bluetooth", "name": "Bluetooth", "glyph": "bluetooth", "defaultW": 2, "defaultH": 2 },
+    { "id": "bluetoothDiscovery", "name": "Bluetooth Discovery", "glyph": "bluetooth", "defaultW": 4, "defaultH": 3 },
+    { "id": "notifications", "name": "Notifications", "glyph": "bell", "defaultW": 8, "defaultH": 6, "minW": 2, "minH": 2 },
+    { "id": "batteryStatus", "name": "Battery Status", "glyph": "battery", "defaultW": 2, "defaultH": 2 },
+    { "id": "batteryPercent", "name": "Battery %", "glyph": "battery", "defaultW": 2, "defaultH": 2 },
+    { "id": "powerMode", "name": "Power Mode", "glyph": "gauge", "defaultW": 2, "defaultH": 2 },
+    { "id": "appearanceMode", "name": "Light / Dark", "glyph": "contrast", "defaultW": 2, "defaultH": 2 },
+    { "id": "theme", "name": "Theme", "glyph": "palette", "defaultW": 2, "defaultH": 2 },
+    { "id": "media", "name": "Media", "glyph": "music", "defaultW": 6, "defaultH": 3, "minW": 2, "minH": 2 },
+    { "id": "kdeConnect", "name": "KDE Connect", "glyph": "phone", "defaultW": 8, "defaultH": 4 },
+    { "id": "settings", "name": "Settings", "glyph": "settings", "defaultW": 2, "defaultH": 1 }
 ];
 
 const defaultLayoutItems = [
@@ -48,7 +48,7 @@ function info(id) {
         if (modules[i].id === id)
             return Object.assign({}, modules[i]);
     }
-    return { "id": id, "name": id, "icon": "unknown", "defaultW": 2, "defaultH": 2 };
+    return { "id": id, "name": id, "glyph": "settings", "defaultW": 2, "defaultH": 2 };
 }
 
 function defaultLayout() {
@@ -81,15 +81,4 @@ function defaultSize(id) {
         "h": module.defaultH || 2,
         "v": 2
     };
-}
-
-function icon(id, state) {
-    const module = info(id);
-    if (id === "wifi" && state && state.wifiEnabled === false)
-        return module.disabledIcon || module.icon;
-    if ((id === "batteryStatus" || id === "batteryPercent") && state && state.batteryCharging)
-        return module.chargingIcon || module.icon;
-    if (id === "powerMode" && state && state.powerProfileIcon)
-        return state.powerProfileIcon;
-    return module.icon || "unknown";
 }

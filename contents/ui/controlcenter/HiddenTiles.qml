@@ -1,0 +1,149 @@
+import QtQuick
+import ".."
+import "../theme"
+
+// The tray in edit mode with the tiles that are not in use. They are dragged from here into
+// the grid, or clicked to go to the first free place, and dropped here to hide them.
+Rectangle {
+    id: tray
+
+    required property var app
+    readonly property TileDrag drag: app.tileDrag
+    // The tray must not scroll away under a tile that is being pulled out.
+    property bool pressed: false
+    readonly property var hidden: app.layout.modules.filter((module) => !app.layout.tiles.some((tile) => tile.id === module.id))
+
+    radius: Theme.radiusTile
+    color: drag.overPalette ? Qt.alpha(Theme.sea, 0.14) : Theme.tile
+    border.color: Theme.sea
+    border.width: drag.overPalette ? 1.5 : 0
+
+    PlasmaLabel {
+        id: hint
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: parent.top
+        anchors.margins: Theme.tilePadding
+        text: tray.drag.overPalette ? i18n("Let go to hide this tile") : tray.hidden.length > 0 ? i18n("Hidden tiles. Drag one into the grid, or drop one here to hide it.") : i18n("Drop a tile here to hide it.")
+        color: tray.drag.overPalette ? Theme.text : Theme.textMuted
+        font.pixelSize: Theme.fontSmall
+        elide: Text.ElideRight
+    }
+
+    Flickable {
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: hint.bottom
+        anchors.bottom: parent.bottom
+        anchors.margins: Theme.tilePadding
+        anchors.topMargin: 8
+        clip: true
+        boundsBehavior: Flickable.StopAtBounds
+        interactive: !tray.pressed && !tray.drag.busy
+        contentWidth: width
+        contentHeight: entries.height
+
+        Flow {
+            id: entries
+
+            width: parent.width
+            spacing: 6
+
+            Repeater {
+                model: tray.hidden
+
+                delegate: Entry {
+                }
+            }
+        }
+    }
+
+    component Entry: Rectangle {
+        id: entry
+
+        required property var modelData
+        readonly property string moduleId: modelData.id
+        readonly property bool fromPalette: true
+
+        function add() {
+            tray.app.layout.add(moduleId);
+        }
+
+        width: label.implicitWidth + 44
+        height: 32
+        radius: 16
+        color: dragArea.pressed ? Theme.raisedPressed : dragArea.containsMouse ? Theme.raisedHover : Theme.raised
+        border.color: Theme.sea
+        border.width: dragArea.activeFocus ? 2 : 0
+        opacity: tray.drag.active && tray.drag.source === entry ? 0.4 : 1
+
+        Glyph {
+            x: 11
+            anchors.verticalCenter: parent.verticalCenter
+            name: entry.modelData.glyph
+            size: 16
+            color: Theme.textSoft
+        }
+
+        PlasmaLabel {
+            id: label
+
+            x: 33
+            height: parent.height
+            text: entry.modelData.name
+            color: Theme.text
+            font.pixelSize: Theme.fontBody
+            verticalAlignment: Text.AlignVCenter
+        }
+
+        MouseArea {
+            id: dragArea
+
+            property point start: Qt.point(0, 0)
+            property bool moved: false
+
+            anchors.fill: parent
+            hoverEnabled: true
+            activeFocusOnTab: true
+            preventStealing: true
+            cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+            Accessible.role: Accessible.Button
+            Accessible.name: entry.modelData.name
+            Accessible.onPressAction: entry.add()
+            Keys.onSpacePressed: entry.add()
+            Keys.onReturnPressed: entry.add()
+            Keys.onEnterPressed: entry.add()
+            onPressed: (mouse) => {
+                start = Qt.point(mouse.x, mouse.y);
+                moved = false;
+                tray.pressed = true;
+            }
+            onPositionChanged: (mouse) => {
+                if (!pressed)
+                    return ;
+
+                if (!moved && Math.hypot(mouse.x - start.x, mouse.y - start.y) > 8) {
+                    moved = true;
+                    tray.drag.begin(entry, dragArea, mouse, 56, 0, 0);
+                }
+                tray.drag.move(dragArea, mouse);
+            }
+            onReleased: (mouse) => {
+                tray.pressed = false;
+                if (moved)
+                    tray.drag.drop(dragArea, mouse);
+
+            }
+            onClicked: {
+                if (!moved)
+                    entry.add();
+
+            }
+            onCanceled: {
+                tray.pressed = false;
+                tray.drag.reset();
+            }
+        }
+    }
+}

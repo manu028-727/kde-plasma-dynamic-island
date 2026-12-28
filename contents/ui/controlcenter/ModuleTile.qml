@@ -12,19 +12,28 @@ Loader {
         "volume": volume,
         "brightness": brightness,
         "wifi": wifi,
-        "wifiDevices": wifiDevices,
+        "wifiDevices": network,
         "bluetooth": bluetooth,
-        "bluetoothDiscovery": bluetoothDiscovery,
+        "bluetoothDiscovery": bluetoothDevices,
         "notifications": notifications,
-        "batteryStatus": batteryStatus,
+        "batteryStatus": battery,
         "batteryPercent": batteryPercent,
         "powerMode": powerMode,
         "appearanceMode": appearanceMode,
-        "theme": theme,
+        "theme": globalTheme,
         "media": media,
         "kdeConnect": kdeConnect,
         "settings": settings
     })
+
+    // The gear in the corner of a tile.
+    function settingsAction(page, text) {
+        return [{
+            "glyph": "settings",
+            "text": text,
+            "run": () => app.session.openSettings(page)
+        }];
+    }
 
     sourceComponent: components[moduleId] ?? null
 
@@ -39,23 +48,31 @@ Loader {
     Component {
         id: volume
 
-        ControlSliderTile {
+        SliderTile {
             readonly property var audio: app.audio
 
             app: tile.app
             title: i18n("Volume")
-            iconName: audio.muted || audio.percent <= 0 ? "audio-volume-muted" : audio.percent < 45 ? "audio-volume-low" : "audio-volume-high"
-            valueText: audio.muted ? i18n("Muted") : audio.percent + "%"
+            glyph: audio.muted || audio.percent <= 0 ? "speaker-off" : audio.percent < 45 ? "speaker-low" : "speaker"
+            valueText: !audio.available ? i18n("No output") : audio.muted ? i18n("Muted") : audio.percent + "%"
             value: audio.percent
-            toValue: audio.maximum
-            accent: Theme.blue
+            maximum: audio.maximum
+            dimmed: audio.muted
             sliderEnabled: audio.available
-            actionIconName: audio.muted ? "audio-volume-high" : "audio-volume-muted"
-            actionTooltip: audio.muted ? i18n("Unmute") : i18n("Mute")
-            secondaryActionIconName: "settings"
-            secondaryActionTooltip: i18n("Audio settings")
-            onActionTriggered: audio.toggleMute()
-            onSecondaryActionTriggered: app.session.openSettings("audio")
+            actions: [
+                {
+                    "glyph": audio.muted ? "speaker" : "speaker-off",
+                    "text": audio.muted ? i18n("Unmute") : i18n("Mute"),
+                    "enabled": !app.layout.editing,
+                    "run": () => audio.toggleMute()
+                },
+                {
+                    "glyph": "settings",
+                    "text": i18n("Audio settings"),
+                    "enabled": !app.layout.editing,
+                    "run": () => app.session.openSettings("audio")
+                }
+            ]
             onMoved: (value) => audio.setPercent(value)
         }
     }
@@ -63,22 +80,29 @@ Loader {
     Component {
         id: brightness
 
-        ControlSliderTile {
+        SliderTile {
             readonly property var control: app.brightness
 
             app: tile.app
             title: i18n("Brightness")
-            iconName: value <= 1 ? "brightness-low" : value < 55 ? "brightness-medium" : "brightness-high"
-            valueText: control.available ? control.percent + "%" : "--"
+            glyph: "brightness"
+            valueText: control.available ? control.percent + "%" : i18n("Not adjustable")
             value: control.percent
-            accent: Theme.yellow
             sliderEnabled: control.available
-            actionIconName: "video-display"
-            actionTooltip: i18n("Display settings")
-            secondaryActionIconName: control.keyboardAvailable ? "input-keyboard" : ""
-            secondaryActionTooltip: i18n("Toggle keyboard brightness")
-            onActionTriggered: app.session.openSettings("display")
-            onSecondaryActionTriggered: control.toggleKeyboard()
+            actions: [
+                {
+                    "glyph": "keyboard",
+                    "text": i18n("Toggle keyboard brightness"),
+                    "enabled": !app.layout.editing,
+                    "run": () => control.toggleKeyboard()
+                },
+                {
+                    "glyph": "display",
+                    "text": i18n("Display settings"),
+                    "enabled": !app.layout.editing,
+                    "run": () => app.session.openSettings("display")
+                }
+            ].slice(control.keyboardAvailable ? 0 : 1)
             onMoved: (value) => control.setPercent(value)
         }
     }
@@ -86,29 +110,25 @@ Loader {
     Component {
         id: wifi
 
-        SimpleModuleTile {
+        ButtonTile {
             readonly property var network: app.network
 
             app: tile.app
-            iconName: network.wifiEnabled ? "network-wireless-on" : "network-wireless-off"
+            glyph: network.wifiEnabled && network.wifiAvailable ? "wifi" : "wifi-off"
             title: i18n("Wi-Fi")
-            subtitle: network.overview.wifiSummary
-            active: network.wifiEnabled
+            subtitle: !network.wifiAvailable ? i18n("No adapter") : network.overview.wifiSummary
+            detail: network.wifiEnabled && network.overview.wifiSignal >= 0 ? i18n("Signal %1%", network.overview.wifiSignal) : ""
+            active: network.wifiEnabled && network.wifiAvailable
             available: network.wifiAvailable
-            accent: Theme.strongBlue
-            progress: Math.max(0, network.overview.wifiSignal)
-            detailText: !network.wifiAvailable ? i18n("Unavailable") : network.wifiEnabled ? i18n("On") : i18n("Off")
-            footerText: !network.wifiAvailable ? i18n("No adapter") : network.wifiEnabled ? i18n("Click to turn off") : i18n("Click to turn on")
-            actionIconName: "settings"
-            onActionTriggered: app.session.openSettings("network")
+            actions: tile.settingsAction("network", i18n("Network settings"))
             onTriggered: network.wifiAvailable ? network.toggleWifi() : app.session.openSettings("network")
         }
     }
 
     Component {
-        id: wifiDevices
+        id: network
 
-        NetworkListTile {
+        NetworkTile {
             app: tile.app
         }
     }
@@ -116,39 +136,34 @@ Loader {
     Component {
         id: bluetooth
 
-        SimpleModuleTile {
+        ButtonTile {
             readonly property var adapter: app.bluetooth
 
             app: tile.app
-            iconName: "preferences-system-bluetooth"
+            glyph: "bluetooth"
             title: i18n("Bluetooth")
             subtitle: adapter.summary
+            detail: adapter.available && adapter.powered ? adapter.detail : ""
             active: adapter.powered && adapter.available
             available: adapter.available
-            accent: Theme.strongBlue
-            detailText: adapter.detail
-            footerText: !adapter.available ? i18n("Open settings") : adapter.powered ? i18n("Click to turn off") : i18n("Click to turn on")
-            actionIconName: "settings"
-            onActionTriggered: app.session.openSettings("bluetooth")
+            actions: tile.settingsAction("bluetooth", i18n("Bluetooth settings"))
             onTriggered: adapter.available ? adapter.togglePower() : app.session.openSettings("bluetooth")
         }
     }
 
     Component {
-        id: bluetoothDiscovery
+        id: bluetoothDevices
 
-        SimpleModuleTile {
+        ButtonTile {
             readonly property var adapter: app.bluetooth
 
             app: tile.app
-            iconName: "preferences-system-bluetooth"
-            title: adapter.devices.length > 0 ? i18n("Connected") : i18n("Discover")
+            glyph: "bluetooth"
+            title: !adapter.available ? i18n("Bluetooth") : adapter.devices.length > 0 ? i18n("Connected") : i18n("Add a device")
             subtitle: adapter.summary
-            active: adapter.powered && adapter.available
+            detail: adapter.devices.length > 1 ? adapter.devices.join(", ") : ""
+            active: adapter.devices.length > 0
             available: adapter.available
-            accent: Theme.blue
-            detailText: adapter.detail
-            footerText: adapter.available ? i18n("Open Bluetooth") : i18n("Open settings")
             onTriggered: app.session.openSettings("bluetooth")
         }
     }
@@ -162,60 +177,39 @@ Loader {
     }
 
     Component {
-        id: batteryStatus
+        id: battery
 
-        SimpleModuleTile {
-            readonly property var power: app.power
-
+        BatteryTile {
             app: tile.app
-            iconName: power.pluggedIn ? "battery-charging" : "battery"
             title: !power.hasBattery ? i18n("Power") : power.pluggedIn ? i18n("Charging") : i18n("Battery")
-            subtitle: power.hasBattery ? power.text : i18n("Desktop")
-            active: power.pluggedIn
-            accent: power.low ? Theme.red : Theme.green
-            progress: power.hasBattery ? power.percent : 100
-            detailText: power.text
-            footerText: !power.hasBattery ? i18n("AC power") : power.pluggedIn ? i18n("Plugged in") : i18n("Discharging")
-            actionIconName: "settings"
-            onActionTriggered: app.session.openSettings("power")
+            subtitle: power.hasBattery ? power.text : i18n("Plugged in")
         }
     }
 
     Component {
         id: batteryPercent
 
-        SimpleModuleTile {
-            readonly property var power: app.power
-
+        BatteryTile {
             app: tile.app
-            iconName: power.pluggedIn ? "battery-charging" : "battery"
             title: power.text
-            subtitle: !power.hasBattery ? i18n("Power") : power.pluggedIn ? i18n("Charging") : i18n("Remaining")
-            active: power.pluggedIn
-            accent: power.low ? Theme.red : Theme.green
-            progress: power.hasBattery ? power.percent : 100
-            detailText: power.pluggedIn ? i18n("Charging") : i18n("Power")
-            actionIconName: "settings"
-            onActionTriggered: app.session.openSettings("power")
+            subtitle: !power.hasBattery ? i18n("No battery") : power.pluggedIn ? i18n("Charging") : i18n("Remaining")
         }
     }
 
     Component {
         id: powerMode
 
-        SimpleModuleTile {
+        ButtonTile {
             readonly property var power: app.power
 
             app: tile.app
-            iconName: power.profileIcon
+            glyph: power.profileGlyph
             title: power.profileTitle
             subtitle: i18n("Power mode")
-            active: true
-            accent: Theme.yellow
-            detailText: power.profiles.length > 1 ? i18n("Click to cycle") : i18n("Current profile")
-            footerText: power.profileTitle
-            actionIconName: "settings"
-            onActionTriggered: app.session.openSettings("power")
+            active: power.profile.length > 0 && power.profile !== "balanced"
+            accent: power.profile === "performance" ? Theme.sand : Theme.mint
+            detail: power.profiles.length > 1 ? i18n("Click to change") : ""
+            actions: tile.settingsAction("power", i18n("Power settings"))
             onTriggered: power.cycleProfile()
         }
     }
@@ -223,31 +217,26 @@ Loader {
     Component {
         id: appearanceMode
 
-        SimpleModuleTile {
+        ButtonTile {
             readonly property var control: app.brightness
 
             app: tile.app
-            iconName: "preferences-desktop-theme"
+            glyph: "contrast"
             title: !control.darkModeAvailable ? i18n("Appearance") : control.dark ? i18n("Dark") : i18n("Light")
-            subtitle: control.darkModeAvailable ? i18n("Appearance") : i18n("Global themes")
+            subtitle: control.darkModeAvailable ? i18n("Appearance") : i18n("Open settings")
             active: control.dark
-            accent: Theme.purple
-            detailText: i18n("Desktop color scheme")
-            footerText: control.darkModeAvailable ? i18n("Click to switch") : i18n("Open settings")
             onTriggered: control.darkModeAvailable ? control.toggleDark() : app.session.openSettings("appearance")
         }
     }
 
     Component {
-        id: theme
+        id: globalTheme
 
-        SimpleModuleTile {
+        ButtonTile {
             app: tile.app
-            iconName: "preferences-desktop-theme-global"
+            glyph: "palette"
             title: i18n("Theme")
             subtitle: i18n("Global themes")
-            accent: Theme.purple
-            detailText: i18n("Open KDE themes")
             onTriggered: app.session.openSettings("appearance")
         }
     }
@@ -271,13 +260,11 @@ Loader {
     Component {
         id: settings
 
-        SimpleModuleTile {
+        ButtonTile {
             app: tile.app
-            iconName: "systemsettings"
+            glyph: "settings"
             title: i18n("Settings")
             subtitle: i18n("System")
-            accent: Theme.focus
-            detailText: i18n("Open System Settings")
             onTriggered: app.session.openSettings("all")
         }
     }

@@ -7,7 +7,8 @@ Timer {
     id: keeper
 
     required property PillWindow pill
-    required property PopupWindow popup
+    required property StageWindow firstStage
+    required property StageWindow secondStage
     // Not while the island is open or being moved.
     property bool mayReopen: true
     property bool again: false
@@ -35,7 +36,8 @@ Timer {
     onMayReopenChanged: Qt.callLater(reopenPill)
     onTriggered: {
         pill.holdPosition();
-        popup.holdPosition();
+        firstStage.holdPosition();
+        secondStage.holdPosition();
         if (again) {
             again = false;
             interval = 1200;

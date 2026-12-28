@@ -3,11 +3,11 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.plasmoid
 import "activities" as Activities
 import "controlcenter"
-import "controlcenter/ModuleRegistry.js" as ModuleRegistry
 import "island"
 import "placement"
 import "placement/IslandPlacement.js" as Placement
 import "system"
+import "theme"
 import "windows"
 
 // The widget itself is an invisible host on the desktop. This file only creates the parts of
@@ -22,9 +22,6 @@ import "windows"
 PlasmoidItem {
     id: root
 
-    readonly property int pillHeight: 36
-    readonly property int pillWidth: Math.round(pillHeight * 4.7)
-
     readonly property alias settings: settings
     readonly property alias activities: activities
     readonly property alias island: island
@@ -34,6 +31,7 @@ PlasmoidItem {
     readonly property alias audio: audio
     readonly property alias bluetooth: bluetooth
     readonly property alias brightness: brightness
+    readonly property alias clock: clock
     readonly property alias jobs: jobs
     readonly property alias kdeConnect: kdeConnect
     readonly property alias keyboardLayouts: keyboardLayouts
@@ -45,7 +43,7 @@ PlasmoidItem {
 
     readonly property bool inPanel: Plasmoid.formFactor === PlasmaCore.Types.Horizontal || Plasmoid.formFactor === PlasmaCore.Types.Vertical
     readonly property var screens: Placement.screensFrom(Application.screens)
-    readonly property bool controlCenterOpen: island.mapped && island.page === "control"
+    readonly property bool controlCenterOpen: island.goal === "control"
 
     // The first position is wherever the widget was dropped. From then on only the saved one
     // counts, until it is reset.
@@ -67,14 +65,6 @@ PlasmoidItem {
         network.refresh();
         bluetooth.refresh();
         kdeConnect.refresh();
-    }
-
-    function moduleIcon(id) {
-        return ModuleRegistry.icon(id, {
-            "wifiEnabled": network.wifiEnabled,
-            "batteryCharging": power.pluggedIn,
-            "powerProfileIcon": power.profileIcon
-        });
     }
 
     Plasmoid.backgroundHints: PlasmaCore.Types.NoBackground
@@ -133,6 +123,12 @@ PlasmoidItem {
         id: brightness
     }
 
+    Clock {
+        id: clock
+
+        watched: !fullScreenWatch.active
+    }
+
     NotificationCenter {
         id: notifications
 
@@ -183,7 +179,7 @@ PlasmoidItem {
         id: session
 
         commands: commandRunner
-        onLeaving: island.close()
+        onLeaving: island.vanish()
     }
 
     // These are only shown in the control center. While the island is closed, nothing runs.
@@ -213,6 +209,7 @@ PlasmoidItem {
                 app: root
             },
             Activities.IdleActivity {
+                app: root
             }
         ]
     }
@@ -221,8 +218,8 @@ PlasmoidItem {
         id: island
 
         activities: root.activities
+        mover: islandMover
         blocked: fullScreenWatch.active || !islandMover.placed || islandMover.lifted
-        onPopupFrameNeeded: popupWindow.requestDrawn()
         onPillFrameNeeded: pillWindow.requestDrawn()
         onClosing: {
             tileDrag.reset();
@@ -252,8 +249,8 @@ PlasmoidItem {
         screens: root.screens
         homeScreen: Placement.nearestScreen(root.screens, root.screenGeometry.x + 1, root.screenGeometry.y + 1)?.name ?? ""
         savedText: Plasmoid.configuration.islandPosition
-        pillWidth: root.pillWidth
-        pillHeight: root.pillHeight
+        pillWidth: island.pillWidth
+        pillHeight: Theme.pillHeight
         copyReady: dragWindow.onScreen
         onPhaseChanged: {
             if (phase === "landing")
@@ -263,19 +260,32 @@ PlasmoidItem {
         onPositionChosen: (text) => Plasmoid.configuration.islandPosition = text
     }
 
-    // Plasma restores where the widget sits a moment after creating it.
+    // Plasma restores where the widget sits a moment after creating it, and later when it is
+    // busy. So this waits until the widget has stayed in one place for a while.
     Timer {
-        interval: 600
+        property point lastSeen: Qt.point(NaN, NaN)
+        property int calm: 0
+
+        interval: 200
+        repeat: true
         running: !islandMover.placed && root.screens.length > 0 && root.width > 0
-        onTriggered: root.placeAtHost()
+        onTriggered: {
+            const now = root.mapToGlobal(root.width / 2, root.height / 2);
+            calm = now.x === lastSeen.x && now.y === lastSeen.y ? calm + 1 : 0;
+            lastSeen = now;
+            if (calm >= 3)
+                root.placeAtHost();
+
+        }
     }
 
     PositionKeeper {
         id: positionKeeper
 
         pill: pillWindow
-        popup: popupWindow
-        mayReopen: !island.mapped && !islandMover.lifted
+        firstStage: firstStageWindow
+        secondStage: secondStageWindow
+        mayReopen: island.front === 0 && island.nextFront === 0 && !islandMover.lifted
     }
 
     FullScreenWatch {
@@ -285,7 +295,7 @@ PlasmoidItem {
         watching: Plasmoid.configuration.hideInFullScreen
         onActiveChanged: {
             if (active)
-                island.close();
+                island.vanish();
 
         }
     }
@@ -298,7 +308,8 @@ PlasmoidItem {
         app: root
         mover: islandMover
         wanted: islandMover.placed && !fullScreenWatch.active
-        shown: !island.pillHidden
+        shown: island.pillShown
+        listens: !island.open
         replaced: dragWindow.onScreen && islandMover.phase !== "landing"
         onDrawn: {
             islandMover.landed();
@@ -313,10 +324,17 @@ PlasmoidItem {
         mover: islandMover
     }
 
-    PopupWindow {
-        id: popupWindow
+    StageWindow {
+        id: firstStageWindow
 
         app: root
-        mover: islandMover
+        stage: island.stages[0]
+    }
+
+    StageWindow {
+        id: secondStageWindow
+
+        app: root
+        stage: island.stages[1]
     }
 }

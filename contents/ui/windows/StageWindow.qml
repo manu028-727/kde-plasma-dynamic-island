@@ -1,0 +1,70 @@
+import QtQuick
+import "../controlcenter"
+import "../island"
+
+// A window for the open island, or for the pill while it changes its width. See
+// IslandState.qml for why there are two of them.
+FloatingWindow {
+    id: stageWindow
+
+    required property var app
+    required property var stage
+    readonly property IslandState island: app.island
+    readonly property bool inFront: island.front > 0 && island.stages[island.front - 1] === stage && island.nextFront === 0
+    property bool hadFocus: false
+
+    wanted: stage.mapped
+    takesInput: !stage.onlyPill
+    wantsFocus: island.takesFocus && !stage.onlyPill
+    targetX: stage.area.x
+    targetY: stage.area.y
+    onDrawn: island.stageDrawn(stage)
+    onActiveChanged: {
+        const leftIt = hadFocus && !active;
+        hadFocus = active;
+        if (leftIt && inFront && !island.menuOpen)
+            island.close();
+
+    }
+
+    property Connections requests: Connections {
+        function onFrameNeeded() {
+            stageWindow.requestDrawn();
+        }
+
+        target: stageWindow.stage
+    }
+
+    mainItem: Item {
+        id: host
+
+        width: stageWindow.stage.area.width
+        height: stageWindow.stage.area.height
+        opacity: stageWindow.settled ? 1 : 0
+
+        Loader {
+            anchors.fill: parent
+            // A Loader is a focus scope: without this, Esc never reaches the page inside.
+            focus: true
+            active: stageWindow.stage.mapped
+            sourceComponent: IslandSurface {
+                app: stageWindow.app
+                stage: stageWindow.stage
+            }
+        }
+
+        // Tiles are dragged in the coordinates of this item.
+        Binding {
+            target: stageWindow.app.tileDrag
+            property: "host"
+            value: host
+            when: stageWindow.inFront
+            restoreMode: Binding.RestoreNone
+        }
+
+        DragGhost {
+            visible: stageWindow.inFront && opacity > 0
+            drag: stageWindow.app.tileDrag
+        }
+    }
+}

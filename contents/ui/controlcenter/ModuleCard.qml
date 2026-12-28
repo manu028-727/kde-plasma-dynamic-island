@@ -3,7 +3,7 @@ import ".."
 import "../theme"
 import "ModuleRegistry.js" as ModuleRegistry
 
-// The frame around one tile. In edit mode it can be dragged, and resized by its corner.
+// The background of one tile. In edit mode it can be dragged, and resized by its corner.
 Rectangle {
     id: card
 
@@ -19,62 +19,64 @@ Rectangle {
     readonly property TileDrag drag: app.tileDrag
     readonly property bool editing: app.layout.editing
 
-    radius: Theme.radiusCard
-    color: Theme.card
-    border.color: editing ? Theme.edgeStrong : Theme.cardEdge
-    border.width: 1
-    clip: true
+    radius: Math.min(Theme.radiusTile, width / 2, height / 2)
+    color: Theme.tile
     opacity: drag.active && drag.source === card ? 0 : 1
-    z: 2
+
+    component Glide: NumberAnimation {
+        duration: Theme.quickDuration
+        easing.type: Easing.OutCubic
+    }
 
     Behavior on opacity {
-        NumberAnimation {
-            duration: Theme.quickDuration
-            easing.type: Easing.OutCubic
+        Glide {
         }
     }
 
     Behavior on x {
         enabled: card.editing
 
-        NumberAnimation {
-            duration: Theme.quickDuration
-            easing.type: Easing.OutCubic
+        Glide {
         }
     }
 
     Behavior on y {
         enabled: card.editing
 
-        NumberAnimation {
-            duration: Theme.quickDuration
-            easing.type: Easing.OutCubic
+        Glide {
         }
     }
 
     Behavior on width {
         enabled: card.editing
 
-        NumberAnimation {
-            duration: Theme.quickDuration
-            easing.type: Easing.OutCubic
+        Glide {
         }
     }
 
     Behavior on height {
         enabled: card.editing
 
-        NumberAnimation {
-            duration: Theme.quickDuration
-            easing.type: Easing.OutCubic
+        Glide {
         }
+    }
+
+    // A click beside a button, or on one that is switched off, must not close the island.
+    MouseArea {
+        anchors.fill: parent
     }
 
     ModuleTile {
         anchors.fill: parent
-        anchors.margins: card.editing ? Math.min(8, Math.max(4, Math.min(card.width, card.height) * 0.1)) : 0
         app: card.app
         moduleId: card.moduleId
+        opacity: card.editing ? 0 : 1
+        visible: opacity > 0
+
+        Behavior on opacity {
+            Glide {
+            }
+        }
     }
 
     Loader {
@@ -89,48 +91,52 @@ Rectangle {
         Item {
             Rectangle {
                 anchors.fill: parent
-                color: "transparent"
-                border.color: Theme.edgeStrong
-                border.width: 1
                 radius: card.radius
+                color: dragArea.containsMouse || resizeHandle.containsMouse ? Qt.alpha(Theme.text, 0.05) : "transparent"
+                border.color: dragArea.containsMouse || resizeHandle.containsMouse ? Theme.sea : Theme.raisedHover
+                border.width: 1
+            }
+
+            // What it is, instead of what it shows.
+            Column {
+                anchors.centerIn: parent
+                width: parent.width - 12
+                spacing: 5
+
+                Glyph {
+                    anchors.horizontalCenter: parent.horizontalCenter
+                    visible: !label.visible || card.height >= 70
+                    name: ModuleRegistry.info(card.moduleId).glyph
+                    size: 20
+                    color: Theme.textSoft
+                }
+
+                PlasmaLabel {
+                    id: label
+
+                    width: parent.width
+                    visible: card.width >= 80
+                    text: ModuleRegistry.info(card.moduleId).name
+                    color: Theme.text
+                    font.pixelSize: Theme.fontBody
+                    horizontalAlignment: Text.AlignHCenter
+                    wrapMode: Text.Wrap
+                    maximumLineCount: 2
+                    elide: Text.ElideRight
+                }
             }
 
             MouseArea {
                 id: dragArea
 
                 anchors.fill: parent
-                anchors.margins: 2
                 hoverEnabled: true
                 preventStealing: true
-                onPressed: (mouse) => {
-                    const point = dragArea.mapToItem(card, mouse.x, mouse.y);
-                    card.drag.begin(card, dragArea, mouse, 54, Math.min(card.moduleWidthUnits - 1, Math.floor(point.x / card.gridPitch)), Math.min(card.moduleHeightUnits - 1, Math.floor(point.y / card.gridPitch)));
-                }
+                cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
+                onPressed: (mouse) => card.drag.begin(card, dragArea, mouse, 56, Math.min(card.moduleWidthUnits - 1, Math.floor(mouse.x / card.gridPitch)), Math.min(card.moduleHeightUnits - 1, Math.floor(mouse.y / card.gridPitch)))
                 onPositionChanged: (mouse) => card.drag.move(dragArea, mouse)
                 onReleased: (mouse) => card.drag.drop(dragArea, mouse)
                 onCanceled: card.drag.reset()
-            }
-
-            Rectangle {
-                anchors.left: parent.left
-                anchors.top: parent.top
-                anchors.margins: 7
-                radius: Theme.radiusLabel
-                color: Theme.tileHover
-                border.color: Theme.edge
-                border.width: 1
-                width: moduleLabel.implicitWidth + 16
-                height: 22
-
-                PlasmaLabel {
-                    id: moduleLabel
-
-                    anchors.centerIn: parent
-                    text: ModuleRegistry.info(card.moduleId).name
-                    color: Theme.textSoft
-                    font.pixelSize: Theme.fontSmall
-                    font.weight: Font.Bold
-                }
             }
 
             MouseArea {
@@ -142,8 +148,8 @@ Rectangle {
 
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
-                width: Math.min(34, Math.max(24, Math.min(card.width, card.height) * 0.55))
-                height: width
+                width: 26
+                height: 26
                 hoverEnabled: true
                 cursorShape: Qt.SizeFDiagCursor
                 preventStealing: true
@@ -163,24 +169,14 @@ Rectangle {
                 onReleased: card.drag.endResize()
                 onCanceled: card.drag.reset()
 
-                Canvas {
-                    anchors.right: parent.right
-                    anchors.bottom: parent.bottom
-                    width: 24
-                    height: 24
-                    opacity: resizeHandle.containsMouse ? 1 : 0.62
-                    onPaint: {
-                        const ctx = getContext("2d");
-                        ctx.reset();
-                        ctx.strokeStyle = Theme.focus;
-                        ctx.lineWidth = 2;
-                        for (let i = 0; i < 3; ++i) {
-                            ctx.beginPath();
-                            ctx.moveTo(width - 5 - i * 6, height - 2);
-                            ctx.lineTo(width - 2, height - 5 - i * 6);
-                            ctx.stroke();
-                        }
-                    }
+                // The corner itself, drawn a little stronger.
+                Glyph {
+                    anchors.centerIn: parent
+                    anchors.horizontalCenterOffset: 2
+                    anchors.verticalCenterOffset: 2
+                    name: "corner"
+                    size: 18
+                    color: parent.containsMouse || parent.pressed ? Theme.sea : Theme.textMuted
                 }
             }
         }

@@ -120,7 +120,7 @@ function summarize(devices, addresses, wifi, networkingEnabled, wirelessEnabled)
         "address": address,
         "detailLine": primary ? address || "Connected" : networkingEnabled ? wirelessEnabled ? "No active connection" : "Wi-Fi disabled" : "Networking disabled",
         "footer": primary ? primary.type === "ethernet" ? "Ethernet" : primary.type === "wifi" ? "Wireless" : title === "Mobile" ? "Mobile" : "Connected" : "No connection",
-        "icon": primary ? primary.type === "ethernet" ? "network-wired-activated" : primary.type === "wifi" ? "network-wireless-on" : "network-connect" : networkingEnabled && wirelessEnabled ? "network-wireless-on" : "network-offline",
+        "glyph": primary ? primary.type === "ethernet" ? "ethernet" : primary.type === "wifi" ? "wifi" : "network" : networkingEnabled && wirelessEnabled ? "wifi" : "wifi-off",
         "signal": primary && primary.type === "wifi" && accessPoint ? accessPoint.signal : -1,
         "wifiSignal": accessPoint ? accessPoint.signal : -1,
         "wifiSummary": wireless ? accessPoint ? accessPoint.ssid : wireless.name : networkingEnabled && wirelessEnabled ? "Not connected" : "Disabled",

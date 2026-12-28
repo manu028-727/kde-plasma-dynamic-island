@@ -1,109 +1,107 @@
 import QtQuick
-import QtQuick.Layouts
 import ".."
 import "../theme"
 
 Item {
-    id: musicPage
+    id: page
 
     required property var media
+    readonly property bool timed: media.length > 0
 
-    RowLayout {
-        anchors.fill: parent
-        spacing: 10
+    Artwork {
+        id: artwork
 
-        Artwork {
-            Layout.preferredWidth: 58
-            Layout.preferredHeight: 58
-            Layout.alignment: Qt.AlignVCenter
-            source: musicPage.media.artwork
-            cornerRadius: Theme.radiusPicture
-            bordered: true
-            playing: musicPage.media.playing
+        anchors.left: parent.left
+        anchors.top: parent.top
+        anchors.margins: Theme.padding
+        width: 60
+        height: 60
+        radius: Theme.radiusPicture
+        source: page.media.artwork
+        glyph: "music"
+        glyphColor: page.media.accent
+    }
+
+    Column {
+        anchors.left: artwork.right
+        anchors.leftMargin: 14
+        anchors.right: bars.left
+        anchors.rightMargin: 12
+        anchors.verticalCenter: artwork.verticalCenter
+        spacing: 1
+
+        PlasmaLabel {
+            width: parent.width
+            text: page.media.title
+            color: Theme.text
+            font.pixelSize: Theme.fontLarge
+            font.weight: Font.DemiBold
+            elide: Text.ElideRight
+            maximumLineCount: 1
         }
 
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: 3
-
-            PlasmaLabel {
-                Layout.fillWidth: true
-                text: musicPage.media.title
-                color: Theme.text
-                font.pixelSize: Theme.fontHeading
-                font.weight: Font.Bold
-                elide: Text.ElideRight
-                maximumLineCount: 1
-            }
-
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 5
-
-                PlasmaLabel {
-                    Layout.fillWidth: true
-                    text: musicPage.media.subtitle
-                    color: Theme.textMuted
-                    font.pixelSize: Theme.fontSmall
-                    elide: Text.ElideRight
-                    maximumLineCount: 1
-                }
-
-                AudioBars {
-                    Layout.preferredWidth: 27
-                    Layout.preferredHeight: 12
-                    playing: musicPage.media.playing
-                    barWidth: 3
-                }
-            }
-
-            ProgressBar {
-                Layout.fillWidth: true
-                Layout.preferredHeight: 5
-                visible: musicPage.media.length > 0
-                from: 0
-                to: 1
-                value: musicPage.media.progress
-                accent: Theme.blue
-            }
-
-            PlasmaLabel {
-                Layout.fillWidth: true
-                visible: musicPage.media.length > 0
-                text: musicPage.media.formatTime(musicPage.media.position) + " / " + musicPage.media.formatTime(musicPage.media.length)
-                color: Theme.textFaint
-                font.pixelSize: Theme.fontTiny
-                horizontalAlignment: Text.AlignRight
-            }
+        PlasmaLabel {
+            width: parent.width
+            visible: text.length > 0
+            text: page.media.subtitle
+            color: Theme.textMuted
+            font.pixelSize: Theme.fontPill
+            elide: Text.ElideRight
+            maximumLineCount: 1
         }
+    }
 
-        RowLayout {
-            spacing: 5
+    AudioBars {
+        id: bars
 
-            IslandButton {
-                iconName: "media-skip-backward"
-                compact: true
-                tooltipText: i18n("Previous")
-                enabled: musicPage.media.canGoPrevious
-                onClicked: musicPage.media.previous()
-            }
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.padding + 2
+        anchors.verticalCenter: artwork.verticalCenter
+        width: 22
+        height: 20
+        playing: page.media.playing
+        color: page.media.accent
+    }
 
-            IslandButton {
-                iconName: musicPage.media.playing ? "media-playback-pause" : "media-playback-start"
-                compact: true
-                emphasized: true
-                tooltipText: musicPage.media.playing ? i18n("Pause") : i18n("Play")
-                enabled: musicPage.media.canPlayPause
-                onClicked: musicPage.media.playPause()
-            }
+    ProgressBar {
+        id: progress
 
-            IslandButton {
-                iconName: "media-skip-forward"
-                compact: true
-                tooltipText: i18n("Next")
-                enabled: musicPage.media.canGoNext
-                onClicked: musicPage.media.next()
-            }
-        }
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.top: artwork.bottom
+        anchors.leftMargin: Theme.padding
+        anchors.rightMargin: Theme.padding
+        anchors.topMargin: 14
+        height: 4
+        visible: page.timed
+        value: page.media.progress
+        color: page.media.accent
+    }
+
+    PlasmaLabel {
+        anchors.left: progress.left
+        anchors.verticalCenter: controls.verticalCenter
+        visible: page.timed
+        text: page.media.formatTime(page.media.position)
+        color: Theme.textMuted
+        font.pixelSize: Theme.fontSmall
+    }
+
+    PlasmaLabel {
+        anchors.right: progress.right
+        anchors.verticalCenter: controls.verticalCenter
+        visible: page.timed
+        text: page.media.formatTime(page.media.length)
+        color: Theme.textMuted
+        font.pixelSize: Theme.fontSmall
+    }
+
+    MediaControls {
+        id: controls
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: parent.bottom
+        anchors.bottomMargin: 10
+        media: page.media
     }
 }

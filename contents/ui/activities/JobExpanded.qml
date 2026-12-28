@@ -1,110 +1,93 @@
 import QtQuick
-import QtQuick.Layouts
 import org.kde.kirigami as Kirigami
 import ".."
 import "../theme"
 
 Item {
-    id: jobPage
+    id: page
 
     required property var jobs
 
-    RowLayout {
-        anchors.fill: parent
-        spacing: 10
+    Ring {
+        id: ring
 
-        Rectangle {
-            Layout.preferredWidth: 58
-            Layout.preferredHeight: 58
-            Layout.alignment: Qt.AlignVCenter
-            radius: Theme.radiusPicture
-            color: Theme.card
-            border.color: Theme.edge
-            border.width: 1
+        anchors.left: parent.left
+        anchors.leftMargin: Theme.padding
+        anchors.verticalCenter: parent.verticalCenter
+        width: 52
+        height: 52
+        thickness: 3
+        value: Math.max(0, page.jobs.percentage) / 100
+        color: page.jobs.suspended ? Theme.sand : Theme.sea
 
-            Kirigami.Icon {
-                anchors.centerIn: parent
-                width: 34
-                height: 34
-                source: jobPage.jobs.icon
-                fallback: "folder-download"
-            }
+        Kirigami.Icon {
+            anchors.centerIn: parent
+            width: 28
+            height: 28
+            source: page.jobs.icon
+            fallback: "folder-download"
+        }
+    }
+
+    Column {
+        anchors.left: ring.right
+        anchors.leftMargin: 12
+        anchors.right: buttons.left
+        anchors.rightMargin: 10
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 2
+
+        PlasmaLabel {
+            width: parent.width
+            text: page.jobs.title + (page.jobs.percentage >= 0 ? " " + page.jobs.percentage + "%" : "")
+            color: Theme.text
+            font.pixelSize: Theme.fontTitle
+            font.weight: Font.DemiBold
+            elide: Text.ElideRight
+            maximumLineCount: 1
         }
 
-        ColumnLayout {
-            Layout.fillWidth: true
-            spacing: 3
-
-            PlasmaLabel {
-                Layout.fillWidth: true
-                text: jobPage.jobs.title
-                color: Theme.text
-                font.pixelSize: Theme.fontTitle
-                font.weight: Font.Bold
-                elide: Text.ElideRight
-                maximumLineCount: 1
-            }
-
-            PlasmaLabel {
-                Layout.fillWidth: true
-                text: jobPage.jobs.subtitle
-                color: Theme.textMuted
-                font.pixelSize: Theme.fontSmall
-                elide: Text.ElideRight
-                maximumLineCount: 1
-            }
-
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 5
-
-                ProgressBar {
-                    Layout.fillWidth: true
-                    Layout.preferredHeight: 5
-                    from: 0
-                    to: 100
-                    value: Math.max(0, jobPage.jobs.percentage)
-                    accent: jobPage.jobs.suspended ? Theme.orange : Theme.green
-                }
-
-                PlasmaLabel {
-                    visible: jobPage.jobs.percentage >= 0
-                    text: jobPage.jobs.percentage + "%"
-                    color: jobPage.jobs.suspended ? Theme.orange : Theme.text
-                    font.pixelSize: Theme.fontSmall
-                    font.weight: Font.Bold
-                }
-            }
-
-            PlasmaLabel {
-                Layout.fillWidth: true
-                text: jobPage.jobs.statusText
-                color: Theme.textFaint
-                font.pixelSize: Theme.fontTiny
-                elide: Text.ElideRight
-                maximumLineCount: 1
-            }
+        PlasmaLabel {
+            width: parent.width
+            visible: text.length > 0
+            text: page.jobs.fileName || (page.jobs.subtitle !== page.jobs.title ? page.jobs.subtitle : "")
+            color: Theme.textSoft
+            font.pixelSize: Theme.fontBody
+            elide: Text.ElideMiddle
+            maximumLineCount: 1
         }
 
-        RowLayout {
-            spacing: 5
+        PlasmaLabel {
+            width: parent.width
+            visible: text.length > 0
+            text: page.jobs.statusText
+            color: Theme.textMuted
+            font.pixelSize: Theme.fontSmall
+            elide: Text.ElideRight
+            maximumLineCount: 1
+        }
+    }
 
-            IslandButton {
-                visible: jobPage.jobs.canSuspend
-                iconName: jobPage.jobs.suspended ? "media-playback-start" : "media-playback-pause"
-                tooltipText: jobPage.jobs.suspended ? i18n("Resume") : i18n("Pause")
-                compact: true
-                emphasized: jobPage.jobs.suspended
-                onClicked: jobPage.jobs.toggleSuspended()
-            }
+    Row {
+        id: buttons
 
-            IslandButton {
-                visible: jobPage.jobs.canCancel
-                iconName: "process-stop"
-                tooltipText: i18n("Cancel")
-                compact: true
-                onClicked: jobPage.jobs.cancel()
-            }
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.padding
+        anchors.verticalCenter: parent.verticalCenter
+        spacing: 6
+
+        IslandButton {
+            visible: page.jobs.canSuspend
+            glyph: page.jobs.suspended ? "play" : "pause"
+            tooltipText: page.jobs.suspended ? i18n("Resume") : i18n("Pause")
+            onClicked: page.jobs.toggleSuspended()
+        }
+
+        IslandButton {
+            visible: page.jobs.canCancel
+            glyph: "close"
+            tooltipText: i18n("Cancel")
+            onClicked: page.jobs.cancel()
         }
     }
 }
