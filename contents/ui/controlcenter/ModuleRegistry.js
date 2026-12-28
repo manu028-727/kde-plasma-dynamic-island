@@ -16,13 +16,16 @@ const modules = [
     { "id": "theme", "name": "Theme", "glyph": "palette", "defaultW": 2, "defaultH": 2 },
     { "id": "media", "name": "Media", "glyph": "music", "defaultW": 6, "defaultH": 3, "minW": 2, "minH": 2 },
     { "id": "kdeConnect", "name": "KDE Connect", "glyph": "phone", "defaultW": 8, "defaultH": 4 },
+    { "id": "focusTimer", "name": "Focus Timer", "glyph": "timer", "defaultW": 4, "defaultH": 2 },
     { "id": "settings", "name": "Settings", "glyph": "settings", "defaultW": 2, "defaultH": 1 }
 ];
 
 const defaultLayoutItems = [
+    { "id": "focusTimer", "w": 4, "h": 2, "v": 2, "col": 0, "row": 8 },
+    { "id": "appearanceMode", "w": 4, "h": 2, "v": 2, "col": 4, "row": 8 },
     { "id": "settings", "w": 2, "h": 1, "v": 2, "col": 6, "row": 4 },
-    { "id": "notifications", "w": 8, "h": 6, "v": 2, "col": 0, "row": 12 },
-    { "id": "kdeConnect", "w": 8, "h": 4, "v": 2, "col": 0, "row": 8 },
+    { "id": "notifications", "w": 8, "h": 6, "v": 2, "col": 0, "row": 14 },
+    { "id": "kdeConnect", "w": 8, "h": 4, "v": 2, "col": 0, "row": 10 },
     { "id": "volume", "w": 1, "h": 4, "v": 2, "col": 6, "row": 0 },
     { "id": "brightness", "w": 1, "h": 4, "v": 2, "col": 7, "row": 0 },
     { "id": "bluetoothDiscovery", "w": 4, "h": 3, "v": 2, "col": 4, "row": 5 },

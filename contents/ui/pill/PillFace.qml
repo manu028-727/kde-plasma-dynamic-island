@@ -1,5 +1,6 @@
 import QtQuick
 import ".."
+import "../theme"
 
 // What is in the pill now. When the activity changes, the old one fades into the new one.
 Item {
@@ -15,6 +16,26 @@ Item {
         const next = 1 - current;
         keys = next === 0 ? [key, keys[1]] : [keys[0], key];
         current = next;
+    }
+
+    // Something is listening.
+    Rectangle {
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.px(5)
+        anchors.verticalCenter: parent.verticalCenter
+        width: Theme.px(5)
+        height: width
+        radius: width / 2
+        color: Theme.mint
+        scale: face.app.microphoneShown ? 1 : 0
+        visible: scale > 0
+
+        Behavior on scale {
+            NumberAnimation {
+                duration: Theme.fadeInDuration
+                easing.type: Easing.OutBack
+            }
+        }
     }
 
     Repeater {

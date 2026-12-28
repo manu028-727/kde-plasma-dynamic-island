@@ -16,13 +16,13 @@ Item {
     property var actions: []
     // What to say instead of rows.
     property string emptyText: ""
-    property int rowHeight: 44
-    readonly property int rowGap: 4
-    readonly property int headerHeight: 34
+    property int rowHeight: Theme.px(44)
+    readonly property int rowGap: Theme.px(4)
+    readonly property int headerHeight: Theme.px(34)
     // How many rows fit, leaving a line for "more" if they don't all.
-    readonly property int capacity: Math.max(1, Math.floor((height - headerHeight - 2 * Theme.tilePadding + 4 - (count > fitting ? 14 : 0)) / (rowHeight + rowGap)))
-    readonly property int fitting: Math.max(1, Math.floor((height - headerHeight - 2 * Theme.tilePadding + 4) / (rowHeight + rowGap)))
-    readonly property bool symbolOnly: width < 140 || height < 100
+    readonly property int capacity: Math.max(1, Math.floor((height - headerHeight - 2 * Theme.tilePadding + Theme.px(4) - (count > fitting ? Theme.px(14) : 0)) / (rowHeight + rowGap)))
+    readonly property int fitting: Math.max(1, Math.floor((height - headerHeight - 2 * Theme.tilePadding + Theme.px(4)) / (rowHeight + rowGap)))
+    readonly property bool symbolOnly: width < Theme.px(140) || height < Theme.px(100)
     default property alias rows: list.data
 
     Rectangle {
@@ -30,7 +30,7 @@ Item {
 
         x: tile.symbolOnly ? (tile.width - width) / 2 : Theme.tilePadding
         y: tile.symbolOnly ? (tile.height - height) / 2 : Theme.tilePadding
-        width: tile.symbolOnly ? Math.max(24, Math.min(40, tile.width - 10, tile.height - 10)) : tile.headerHeight
+        width: tile.symbolOnly ? Math.max(Theme.px(24), Math.min(Theme.px(40), tile.width - Theme.px(10), tile.height - Theme.px(10))) : tile.headerHeight
         height: width
         radius: width / 2
         color: tile.active ? tile.accent : Theme.raised
@@ -46,10 +46,10 @@ Item {
     Rectangle {
         visible: tile.symbolOnly && tile.count > 0
         x: circle.x + circle.width - width * 0.6
-        y: circle.y - 3
-        width: Math.max(17, number.implicitWidth + 9)
-        height: 17
-        radius: 8.5
+        y: circle.y - Theme.px(3)
+        width: Math.max(Theme.px(17), number.implicitWidth + Theme.px(9))
+        height: Theme.px(17)
+        radius: height / 2
         color: Theme.text
 
         PlasmaLabel {
@@ -66,9 +66,9 @@ Item {
     Column {
         visible: !tile.symbolOnly
         anchors.left: circle.right
-        anchors.leftMargin: 10
+        anchors.leftMargin: Theme.px(10)
         anchors.right: corner.left
-        anchors.rightMargin: 8
+        anchors.rightMargin: Theme.px(8)
         anchors.verticalCenter: circle.verticalCenter
 
         PlasmaLabel {
@@ -96,10 +96,10 @@ Item {
         id: corner
 
         anchors.right: parent.right
-        anchors.rightMargin: 8
+        anchors.rightMargin: Theme.px(8)
         anchors.verticalCenter: circle.verticalCenter
         visible: !tile.symbolOnly
-        actions: tile.width >= 190 ? tile.actions : tile.actions.slice(0, 1)
+        actions: tile.width >= Theme.px(190) ? tile.actions : tile.actions.slice(0, 1)
     }
 
     Column {
@@ -109,9 +109,9 @@ Item {
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: circle.bottom
-        anchors.leftMargin: 6
-        anchors.rightMargin: 6
-        anchors.topMargin: 8
+        anchors.leftMargin: Theme.px(6)
+        anchors.rightMargin: Theme.px(6)
+        anchors.topMargin: Theme.px(8)
         spacing: tile.rowGap
     }
 
@@ -120,7 +120,7 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: Theme.tilePadding
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 6
+        anchors.bottomMargin: Theme.px(6)
         text: i18n("+%1 more", tile.count - tile.capacity)
         color: Theme.textMuted
         font.pixelSize: Theme.fontSmall

@@ -8,7 +8,7 @@ Item {
 
     property string glyph: ""
     property string tooltipText: ""
-    property real size: 32
+    property real size: Theme.px(32)
     // White: the one thing most likely wanted here.
     property bool emphasized: false
     // No background until the pointer is on it.

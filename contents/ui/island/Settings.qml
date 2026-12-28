@@ -3,6 +3,20 @@ import org.kde.plasma.plasmoid
 
 // The user's settings, within the limits of the settings page.
 QtObject {
+    readonly property real islandSize: within(Plasmoid.configuration.islandSizePercent, 75, 150, 100) / 100
+    readonly property real textSize: within(Plasmoid.configuration.textSizePercent, 80, 130, 100) / 100
+    readonly property real transparency: within(Plasmoid.configuration.transparencyPercent, 0, 50, 0) / 100
+    readonly property bool hideWhenIdle: Plasmoid.configuration.hideWhenIdle === true
+
+    readonly property bool levelActivityEnabled: Plasmoid.configuration.levelActivityEnabled !== false
+    readonly property bool alertActivityEnabled: Plasmoid.configuration.alertActivityEnabled !== false
+    readonly property bool microphoneDotEnabled: Plasmoid.configuration.microphoneDotEnabled !== false
+    // An island that doesn't show something must not take Plasma's pop-up for it away.
+    readonly property bool replaceNotificationPopups: Plasmoid.configuration.replaceNotificationPopups === true && notificationActivityEnabled
+    readonly property bool replaceLevelPopups: Plasmoid.configuration.replaceLevelPopups === true && levelActivityEnabled
+    readonly property int focusMinutes: within(Plasmoid.configuration.focusMinutes, 1, 180, 25)
+    readonly property int breakMinutes: within(Plasmoid.configuration.breakMinutes, 1, 60, 5)
+
     readonly property bool mediaActivityEnabled: Plasmoid.configuration.mediaActivityEnabled !== false
     readonly property bool notificationActivityEnabled: Plasmoid.configuration.notificationActivityEnabled !== false
     readonly property bool jobActivityEnabled: Plasmoid.configuration.jobActivityEnabled !== false

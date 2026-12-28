@@ -23,12 +23,12 @@ ActivityProvider {
                 anchors.centerIn: parent
                 text: provider.layouts.shortName.toUpperCase()
                 color: Theme.ink
-                font.pixelSize: Math.min(Theme.fontSmall, 22 / Math.max(1, text.length))
+                font.pixelSize: Math.max(1, Math.min(Theme.fontSmall, Theme.px(22) / Math.max(1, text.length)))
                 font.weight: Font.Bold
             }
         }
     }
-    expandedSize: Qt.size(Math.max(240, Math.min(360, Math.ceil(nameMetrics.advanceWidth) + 2 * Theme.padding + 44 + 12 + 8)), 76)
+    expandedSize: Qt.size(Math.max(Theme.px(240), Math.min(Theme.px(360), Math.ceil(nameMetrics.advanceWidth) + 2 * Theme.padding + Theme.px(64))), Theme.px(76))
     expandedComponent: Component {
         KeyboardLayoutExpanded {
             layouts: provider.layouts

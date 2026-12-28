@@ -6,10 +6,30 @@ PlasmaExtras.Menu {
 
     property bool locked: false
     property bool canConfigure: true
+    property bool timerRunning: false
+    property int focusMinutes: 25
 
     signal configureRequested()
     signal lockToggled()
     signal resetRequested()
+    signal timerRequested()
+    signal controlCenterRequested()
+
+    PlasmaExtras.MenuItem {
+        text: i18n("Control center")
+        icon: "configure-shortcuts"
+        onClicked: menu.controlCenterRequested()
+    }
+
+    PlasmaExtras.MenuItem {
+        text: menu.timerRunning ? i18n("Stop the timer") : i18np("Focus for %1 minute", "Focus for %1 minutes", menu.focusMinutes)
+        icon: menu.timerRunning ? "media-playback-stop" : "chronometer-start"
+        onClicked: menu.timerRequested()
+    }
+
+    PlasmaExtras.MenuItem {
+        separator: true
+    }
 
     PlasmaExtras.MenuItem {
         text: i18n("Settings…")

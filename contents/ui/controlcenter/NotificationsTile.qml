@@ -17,7 +17,7 @@ ListTile {
     accent: Theme.sand
     count: notifications.count
     emptyText: i18n("No notifications")
-    rowHeight: 48
+    rowHeight: Math.max(Theme.px(48), Theme.line(31) + Theme.px(8))
     actions: [
         {
             "glyph": "trash",
@@ -77,20 +77,20 @@ ListTile {
 
                 readonly property var picture: tile.app.settings.notificationImagesEnabled ? row.notifications.image(row.modelData) : null
 
-                x: 9
+                x: Theme.px(9)
                 anchors.verticalCenter: parent.verticalCenter
-                width: 30
-                height: 30
-                radius: isPicture ? 9 : 15
+                width: Theme.px(30)
+                height: Theme.px(30)
+                radius: isPicture ? Theme.px(9) : Theme.px(15)
                 isPicture: picture !== null
                 source: picture ?? row.notifications.appIcon(row.modelData)
             }
 
             Column {
                 anchors.left: visual.right
-                anchors.leftMargin: 10
+                anchors.leftMargin: Theme.px(10)
                 anchors.right: dismiss.left
-                anchors.rightMargin: 4
+                anchors.rightMargin: Theme.px(4)
                 anchors.verticalCenter: parent.verticalCenter
 
                 PlasmaLabel {
@@ -119,10 +119,10 @@ ListTile {
                 id: dismiss
 
                 anchors.right: parent.right
-                anchors.rightMargin: 6
+                anchors.rightMargin: Theme.px(6)
                 anchors.verticalCenter: parent.verticalCenter
                 bare: true
-                size: 28
+                size: Theme.px(28)
                 glyph: "close"
                 tooltipText: i18n("Dismiss")
                 enabled: row.enabled && row.notifications.isClosable(row.modelData)

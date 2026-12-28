@@ -21,7 +21,7 @@ Item {
 
     readonly property bool usable: sliderEnabled && !app.layout.editing
     readonly property bool upright: height > width * 1.25
-    readonly property bool large: width >= 140 && height >= 88
+    readonly property bool large: width >= Theme.px(140) && height >= Theme.px(88)
     readonly property real ratio: maximum > 0 ? Math.max(0, Math.min(1, value / maximum)) : 0
     readonly property real keyboardStep: Math.max(1, Math.round(maximum / 20))
 
@@ -48,7 +48,7 @@ Item {
         visible: tile.large
         x: Theme.tilePadding
         anchors.verticalCenter: corner.verticalCenter
-        width: corner.x - x - 8
+        width: corner.x - x - Theme.px(8)
         text: tile.title + "  " + tile.valueText
         color: Theme.text
         font.pixelSize: Theme.fontBody
@@ -61,7 +61,7 @@ Item {
 
         anchors.right: parent.right
         anchors.top: parent.top
-        anchors.margins: 8
+        anchors.margins: Theme.px(8)
         visible: tile.large
         actions: tile.actions
     }
@@ -73,9 +73,9 @@ Item {
         readonly property real knob: Math.min(width, height)
 
         anchors.fill: parent
-        anchors.margins: 4
-        anchors.topMargin: tile.large ? 44 : 4
-        radius: Math.min(Theme.radiusTile - 4, Math.min(width, height) / 2)
+        anchors.margins: Theme.px(4)
+        anchors.topMargin: tile.large ? Theme.px(44) : Theme.px(4)
+        radius: Math.min(Theme.radiusTile - Theme.px(4), Math.min(width, height) / 2)
         color: tile.large ? Theme.raised : "transparent"
         border.color: Theme.sea
         border.width: tile.activeFocus && !area.byMouse ? 2 : 0
@@ -112,14 +112,14 @@ Item {
             anchors.bottom: parent.bottom
             anchors.bottomMargin: (track.knob - height) / 2
             name: tile.glyph
-            size: Math.min(20, track.knob * 0.56)
+            size: Math.min(Theme.px(20), track.knob * 0.56)
             color: !tile.sliderEnabled ? Theme.textFaint : tile.dimmed ? Theme.text : Theme.ink
         }
 
         PlasmaLabel {
-            visible: !tile.large && !tile.upright && tile.width >= 116
+            visible: !tile.large && !tile.upright && tile.width >= Theme.px(116)
             anchors.right: parent.right
-            anchors.rightMargin: 12
+            anchors.rightMargin: Theme.px(12)
             anchors.verticalCenter: parent.verticalCenter
             text: tile.valueText
             color: tile.ratio > 0.85 && !tile.dimmed ? Theme.ink : Theme.textMuted

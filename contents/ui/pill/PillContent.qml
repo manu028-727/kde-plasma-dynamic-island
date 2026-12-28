@@ -34,12 +34,16 @@ Item {
         color: Theme.text
         font.pixelSize: Theme.fontPill
         font.weight: Font.DemiBold
+        font.features: ({
+            "tnum": 1
+        })
         elide: Text.ElideRight
         maximumLineCount: 1
         verticalAlignment: Text.AlignVCenter
 
         Binding on text {
-            when: content.current
+            // Not before there is room for it: the pill grows a moment later.
+            when: content.current && (content.provider?.pillWidth ?? 0) <= content.app.island.pillWidth
             value: content.provider?.shownText ?? ""
             restoreMode: Binding.RestoreNone
         }

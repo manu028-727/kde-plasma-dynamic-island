@@ -8,9 +8,9 @@ Item {
     id: tile
 
     required property var media
-    readonly property bool pictureOnly: width < 140 || height < 62
-    readonly property bool large: !pictureOnly && height >= 130 && width >= 190
-    readonly property int pictureSize: pictureOnly ? Math.min(width, height) - 16 : large ? 56 : Math.min(56, height - 2 * Theme.tilePadding)
+    readonly property bool pictureOnly: width < Theme.px(140) || height < Theme.px(62)
+    readonly property bool large: !pictureOnly && height >= Theme.px(130) && width >= Theme.px(190)
+    readonly property int pictureSize: pictureOnly ? Math.min(width, height) - Theme.px(16) : large ? Theme.px(56) : Math.min(Theme.px(56), height - 2 * Theme.tilePadding)
 
     Accessible.role: Accessible.Grouping
     Accessible.name: media.active ? media.title + ". " + media.subtitle : i18n("No activity")
@@ -38,7 +38,7 @@ Item {
     Column {
         visible: !tile.pictureOnly
         anchors.left: picture.right
-        anchors.leftMargin: 12
+        anchors.leftMargin: Theme.px(12)
         anchors.right: side.visible ? side.left : parent.right
         anchors.rightMargin: Theme.tilePadding
         anchors.verticalCenter: picture.verticalCenter
@@ -69,9 +69,9 @@ Item {
     MediaControls {
         id: side
 
-        visible: !tile.pictureOnly && !tile.large && tile.media.active && tile.width >= 250
+        visible: !tile.pictureOnly && !tile.large && tile.media.active && tile.width >= Theme.px(250)
         anchors.right: parent.right
-        anchors.rightMargin: 8
+        anchors.rightMargin: Theme.px(8)
         anchors.verticalCenter: parent.verticalCenter
         small: true
         media: tile.media
@@ -95,16 +95,16 @@ Item {
         visible: tile.large && tile.media.active
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 8
+        anchors.bottomMargin: Theme.px(8)
         media: tile.media
     }
 
     PlasmaLabel {
-        visible: below.visible && tile.width >= 280
+        visible: below.visible && tile.width >= Theme.px(280)
         anchors.left: parent.left
         anchors.leftMargin: Theme.tilePadding
         anchors.right: below.left
-        anchors.rightMargin: 6
+        anchors.rightMargin: Theme.px(6)
         anchors.verticalCenter: below.verticalCenter
         text: tile.media.identity || i18n("Media player")
         color: Theme.textMuted

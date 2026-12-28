@@ -23,7 +23,7 @@ Rectangle {
     y: drag.y - height / 2
     visible: opacity > 0
     opacity: drag.active ? 1 : 0
-    radius: Theme.radiusPicture + 2
+    radius: Theme.radiusPicture + Theme.px(2)
     color: Theme.raisedHover
 
     Behavior on opacity {
@@ -35,6 +35,6 @@ Rectangle {
     Glyph {
         anchors.centerIn: parent
         name: ghost.shown
-        size: 24
+        size: Theme.px(24)
     }
 }

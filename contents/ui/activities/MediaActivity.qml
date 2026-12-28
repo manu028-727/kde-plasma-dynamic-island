@@ -22,26 +22,26 @@ ActivityProvider {
 
             Artwork {
                 anchors.fill: parent
-                anchors.margins: parent.value >= 0 ? 3.5 : 0
+                anchors.margins: parent.value >= 0 ? 3.5 * Theme.size : 0
                 source: provider.media.artwork
                 glyph: "music"
                 glyphColor: provider.media.accent
             }
         }
     }
-    trailingWidth: 16
+    trailingWidth: Theme.px(16)
     trailingComponent: Component {
         Item {
             AudioBars {
                 anchors.verticalCenter: parent.verticalCenter
                 width: parent.width
-                height: 14
+                height: Theme.px(14)
                 playing: provider.media.playing
                 color: provider.media.accent
             }
         }
     }
-    expandedSize: Qt.size(360, media.length > 0 ? 158 : 146)
+    expandedSize: Qt.size(Theme.px(360), Theme.px(media.length > 0 ? 158 : 146))
     expandedComponent: Component {
         MusicExpanded {
             media: provider.media

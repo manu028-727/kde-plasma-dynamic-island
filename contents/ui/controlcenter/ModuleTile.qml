@@ -23,6 +23,7 @@ Loader {
         "theme": globalTheme,
         "media": media,
         "kdeConnect": kdeConnect,
+        "focusTimer": focusTimer,
         "settings": settings
     })
 
@@ -161,7 +162,7 @@ Loader {
             glyph: "bluetooth"
             title: !adapter.available ? i18n("Bluetooth") : adapter.devices.length > 0 ? i18n("Connected") : i18n("Add a device")
             subtitle: adapter.summary
-            detail: adapter.devices.length > 1 ? adapter.devices.join(", ") : ""
+            detail: adapter.devices.length > 1 ? adapter.names.join(", ") : ""
             active: adapter.devices.length > 0
             available: adapter.available
             onTriggered: app.session.openSettings("bluetooth")
@@ -253,6 +254,14 @@ Loader {
         id: kdeConnect
 
         KdeConnectTile {
+            app: tile.app
+        }
+    }
+
+    Component {
+        id: focusTimer
+
+        FocusTile {
             app: tile.app
         }
     }

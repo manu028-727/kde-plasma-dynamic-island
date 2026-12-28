@@ -9,10 +9,10 @@ Item {
 
     required property var app
     readonly property var session: app.session
-    readonly property bool narrow: width < 92
-    readonly property bool roomy: width >= 210 && height >= 140
-    readonly property bool showsButton: narrow ? height >= 96 : width >= 92 && height >= 44
-    readonly property int faceSize: Math.max(24, Math.min(44, height - 16, width - 16))
+    readonly property bool narrow: width < Theme.px(92)
+    readonly property bool roomy: width >= Theme.px(210) && height >= Theme.px(140)
+    readonly property bool showsButton: narrow ? height >= Theme.px(96) : width >= Theme.px(92) && height >= Theme.px(44)
+    readonly property int faceSize: Math.max(Theme.px(24), Math.min(Theme.px(44), height - Theme.px(16), width - Theme.px(16)))
 
     Accessible.role: Accessible.Grouping
     Accessible.name: (session.userName || i18n("User")) + ". " + (session.hostName || i18n("KDE Plasma"))
@@ -20,8 +20,8 @@ Item {
     Artwork {
         id: face
 
-        x: tile.narrow ? (tile.width - width) / 2 : tile.height < 60 ? 8 : Theme.tilePadding + 2
-        y: tile.narrow && tile.showsButton ? 10 : tile.roomy ? Theme.tilePadding + 2 : (tile.height - height) / 2
+        x: tile.narrow ? (tile.width - width) / 2 : tile.height < Theme.px(60) ? Theme.px(8) : Theme.tilePadding + Theme.px(2)
+        y: tile.narrow && tile.showsButton ? Theme.px(10) : tile.roomy ? Theme.tilePadding + Theme.px(2) : (tile.height - height) / 2
         width: tile.faceSize
         height: width
         source: tile.session.face
@@ -36,11 +36,11 @@ Item {
     }
 
     Column {
-        visible: !tile.narrow && width > 30
+        visible: !tile.narrow && width > Theme.px(30)
         anchors.left: face.right
-        anchors.leftMargin: 12
+        anchors.leftMargin: Theme.px(12)
         anchors.right: power.visible ? power.left : parent.right
-        anchors.rightMargin: 8
+        anchors.rightMargin: Theme.px(8)
         anchors.verticalCenter: face.verticalCenter
 
         PlasmaLabel {
@@ -55,7 +55,7 @@ Item {
 
         PlasmaLabel {
             width: parent.width
-            visible: tile.height >= 60
+            visible: tile.height >= Theme.px(60)
             text: tile.session.hostName || i18n("KDE Plasma")
             color: Theme.textMuted
             font.pixelSize: Theme.fontSmall
@@ -68,20 +68,20 @@ Item {
         id: power
 
         visible: tile.showsButton
-        x: tile.narrow ? (tile.width - width) / 2 : tile.width - width - (tile.height < 60 ? 6 : Theme.tilePadding)
-        y: tile.narrow ? tile.height - height - 10 : face.y + (face.height - height) / 2
-        size: Math.min(36, tile.width - 16, tile.height - 12)
+        x: tile.narrow ? (tile.width - width) / 2 : tile.width - width - (tile.height < Theme.px(60) ? Theme.px(6) : Theme.tilePadding)
+        y: tile.narrow ? tile.height - height - Theme.px(10) : face.y + (face.height - height) / 2
+        size: Math.min(Theme.px(36), tile.width - Theme.px(16), tile.height - Theme.px(12))
         glyph: "power"
         enabled: !tile.app.layout.editing
         tooltipText: i18n("Power options")
-        onClicked: menu.popup(power, 0, power.height + 4)
+        onClicked: menu.popup(power, 0, power.height + Theme.px(4))
     }
 
     Row {
         visible: tile.roomy
         x: Theme.tilePadding
         y: tile.height - height - Theme.tilePadding
-        spacing: 8
+        spacing: Theme.px(8)
 
         Repeater {
             model: [
@@ -110,7 +110,7 @@ Item {
             IslandButton {
                 required property var modelData
 
-                size: 36
+                size: Theme.px(36)
                 glyph: modelData.glyph
                 enabled: !tile.app.layout.editing
                 tooltipText: modelData.text

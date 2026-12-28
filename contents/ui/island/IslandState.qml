@@ -19,7 +19,7 @@ Item {
     required property IslandMover mover
     // Nothing opens now: the island is being moved, hidden, or not placed yet.
     property bool blocked: false
-    property size controlCenterSize: Qt.size(440, 560)
+    readonly property size controlCenterSize: Qt.size(Theme.px(440), Theme.px(560))
 
     // ---- What it shows ----
 
@@ -109,7 +109,8 @@ Item {
             return pillRect;
 
         const size = name === "control" ? controlCenterSize : activities.providerByKey(name).expandedSize;
-        const place = Placement.over(pillRect, size.width, size.height, mover.screen);
+        const room = Placement.area(mover.screen);
+        const place = Placement.over(pillRect, Math.min(size.width, room.right - room.left), Math.min(size.height, room.bottom - room.top), mover.screen);
         return Qt.rect(place.x, place.y, place.width, place.height);
     }
 
@@ -227,6 +228,7 @@ Item {
         secondStage.mapped = false;
         takesFocus = false;
         openedByUser = false;
+        interrupted = "";
         menuOpen = false;
         hovered = false;
         shape.jumpTo(pillRect);
@@ -330,6 +332,20 @@ Item {
         moveShape();
     }
 
+    // Something small has happened. The pill shows it by itself, so this only matters while
+    // something else is open. Afterwards that comes back.
+    property string interrupted: ""
+
+    function hint(key) {
+        if (!open || goal === "control" || !activities.isActive(key))
+            return ;
+
+        if (openedByUser && goal !== key && activities.priorityOf(goal) < activities.priorityOf(key) && interrupted === "")
+            interrupted = goal;
+
+        announce(key);
+    }
+
     // What was shown is over.
     readonly property bool gone: goal !== "pill" && goal !== "control" && !activities.isActive(goal)
     onGoneChanged: {
@@ -342,7 +358,11 @@ Item {
         if (!gone)
             return ;
 
-        if (activities.busy && openedByUser)
+        const before = interrupted;
+        interrupted = "";
+        if (openedByUser && activities.isActive(before))
+            go(before);
+        else if (activities.busy && openedByUser)
             go(activities.currentKey);
         else
             close();
@@ -365,6 +385,45 @@ Item {
         if (!hovered && open && !openedByUser)
             autoCloseTimer.restart();
 
+    }
+
+    // ---- Out of sight while nothing is going on, if the user likes that ----
+
+    property bool hidesWhenIdle: false
+    // Something in the pill besides its activity, such as the microphone's dot.
+    property bool hasMore: false
+    readonly property bool mayHide: hidesWhenIdle && !activities.busy && !hasMore && !open && front === 0 && nextFront === 0 && !mover.lifted
+    property bool hidden: false
+    // From 0, out of sight, to 1.
+    property real presence: 1
+
+    onMayHideChanged: {
+        if (mayHide) {
+            hideTimer.restart();
+        } else {
+            hideTimer.stop();
+            hidden = false;
+        }
+    }
+    onHiddenChanged: {
+        presenceAnimation.to = hidden ? 0 : 1;
+        presenceAnimation.restart();
+    }
+
+    Timer {
+        id: hideTimer
+
+        interval: 1500
+        onTriggered: island.hidden = true
+    }
+
+    NumberAnimation {
+        id: presenceAnimation
+
+        target: island
+        property: "presence"
+        duration: Theme.fadeInDuration
+        easing.type: Easing.InOutQuad
     }
 
     // ---- The pill ----
@@ -397,7 +456,7 @@ Item {
         } else if (front > 0 || nextFront > 0) {
             // It will when the island closes.
             return ;
-        } else if (blocked || !Theme.animated || pillWidth === wantedWidth) {
+        } else if (blocked || !Theme.animated || presence < 0.5 || pillWidth === wantedWidth) {
             takePill();
             shape.jumpTo(pillRect);
         } else {

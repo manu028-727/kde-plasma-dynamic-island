@@ -174,6 +174,7 @@ This targets Plasma 6 and uses the modules below. Those from `brightnesscontrolp
 - `org.kde.plasma.private.battery`
 - `org.kde.plasma.private.volume`
 - `org.kde.plasma.networkmanagement`
+- `org.kde.bluezqt`
 
 Downloads appear when the app reports them as Plasma jobs, such as file copies or browser/download integrations that use KDE notifications.
 

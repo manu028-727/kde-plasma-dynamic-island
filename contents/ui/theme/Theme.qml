@@ -7,9 +7,31 @@ import org.kde.kirigami as Kirigami
 //
 // The colours are those of the project's logo: an island at night, with the sea around it.
 QtObject {
+    // ---- From the settings, set by main.qml ----
+
+    // 1 is the normal size of everything, and of the text on top of that.
+    property real size: 1
+    property real textSize: 1
+    // Of the island itself, from 0 to 1. What stands on it stays solid.
+    property real transparency: 0
+
+    // Every length goes through one of these: px() for shapes and distances, line() for the
+    // height of a line of text and whatever has to grow with it.
+    function px(length) {
+        return size === 1 ? length : Math.round(length * size);
+    }
+
+    function line(height) {
+        return size * textSize === 1 ? height : Math.ceil(height * size * textSize);
+    }
+
+    function font(pixels) {
+        return Math.max(8, Math.round(pixels * size * textSize));
+    }
+
     // ---- Surfaces ----
 
-    readonly property color island: "#07090b"
+    readonly property color island: Qt.alpha("#07090b", 1 - transparency)
     readonly property color islandEdge: "#1c2126"
     readonly property color tile: "#12161a"
     readonly property color tileHover: "#181d22"
@@ -22,9 +44,14 @@ QtObject {
     // ---- Text and symbols ----
 
     readonly property color text: "#f8fafc"
-    readonly property color textSoft: "#cbd5e1"
-    readonly property color textMuted: "#94a3b8"
+    readonly property color textSoft: clearer("#cbd5e1")
+    readonly property color textMuted: clearer("#94a3b8")
     readonly property color textFaint: "#64748b"
+    // Quieter text gets lighter when what is behind the island shines through.
+    function clearer(quiet) {
+        return Qt.tint(quiet, Qt.alpha("#f8fafc", Math.min(1, transparency * 1.7)));
+    }
+
     // On an accent colour or on white.
     readonly property color ink: "#061018"
 
@@ -41,32 +68,32 @@ QtObject {
 
     // ---- Font sizes, in pixels ----
 
-    readonly property int fontSmall: 11
-    readonly property int fontBody: 12
-    readonly property int fontPill: 13
-    readonly property int fontTitle: 14
-    readonly property int fontLarge: 16
+    readonly property int fontSmall: font(11)
+    readonly property int fontBody: font(12)
+    readonly property int fontPill: font(13)
+    readonly property int fontTitle: font(14)
+    readonly property int fontLarge: font(16)
 
     // ---- Corners. The pill and anything else fully round uses half its height. ----
 
-    readonly property int radiusControlCenter: 36
-    readonly property int radiusActivity: 30
-    readonly property int radiusTile: 20
-    readonly property int radiusPicture: 14
-    readonly property int radiusRow: 12
+    readonly property int radiusControlCenter: px(36)
+    readonly property int radiusActivity: px(30)
+    readonly property int radiusTile: px(20)
+    readonly property int radiusPicture: px(14)
+    readonly property int radiusRow: px(12)
 
     // ---- Distances ----
 
-    readonly property int pillHeight: 36
+    readonly property int pillHeight: px(36)
     // From the pill's edge to the round picture, and to a text.
-    readonly property int pillInset: 6
-    readonly property int pillPadding: 15
-    readonly property int pillGap: 9
-    readonly property int pillTextMaximum: 168
-    readonly property int padding: 16
-    readonly property int tilePadding: 12
+    readonly property int pillInset: px(6)
+    readonly property int pillPadding: px(15)
+    readonly property int pillGap: px(9)
+    readonly property int pillTextMaximum: line(168)
+    readonly property int padding: px(16)
+    readonly property int tilePadding: px(12)
     // Between the tiles of the control center.
-    readonly property int gap: 8
+    readonly property int gap: px(8)
 
     // ---- Motion. All of it follows the animation speed set in Plasma. ----
 

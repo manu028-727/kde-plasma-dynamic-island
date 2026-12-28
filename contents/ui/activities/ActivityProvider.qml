@@ -19,6 +19,8 @@ QtObject {
 
     property Component visualComponent: null
     property string compactText: title
+    // What is measured for the width of the pill.
+    property string measuredText: shownText
     // What is on screen. It stays as it was when the activity is over, so it can fade out.
     property string shownText: ""
 
@@ -47,7 +49,7 @@ QtObject {
     // ---- Open ----
 
     property Component expandedComponent: null
-    property size expandedSize: Qt.size(360, 104)
+    property size expandedSize: Qt.size(Theme.px(360), Theme.px(104))
     // How long it stays open when it opens by itself.
     property int autoCloseMs: 3000
     // Whether it can be pushed aside with a swipe.
@@ -60,6 +62,6 @@ QtObject {
         font.family: Kirigami.Theme.defaultFont.family
         font.pixelSize: Theme.fontPill
         font.weight: Font.DemiBold
-        text: provider.shownText
+        text: provider.measuredText
     }
 }

@@ -14,7 +14,9 @@ ActivityProvider {
     priority: 0
     title: app.clock.time
     subtitle: app.power.hasBattery ? app.clock.date + ". " + app.power.description : app.clock.date
-    trailingWidth: Math.ceil(trailingMetrics.advanceWidth) + 1 + (app.power.hasBattery ? 22 : 0)
+    // As if all digits were as wide as a zero, so the pill doesn't move every minute.
+    measuredText: shownText.replace(/\d/g, "0")
+    trailingWidth: Math.ceil(trailingMetrics.advanceWidth) + 1 + (app.power.hasBattery ? Theme.px(22) : 0)
     trailingComponent: app.power.hasBattery ? battery : date
 
     readonly property TextMetrics trailingMetrics: TextMetrics {
@@ -37,8 +39,8 @@ ActivityProvider {
             Ring {
                 anchors.left: parent.left
                 anchors.verticalCenter: parent.verticalCenter
-                width: 16
-                height: 16
+                width: Theme.px(16)
+                height: Theme.px(16)
                 value: parent.power.percent / 100
                 color: parent.power.low ? Theme.coral : Theme.mint
 
@@ -46,7 +48,7 @@ ActivityProvider {
                     anchors.centerIn: parent
                     visible: parent.parent.power.pluggedIn
                     name: "bolt"
-                    size: 9
+                    size: Theme.px(9)
                     color: Theme.mint
                 }
             }

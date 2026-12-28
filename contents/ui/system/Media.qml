@@ -72,8 +72,11 @@ Item {
             current.Next();
     }
 
-    function stepVolume(up) {
-        current.changeVolume(up ? 0.04 : -0.04, true);
+    readonly property int volumePercent: Math.round((current?.volume ?? 0) * 100)
+
+    // Plasma shows its own pop-up for this if asked to.
+    function stepVolume(up, withPlasmaPopup) {
+        current.changeVolume(up ? 0.04 : -0.04, withPlasmaPopup);
     }
 
     function formatTime(microseconds) {

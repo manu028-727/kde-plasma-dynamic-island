@@ -45,15 +45,15 @@ Item {
 
     MouseArea {
         anchors.fill: buttons
-        anchors.margins: -6
+        anchors.margins: -Theme.px(6)
     }
 
     PlasmaLabel {
         id: heading
 
-        x: 20
-        y: 12
-        height: 36
+        x: Theme.px(20)
+        y: Theme.px(12)
+        height: Theme.px(36)
         text: page.layout.editing ? i18n("Edit tiles") : i18n("Control center")
         color: Theme.text
         font.pixelSize: Theme.fontLarge
@@ -67,12 +67,12 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: Theme.padding
         anchors.verticalCenter: heading.verticalCenter
-        spacing: 6
+        spacing: Theme.px(6)
 
         PlasmaLabel {
             visible: page.layout.changed
             height: parent.height
-            rightPadding: 6
+            rightPadding: Theme.px(6)
             text: i18n("Not saved")
             color: Theme.sand
             font.pixelSize: Theme.fontBody
@@ -120,7 +120,7 @@ Item {
         anchors.bottom: hiddenTiles.visible ? hiddenTiles.top : parent.bottom
         anchors.leftMargin: Theme.padding
         anchors.rightMargin: Theme.padding
-        anchors.topMargin: 8
+        anchors.topMargin: Theme.px(8)
         anchors.bottomMargin: hiddenTiles.visible ? Theme.gap : Theme.padding
         boundsBehavior: Flickable.StopAtBounds
         clip: true
@@ -181,7 +181,7 @@ Item {
         anchors.left: gridView.left
         anchors.right: gridView.right
         anchors.bottom: gridView.bottom
-        height: 28
+        height: Theme.px(28)
         opacity: gridView.atYEnd ? 0 : 1
         visible: opacity > 0
 
@@ -212,7 +212,7 @@ Item {
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: Theme.padding
-        height: 122
+        height: Theme.px(122)
         app: page.app
     }
 }

@@ -37,7 +37,7 @@ Rectangle {
         anchors.top: hint.bottom
         anchors.bottom: parent.bottom
         anchors.margins: Theme.tilePadding
-        anchors.topMargin: 8
+        anchors.topMargin: Theme.px(8)
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         interactive: !tray.pressed && !tray.drag.busy
@@ -48,7 +48,7 @@ Rectangle {
             id: entries
 
             width: parent.width
-            spacing: 6
+            spacing: Theme.px(6)
 
             Repeater {
                 model: tray.hidden
@@ -70,26 +70,26 @@ Rectangle {
             tray.app.layout.add(moduleId);
         }
 
-        width: label.implicitWidth + 44
-        height: 32
-        radius: 16
+        width: label.implicitWidth + Theme.px(44)
+        height: Math.max(Theme.px(32), Theme.line(17) + Theme.px(10))
+        radius: height / 2
         color: dragArea.pressed ? Theme.raisedPressed : dragArea.containsMouse ? Theme.raisedHover : Theme.raised
         border.color: Theme.sea
         border.width: dragArea.activeFocus ? 2 : 0
         opacity: tray.drag.active && tray.drag.source === entry ? 0.4 : 1
 
         Glyph {
-            x: 11
+            x: Theme.px(11)
             anchors.verticalCenter: parent.verticalCenter
             name: entry.modelData.glyph
-            size: 16
+            size: Theme.px(16)
             color: Theme.textSoft
         }
 
         PlasmaLabel {
             id: label
 
-            x: 33
+            x: Theme.px(33)
             height: parent.height
             text: entry.modelData.name
             color: Theme.text
@@ -125,7 +125,7 @@ Rectangle {
 
                 if (!moved && Math.hypot(mouse.x - start.x, mouse.y - start.y) > 8) {
                     moved = true;
-                    tray.drag.begin(entry, dragArea, mouse, 56, 0, 0);
+                    tray.drag.begin(entry, dragArea, mouse, Theme.px(56), 0, 0);
                 }
                 tray.drag.move(dragArea, mouse);
             }

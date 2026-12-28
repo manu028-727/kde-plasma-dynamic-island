@@ -79,10 +79,12 @@ SwipeArea {
     }
     onWheel: (wheel) => {
         // Of the player if there is one, else of the system.
-        if (app.media.active)
-            app.media.stepVolume(wheel.angleDelta.y > 0);
-        else
+        if (app.media.active) {
+            app.media.stepVolume(wheel.angleDelta.y > 0, !app.settings.levelActivityEnabled);
+            app.levels.show("player");
+        } else {
             app.audio.step(wheel.angleDelta.y > 0);
+        }
     }
 
     Timer {

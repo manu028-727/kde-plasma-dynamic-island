@@ -9,6 +9,8 @@ ActivityProvider {
     required property var app
     readonly property var notifications: app.notifications
     readonly property int row: notifications.latest
+    // Three fit. Plasma lets an application send more.
+    readonly property var buttons: notifications.actions(row).slice(0, 3)
 
     key: "notice"
     active: app.settings.notificationActivityEnabled && notifications.count > 0
@@ -23,13 +25,13 @@ ActivityProvider {
             source: provider.icon
         }
     }
-    trailingWidth: notifications.count > 1 ? Math.max(18, Math.ceil(countMetrics.advanceWidth) + 11) : 7
+    trailingWidth: notifications.count > 1 ? Math.max(Theme.px(18), Math.ceil(countMetrics.advanceWidth) + Theme.px(11)) : Theme.px(7)
     trailingComponent: Component {
         Item {
             Rectangle {
                 anchors.centerIn: parent
                 width: parent.width
-                height: provider.notifications.count > 1 ? 18 : width
+                height: provider.notifications.count > 1 ? Theme.px(18) : width
                 radius: height / 2
                 color: provider.accent
 
@@ -45,7 +47,7 @@ ActivityProvider {
         }
     }
     // Tall enough for the text, up to the number of lines in the settings.
-    expandedSize: Qt.size(360, Math.max(76, 2 * 15 + 37 + (body.text.length > 0 ? 3 + Math.min(body.lineCount, body.maximumLineCount) * body.lineHeight : 0)))
+    expandedSize: Qt.size(Theme.px(360), Math.max(Theme.px(76), Theme.px(33) + Theme.line(15) + Theme.line(19) + (body.text.length > 0 ? Theme.px(3) + Math.min(body.lineCount, body.maximumLineCount) * body.lineHeight : 0)) + (buttons.length > 0 ? Theme.px(38) : 0))
     expandedComponent: Component {
         NotificationExpanded {
             app: provider.app
@@ -69,7 +71,7 @@ ActivityProvider {
     }
     // Only measures the text; NotificationExpanded.qml shows it in the same way.
     readonly property Text body: NotificationBody {
-        width: 360 - 2 * Theme.padding - 44 - 12
+        width: Theme.px(360) - 2 * Theme.padding - Theme.px(44) - Theme.px(12)
         text: provider.subtitle
         maximumLineCount: provider.app.settings.notificationBodyLines
     }

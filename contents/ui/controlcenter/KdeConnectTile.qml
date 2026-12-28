@@ -15,7 +15,7 @@ ListTile {
     active: kdeConnect.reachableCount > 0
     count: kdeConnect.devices.length
     emptyText: i18n("No devices found")
-    rowHeight: 40
+    rowHeight: Math.max(Theme.px(40), Theme.line(31) + Theme.px(6))
     actions: [
         {
             "glyph": "refresh",
@@ -48,19 +48,19 @@ ListTile {
             Rectangle {
                 id: dot
 
-                x: 12
+                x: Theme.px(12)
                 anchors.verticalCenter: parent.verticalCenter
-                width: 8
-                height: 8
-                radius: 4
+                width: Theme.px(8)
+                height: Theme.px(8)
+                radius: width / 2
                 color: row.modelData.reachable ? Theme.mint : Theme.textFaint
             }
 
             Column {
                 anchors.left: dot.right
-                anchors.leftMargin: 10
+                anchors.leftMargin: Theme.px(10)
                 anchors.right: buttons.left
-                anchors.rightMargin: 6
+                anchors.rightMargin: Theme.px(6)
                 anchors.verticalCenter: parent.verticalCenter
 
                 PlasmaLabel {
@@ -89,10 +89,10 @@ ListTile {
                 id: buttons
 
                 anchors.right: parent.right
-                anchors.rightMargin: 6
+                anchors.rightMargin: Theme.px(6)
                 anchors.verticalCenter: parent.verticalCenter
-                visible: row.modelData.id.length > 0 && row.modelData.reachable && tile.width >= 220
-                spacing: 2
+                visible: row.modelData.id.length > 0 && row.modelData.reachable && tile.width >= Theme.px(220)
+                spacing: Theme.px(2)
 
                 Repeater {
                     model: [
@@ -117,7 +117,7 @@ ListTile {
                         required property var modelData
 
                         bare: true
-                        size: 30
+                        size: Theme.px(30)
                         enabled: !tile.app.layout.editing
                         glyph: modelData.glyph
                         tooltipText: modelData.text

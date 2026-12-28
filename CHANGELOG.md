@@ -4,6 +4,14 @@ All notable user-facing changes should be documented here.
 
 ## Unreleased
 
+- The pill shows a slim bar when the volume, the microphone or a brightness changes, and short alerts for the charger, a low battery, a connected Bluetooth device and the power mode.
+- Notifications have their buttons, for as long as Plasma lets the application answer.
+- Added a focus timer with a ring that counts down in the pill, and breaks. It is started from the island's right-click menu or its new control center tile, and goes on after a restart.
+- A small dot in the pill shows that the microphone is in use.
+- Added settings for the size, the text size and the transparency of the island, and for hiding it while nothing is going on. A shortcut from the widget's settings opens the control center.
+- Optional, and off by default: switch Plasma's own pop-ups for notifications, or for volume and brightness, off while the island shows them. Everything is put back when this is switched off or the widget is removed.
+- Plasma's "Do not disturb" keeps the island from opening by itself, except for critical notifications.
+- Bluetooth is followed live instead of being asked for with `bluetoothctl`.
 - New look in the colours of the project's logo, with its own symbols, so it is the same with every icon theme. The text in the pill is larger.
 - The pill is as wide as what it shows. When nothing is going on it shows the time, and the battery or the date.
 - A ring around the picture in the pill shows how far a song or a download is.
@@ -27,7 +35,7 @@ All notable user-facing changes should be documented here.
 - Fixed the volume tile showing at most 100% while the volume was higher.
 - The island closes when the last thing it was showing is over, instead of switching to a placeholder.
 - The island also loads when a private Plasma module is missing, for example without the volume or network widget. Only the tiles that need it are unavailable.
-- Fixed `bluetoothctl` processes that never ended on computers where the Bluetooth service is off.
+- Fixed `bluetoothctl` processes that never ended on computers where the Bluetooth service is off. It is not used any more.
 - Animations follow the animation speed set in Plasma, including switched off.
 - Colours, font sizes, corners, distances and durations are in one theme file. Near-identical shades have been merged.
 - Split `main.qml` into one file per system integration, activity, tile and window, and added tests for the control center's layout, command output, and opening and closing.

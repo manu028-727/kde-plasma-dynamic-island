@@ -13,9 +13,9 @@ Item {
         anchors.left: parent.left
         anchors.leftMargin: Theme.padding
         anchors.verticalCenter: parent.verticalCenter
-        width: 44
-        height: 44
-        radius: 22
+        width: Theme.px(44)
+        height: Theme.px(44)
+        radius: width / 2
         color: Theme.sea
 
         PlasmaLabel {
@@ -29,7 +29,7 @@ Item {
 
     Column {
         anchors.left: code.right
-        anchors.leftMargin: 12
+        anchors.leftMargin: Theme.px(12)
         anchors.right: parent.right
         anchors.rightMargin: Theme.padding
         anchors.verticalCenter: parent.verticalCenter

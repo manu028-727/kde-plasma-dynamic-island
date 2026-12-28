@@ -8,7 +8,7 @@ Item {
     property real value: 0
     property color color: Theme.sea
 
-    implicitHeight: 4
+    implicitHeight: Theme.px(4)
 
     Rectangle {
         anchors.fill: parent

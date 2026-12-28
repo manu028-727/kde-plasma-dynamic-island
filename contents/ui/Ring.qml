@@ -10,7 +10,7 @@ Item {
     property real value: 0
     property color color: Theme.sea
     property color trackColor: Theme.raised
-    property real thickness: 2
+    property real thickness: Theme.px(2)
     readonly property real radius: Math.min(width, height) / 2 - thickness / 2
     readonly property real sweep: 360 * Math.max(0, Math.min(1, value))
     property real shownSweep: sweep

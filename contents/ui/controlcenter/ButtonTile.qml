@@ -22,10 +22,10 @@ MouseArea {
     // Small buttons for the corner: { glyph, text, run }
     property var actions: []
 
-    readonly property bool symbolOnly: width < 92 || height < 54
-    readonly property bool wide: !symbolOnly && width >= 140
-    readonly property bool large: wide && height >= 100
-    readonly property int circleSize: symbolOnly ? Math.max(24, Math.min(40, width - 10, height - 10)) : large ? 40 : 34
+    readonly property bool symbolOnly: width < Theme.px(92) || height < Theme.px(54)
+    readonly property bool wide: !symbolOnly && width >= Theme.px(140)
+    readonly property bool large: wide && height >= Theme.px(100)
+    readonly property int circleSize: symbolOnly ? Math.max(Theme.px(24), Math.min(Theme.px(40), width - Theme.px(10), height - Theme.px(10))) : large ? Theme.px(40) : Theme.px(34)
 
     signal triggered()
 
@@ -65,7 +65,7 @@ MouseArea {
         Ring {
             anchors.fill: parent
             visible: tile.progress >= 0
-            thickness: 3
+            thickness: Theme.px(3)
             value: tile.progress
             color: tile.accent
         }
@@ -80,9 +80,9 @@ MouseArea {
 
     Column {
         visible: !tile.symbolOnly
-        x: tile.wide && !tile.large ? circle.x + circle.width + 10 : Theme.tilePadding
-        y: tile.wide && !tile.large ? (tile.height - height) / 2 : tile.height - height - Theme.tilePadding + 2
-        width: tile.width - x - (tile.wide && !tile.large && corner.visible ? corner.width + 14 : Theme.tilePadding)
+        x: tile.wide && !tile.large ? circle.x + circle.width + Theme.px(10) : Theme.tilePadding
+        y: tile.wide && !tile.large ? (tile.height - height) / 2 : tile.height - height - Theme.tilePadding + Theme.px(2)
+        width: tile.width - x - (tile.wide && !tile.large && corner.visible ? corner.width + Theme.px(14) : Theme.tilePadding)
 
         PlasmaLabel {
             width: parent.width
@@ -122,8 +122,8 @@ MouseArea {
         id: corner
 
         anchors.right: parent.right
-        anchors.rightMargin: 8
-        y: tile.large ? 8 : (tile.height - height) / 2
+        anchors.rightMargin: Theme.px(8)
+        y: tile.large ? Theme.px(8) : (tile.height - height) / 2
         visible: tile.large && tile.actions.length > 0
         actions: tile.actions
     }

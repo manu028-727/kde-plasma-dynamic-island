@@ -59,7 +59,7 @@ FloatingWindow {
         // Next to the pill. With a screen edge here, Plasma puts the tooltip on top of it.
         location: PlasmaCore.Types.Floating
         mainText: pillWindow.app.activities.title
-        subText: pillWindow.app.activities.subtitle
+        subText: [pillWindow.app.activities.subtitle, pillWindow.app.microphoneShown ? pillWindow.app.microphone.description : ""].filter((line) => line.length > 0).join("\n")
 
         PillView {
             id: view
@@ -67,7 +67,7 @@ FloatingWindow {
             app: pillWindow.app
             width: pillWindow.place.width
             live: pillWindow.visible && pillWindow.shown
-            opacity: pillWindow.settled && pillWindow.shown && !pillWindow.replaced ? 1 : 0
+            opacity: pillWindow.settled && pillWindow.shown && !pillWindow.replaced ? pillWindow.app.island.presence : 0
         }
 
         // Here, because this window is always there.
@@ -96,6 +96,10 @@ FloatingWindow {
             onConfigureRequested: pillWindow.app.openSettings()
             onLockToggled: Plasmoid.configuration.positionLocked = !Plasmoid.configuration.positionLocked
             onResetRequested: pillWindow.app.resetPosition()
+            timerRunning: pillWindow.app.focusTimer.active
+            focusMinutes: pillWindow.app.focusTimer.focusMinutes
+            onTimerRequested: pillWindow.app.focusTimer.active ? pillWindow.app.focusTimer.stop() : pillWindow.app.focusTimer.start("focus")
+            onControlCenterRequested: pillWindow.app.island.showControlCenter()
         }
     }
 }

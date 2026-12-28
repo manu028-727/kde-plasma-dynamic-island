@@ -100,10 +100,44 @@ Item {
         return urgency === NotificationManager.Notifications.CriticalUrgency ? Theme.coral : urgency === NotificationManager.Notifications.LowUrgency ? Theme.textMuted : Theme.sand;
     }
 
+    function canOpen(row) {
+        return !value(row, NotificationManager.Notifications.ExpiredRole, true) && value(row, NotificationManager.Notifications.HasDefaultActionRole, false);
+    }
+
+    // The buttons of a notification: { name, label }, where the empty name stands for opening
+    // it. Plasma takes them away when it moves the notification to the history, because the
+    // application isn't listening any more.
+    function actions(row) {
+        if (value(row, NotificationManager.Notifications.ExpiredRole, true))
+            return [];
+
+        const labels = Array.from(value(row, NotificationManager.Notifications.ActionLabelsRole, []));
+        const found = Array.from(value(row, NotificationManager.Notifications.ActionNamesRole, [])).map((name, i) => ({
+            "name": name,
+            "label": TextUtils.cleanText(labels[i] || name)
+        }));
+        if (canOpen(row))
+            found.unshift({
+                "name": "",
+                "label": TextUtils.cleanText(value(row, NotificationManager.Notifications.DefaultActionLabelRole, "")) || i18n("Open")
+            });
+
+        return found;
+    }
+
+    function invoke(row, name) {
+        // A resident one stays until its application takes it back.
+        const then = value(row, NotificationManager.Notifications.ResidentRole, false) ? NotificationManager.Notifications.None : NotificationManager.Notifications.Close;
+        if (name.length > 0)
+            model.invokeAction(model.index(row, 0), name, then);
+        else
+            model.invokeDefaultAction(model.index(row, 0), then);
+    }
+
     // What clicking the notification in Plasma would do.
     function open(row) {
-        if (!value(row, NotificationManager.Notifications.ExpiredRole, true) && value(row, NotificationManager.Notifications.HasDefaultActionRole, false))
-            model.invokeDefaultAction(model.index(row, 0));
+        if (canOpen(row))
+            invoke(row, "");
 
     }
 

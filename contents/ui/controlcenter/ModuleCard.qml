@@ -100,14 +100,14 @@ Rectangle {
             // What it is, instead of what it shows.
             Column {
                 anchors.centerIn: parent
-                width: parent.width - 12
-                spacing: 5
+                width: parent.width - Theme.px(12)
+                spacing: Theme.px(5)
 
                 Glyph {
                     anchors.horizontalCenter: parent.horizontalCenter
-                    visible: !label.visible || card.height >= 70
+                    visible: !label.visible || card.height >= Theme.px(70)
                     name: ModuleRegistry.info(card.moduleId).glyph
-                    size: 20
+                    size: Theme.px(20)
                     color: Theme.textSoft
                 }
 
@@ -115,7 +115,7 @@ Rectangle {
                     id: label
 
                     width: parent.width
-                    visible: card.width >= 80
+                    visible: card.width >= Theme.px(80)
                     text: ModuleRegistry.info(card.moduleId).name
                     color: Theme.text
                     font.pixelSize: Theme.fontBody
@@ -133,7 +133,7 @@ Rectangle {
                 hoverEnabled: true
                 preventStealing: true
                 cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
-                onPressed: (mouse) => card.drag.begin(card, dragArea, mouse, 56, Math.min(card.moduleWidthUnits - 1, Math.floor(mouse.x / card.gridPitch)), Math.min(card.moduleHeightUnits - 1, Math.floor(mouse.y / card.gridPitch)))
+                onPressed: (mouse) => card.drag.begin(card, dragArea, mouse, Theme.px(56), Math.min(card.moduleWidthUnits - 1, Math.floor(mouse.x / card.gridPitch)), Math.min(card.moduleHeightUnits - 1, Math.floor(mouse.y / card.gridPitch)))
                 onPositionChanged: (mouse) => card.drag.move(dragArea, mouse)
                 onReleased: (mouse) => card.drag.drop(dragArea, mouse)
                 onCanceled: card.drag.reset()
@@ -148,8 +148,8 @@ Rectangle {
 
                 anchors.right: parent.right
                 anchors.bottom: parent.bottom
-                width: 26
-                height: 26
+                width: Theme.px(26)
+                height: Theme.px(26)
                 hoverEnabled: true
                 cursorShape: Qt.SizeFDiagCursor
                 preventStealing: true
@@ -172,10 +172,10 @@ Rectangle {
                 // The corner itself, drawn a little stronger.
                 Glyph {
                     anchors.centerIn: parent
-                    anchors.horizontalCenterOffset: 2
-                    anchors.verticalCenterOffset: 2
+                    anchors.horizontalCenterOffset: Theme.px(2)
+                    anchors.verticalCenterOffset: Theme.px(2)
                     name: "corner"
-                    size: 18
+                    size: Theme.px(18)
                     color: parent.containsMouse || parent.pressed ? Theme.sea : Theme.textMuted
                 }
             }

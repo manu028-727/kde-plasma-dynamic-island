@@ -40,7 +40,7 @@ FloatingWindow {
 
         width: stageWindow.stage.area.width
         height: stageWindow.stage.area.height
-        opacity: stageWindow.settled ? 1 : 0
+        opacity: stageWindow.settled ? stageWindow.island.presence : 0
 
         Loader {
             anchors.fill: parent

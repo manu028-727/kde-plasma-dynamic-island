@@ -14,6 +14,14 @@ Item {
 
         providers: [
             ActivityProvider {
+                id: level
+
+                key: "level"
+                priority: 500
+                expandedSize: Qt.size(300, 76)
+                autoCloseMs: 1000
+            },
+            ActivityProvider {
                 id: notice
 
                 key: "notice"
@@ -76,6 +84,7 @@ Item {
         }
 
         function init() {
+            level.active = false;
             notice.active = false;
             media.active = false;
             island = createTemporaryObject(islandComponent, testRoot);
@@ -340,6 +349,64 @@ Item {
             compare([island.front, island.shape.width], [0, island.pillWidth]);
             compare(island.pillRect.x + island.pillWidth / 2, middle);
             compare(closed.count, 0);
+        }
+
+        // The volume changes while the music is open: the bar shows, then the music is back.
+        function test_aHintInterruptsForAMoment() {
+            notice.active = true;
+            media.active = true;
+            finishMoving();
+            island.show("media", true);
+            finishMoving();
+            level.active = true;
+            island.hint("level");
+            finishMoving();
+            compare(island.view, "level");
+            level.active = false;
+            wait(0);
+            finishMoving();
+            compare([island.view, island.interrupted], ["media", ""]);
+        }
+
+        function test_aHintDoesNotOpenAnything() {
+            level.active = true;
+            wait(0);
+            island.hint("level");
+            compare(island.goal, "pill");
+            finishMoving();
+            compare(island.pillKey, "level");
+            level.active = false;
+            wait(0);
+            island.showControlCenter();
+            finishMoving();
+            level.active = true;
+            island.hint("level");
+            compare(island.goal, "control");
+        }
+
+        function test_hidesWhenIdle() {
+            island.hidesWhenIdle = true;
+            compare(island.hidden, false);
+            tryCompare(island, "presence", 0, 3000);
+            compare(island.hidden, true);
+            media.active = true;
+            wait(0);
+            // There is nothing on screen to move, so the pill just appears as it should be.
+            compare([island.hidden, island.pillKey, island.nextFront], [false, "media", 0]);
+            tryCompare(island, "presence", 1, 1000);
+            media.active = false;
+            wait(0);
+            finishMoving();
+            compare(island.hidden, false);
+            // The microphone's dot keeps it there.
+            island.hasMore = true;
+            wait(1800);
+            compare(island.hidden, false);
+            island.hasMore = false;
+            tryCompare(island, "hidden", true, 3000);
+            // It can still be opened with a shortcut.
+            island.toggleControlCenter();
+            compare([island.hidden, island.goal], [false, "control"]);
         }
 
         function test_nothingOpensWhileBlocked() {

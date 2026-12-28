@@ -19,6 +19,8 @@ Item {
     readonly property var keyboard: controls.item?.keyboard ?? null
     readonly property bool keyboardAvailable: (keyboard?.isBrightnessAvailable ?? false) && keyboard.brightnessMax > 0
 
+    readonly property int keyboardPercent: keyboardAvailable ? Math.round(keyboard.brightness / keyboard.brightnessMax * 100) : 0
+
     readonly property bool darkModeAvailable: darkMode.item?.supported ?? false
     readonly property bool dark: darkMode.item?.dark ?? false
 

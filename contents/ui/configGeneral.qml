@@ -9,6 +9,17 @@ KCM.SimpleKCM {
 
     property alias cfg_positionLocked: positionLocked.checked
     property alias cfg_hideInFullScreen: hideInFullScreen.checked
+    property alias cfg_hideWhenIdle: hideWhenIdle.checked
+    property int cfg_islandSizePercent
+    property int cfg_textSizePercent
+    property int cfg_transparencyPercent
+    property alias cfg_levelActivityEnabled: levelActivityEnabled.checked
+    property alias cfg_alertActivityEnabled: alertActivityEnabled.checked
+    property alias cfg_microphoneDotEnabled: microphoneDotEnabled.checked
+    property alias cfg_focusMinutes: focusMinutes.value
+    property alias cfg_breakMinutes: breakMinutes.value
+    property alias cfg_replaceNotificationPopups: replaceNotificationPopups.checked
+    property alias cfg_replaceLevelPopups: replaceLevelPopups.checked
     property alias cfg_mediaActivityEnabled: mediaActivityEnabled.checked
     property alias cfg_notificationActivityEnabled: notificationActivityEnabled.checked
     property alias cfg_jobActivityEnabled: jobActivityEnabled.checked
@@ -44,6 +55,45 @@ KCM.SimpleKCM {
             text: i18n("Hide while a window is full screen on its monitor")
         }
 
+        PlasmaCheckBox {
+            id: hideWhenIdle
+
+            Kirigami.FormData.label: i18n("When idle:")
+            text: i18n("Hide until something happens")
+        }
+
+        Hint {
+            visible: hideWhenIdle.checked
+            text: i18n("To open the control center while it is hidden, set a shortcut on the Keyboard Shortcuts page.")
+        }
+
+        PlasmaSlider {
+            Kirigami.FormData.label: i18n("Size:")
+            from: 75
+            to: 150
+            stepSize: 5
+            value: configPage.cfg_islandSizePercent
+            onValueChanged: configPage.cfg_islandSizePercent = Math.round(value)
+        }
+
+        PlasmaSlider {
+            Kirigami.FormData.label: i18n("Text size:")
+            from: 80
+            to: 130
+            stepSize: 5
+            value: configPage.cfg_textSizePercent
+            onValueChanged: configPage.cfg_textSizePercent = Math.round(value)
+        }
+
+        PlasmaSlider {
+            Kirigami.FormData.label: i18n("Transparency:")
+            from: 0
+            to: 50
+            stepSize: 5
+            value: configPage.cfg_transparencyPercent
+            onValueChanged: configPage.cfg_transparencyPercent = Math.round(value)
+        }
+
         Kirigami.Separator {
             Kirigami.FormData.isSection: true
             Kirigami.FormData.label: i18n("What it shows")
@@ -57,9 +107,27 @@ KCM.SimpleKCM {
         }
 
         PlasmaCheckBox {
+            id: notificationActivityEnabled
+
+            text: i18n("Notifications")
+        }
+
+        PlasmaCheckBox {
             id: jobActivityEnabled
 
             text: i18n("Downloads and file transfers")
+        }
+
+        PlasmaCheckBox {
+            id: levelActivityEnabled
+
+            text: i18n("Changes of volume and brightness")
+        }
+
+        PlasmaCheckBox {
+            id: alertActivityEnabled
+
+            text: i18n("Charger, low battery, Bluetooth devices and power mode")
         }
 
         PlasmaCheckBox {
@@ -69,9 +137,9 @@ KCM.SimpleKCM {
         }
 
         PlasmaCheckBox {
-            id: notificationActivityEnabled
+            id: microphoneDotEnabled
 
-            text: i18n("Notifications")
+            text: i18n("A dot while the microphone is in use")
         }
 
         SecondsBox {
@@ -128,6 +196,61 @@ KCM.SimpleKCM {
 
         Kirigami.Separator {
             Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Instead of Plasma's own pop-ups")
+        }
+
+        PlasmaCheckBox {
+            id: replaceNotificationPopups
+
+            Kirigami.FormData.label: i18n("Switch off:")
+            enabled: notificationActivityEnabled.checked
+            text: i18n("Plasma's notification pop-ups")
+        }
+
+        Hint {
+            text: i18n("Plasma can only do this with Do not disturb. It stays on while this is ticked, and notifications make no sound. Ending Do not disturb in Plasma unticks this.")
+        }
+
+        PlasmaCheckBox {
+            id: replaceLevelPopups
+
+            enabled: levelActivityEnabled.checked
+            text: i18n("Plasma's pop-ups for volume and brightness")
+        }
+
+        Hint {
+            text: i18n("Plasma has one switch for all its pop-ups of this kind, so some others go as well, for example when the touchpad is switched off.")
+        }
+
+        Hint {
+            text: i18n("Everything is put back when you untick this or remove the widget.")
+        }
+
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Focus timer")
+        }
+
+        MinutesBox {
+            id: focusMinutes
+
+            Kirigami.FormData.label: i18n("Focus:")
+            to: 180
+        }
+
+        MinutesBox {
+            id: breakMinutes
+
+            Kirigami.FormData.label: i18n("Break:")
+            to: 60
+        }
+
+        Hint {
+            text: i18n("Start it from the island's right-click menu, or from its tile in the control center.")
+        }
+
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
             Kirigami.FormData.label: i18n("Control center")
         }
 
@@ -156,6 +279,13 @@ KCM.SimpleKCM {
         wrapMode: Text.Wrap
         font.pointSize: Kirigami.Theme.smallFont.pointSize
         opacity: 0.75
+    }
+
+    component MinutesBox: PlasmaSpinBox {
+        from: 1
+        editable: true
+        textFromValue: (value, locale) => i18np("%1 minute", "%1 minutes", value)
+        valueFromText: (text, locale) => configPage.numberIn(text, from, to)
     }
 
     component SecondsBox: PlasmaSpinBox {

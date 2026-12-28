@@ -14,8 +14,8 @@ Item {
         anchors.left: parent.left
         anchors.top: parent.top
         anchors.margins: Theme.padding
-        width: 60
-        height: 60
+        width: Theme.px(60)
+        height: Theme.px(60)
         radius: Theme.radiusPicture
         source: page.media.artwork
         glyph: "music"
@@ -24,9 +24,9 @@ Item {
 
     Column {
         anchors.left: artwork.right
-        anchors.leftMargin: 14
+        anchors.leftMargin: Theme.px(14)
         anchors.right: bars.left
-        anchors.rightMargin: 12
+        anchors.rightMargin: Theme.px(12)
         anchors.verticalCenter: artwork.verticalCenter
         spacing: 1
 
@@ -55,10 +55,10 @@ Item {
         id: bars
 
         anchors.right: parent.right
-        anchors.rightMargin: Theme.padding + 2
+        anchors.rightMargin: Theme.padding + Theme.px(2)
         anchors.verticalCenter: artwork.verticalCenter
-        width: 22
-        height: 20
+        width: Theme.px(22)
+        height: Theme.px(20)
         playing: page.media.playing
         color: page.media.accent
     }
@@ -71,8 +71,8 @@ Item {
         anchors.top: artwork.bottom
         anchors.leftMargin: Theme.padding
         anchors.rightMargin: Theme.padding
-        anchors.topMargin: 14
-        height: 4
+        anchors.topMargin: Theme.px(14)
+        height: Theme.px(4)
         visible: page.timed
         value: page.media.progress
         color: page.media.accent
@@ -101,7 +101,7 @@ Item {
 
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: 10
+        anchors.bottomMargin: Theme.px(10)
         media: page.media
     }
 }

@@ -28,14 +28,18 @@ PlasmoidItem {
     readonly property alias layout: controlLayout
     readonly property alias tileDrag: tileDrag
 
+    readonly property alias alerts: alerts
     readonly property alias audio: audio
     readonly property alias bluetooth: bluetooth
     readonly property alias brightness: brightness
     readonly property alias clock: clock
+    readonly property alias focusTimer: focusTimer
     readonly property alias jobs: jobs
     readonly property alias kdeConnect: kdeConnect
     readonly property alias keyboardLayouts: keyboardLayouts
+    readonly property alias levels: levels
     readonly property alias media: media
+    readonly property alias microphone: microphone
     readonly property alias network: network
     readonly property alias notifications: notifications
     readonly property alias power: power
@@ -43,6 +47,9 @@ PlasmoidItem {
 
     readonly property bool inPanel: Plasmoid.formFactor === PlasmaCore.Types.Horizontal || Plasmoid.formFactor === PlasmaCore.Types.Vertical
     readonly property var screens: Placement.screensFrom(Application.screens)
+    // Plasma keeps a removed widget for a minute, in case that is undone.
+    property bool removed: false
+    readonly property bool microphoneShown: settings.microphoneDotEnabled && microphone.inUse
     readonly property bool controlCenterOpen: island.goal === "control"
 
     // The first position is wherever the widget was dropped. From then on only the saved one
@@ -63,7 +70,6 @@ PlasmoidItem {
 
     function refreshConnections() {
         network.refresh();
-        bluetooth.refresh();
         kdeConnect.refresh();
     }
 
@@ -91,7 +97,28 @@ PlasmoidItem {
         inPanel: root.inPanel
     }
 
+    // The shortcut from the widget's settings, also for when the island is out of sight.
+    Connections {
+        function onActivated() {
+            island.toggleControlCenter();
+        }
+
+        function onDestroyedChanged(destroyed) {
+            root.removed = destroyed;
+            if (destroyed)
+                island.vanish();
+
+        }
+
+        target: Plasmoid
+    }
+
     Plasmoid.contextualActions: [
+        PlasmaCore.Action {
+            text: i18n("Open Control Center")
+            icon.name: "configure-shortcuts"
+            onTriggered: island.showControlCenter()
+        },
         PlasmaCore.Action {
             text: i18n("Reset Island Position")
             icon.name: "edit-undo"
@@ -103,10 +130,38 @@ PlasmoidItem {
         id: settings
     }
 
+    // The theme is shared by everything the island is drawn with.
+    Binding {
+        target: Theme
+        property: "size"
+        value: settings.islandSize
+    }
+
+    Binding {
+        target: Theme
+        property: "textSize"
+        value: settings.textSize
+    }
+
+    Binding {
+        target: Theme
+        property: "transparency"
+        value: settings.transparency
+    }
+
     // ---- What is going on ----
 
     Commands {
         id: commandRunner
+    }
+
+    Alerts {
+        id: alerts
+
+        power: root.power
+        bluetooth: root.bluetooth
+        watching: settings.alertActivityEnabled
+        onRaised: island.hint("alert")
     }
 
     Audio {
@@ -115,8 +170,6 @@ PlasmoidItem {
 
     Bluetooth {
         id: bluetooth
-
-        commands: commandRunner
     }
 
     Brightness {
@@ -129,11 +182,55 @@ PlasmoidItem {
         watched: !fullScreenWatch.active
     }
 
+    FocusTimer {
+        id: focusTimer
+
+        focusMinutes: settings.focusMinutes
+        breakMinutes: settings.breakMinutes
+        savedText: Plasmoid.configuration.focusTimer
+        onSaveRequested: (text) => Plasmoid.configuration.focusTimer = text
+        onFinished: Qt.callLater(island.announce, "timer")
+    }
+
+    Levels {
+        id: levels
+
+        audio: root.audio
+        brightness: root.brightness
+        microphone: root.microphone
+        media: root.media
+        watching: settings.levelActivityEnabled
+        onChanged: island.hint("level")
+    }
+
+    Microphone {
+        id: microphone
+    }
+
     NotificationCenter {
         id: notifications
 
         bodyCharacters: settings.notificationBodyCharacters
-        onArrived: island.announce("notice")
+        // "Do not disturb" goes for the island as well, except for what is critical.
+        onArrived: {
+            if (!popups.quiet || isCritical(latest))
+                island.announce("notice");
+
+        }
+    }
+
+    PlasmaPopups {
+        id: popups
+
+        commands: commandRunner
+        leaving: root.removed
+        replaceNotifications: settings.replaceNotificationPopups
+        replaceLevels: settings.replaceLevelPopups
+        previousDoNotDisturb: Plasmoid.configuration.previousDoNotDisturb
+        previousOsdEnabled: Plasmoid.configuration.previousOsdEnabled
+        onPreviousDoNotDisturbChosen: (text) => Plasmoid.configuration.previousDoNotDisturb = text
+        onPreviousOsdEnabledChosen: (text) => Plasmoid.configuration.previousOsdEnabled = text
+        onReplacementEnded: Plasmoid.configuration.replaceNotificationPopups = false
     }
 
     Jobs {
@@ -196,6 +293,15 @@ PlasmoidItem {
         id: activities
 
         providers: [
+            Activities.LevelActivity {
+                app: root
+            },
+            Activities.AlertActivity {
+                app: root
+            },
+            Activities.TimerActivity {
+                app: root
+            },
             Activities.KeyboardActivity {
                 app: root
             },
@@ -219,7 +325,9 @@ PlasmoidItem {
 
         activities: root.activities
         mover: islandMover
-        blocked: fullScreenWatch.active || !islandMover.placed || islandMover.lifted
+        blocked: root.removed || fullScreenWatch.active || !islandMover.placed || islandMover.lifted
+        hidesWhenIdle: settings.hideWhenIdle
+        hasMore: root.microphoneShown
         onPillFrameNeeded: pillWindow.requestDrawn()
         onClosing: {
             tileDrag.reset();
@@ -307,7 +415,7 @@ PlasmoidItem {
 
         app: root
         mover: islandMover
-        wanted: islandMover.placed && !fullScreenWatch.active
+        wanted: islandMover.placed && !root.removed && !fullScreenWatch.active && (!island.hidden || island.presence > 0)
         shown: island.pillShown
         listens: !island.open
         replaced: dragWindow.onScreen && islandMover.phase !== "landing"

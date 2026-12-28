@@ -8,15 +8,18 @@ Item {
     required property var app
     readonly property var notifications: app.notifications
     readonly property int row: notifications.latest
+    readonly property var buttons: notifications.actions(row).slice(0, 3)
+    // Of the part above the buttons.
+    readonly property real textHeight: height - (buttons.length > 0 ? Theme.px(38) : 0)
 
     NotificationVisual {
         id: visual
 
         anchors.left: parent.left
         anchors.leftMargin: Theme.padding
-        anchors.verticalCenter: parent.verticalCenter
-        width: 44
-        height: 44
+        y: (page.textHeight - height) / 2
+        width: Theme.px(44)
+        height: Theme.px(44)
         radius: Theme.radiusPicture
         source: page.app.settings.notificationImagesEnabled ? page.notifications.image(page.row) ?? page.notifications.icon(page.row) : page.notifications.icon(page.row)
         isPicture: page.app.settings.notificationImagesEnabled && page.notifications.image(page.row) !== null
@@ -24,15 +27,15 @@ Item {
 
     Column {
         anchors.left: visual.right
-        anchors.leftMargin: 12
+        anchors.leftMargin: Theme.px(12)
         anchors.right: parent.right
         anchors.rightMargin: Theme.padding
-        anchors.verticalCenter: parent.verticalCenter
-        spacing: 3
+        y: (page.textHeight - height) / 2
+        spacing: Theme.px(3)
 
         Item {
             width: parent.width
-            height: 15
+            height: Theme.line(15)
 
             PlasmaLabel {
                 anchors.left: parent.left
@@ -50,16 +53,16 @@ Item {
 
                 anchors.right: parent.right
                 anchors.verticalCenter: parent.verticalCenter
-                width: 7
-                height: 7
-                radius: 3.5
+                width: Theme.px(7)
+                height: Theme.px(7)
+                radius: width / 2
                 color: page.notifications.accent(page.row)
             }
         }
 
         PlasmaLabel {
             width: parent.width
-            height: 19
+            height: Theme.line(19)
             text: page.notifications.title(page.row)
             color: Theme.text
             font.pixelSize: Theme.fontTitle
@@ -74,6 +77,29 @@ Item {
             visible: text.length > 0
             text: page.notifications.body(page.row)
             maximumLineCount: page.app.settings.notificationBodyLines
+        }
+    }
+
+    Row {
+        id: buttonRow
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.margins: Theme.padding
+        anchors.bottomMargin: Theme.px(14)
+        spacing: Theme.px(8)
+
+        Repeater {
+            model: page.buttons
+
+            TextButton {
+                required property var modelData
+
+                width: (buttonRow.width - (page.buttons.length - 1) * buttonRow.spacing) / page.buttons.length
+                text: modelData.label
+                onClicked: page.notifications.invoke(page.row, modelData.name)
+            }
         }
     }
 }

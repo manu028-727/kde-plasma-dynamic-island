@@ -14,16 +14,16 @@ Item {
         anchors.left: parent.left
         anchors.leftMargin: Theme.padding
         anchors.verticalCenter: parent.verticalCenter
-        width: 52
-        height: 52
-        thickness: 3
+        width: Theme.px(52)
+        height: Theme.px(52)
+        thickness: Theme.px(3)
         value: Math.max(0, page.jobs.percentage) / 100
         color: page.jobs.suspended ? Theme.sand : Theme.sea
 
         Kirigami.Icon {
             anchors.centerIn: parent
-            width: 28
-            height: 28
+            width: Theme.px(28)
+            height: Theme.px(28)
             source: page.jobs.icon
             fallback: "folder-download"
         }
@@ -31,11 +31,11 @@ Item {
 
     Column {
         anchors.left: ring.right
-        anchors.leftMargin: 12
+        anchors.leftMargin: Theme.px(12)
         anchors.right: buttons.left
-        anchors.rightMargin: 10
+        anchors.rightMargin: Theme.px(10)
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 2
+        spacing: Theme.px(2)
 
         PlasmaLabel {
             width: parent.width
@@ -74,7 +74,7 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: Theme.padding
         anchors.verticalCenter: parent.verticalCenter
-        spacing: 6
+        spacing: Theme.px(6)
 
         IslandButton {
             visible: page.jobs.canSuspend

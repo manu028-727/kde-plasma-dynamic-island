@@ -25,7 +25,7 @@ ActivityProvider {
             Glyph {
                 anchors.centerIn: parent
                 name: provider.jobs.suspended ? "pause" : "download"
-                size: 13
+                size: Theme.px(13)
                 weight: 2.4
                 color: provider.accent
             }
@@ -34,7 +34,7 @@ ActivityProvider {
     // As wide as "100%", so the pill keeps still while it counts.
     trailingWidth: jobs.percentage >= 0 ? Math.ceil(percentMetrics.advanceWidth) + 1 : 0
     trailingComponent: jobs.percentage >= 0 ? percent : null
-    expandedSize: Qt.size(360, 92)
+    expandedSize: Qt.size(Theme.px(360), Math.max(Theme.px(92), Theme.line(54) + Theme.px(30)))
     expandedComponent: Component {
         JobExpanded {
             jobs: provider.jobs

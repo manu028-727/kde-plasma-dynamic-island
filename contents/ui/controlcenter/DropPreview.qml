@@ -43,7 +43,7 @@ Rectangle {
     Glyph {
         anchors.centerIn: parent
         name: preview.glyph
-        size: Math.min(24, parent.width * 0.5, parent.height * 0.5)
+        size: Math.min(Theme.px(24), parent.width * 0.5, parent.height * 0.5)
         color: preview.accent
     }
 }
