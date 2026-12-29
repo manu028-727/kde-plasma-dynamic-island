@@ -50,6 +50,9 @@ PlasmaCore.Dialog {
 
     // Answers requestDrawn(): what the window shows now has reached the screen.
     signal drawn()
+    // A frame has taken over everything as it was. What changes now is in the next one, and there
+    // is time to work it out.
+    signal framePassed()
 
     function requestDrawn() {
         drawnRequested = true;
@@ -117,8 +120,10 @@ PlasmaCore.Dialog {
             holdPosition();
     }
     onFrameSwapped: {
-        if (!tellsBeginning)
+        if (!tellsBeginning) {
             framesSynced++;
+            framePassed();
+        }
 
         if (!visible || step === stepFocusing || settled && !nudged && !drawnRequested)
             return ;
@@ -146,6 +151,7 @@ PlasmaCore.Dialog {
 
         function onAfterSynchronizing() {
             floatingWindow.framesSynced++;
+            floatingWindow.framePassed();
         }
     }
 

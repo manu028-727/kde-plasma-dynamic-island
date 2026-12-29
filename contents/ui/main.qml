@@ -58,6 +58,8 @@ PlasmoidItem {
     readonly property bool cameraShown: settings.cameraSignEnabled && camera.inUse
     // The island asks how long the plain timer shall run.
     property bool settingTimer: false
+    // What has been chosen so far.
+    property int setupMinutes: 10
     // The device of KDE Connect that is open, by its id.
     property string shownDevice: ""
     readonly property string unreadText: unreadShown ? i18np("%1 new notification", "%1 new notifications", turns.unread) : ""
@@ -118,6 +120,7 @@ PlasmoidItem {
     }
 
     function setTimer() {
+        setupMinutes = settings.timerMinutes;
         settingTimer = true;
         if (island.goal === "control")
             island.look("setup");

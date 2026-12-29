@@ -92,6 +92,9 @@ Item {
         property string title: "Midnight Ferry"
         property string subtitle: "Paper Lanterns"
         property string artwork: ""
+        property string picture: ""
+        property string pictureBefore: ""
+        property real pictureBlend: 1
         property color accent: "blue"
         property bool canGoPrevious: true
         property bool canGoNext: false
@@ -204,20 +207,25 @@ Item {
 
         // No button that can't do anything, and a word about it.
         function test_goesAwayAndComesBack() {
+            wait(0);
             device.reachable = false;
-            compare([all(IslandButton).length, all(TextButton).length], [0, 0]);
+            // While they fade, a click does nothing.
+            all(IslandButton).forEach((button) => mouseClick(button));
+            compare(device.calls, []);
+            tryVerify(() => all(IslandButton).length === 0 && all(TextButton).length === 0);
             compare(fakeApp.said, ["Pixel Not in reach"]);
             device.reachable = true;
-            compare(all(IslandButton).length, 5);
+            tryVerify(() => all(IslandButton).length === 5);
             compare(fakeApp.said[1], "Pixel 82%");
         }
 
         // Below its own buttons, which stay where they are.
         function test_whatPlaysOnIt() {
             compare(all(DevicePlayer).length, 0);
+            wait(0);
             const before = all(IslandButton).map((button) => button.mapToItem(page, 0, 0).y);
             media.active = true;
-            waitForRendering(page);
+            tryVerify(() => all(DevicePlayer)[0]?.opacity === 1);
             const names = all(IslandButton).map((button) => button.tooltipText);
             compare(names.slice(5), ["Previous", "Pause", "Next"]);
             compare(all(IslandButton).slice(0, 5).map((button) => button.mapToItem(page, 0, 0).y), before);
@@ -228,11 +236,14 @@ Item {
             media.playing = false;
             compare(all(IslandButton)[6].tooltipText, "Play");
             media.active = false;
-            compare(all(DevicePlayer).length, 0);
+            // It fades.
+            compare(all(DevicePlayer).length, 1);
+            tryVerify(() => all(DevicePlayer).length === 0);
         }
 
         function test_anotherPlayer() {
             media.active = true;
+            tryVerify(() => all(DevicePlayer)[0]?.opacity === 1);
             media.other = media;
             const button = all(IslandButton).find((one) => one.tooltipText === "Show VLC");
             verify(button);
@@ -242,18 +253,19 @@ Item {
 
         function test_playerGoesWithTheDevice() {
             media.active = true;
-            compare(all(DevicePlayer).length, 1);
+            tryVerify(() => all(DevicePlayer)[0]?.opacity === 1);
             device.reachable = false;
-            compare(all(DevicePlayer).length, 0);
-            compare(all(IslandButton).length, 0);
+            tryVerify(() => all(DevicePlayer).length === 0 && all(IslandButton).length === 0);
         }
 
         // While the view fades out.
         function test_playerStaysWhileItCloses() {
             media.active = true;
+            tryVerify(() => all(DevicePlayer)[0]?.opacity === 1);
             fakeApp.shownDevice = "";
             media.active = false;
-            compare(all(DevicePlayer).length, 1);
+            wait(300);
+            compare([all(DevicePlayer).length, all(IslandButton).length], [1, 8]);
         }
 
         // While the view fades out.

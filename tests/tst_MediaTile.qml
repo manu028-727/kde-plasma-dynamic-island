@@ -23,6 +23,9 @@ Item {
         property string subtitle: "Artist"
         property string identity: "Player"
         property string artwork: ""
+        property string picture: ""
+        property string pictureBefore: ""
+        property real pictureBlend: 1
         property color accent: "#26b8ff"
         property real length: 0
         property real progress: 0

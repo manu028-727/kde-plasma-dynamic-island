@@ -87,7 +87,10 @@ Item {
     }
 
     SplitShape {
-        visible: outline.splitting
+        // Its outline is a frame behind when it has just changed. So it is always there, too faint
+        // to be seen, and takes over with the picture that it already has.
+        visible: surface.stage.bubble && Math.abs(outline.height - Theme.pillHeight) < 2
+        opacity: outline.splitting ? 1 : 0.004
         x: outline.x
         y: outline.y
         width: outline.width
@@ -187,11 +190,14 @@ Item {
                     width: surface.island.pillRect.width
                     height: surface.island.pillRect.height
                     shown: surface.island.view === "pill"
+                    warm: surface.island.nextView === "pill"
 
                     PillFace {
                         anchors.fill: parent
                         app: surface.app
                         live: parent.visible
+                        seen: parent.presence > 0
+                        end: surface.stage.onlyPill ? surface.shape.width : width
                     }
                 }
 
@@ -205,14 +211,18 @@ Item {
                         readonly property rect place: surface.island.rectOf(name)
                         readonly property real swipe: surface.app.activities.providerByKey(name)?.dismissable ? surface.island.swipe : 0
 
-                        x: place.x + swipe
-                        y: place.y
-                        width: place.width
-                        height: place.height
+                        readonly property bool resizing: surface.island.resizing && surface.island.view === name
+
+                        x: (resizing ? surface.shape.left : place.x) + swipe
+                        y: resizing ? surface.shape.top : place.y
+                        width: resizing ? surface.shape.width : place.width
+                        height: resizing ? surface.shape.height : place.height
                         delay: surface.island.contentDelay
-                        shown: surface.island.view === name
+                        leaveDuration: surface.island.leaveDuration
+                        warm: surface.island.nextView === name
+                        shown: surface.island.visibleView === name
                         focus: shown
-                        opacity: presence * (1 - Math.min(1, Math.abs(swipe) / width))
+                        opacity: Math.max(faint, presence * (1 - Math.min(1, Math.abs(swipe) / width)))
 
                         Loader {
                             anchors.fill: parent

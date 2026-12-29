@@ -8,11 +8,20 @@ Item {
 
     required property var app
     property bool live: true
+    // Where the pill ends. While it changes its width, that isn't where it will end.
+    property real end: width
     readonly property string key: app.island.pillKey
     property var keys: [key, ""]
     property int current: 0
 
+    // While it is out of sight, there is nothing to fade.
+    property bool seen: true
+
     onKeyChanged: {
+        if (!seen) {
+            keys = current === 0 ? [key, ""] : ["", key];
+            return ;
+        }
         const next = 1 - current;
         keys = next === 0 ? [key, keys[1]] : [keys[0], key];
         current = next;
@@ -26,8 +35,7 @@ Item {
         // Then the outer ones have to stay clear of the round corners.
         readonly property bool full: face.app.unreadShown && face.app.cameraShown && face.app.microphoneShown
 
-        anchors.right: parent.right
-        anchors.rightMargin: Theme.px(2)
+        x: face.end - width - Theme.px(2)
         anchors.verticalCenter: parent.verticalCenter
         width: Theme.px(12)
         spacing: full ? Theme.px(2) : Theme.px(3)
@@ -112,7 +120,7 @@ Item {
             width: shown ? face.width : held
             height: face.height
             shown: face.current === index
-            opacity: presence * (1 - Math.min(1, Math.abs(swipe) / Math.max(1, width)))
+            opacity: Math.max(faint, presence * (1 - Math.min(1, Math.abs(swipe) / Math.max(1, width))))
 
             PillContent {
                 anchors.fill: parent

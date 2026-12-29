@@ -24,7 +24,9 @@ ActivityProvider {
             Artwork {
                 anchors.fill: parent
                 anchors.margins: parent.value >= 0 ? 3.5 * Theme.size : 0
-                source: provider.media.artwork
+                source: provider.media.picture
+                before: provider.media.pictureBefore
+                blend: provider.media.pictureBlend
                 glyph: "music"
                 glyphColor: provider.media.accent
             }

@@ -2,6 +2,21 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.8.5
+
+No more jumps, skips and flashes. Every movement was recorded and checked frame by frame.
+
+### Fixed
+
+- The island seemed to skip about every half second while it moved. It now takes exactly one step for each frame that is drawn, instead of following a timer that is a little faster than the screen.
+- Going back from a device with music or commands, its buttons jumped, and for a moment it said that the device isn't in reach.
+- In the view of a device, parts vanished or were cut off when a player quit or the device came back. They fade now, and new ones wait until there is room.
+- For one frame, the island could be missing or empty: when the bubble went back in, when music closed by itself next to a bubble, and when one window took over from another.
+- The buttons of the music view turned grey while it was closing, and album art went dark for a moment with the next song.
+- The dot for new notifications jumped when the pill got narrower.
+- A transparent island got darker for a moment while it opened and closed.
+- The heading and the buttons of the control center switched at once with the edit mode.
+
 ## 0.8.4
 
 Smoother, everywhere.

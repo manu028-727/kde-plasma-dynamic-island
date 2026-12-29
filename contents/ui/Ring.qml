@@ -15,7 +15,19 @@ Item {
     readonly property real sweep: 360 * Math.max(0, Math.min(1, value))
     property real shownSweep: sweep
 
+    // It starts with its value, or it would grow from nothing in each window that the island
+    // goes on in.
+    property bool settled: false
+
+    function settle() {
+        settled = true;
+    }
+
+    Component.onCompleted: Qt.callLater(settle)
+
     Behavior on shownSweep {
+        enabled: ring.settled
+
         NumberAnimation {
             duration: Theme.progressDuration
             easing.type: Easing.OutCubic

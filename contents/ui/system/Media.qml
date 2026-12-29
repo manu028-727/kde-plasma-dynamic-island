@@ -178,6 +178,69 @@ Item {
     readonly property string title: track || identity || i18n("Media")
     readonly property string subtitle: artistName || album || identity
 
+    // ---- The picture. A new one is loaded first and then fades in over the old one. ----
+
+    property string picture: ""
+    property string pictureBefore: ""
+    property real pictureBlend: 1
+
+    onArtworkChanged: {
+        if (artwork.length === 0) {
+            blending.stop();
+            picture = "";
+            pictureBefore = "";
+            pictureBlend = 1;
+        } else {
+            Qt.callLater(takePicture);
+        }
+    }
+
+    function takePicture() {
+        if (loader.status !== Image.Ready || artwork.length === 0 || picture === artwork)
+            return ;
+
+        pictureBefore = picture;
+        pictureBlend = 0;
+        picture = artwork;
+        blending.restart();
+    }
+
+    // They stay loaded here, so every Artwork.qml has them at once.
+    Image {
+        id: loader
+
+        visible: false
+        asynchronous: true
+        source: media.artwork
+        fillMode: Image.PreserveAspectCrop
+        sourceSize: Qt.size(256, 256)
+        onStatusChanged: {
+            if (status === Image.Ready)
+                media.takePicture();
+            else if (status === Image.Error)
+                media.picture = "";
+
+        }
+    }
+
+    Image {
+        visible: false
+        source: media.pictureBefore
+        fillMode: Image.PreserveAspectCrop
+        sourceSize: Qt.size(256, 256)
+    }
+
+    NumberAnimation {
+        id: blending
+
+        target: media
+        property: "pictureBlend"
+        to: 1
+        duration: Theme.fadeInDuration
+        easing.type: Easing.InOutQuad
+        onFinished: media.pictureBefore = ""
+    }
+
     // Taken from the picture, by ArtColor.qml.
     property color artworkColor: "transparent"
     property color accent: artworkColor.a > 0 ? artworkColor : Theme.sea

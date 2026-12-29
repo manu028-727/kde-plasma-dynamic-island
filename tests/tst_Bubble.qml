@@ -141,23 +141,35 @@ Item {
         // While the island itself moves, nobody would see it leave.
         function test_waitsForTheIsland() {
             const motion = createTemporaryObject(motionComponent, testRoot);
+            const go = (ms) => {
+                for (let i = 0; i < ms / 10; ++i)
+                    motion.step(10);
+
+            };
             motion.moveTo(true, 300);
-            wait(200);
+            go(290);
             compare([motion.moving, motion.out, motion.apart], [true, true, 0]);
             // Called back before it has left.
             motion.moveTo(false);
-            tryCompare(motion, "moving", false, 1500);
-            compare(motion.apart, 0);
-            const started = Date.now();
-            let broken = 0;
-            motion.apartChanged.connect(() => {
-                if (motion.apart > 0.93 && broken === 0)
-                    broken = Date.now() - started;
-
-            });
+            go(1000);
+            compare([motion.moving, motion.apart], [false, 0]);
             motion.moveTo(true);
-            tryCompare(motion, "moving", false, 2000);
+            let time = 0;
+            let furthest = 0;
+            let broken = 0;
+            let last = 0;
+            while (motion.moving && time < 3000) {
+                motion.step(10);
+                time += 10;
+                furthest = Math.max(furthest, motion.apart);
+                verify(Math.abs(motion.apart - last) < 0.06, "no large steps: " + motion.apart);
+                last = motion.apart;
+                if (motion.apart > 0.93 && broken === 0)
+                    broken = time;
+
+            }
             compare(motion.apart, 1);
+            verify(furthest > 1 && furthest < 1.05, furthest);
             // The neck is there for long enough to be seen.
             verify(broken > 250, broken);
         }
@@ -191,10 +203,14 @@ Item {
             timer.active = true;
             wait(0);
             island.stageDrawn(island.stages[0]);
-            tryVerify(() => island.pillReturning && island.bubbleReturning, 2000);
+            island.stageDrawn(island.stages[0]);
+            tryVerify(() => island.pillReturning && island.bubbleReturning, 2500);
             compare(asked, ["pill", "bubble"]);
             island.pillDrawn();
-            compare(island.front, 1, "the bubble isn't there yet");
+            island.pillDrawn();
+            island.bubbleDrawn();
+            compare(island.front, 1, "the bubble has only been drawn once");
+            compare(asked, ["pill", "bubble", "pill", "bubble"]);
             island.bubbleDrawn();
             compare([island.front, island.bubbleShown], [0, true]);
         }

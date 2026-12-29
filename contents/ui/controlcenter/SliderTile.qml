@@ -78,6 +78,14 @@ Item {
 
         // The filled part always has room for the symbol, so it reads as a knob at 0.
         readonly property real knob: Math.min(width, height)
+        // It starts with its value, see Ring.qml.
+        property bool settled: false
+
+        function settle() {
+            settled = true;
+        }
+
+        Component.onCompleted: Qt.callLater(settle)
 
         anchors.fill: parent
         anchors.margins: Theme.px(4)
@@ -96,7 +104,7 @@ Item {
             color: !tile.sliderEnabled ? Theme.raised : tile.dimmed ? Theme.raisedPressed : Theme.text
 
             Behavior on width {
-                enabled: !area.pressed
+                enabled: !area.pressed && track.settled
 
                 NumberAnimation {
                     duration: Theme.quickDuration
@@ -105,7 +113,7 @@ Item {
             }
 
             Behavior on height {
-                enabled: !area.pressed
+                enabled: !area.pressed && track.settled
 
                 NumberAnimation {
                     duration: Theme.quickDuration

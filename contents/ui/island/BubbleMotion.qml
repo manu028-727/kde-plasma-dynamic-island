@@ -1,5 +1,6 @@
 import QtQuick
 import "../theme"
+import "Spring.js" as Spring
 
 // How far the bubble has come out of the island: from 0, inside, to 1, beside it. On its way
 // out it goes a little further and comes back, like a drop that has let go.
@@ -11,12 +12,15 @@ QtObject {
     property real apart: 0
     property bool moving: false
 
+    property real from: 0
+    // In milliseconds. Below 0 it still waits.
+    property real time: 0
+    readonly property int duration: out ? Theme.splitDuration : Theme.mergeDuration
+
     signal settled()
 
     function jumpTo(isOut) {
         moving = false;
-        leaving.stop();
-        returning.stop();
         out = isOut;
         apart = isOut ? 1 : 0;
     }
@@ -30,47 +34,29 @@ QtObject {
             jumpTo(isOut);
             return ;
         }
-        leaving.stop();
-        returning.stop();
         out = isOut;
+        from = apart;
+        time = isOut ? -(wait ?? 0) : 0;
         moving = true;
-        if (isOut) {
-            pause.duration = wait ?? 0;
-            leaving.restart();
-        } else {
-            returning.restart();
-        }
     }
 
-    function arrive() {
-        moving = false;
-        settled();
-    }
+    // By this many milliseconds, see Beat.qml.
+    function step(ms) {
+        if (!moving)
+            return ;
 
-    property SequentialAnimation leaving: SequentialAnimation {
-        PauseAnimation {
-            id: pause
+        time += ms;
+        if (time >= duration) {
+            apart = out ? 1 : 0;
+            moving = false;
+            settled();
+            return ;
         }
+        if (time <= 0)
+            return ;
 
-        NumberAnimation {
-            target: motion
-            property: "apart"
-            to: 1
-            duration: Theme.splitDuration
-            easing.type: Easing.BezierSpline
-            // Slowly while the neck gets thinner, then a little past its place.
-            easing.bezierCurve: [0.42, 0.05, 0.38, 1.1, 1, 1]
-        }
-
-        onFinished: motion.arrive()
-    }
-
-    property NumberAnimation returning: NumberAnimation {
-        target: motion
-        property: "apart"
-        to: 0
-        duration: Theme.mergeDuration
-        easing.type: Easing.InOutQuad
-        onFinished: motion.arrive()
+        const done = time / duration;
+        // Out: slowly while the neck gets thinner, then a little past its place.
+        apart = out ? from + (1 - from) * Spring.curve(done, 0.42, 0.05, 0.38, 1.1) : from * (1 - Spring.curve(done, 0.45, 0.03, 0.55, 0.97));
     }
 }

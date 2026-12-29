@@ -36,8 +36,14 @@ QtObject {
 
     // Later, because the end of an activity and the loss of its text come in any order.
     onCompactTextChanged: Qt.callLater(keepText)
-    onActiveChanged: Qt.callLater(keepText)
-    Component.onCompleted: keepText()
+    onActiveChanged: {
+        Qt.callLater(keepText);
+        Qt.callLater(keepSize);
+    }
+    Component.onCompleted: {
+        keepText();
+        keepSize();
+    }
 
     property Component trailingComponent: null
     property int trailingWidth: 0
@@ -62,6 +68,18 @@ QtObject {
 
     property Component expandedComponent: null
     property size expandedSize: Qt.size(Theme.px(360), Theme.px(104))
+    // The size it had when it was over. It keeps that while it fades out.
+    property size lastSize: Qt.size(0, 0)
+    readonly property size openSize: active || lastSize.width <= 0 ? expandedSize : lastSize
+
+    function keepSize() {
+        if (active)
+            lastSize = expandedSize;
+
+    }
+
+    // Later, because the end of an activity and of what is in it come in any order.
+    onExpandedSizeChanged: Qt.callLater(keepSize)
     // How long it stays open when it opens by itself.
     property int autoCloseMs: 3000
     property bool keepsTime: false

@@ -11,7 +11,8 @@ FloatingWindow {
     required property var app
     required property var stage
     readonly property IslandState island: app.island
-    readonly property bool inFront: island.front > 0 && island.stages[island.front - 1] === stage && island.nextFront === 0
+    readonly property bool inFront: island.front > 0 && island.stages[island.front - 1] === stage && (island.nextFront === 0 || island.nextFront === island.front)
+    readonly property bool leads: island.front > 0 && island.stages[island.front - 1] === stage
     property bool hadFocus: false
 
     wanted: stage.mapped
@@ -20,6 +21,15 @@ FloatingWindow {
     targetX: stage.area.x
     targetY: stage.area.y
     onDrawn: island.stageDrawn(stage)
+    onFramePassed: {
+        if (!leads)
+            return ;
+
+        island.beat.frame();
+        if (island.beat.running)
+            update();
+
+    }
     onActiveChanged: {
         const leftIt = hadFocus && !active;
         hadFocus = active;
@@ -36,12 +46,23 @@ FloatingWindow {
         target: stageWindow.stage
     }
 
+    // The first frame of a movement. Each one asks for the next.
+    property Connections movements: Connections {
+        function onRunningChanged() {
+            if (stageWindow.leads && stageWindow.island.beat.running)
+                stageWindow.update();
+
+        }
+
+        target: stageWindow.island.beat
+    }
+
     mainItem: Item {
         id: host
 
         width: stageWindow.stage.area.width
         height: stageWindow.stage.area.height
-        opacity: stageWindow.settled ? stageWindow.island.presence : 0
+        opacity: stageWindow.settled ? Math.min(stageWindow.island.presence, stageWindow.island.shareOf(stageWindow.stage)) : 0
 
         // Tooltips are drawn in this layer over the whole window. When a window changes its size,
         // Qt may compare the new size with the old one and moves the layer by half of the

@@ -10,7 +10,39 @@ Item {
     required property var media
     property bool small: false
     property bool complete: false
-    readonly property bool wide: complete && (media.canShuffle || media.canRepeat)
+    readonly property bool wide: complete && (can.shuffle || can.repeat)
+    readonly property var now: ({
+        "previous": media.canGoPrevious,
+        "next": media.canGoNext,
+        "playPause": media.canPlayPause,
+        "playing": media.playing,
+        "shuffle": media.canShuffle,
+        "repeat": media.canRepeat
+    })
+    // They stay as they were when the player quits, because then the view fades out with them.
+    property var can: now
+    property var steady: now
+
+    function follow() {
+        if (media.active)
+            can = now;
+
+        Qt.callLater(settle);
+    }
+
+    // The end of a player and the loss of its buttons come in any order.
+    function settle() {
+        if (media.active)
+            steady = now;
+
+        can = steady;
+    }
+
+    onNowChanged: follow()
+    Component.onCompleted: {
+        can = now;
+        steady = now;
+    }
 
     implicitWidth: row.width
     implicitHeight: row.height
@@ -29,8 +61,8 @@ Item {
         IslandButton {
             anchors.verticalCenter: parent.verticalCenter
             visible: controls.wide
-            opacity: controls.media.canShuffle ? 1 : 0
-            enabled: controls.media.canShuffle
+            opacity: controls.can.shuffle ? 1 : 0
+            enabled: controls.can.shuffle
             glyph: "shuffle"
             bare: true
             checkable: true
@@ -47,17 +79,17 @@ Item {
             bare: true
             size: controls.small ? Theme.px(28) : Theme.px(36)
             tooltipText: i18n("Previous")
-            enabled: controls.media.canGoPrevious
+            enabled: controls.can.previous
             onClicked: controls.media.previous()
         }
 
         IslandButton {
             anchors.verticalCenter: parent.verticalCenter
-            glyph: controls.media.playing ? "pause" : "play"
+            glyph: controls.can.playing ? "pause" : "play"
             emphasized: true
             size: controls.small ? Theme.px(32) : Theme.px(40)
-            tooltipText: controls.media.playing ? i18n("Pause") : i18n("Play")
-            enabled: controls.media.canPlayPause
+            tooltipText: controls.can.playing ? i18n("Pause") : i18n("Play")
+            enabled: controls.can.playPause
             onClicked: controls.media.playPause()
         }
 
@@ -67,15 +99,15 @@ Item {
             bare: true
             size: controls.small ? Theme.px(28) : Theme.px(36)
             tooltipText: i18n("Next")
-            enabled: controls.media.canGoNext
+            enabled: controls.can.next
             onClicked: controls.media.next()
         }
 
         IslandButton {
             anchors.verticalCenter: parent.verticalCenter
             visible: controls.wide
-            opacity: controls.media.canRepeat ? 1 : 0
-            enabled: controls.media.canRepeat
+            opacity: controls.can.repeat ? 1 : 0
+            enabled: controls.can.repeat
             glyph: controls.media.repeatsOne ? "repeat-one" : "repeat"
             bare: true
             checkable: true

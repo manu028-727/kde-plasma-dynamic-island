@@ -44,7 +44,7 @@ RestingWindow {
             app: pillWindow.app
             width: pillWindow.place.width
             live: pillWindow.visible && pillWindow.shown
-            opacity: pillWindow.settled && pillWindow.shown && !pillWindow.replaced ? pillWindow.app.island.presence : 0
+            opacity: !pillWindow.settled || !pillWindow.shown || pillWindow.replaced ? 0 : Math.min(pillWindow.app.island.presence, pillWindow.app.island.shareOf(null))
         }
 
         // Here, because this window is always there.

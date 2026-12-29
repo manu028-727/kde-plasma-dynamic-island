@@ -20,7 +20,7 @@ Item {
     QtObject {
         id: fakeApp
 
-        readonly property var settings: ({ "timerMinutes": 10 })
+        property int setupMinutes: 10
         property var started: []
         property var said: []
 
@@ -50,6 +50,7 @@ Item {
         when: windowShown
 
         function init() {
+            fakeApp.setupMinutes = 10;
             fakeApp.started = [];
             fakeApp.said = [];
             page = createTemporaryObject(pageComponent, testRoot);

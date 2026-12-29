@@ -16,7 +16,7 @@ Item {
     readonly property bool there: device?.reachable ?? false
     readonly property int charge: device ? kdeConnect.chargeOf(device) : -1
     // Kept while the view fades out.
-    property var device: null
+    property var device: app.kdeConnect.deviceById(app.shownDevice)
     // What has just been done with it, for a moment.
     property string done: ""
 
@@ -29,6 +29,8 @@ Item {
     onCurrentChanged: keep()
     // A screen reader doesn't notice that the buttons are gone, or back.
     onThereChanged: {
+        coming = there && opened;
+        Qt.callLater(makeRoom);
         if (opened && device)
             app.say([device.name, there ? kdeConnect.stateOf(device) : i18nc("a phone", "Not in reach")]);
 
@@ -37,7 +39,51 @@ Item {
 
     Component.onCompleted: {
         keep();
+        keepParts();
+        // The island is on its way to a larger window.
+        coming = there && !hasRoom;
         opened = true;
+        Qt.callLater(settle);
+    }
+
+    // What it can do changes when it comes or goes. New parts wait until the island is large
+    // enough for them, and old ones fade.
+    readonly property bool hasRoom: !app.island || app.island.view !== "device" || app.island.shape.height >= app.island.rectOf("device").height - 6
+    // It has come back, but there is no room for its parts yet.
+    property bool coming: false
+    readonly property bool partsShown: there && !coming
+    property bool settled: false
+
+    onHasRoomChanged: Qt.callLater(makeRoom)
+
+    function makeRoom() {
+        if (hasRoom)
+            coming = false;
+
+    }
+
+    property var shownActions: []
+    property var shownCommands: []
+
+    function settle() {
+        settled = true;
+    }
+
+    function keepParts() {
+        if (!there)
+            return ;
+
+        shownActions = actions;
+        shownCommands = device.commands.slice(0, 6);
+    }
+
+    readonly property var commandList: there ? device.commands : []
+
+    onActionsChanged: keepParts()
+    onCommandListChanged: keepParts()
+
+    component Fade: NumberAnimation {
+        duration: Theme.quickDuration
     }
 
     readonly property var actions: !there ? [] : [
@@ -81,6 +127,9 @@ Item {
     ].filter((action) => action.shown)
 
     function perform(action) {
+        if (!there)
+            return ;
+
         action.run();
         if (!action.done)
             return ;
@@ -165,7 +214,16 @@ Item {
 
     // Nothing can be done with it now, but it isn't broken either.
     PlasmaLabel {
-        visible: !page.there
+        visible: opacity > 0
+        opacity: page.there ? 0 : 1
+
+        Behavior on opacity {
+            enabled: page.settled
+
+            Fade {
+            }
+        }
+
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.leftMargin: Theme.padding
@@ -180,21 +238,30 @@ Item {
     Row {
         id: buttons
 
-        visible: page.there
+        visible: opacity > 0
+        opacity: page.partsShown ? 1 : 0
+
+        Behavior on opacity {
+            enabled: page.settled
+
+            Fade {
+            }
+        }
+
         x: Theme.padding
         y: Theme.px(90)
         width: parent.width - 2 * Theme.padding
 
         Repeater {
-            model: page.actions.length
+            model: page.shownActions.length
 
             Item {
                 id: slot
 
                 required property int index
-                readonly property var action: page.actions[index] ?? null
+                readonly property var action: page.shownActions[index] ?? null
 
-                width: buttons.width / Math.max(1, page.actions.length)
+                width: buttons.width / Math.max(1, page.shownActions.length)
                 height: Theme.px(44) + Theme.line(16)
 
                 IslandButton {
@@ -238,7 +305,38 @@ Item {
 
         onPlaysChanged: keep()
         Component.onCompleted: keep()
-        visible: page.there && wanted
+        visible: opacity > 0
+        opacity: page.partsShown && wanted && !arriving ? 1 : 0
+
+        // Only a new one has to wait.
+        property bool arriving: false
+
+        onWantedChanged: {
+            arriving = wanted && (page.settled || !page.hasRoom);
+            Qt.callLater(makeRoom);
+        }
+
+        function makeRoom() {
+            if (page.hasRoom)
+                arriving = false;
+
+        }
+
+        Connections {
+            function onHasRoomChanged() {
+                Qt.callLater(player.makeRoom);
+            }
+
+            target: page
+        }
+
+        Behavior on opacity {
+            enabled: page.settled
+
+            Fade {
+            }
+        }
+
         x: Theme.padding
         y: buttons.y + Theme.px(54) + Theme.line(16)
         width: parent.width - 2 * Theme.padding
@@ -250,9 +348,18 @@ Item {
     Flow {
         id: commands
 
-        readonly property var list: page.there ? page.device.commands.slice(0, 6) : []
+        readonly property var list: page.shownCommands
 
-        visible: list.length > 0
+        visible: list.length > 0 && opacity > 0
+        opacity: page.partsShown ? 1 : 0
+
+        Behavior on opacity {
+            enabled: page.settled
+
+            Fade {
+            }
+        }
+
         x: Theme.padding
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Theme.px(14)

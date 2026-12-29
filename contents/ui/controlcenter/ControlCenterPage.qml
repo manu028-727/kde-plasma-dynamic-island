@@ -89,8 +89,7 @@ Item {
     // The buttons for editing go away, so the focus needs a new place.
     function leave(byKeyboard, how) {
         how();
-        if (byKeyboard)
-            pencil.forceActiveFocus();
+        buttons.focusPencil = byKeyboard;
 
     }
 
@@ -144,29 +143,72 @@ Item {
         anchors.margins: -Theme.px(6)
     }
 
-    PlasmaLabel {
-        id: heading
+    // From 0 to 1 while it changes to the edit mode.
+    property real editPresence: layout.editing ? 1 : 0
 
+    Behavior on editPresence {
+        NumberAnimation {
+            duration: Theme.fadeInDuration
+        }
+    }
+
+    component Heading: PlasmaLabel {
         x: Theme.px(20)
         y: Theme.px(12)
         height: Theme.px(36)
-        text: page.layout.editing ? i18n("Edit tiles") : i18n("Control center")
+        visible: opacity > 0
         color: Theme.text
         font.pixelSize: Theme.fontLarge
         font.weight: Font.DemiBold
         verticalAlignment: Text.AlignVCenter
     }
 
+    Heading {
+        id: heading
+
+        text: i18n("Control center")
+        opacity: Math.max(0, 1 - 2 * page.editPresence)
+    }
+
+    Heading {
+        text: i18n("Edit tiles")
+        opacity: Math.max(0, 2 * page.editPresence - 1)
+    }
+
     Row {
         id: buttons
 
+        // Gone when they change places, halfway.
+        readonly property bool editing: page.editPresence > 0.5
+        // As it was, while they fade.
+        property bool changed: false
+        readonly property bool changedNow: page.layout.changed
+
+        onChangedNowChanged: {
+            if (page.layout.editing)
+                changed = changedNow;
+
+        }
+
+        // As soon as it is there.
+        property bool focusPencil: false
+
+        onEditingChanged: {
+            changed = changedNow;
+            if (!editing && focusPencil)
+                pencil.forceActiveFocus();
+
+            focusPencil = false;
+        }
+
+        opacity: Math.abs(2 * page.editPresence - 1)
         anchors.right: parent.right
         anchors.rightMargin: Theme.padding
         anchors.verticalCenter: heading.verticalCenter
         spacing: Theme.px(6)
 
         PlasmaLabel {
-            visible: page.layout.changed
+            visible: buttons.editing && buttons.changed
             height: parent.height
             rightPadding: Theme.px(6)
             text: i18n("Not saved")
@@ -179,7 +221,7 @@ Item {
         IslandButton {
             readonly property int unread: page.app.turns.unread + page.app.turns.pinned.length
 
-            visible: !page.layout.editing && unread > 0 && grid.packed.tiles["notifications"] !== undefined
+            visible: !buttons.editing && unread > 0 && grid.packed.tiles["notifications"] !== undefined
             glyph: "bell"
             bare: true
             tooltipText: i18np("%1 new notification", "%1 new notifications", unread)
@@ -197,32 +239,32 @@ Item {
         }
 
         IslandButton {
-            visible: page.layout.editing
+            visible: buttons.editing
             glyph: "reset"
             tooltipText: i18n("Back to the default layout")
             onClicked: page.layout.resetToDefault()
         }
 
         IslandButton {
-            visible: page.layout.editing
+            visible: buttons.editing
             glyph: "close"
-            tooltipText: page.layout.changed ? i18n("Cancel changes") : i18n("Exit edit mode")
+            tooltipText: buttons.changed ? i18n("Cancel changes") : i18n("Exit edit mode")
             onClicked: page.leave(focusedByKeyboard, () => page.layout.cancelEdit())
         }
 
         IslandButton {
-            visible: page.layout.editing
+            visible: buttons.editing
             glyph: "check"
-            enabled: page.layout.changed
-            emphasized: page.layout.changed
-            tooltipText: page.layout.changed ? i18n("Save layout") : i18n("No changes")
+            enabled: buttons.changed
+            emphasized: buttons.changed
+            tooltipText: buttons.changed ? i18n("Save layout") : i18n("No changes")
             onClicked: page.leave(focusedByKeyboard, () => page.layout.saveEdit())
         }
 
         IslandButton {
             id: pencil
 
-            visible: !page.layout.editing
+            visible: !buttons.editing
             glyph: "pencil"
             bare: true
             tooltipText: i18n("Edit layout")

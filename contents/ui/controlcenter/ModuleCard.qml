@@ -135,7 +135,9 @@ Rectangle {
 
     Loader {
         anchors.fill: parent
-        active: card.editing
+        // They fade out when what is in the tile comes back.
+        active: card.editing || card.contentPresence < 0.5
+        enabled: card.editing
         sourceComponent: editHandles
     }
 
@@ -149,7 +151,9 @@ Rectangle {
             // and then nothing has to fade.
             readonly property bool arriving: Date.now() - card.app.layout.editingSince < 200
 
-            opacity: arriving ? 0 : 1
+            property real arrived: arriving ? 0 : 1
+
+            opacity: card.editing ? arrived : Math.max(0, 1 - 2 * card.contentPresence)
 
             SequentialAnimation {
                 running: handles.arriving
@@ -160,7 +164,7 @@ Rectangle {
 
                 NumberAnimation {
                     target: handles
-                    property: "opacity"
+                    property: "arrived"
                     to: 1
                     duration: Theme.fadeInDuration
                 }

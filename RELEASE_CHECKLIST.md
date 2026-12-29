@@ -55,6 +55,7 @@ Use this before publishing a new GitHub release or KDE Store update.
    - hiding behind a full-screen window, and hiding while idle
    - a second monitor, plugged in and out, and a fractional scale
    - animations switched off in Plasma, at twice the speed, and at half of it
+   - every movement, recorded frame by frame: no step much larger than the one before, no frame without the island, nothing that appears or vanishes at once
    - Wayland and X11
 
 8. Test what it shows:
@@ -94,8 +95,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.8.4-beta
-    git push origin v0.8.4-beta
+    git tag v0.8.5-beta
+    git push origin v0.8.5-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

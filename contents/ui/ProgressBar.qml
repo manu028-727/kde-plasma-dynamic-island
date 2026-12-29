@@ -9,6 +9,14 @@ Item {
     property color color: Theme.sea
     // It is being dragged and must not lag behind.
     property bool dragged: false
+    // It starts with its value, see Ring.qml.
+    property bool settled: false
+
+    function settle() {
+        settled = true;
+    }
+
+    Component.onCompleted: Qt.callLater(settle)
 
     implicitHeight: Theme.px(4)
 
@@ -25,7 +33,7 @@ Item {
         color: bar.color
 
         Behavior on width {
-            enabled: !bar.dragged
+            enabled: !bar.dragged && bar.settled
 
             NumberAnimation {
                 duration: Theme.progressDuration

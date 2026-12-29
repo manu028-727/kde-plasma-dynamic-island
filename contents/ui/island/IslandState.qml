@@ -13,6 +13,9 @@ import "../theme"
 // window in front, another one opens with room for the whole movement. It shows exactly the
 // same picture, takes over with its first frame, and only then the shape starts to move.
 //
+// Nothing moves before what comes next has been drawn once, and no window goes before the one
+// that takes over has really been on screen. Otherwise a frame is late or missing just then.
+//
 // When two things go on, a bubble is next to that shape. It sticks to its edge, so it moves
 // along by itself. At rest it has a window of its own, or the gap would swallow clicks, too.
 // Whenever it moves, comes out or goes back in, the stage draws it.
@@ -32,6 +35,11 @@ Item {
     // Where it goes as soon as the next window is ready; "" if there is nothing to wait for.
     property string nextView: ""
     readonly property string goal: nextView || view
+    // What can be seen. When the island goes on in another window, what was open fades at once.
+    // It isn't built again over there: often there is nothing left that it could show.
+    readonly property string visibleView: view === "pill" || nextView === "" || nextView === view || nextFront === front ? view : ""
+    // It has changed its size while it is open. What is in it moves along with the edges.
+    property bool resizing: false
     readonly property bool open: goal !== "pill"
     // Opened by a click, so it stays until it is closed. Otherwise it closes by itself.
     property bool openedByUser: false
@@ -65,8 +73,10 @@ Item {
     // Its own window has it. While that is coming back, both do.
     property bool bubbleReturning: false
     readonly property bool bubbleShown: bubbleKey !== "" && bubble.out && (front === 0 || !stages[front - 1].bubble || bubbleReturning)
-    property bool pillBack: false
-    property bool bubbleBack: false
+    // How often each of the two has shown its picture. The stage goes after the second time.
+    readonly property int timesShown: seesThrough ? 1 : 2
+    property int pillBack: 0
+    property int bubbleBack: 0
 
     // Next to an open view it is the other one of the two. The control center has everything.
     function companionOf(name) {
@@ -125,18 +135,22 @@ Item {
         if (!bubbleReturning)
             return ;
 
-        bubbleBack = true;
-        handOver();
+        if (++bubbleBack < timesShown)
+            bubbleFrameNeeded();
+        else
+            handOver();
     }
 
     // Once every window that takes over has its picture.
     function handOver() {
-        if (bubbleReturning && !bubbleBack)
+        if (bubbleReturning && bubbleBack < timesShown)
             return ;
 
         if (view !== "pill")
             fitStage();
-        else if (pillBack)
+        else if (pillBack >= timesShown && seesThrough)
+            blend.restart();
+        else if (pillBack >= timesShown)
             finish();
     }
 
@@ -230,6 +244,10 @@ Item {
         readonly property bool onlyPill: views.length === 0
         // It has room for the bubble and draws it.
         property bool bubble: false
+        // It has shown its picture once. Only after the second time it takes over.
+        property bool seen: false
+        // Still invisible, because what was open is fading in the window below.
+        property bool veiled: false
 
         // Asks for stageDrawn(), once the window shows the current picture.
         signal frameNeeded()
@@ -247,13 +265,69 @@ Item {
         onSettled: island.arrived()
     }
 
+    // The window in front gives it, and moves everything with it.
+    readonly property Beat beat: Beat {
+        running: island.shape.moving || island.bubble.moving
+        onStep: (ms) => {
+            island.shape.step(ms);
+            island.bubble.step(ms);
+        }
+    }
+
+    // Two transparent windows over each other are darker than one, and two can't change in exactly
+    // the same frame. So one fades into the other, and together they stay as dark as before.
+    readonly property bool seesThrough: Theme.transparency > 0
+    property real blended: 0
+
+    NumberAnimation {
+        id: blend
+
+        target: island
+        property: "blended"
+        from: 0
+        to: 1
+        duration: Math.max(1, 2 * Theme.fadeOutDuration)
+        onFinished: {
+            if (island.nextFront > 0)
+                island.stageDrawn(island.stages[island.nextFront - 1]);
+            else if (island.pillReturning)
+                island.finish();
+
+        }
+    }
+
+    // How much of a window can be seen: of a stage, or of the pill and the bubble (null).
+    function shareOf(stage) {
+        // Too faint to be seen, but drawn already.
+        const waiting = 0.004;
+        if (!seesThrough)
+            return stage?.veiled ? waiting : 1;
+
+        const changing = nextFront > 0 && nextFront !== front;
+        const back = front > 0 && (pillReturning || bubbleReturning);
+        const comes = stage ? changing && stages[nextFront - 1] === stage : back;
+        const goes = stage ? front > 0 && stages[front - 1] === stage && (changing || back) : front === 0 && changing;
+        if (comes && !blend.running)
+            return waiting;
+
+        if (!blend.running || !comes && !goes)
+            return 1;
+
+        // A window that has just come is a frame or two behind.
+        if (goes)
+            return 1 - Math.max(0, blended - 0.14) / 0.86;
+
+        const solid = 1 - Theme.transparency;
+        return (1 - (1 - solid) / (1 - solid * (1 - blended))) / solid;
+    }
+
     // ---- Opening and closing ----
 
     function rectOf(name) {
         if (name === "pill" || !mover.screen)
             return pillRect;
 
-        const size = name === "control" ? controlCenterSize : activities.providerByKey(name).expandedSize;
+        const size = name === "control" ? controlCenterSize : activities.providerByKey(name).openSize;
         const room = Placement.area(mover.screen);
         const place = Placement.over(pillRect, Math.min(size.width, room.right - room.left), Math.min(size.height, room.bottom - room.top), mover.screen, companionOf(name) !== "" ? bubbleSide : "", bubbleSize + Theme.bubbleGap);
         return Qt.rect(place.x, place.y, place.width, place.height);
@@ -274,17 +348,40 @@ Item {
             const from = bubbleRectFor(currentRect(), bubble.apart);
             area = Placement.union(area, Placement.around(from, bubbleRectFor(rect, companionOf(name) !== "" ? 1 : 0), shape.overshoot + 1));
         }
+        leaveDuration = 1.4 * Theme.fadeOutDuration;
         nextFront = number;
         nextView = name;
         // It may be opening for something else already. Then it starts again: a window that has
         // to grow while it opens can end up with the size it had before.
         stage.mapped = false;
+        stage.seen = false;
         stage.views = views;
         stage.bubble = withBubble;
         stage.area = Qt.rect(area.x, area.y, area.width, area.height);
+        stage.veiled = visibleView === "";
         stage.mapped = true;
         waitTimer.restart();
-        stage.frameNeeded();
+        if (visibleView === "")
+            veilTimer.restart();
+        else
+            stage.frameNeeded();
+    }
+
+    Timer {
+        id: veilTimer
+
+        interval: 1.4 * Theme.fadeOutDuration + 10
+        onTriggered: island.unveil()
+    }
+
+    function unveil() {
+        veilTimer.stop();
+        if (nextFront === 0 || !stages[nextFront - 1].veiled)
+            return ;
+
+        stages[nextFront - 1].veiled = false;
+        waitTimer.restart();
+        stages[nextFront - 1].frameNeeded();
     }
 
     function go(name) {
@@ -294,25 +391,31 @@ Item {
         const views = [view, name].filter((entry, i, all) => entry !== "pill" && all.indexOf(entry) === i);
         const stage = front > 0 ? stages[front - 1] : null;
         if (!stage || stage.onlyPill || !hasRoom(stage, name, rectOf(name))) {
-            changeStage(name, views);
+            changeStage(name, name === "pill" ? [] : [name]);
             return ;
         }
-        // It fits the window in front, so it can start at once.
+        // It fits the window in front, so it can start as soon as it has been drawn there.
         const more = views.filter((entry) => !stage.views.includes(entry));
         if (more.length > 0)
             stage.views = stage.views.concat(more);
 
-        if (nextFront > 0)
+        if (nextFront > 0 && nextFront !== front)
             stages[nextFront - 1].mapped = false;
 
-        nextFront = 0;
-        setContentDelay(name);
-        view = name;
-        nextView = "";
         pillReturning = false;
         bubbleReturning = false;
-        waitTimer.stop();
-        arrive(name);
+        if (name === view) {
+            // Called back before it has left.
+            nextFront = 0;
+            nextView = "";
+            waitTimer.stop();
+            arrive(name);
+            return ;
+        }
+        nextFront = front;
+        nextView = name;
+        waitTimer.restart();
+        stage.frameNeeded();
     }
 
     function changeStage(name, views) {
@@ -327,18 +430,37 @@ Item {
         if (nextFront === 0 || stages[nextFront - 1] !== stage)
             return ;
 
+        if (veilTimer.running || blend.running)
+            return ;
+
         const old = front;
+        const next = nextFront;
         const name = nextView;
         waitTimer.stop();
-        front = nextFront;
-        nextFront = 0;
+        if (old !== next && !stage.seen && seesThrough) {
+            stage.seen = true;
+            blend.restart();
+            return ;
+        }
+        if (old !== next && !stage.seen) {
+            // Once more: only then the first one is on screen, and the old window may go.
+            stage.seen = true;
+            waitTimer.restart();
+            stage.frameNeeded();
+            return ;
+        }
+        if (name !== view)
+            resizing = false;
+
         setContentDelay(name);
-        // In this order, so that the goal doesn't change.
+        // In this order, so that neither the goal nor what can be seen changes on the way.
         view = name;
         nextView = "";
+        nextFront = 0;
+        front = next;
         pillReturning = false;
         bubbleReturning = false;
-        if (old > 0)
+        if (old > 0 && old !== front)
             stages[old - 1].mapped = false;
 
         arrive(name);
@@ -347,11 +469,14 @@ Item {
     // How long the next content waits before it appears, in milliseconds. While the island grows,
     // that is until there is room for most of it.
     property int contentDelay: 0
+    // And how long the old one takes to go. While the next window gets ready, there is more time.
+    property int leaveDuration: Theme.fadeOutDuration
 
     function setContentDelay(name) {
+        leaveDuration = Theme.fadeOutDuration;
         const rect = rectOf(name);
         const wider = Math.max(rect.width - shape.width, rect.height - shape.height);
-        contentDelay = name !== "pill" && wider > 0 ? 340 * Theme.swingFor(wider, true) * Theme.speed : 0.6 * Theme.fadeOutDuration;
+        contentDelay = name !== "pill" && wider > 0 ? 240 * Theme.swingFor(wider, true) * Theme.speed : 0.6 * Theme.fadeOutDuration;
     }
 
     function arrive(name) {
@@ -375,7 +500,9 @@ Item {
 
         const far = Math.max(Math.abs(rect.width - shape.width), Math.abs(rect.height - shape.height));
         shape.cornerTarget = view === "control" ? Theme.radiusControlCenter : Theme.radiusActivity;
-        shape.moveTo(rect, rect.height > shape.height || rect.width > shape.width);
+        // What gets smaller lets its old content fade first, or the edge would run over it.
+        const smaller = !shape.moving && (view === "pill" && stages[front - 1].onlyPill && rect.width < shape.width || resizing && rect.height < shape.height);
+        shape.moveTo(rect, rect.height > shape.height || rect.width > shape.width, smaller ? 0.8 * Theme.fadeOutDuration : 0);
         // It leaves once the island has almost arrived.
         bubble.moveTo(wantedBubble !== "", far > Theme.bubbleGap ? 700 * shape.swing * Theme.speed : 0);
     }
@@ -387,11 +514,12 @@ Item {
         if (!bubble.out)
             bubbleKey = "";
 
+        resizing = false;
         const stage = stages[front - 1];
         pillReturning = view === "pill";
         bubbleReturning = stage.bubble && bubble.out;
-        pillBack = false;
-        bubbleBack = false;
+        pillBack = 0;
+        bubbleBack = 0;
         if (!pillReturning && !bubbleReturning) {
             fitStage();
             return ;
@@ -410,7 +538,7 @@ Item {
     function fitStage() {
         const stage = stages[front - 1];
         const spare = 2 * (shape.overshoot + 1);
-        if (stage.bubble || stage.area.width > shape.target.width + spare || stage.area.height > shape.target.height + spare)
+        if (stage.bubble && bubble.out || stage.area.width > shape.target.width + spare || stage.area.height > shape.target.height + spare)
             changeStage(view, [view]);
         else
             Qt.callLater(updateBubble);
@@ -421,8 +549,10 @@ Item {
         if (!pillReturning)
             return ;
 
-        pillBack = true;
-        handOver();
+        if (++pillBack < timesShown)
+            pillFrameNeeded();
+        else
+            handOver();
     }
 
     function finish() {
@@ -436,6 +566,7 @@ Item {
         bubbleReturning = false;
         firstStage.mapped = false;
         secondStage.mapped = false;
+        blend.stop();
         takesFocus = false;
         openedByUser = false;
         typing = false;
@@ -568,6 +699,7 @@ Item {
         if (front === 0 || nextFront > 0 || !open || shape.target === goalRect)
             return ;
 
+        resizing = true;
         moveShape();
     }
 
@@ -762,13 +894,15 @@ Item {
         interval: 600
         onTriggered: {
             if (island.nextFront > 0) {
+                veilTimer.stop();
+                blend.stop();
+                island.stages[island.nextFront - 1].seen = true;
                 island.stageDrawn(island.stages[island.nextFront - 1]);
                 return ;
             }
-            island.bubbleBack = true;
-            if (island.pillReturning)
-                island.pillDrawn();
-            else if (island.bubbleReturning)
+            island.bubbleBack = 2;
+            island.pillBack = 2;
+            if (island.pillReturning || island.bubbleReturning)
                 island.handOver();
 
         }

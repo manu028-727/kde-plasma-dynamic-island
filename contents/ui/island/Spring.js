@@ -47,6 +47,24 @@ function follow(state, target, seconds, swing, damping, lag) {
     return { "x": x, "v": v, "lead": lead };
 }
 
+// A curve from 0 to 1 with these two handles, as in CSS.
+function curve(time, x1, y1, x2, y2) {
+    if (time <= 0 || time >= 1)
+        return time <= 0 ? 0 : 1;
+
+    const at = (a, b, s) => 3 * (1 - s) * (1 - s) * s * a + 3 * (1 - s) * s * s * b + s * s * s;
+    let low = 0;
+    let high = 1;
+    for (let i = 0; i < 24; ++i) {
+        const middle = (low + high) / 2;
+        if (at(x1, x2, middle) < time)
+            low = middle;
+        else
+            high = middle;
+    }
+    return at(y1, y2, (low + high) / 2);
+}
+
 function atRest(state, target) {
     return Math.abs(state.x - target) < 0.3 && Math.abs(state.v) < 12;
 }

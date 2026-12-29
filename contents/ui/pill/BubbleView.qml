@@ -41,7 +41,7 @@ Rectangle {
             anchors.fill: parent
             anchors.margins: Theme.px(5)
             shown: bubble.current === index
-            opacity: presence * bubble.contentOpacity
+            opacity: Math.max(faint, presence * bubble.contentOpacity)
 
             Loader {
                 anchors.fill: parent

@@ -103,7 +103,7 @@ Item {
                 draw();
                 tryVerify(() => !island.shape.moving, 3000);
                 wait(0);
-                if (island.pillReturning)
+                for (let j = 0; j < 2 && island.pillReturning; ++j)
                     island.pillDrawn();
 
                 wait(0);
@@ -114,13 +114,37 @@ Item {
         }
 
         function draw() {
-            if (island.nextFront > 0)
+            // A window that goes on shows its picture once. One that takes over shows it twice,
+            // and for as long as the old one takes to fade.
+            for (let i = 0; i < 50 && island.nextFront > 0; ++i) {
                 island.stageDrawn(island.stages[island.nextFront - 1]);
+                if (i > 0 && island.nextFront > 0)
+                    wait(10);
+
+            }
 
         }
 
         function frontStage() {
             return island.stages[island.front - 1];
+        }
+
+        // Or there would be nothing on the screen for a moment.
+        function test_noWindowGoesBeforeTheNextIsOnScreen() {
+            island.showControlCenter();
+            island.stageDrawn(island.stages[0]);
+            compare([island.front, island.pillShown, island.shape.moving], [0, true, false]);
+            island.stageDrawn(island.stages[0]);
+            compare([island.front, island.pillShown, island.shape.moving], [1, false, true]);
+            finishMoving();
+            media.active = true;
+            island.look("media");
+            draw();
+            tryVerify(() => island.nextFront === 2, 3000);
+            island.stageDrawn(island.stages[1]);
+            compare([island.front, island.stages[0].mapped, island.stages[1].mapped], [1, true, true]);
+            island.stageDrawn(island.stages[1]);
+            compare([island.front, island.stages[0].mapped, island.stages[1].mapped], [2, false, true]);
         }
 
         // From the control center to something smaller: it starts at once, in the same window.
@@ -130,8 +154,11 @@ Item {
             const stage = frontStage();
             media.active = true;
             island.look("media");
-            compare([island.view, island.nextFront, island.shape.moving], ["media", 0, true]);
-            compare([frontStage(), stage.views], [stage, ["control", "media"]]);
+            // It has to be drawn once, so that nothing is late when it moves.
+            compare([island.view, island.nextView, island.shape.moving], ["control", "media", false]);
+            compare([frontStage(), island.stages[island.nextFront - 1], stage.views], [stage, stage, ["control", "media"]]);
+            draw();
+            compare([island.view, island.nextFront, frontStage(), island.shape.moving], ["media", 0, stage, true]);
             finishMoving();
             // Then a smaller window takes over, and the control center stays as it was.
             verify(frontStage() !== stage);
@@ -183,7 +210,8 @@ Item {
             const growing = island.contentDelay;
             finishMoving();
             island.close();
-            verify(growing > 2 * island.contentDelay, growing + " and " + island.contentDelay);
+            draw();
+            verify(growing > 1.4 * island.contentDelay, growing + " and " + island.contentDelay);
         }
 
         function test_theCornersMoveAlong() {
@@ -210,6 +238,9 @@ Item {
             compare(island.stages[0].mapped, true);
             tryVerify(() => island.pillReturning, 3000);
             compare([island.pillShown, pillFrames.count, island.stages[0].mapped, closed.count], [true, 1, true, 0]);
+            // Once isn't enough: only then it is on screen.
+            island.pillDrawn();
+            compare([island.front, island.stages[0].mapped], [1, true]);
             island.pillDrawn();
             compare([island.front, island.stages[0].mapped, closed.count], [0, false, 1]);
         }
@@ -252,13 +283,61 @@ Item {
             finishMoving();
             compare([island.view, island.front], ["media", 1]);
             island.showControlCenter();
-            // The other window takes over, and shows the activity first.
+            // The other window takes over. What was open fades here, and isn't in that one.
             compare([island.view, island.goal, island.nextFront], ["media", "control", 2]);
-            compare(island.stages[1].views, ["media", "control"]);
+            compare([island.visibleView, island.stages[1].views], ["", ["control"]]);
+            // Until then, that one must not cover it with an empty shape.
+            compare(island.stages[1].veiled, true);
+            island.stageDrawn(island.stages[1]);
+            compare([island.front, island.stages[1].seen], [1, false]);
+            tryCompare(island.stages[1], "veiled", false, 500);
             draw();
             compare([island.view, island.front, island.stages[0].mapped], ["control", 2, false]);
             finishMoving();
             compare(island.shape.height, 560);
+        }
+
+        // Two transparent windows that change places: together as dark as one.
+        function test_transparentWindowsBlend() {
+            Theme.transparency = 0.3;
+            island.showControlCenter();
+            compare([island.shareOf(null), island.shareOf(island.stages[0]) < 0.01], [1, true]);
+            island.stageDrawn(island.stages[0]);
+            const dark = [];
+            const look = () => {
+                if (island.front === 0 && island.nextFront === 1 && island.blended > 0)
+                    dark.push(1 - (1 - 0.7 * island.shareOf(null)) * (1 - 0.7 * island.shareOf(island.stages[0])));
+
+            };
+            island.blendedChanged.connect(look);
+            tryVerify(() => island.front === 1, 1500);
+            island.blendedChanged.disconnect(look);
+            verify(dark.length > 3);
+            // The one that goes is a little late on purpose.
+            dark.forEach((one) => verify(one > 0.69 && one < 0.81, one));
+            compare([island.shareOf(island.stages[0]), island.pillShown], [1, false]);
+            finishMoving();
+            Theme.transparency = 0;
+        }
+
+        // Its size is still needed while it fades, but there may be nothing left to work it out.
+        function test_whatIsOverKeepsItsSize() {
+            notice.active = true;
+            island.present("notice");
+            finishMoving();
+            notice.expandedSize = Qt.size(360, 140);
+            wait(0);
+            verify(island.resizing);
+            finishMoving();
+            compare([island.rectOf("notice").height, island.resizing], [140, false]);
+            notice.active = false;
+            notice.expandedSize = Qt.size(360, 90);
+            wait(0);
+            compare(island.rectOf("notice").height, 140);
+            finishMoving();
+            notice.active = true;
+            wait(0);
+            compare(island.rectOf("notice").height, 90);
         }
 
         function test_aSmallerViewGetsASmallerWindow() {

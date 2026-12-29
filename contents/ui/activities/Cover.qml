@@ -10,7 +10,9 @@ Artwork {
     required property var media
 
     radius: Theme.radiusPicture
-    source: media.artwork
+    source: media.picture
+    before: media.pictureBefore
+    blend: media.pictureBlend
     glyph: "music"
     glyphColor: media.accent
 

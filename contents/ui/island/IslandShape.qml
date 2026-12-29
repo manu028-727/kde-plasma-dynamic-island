@@ -53,8 +53,12 @@ QtObject {
         moving = false;
     }
 
-    function moveTo(rect, isOpening) {
+    // It starts after `wait` milliseconds.
+    property real pause: 0
+
+    function moveTo(rect, isOpening, wait) {
         target = rect;
+        pause = wait ?? 0;
         opening = isOpening;
         if (!Theme.animated) {
             jumpTo(rect);
@@ -72,6 +76,15 @@ QtObject {
         moving = true;
     }
 
+    // By this many milliseconds, see Beat.qml.
+    function step(ms) {
+        if (moving && pause > 0)
+            pause -= ms;
+        else if (moving)
+            advance(ms / 1000 / Theme.speed);
+
+    }
+
     function advance(seconds) {
         const goal = goals();
         const now = [left, top, right, bottom, corner].map((edge, i) => Spring.follow({ "x": edge, "v": speeds[i], "lead": leads[i] }, goal[i], seconds, swing, damping[i], lag));
@@ -83,11 +96,5 @@ QtObject {
         speeds = now.map((edge) => edge.v);
         leads = now.map((edge) => edge.lead);
         take(now.map((edge) => edge.x));
-    }
-
-    property FrameAnimation frames: FrameAnimation {
-        running: shape.moving
-        // A frame that took long, because something was loading, must not skip the movement.
-        onTriggered: shape.advance(Math.min(frameTime, 0.034) / Theme.speed)
     }
 }

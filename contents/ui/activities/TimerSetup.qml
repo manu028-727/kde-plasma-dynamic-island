@@ -9,7 +9,11 @@ Item {
     id: page
 
     required property var app
-    property int minutes: Math.max(1, Math.min(limit, app.settings.timerMinutes))
+    property int minutes: Math.max(1, Math.min(limit, app.setupMinutes))
+
+    // For when the island goes on in another window.
+    onMinutesChanged: app.setupMinutes = minutes
+
     readonly property int limit: 1440
     // What has been typed so far.
     property string typed: ""

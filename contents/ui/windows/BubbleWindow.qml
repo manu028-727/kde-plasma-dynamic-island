@@ -34,7 +34,7 @@ RestingWindow {
 
             app: bubbleWindow.app
             live: bubbleWindow.visible && bubbleWindow.shown
-            opacity: bubbleWindow.settled && bubbleWindow.shown && !bubbleWindow.replaced ? bubbleWindow.app.island.presence : 0
+            opacity: !bubbleWindow.settled || !bubbleWindow.shown || bubbleWindow.replaced ? 0 : Math.min(bubbleWindow.app.island.presence, bubbleWindow.app.island.shareOf(null))
         }
 
         BubbleGestures {

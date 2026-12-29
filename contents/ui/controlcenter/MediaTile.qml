@@ -23,7 +23,9 @@ Item {
         width: tile.pictureSize
         height: width
         radius: Theme.radiusPicture
-        source: tile.media.active ? tile.media.artwork : ""
+        source: tile.media.active ? tile.media.picture : ""
+        before: tile.media.active ? tile.media.pictureBefore : ""
+        blend: tile.media.pictureBlend
         glyph: "music"
         glyphColor: tile.media.active ? tile.media.accent : Theme.textFaint
 

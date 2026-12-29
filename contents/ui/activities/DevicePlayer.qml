@@ -23,7 +23,9 @@ Rectangle {
         width: Theme.px(40)
         height: width
         radius: Theme.px(8)
-        source: card.media.artwork
+        source: card.media.picture
+        before: card.media.pictureBefore
+        blend: card.media.pictureBlend
         glyph: "music"
     }
 
