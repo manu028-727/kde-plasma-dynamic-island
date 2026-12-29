@@ -2,6 +2,10 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.4.3
+
+- Fixed notifications from scripts, such as `notify-send` with an icon, showing a bell instead of that icon in the pill, and in the control center's list.
+
 ## 0.4.2
 
 - Fixed icons of a single colour, such as the bell of a notification without its own icon, being almost invisible on the island with a light colour scheme.

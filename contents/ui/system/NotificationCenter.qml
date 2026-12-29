@@ -104,9 +104,14 @@ Item {
         return visual === undefined || visual === null || typeof visual === "string" && visual.trim().length === 0;
     }
 
+    // Scripts have no icon of their own, only the one they sent along.
     function appIcon(row) {
         const icon = value(row, NotificationManager.Notifications.ApplicationIconNameRole, "");
-        return isEmpty(icon) ? TextUtils.cleanText(value(row, NotificationManager.Notifications.DesktopEntryRole, "")) || "notifications" : icon;
+        if (!isEmpty(icon))
+            return icon;
+
+        const sent = value(row, NotificationManager.Notifications.IconNameRole, "");
+        return TextUtils.cleanText(value(row, NotificationManager.Notifications.DesktopEntryRole, "")) || (isEmpty(sent) ? "notifications" : sent);
     }
 
     function icon(row) {

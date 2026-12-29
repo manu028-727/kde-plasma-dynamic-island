@@ -22,7 +22,8 @@ ActivityProvider {
     dismissable: notifications.isClosable(row)
     visualComponent: Component {
         NotificationVisual {
-            source: provider.icon
+            source: provider.picture ?? provider.icon
+            isPicture: provider.picture !== null
         }
     }
     trailingWidth: notifications.count > 1 ? Math.max(Theme.px(18), Math.ceil(countMetrics.advanceWidth) + Theme.px(11)) : Theme.px(7)
@@ -56,12 +57,22 @@ ActivityProvider {
 
     // Kept while the last one fades out.
     property var icon: null
+    property var picture: null
     readonly property var currentIcon: active ? notifications.appIcon(row) : null
-    onCurrentIconChanged: {
-        if (currentIcon)
-            icon = currentIcon;
+    // Scripts have no icon, but may have sent a picture. In a property of its own, because a
+    // picture gets lost inside of a JavaScript object.
+    readonly property var currentPicture: currentIcon === "notifications" && app.settings.notificationImagesEnabled ? notifications.image(row) : null
 
+    function keepLook() {
+        if (!active)
+            return ;
+
+        icon = currentIcon;
+        picture = currentPicture;
     }
+
+    onCurrentIconChanged: keepLook()
+    onCurrentPictureChanged: keepLook()
 
     readonly property TextMetrics countMetrics: TextMetrics {
         font.family: Kirigami.Theme.defaultFont.family
