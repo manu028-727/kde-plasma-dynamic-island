@@ -12,7 +12,13 @@ Item {
     readonly property ControlLayout layout: app.layout
     readonly property TileDrag drag: app.tileDrag
 
-    Component.onCompleted: drag.page = page
+    Component.onCompleted: {
+        drag.page = page;
+        if (app.wantsNotifications)
+            Qt.callLater(showTile, "notifications");
+
+        app.wantsNotifications = false;
+    }
     Component.onDestruction: {
         if (drag.page === page)
             drag.page = null;
@@ -35,6 +41,27 @@ Item {
         const col = Math.max(0, Math.min(LayoutMath.COLUMNS - 1, Math.floor(point.x / grid.pitch) - Math.min(size.w - 1, drag.grabCol)));
         const row = Math.max(0, Math.floor(point.y / grid.pitch) - Math.min(size.h - 1, drag.grabRow));
         return col + size.w <= LayoutMath.COLUMNS ? { "col": col, "row": row } : { "refused": true };
+    }
+
+    // Moves the grid so that this tile is in view. Returns whether it is there.
+    function showTile(id) {
+        const place = grid.packed.tiles[id];
+        if (!place)
+            return false;
+
+        const end = Math.max(0, gridView.contentHeight - gridView.height);
+        scroll.to = Math.min(end, place.row * grid.pitch);
+        scroll.restart();
+        return true;
+    }
+
+    NumberAnimation {
+        id: scroll
+
+        target: gridView
+        property: "contentY"
+        duration: Theme.quickDuration
+        easing.type: Easing.OutCubic
     }
 
     // The buttons for editing go away, so the focus needs a new place.
@@ -124,6 +151,27 @@ Item {
             color: Theme.sand
             font.pixelSize: Theme.fontBody
             verticalAlignment: Text.AlignVCenter
+        }
+
+        // The tile may be further down.
+        IslandButton {
+            readonly property int unread: page.app.turns.unread + page.app.turns.pinned.length
+
+            visible: !page.layout.editing && unread > 0 && grid.packed.tiles["notifications"] !== undefined
+            glyph: "bell"
+            bare: true
+            tooltipText: i18np("%1 new notification", "%1 new notifications", unread)
+            onClicked: page.showTile("notifications")
+
+            Rectangle {
+                anchors.right: parent.right
+                anchors.top: parent.top
+                anchors.margins: Theme.px(5)
+                width: Theme.px(7)
+                height: width
+                radius: width / 2
+                color: Theme.sand
+            }
         }
 
         IslandButton {

@@ -28,7 +28,7 @@ Item {
                 priority: 200
                 compactText: "A notification"
                 expandedSize: Qt.size(360, 90)
-                autoCloseMs: 1000
+                keepsTime: true
             },
             ActivityProvider {
                 id: media
@@ -380,7 +380,78 @@ Item {
             level.active = false;
             wait(0);
             finishMoving();
-            compare([island.view, island.interrupted], ["media", ""]);
+            compare([island.view, island.interrupted.length], ["media", 0]);
+        }
+
+        // A message comes while the music is open, and the volume changes meanwhile.
+        function test_theMessageAndThenTheMusicComeBack() {
+            media.active = true;
+            finishMoving();
+            island.show("media", true);
+            finishMoving();
+            notice.active = true;
+            island.present("notice");
+            finishMoving();
+            compare(island.view, "notice");
+            level.active = true;
+            island.hint("level");
+            finishMoving();
+            compare([island.view, island.interrupted], ["level", ["media", "notice"]]);
+            compare(island.receptive, false);
+            level.active = false;
+            wait(0);
+            finishMoving();
+            compare([island.view, island.interrupted], ["notice", ["media"]]);
+            wait(1300);
+            compare(island.goal, "notice", "it doesn't close by itself");
+            island.leave("notice");
+            finishMoving();
+            compare([island.view, island.interrupted.length], ["media", 0]);
+        }
+
+        // The volume may still count as going on when its view closes.
+        function test_theMessageComesBackAfterTheVolumeHasClosed() {
+            notice.active = true;
+            finishMoving();
+            island.present("notice");
+            finishMoving();
+            level.active = true;
+            island.hint("level");
+            finishMoving();
+            compare(island.view, "level");
+            tryCompare(island, "goal", "notice", 2000);
+        }
+
+        function test_lookedAtFromTheControlCenter() {
+            notice.active = true;
+            finishMoving();
+            island.showControlCenter();
+            finishMoving();
+            compare(island.receptive, false);
+            island.look("notice");
+            finishMoving();
+            compare([island.view, island.takesFocus, island.receptive], ["notice", true, true]);
+            // It is dismissed.
+            notice.active = false;
+            wait(0);
+            compare(island.goal, "control");
+            // Closed by hand, nothing comes back.
+            notice.active = true;
+            island.look("notice");
+            finishMoving();
+            island.close();
+            compare([island.goal, island.interrupted.length], ["pill", 0]);
+        }
+
+        function test_whatOpensInFrontOfNothingCloses() {
+            notice.active = true;
+            finishMoving();
+            island.present("notice");
+            finishMoving();
+            island.leave("media");
+            compare(island.goal, "notice");
+            island.leave("notice");
+            compare(island.goal, "pill");
         }
 
         function test_aHintDoesNotOpenAnything() {

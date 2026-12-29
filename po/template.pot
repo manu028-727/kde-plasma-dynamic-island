@@ -235,6 +235,14 @@ msgid "Show them"
 msgstr ""
 
 #: contents/ui/configGeneral.qml
+msgid "In the pill:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "A dot while there are new ones in the control center"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
 msgid "Instead of Plasma's own pop-ups"
 msgstr ""
 
@@ -379,6 +387,13 @@ msgstr ""
 #: contents/ui/controlcenter/ControlCenterPage.qml
 msgid "Not saved"
 msgstr ""
+
+#: contents/ui/controlcenter/ControlCenterPage.qml contents/ui/main.qml
+#: contents/ui/system/NotificationTurns.qml
+msgid "%1 new notification"
+msgid_plural "%1 new notifications"
+msgstr[0] ""
+msgstr[1] ""
 
 #: contents/ui/controlcenter/ControlCenterPage.qml
 msgid "Cancel changes"
@@ -664,8 +679,43 @@ msgstr ""
 msgid "Refresh network status"
 msgstr ""
 
+#: contents/ui/controlcenter/NotificationRow.qml
+#: contents/ui/controlcenter/NotificationsTile.qml
+#: contents/ui/system/NotificationCenter.qml
+msgid "%1 notification"
+msgid_plural "%1 notifications"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/controlcenter/NotificationRow.qml
+msgctxt "a notification"
+msgid "New"
+msgstr ""
+
+#: contents/ui/controlcenter/NotificationRow.qml
+#: contents/ui/system/NotificationCenter.qml
+msgid "Reply"
+msgstr ""
+
+#: contents/ui/controlcenter/NotificationRow.qml
+msgid "Show everything"
+msgstr ""
+
+#: contents/ui/controlcenter/NotificationRow.qml
+msgid "Dismiss all"
+msgstr ""
+
+#: contents/ui/controlcenter/NotificationRow.qml
+msgid "Dismiss"
+msgstr ""
+
 #: contents/ui/controlcenter/NotificationsTile.qml
 msgid "No notifications"
+msgstr ""
+
+#: contents/ui/controlcenter/NotificationsTile.qml
+msgctxt "%1 is an application"
+msgid "Clear notifications of %1"
 msgstr ""
 
 #: contents/ui/controlcenter/NotificationsTile.qml
@@ -673,11 +723,11 @@ msgid "Clear notifications"
 msgstr ""
 
 #: contents/ui/controlcenter/NotificationsTile.qml
-msgid "Notification settings"
+msgid "All notifications"
 msgstr ""
 
 #: contents/ui/controlcenter/NotificationsTile.qml
-msgid "Dismiss"
+msgid "Notification settings"
 msgstr ""
 
 #: contents/ui/controlcenter/OutputsTile.qml
@@ -1021,25 +1071,51 @@ msgid "Quiet"
 msgstr ""
 
 #: contents/ui/system/NotificationCenter.qml
-msgid "%1 notification"
-msgid_plural "%1 notifications"
-msgstr[0] ""
-msgstr[1] ""
+msgctxt "%1 is \"12 notifications\""
+msgid "%1, %2 new"
+msgstr ""
 
 #: contents/ui/system/NotificationCenter.qml
 msgid "Notification"
 msgstr ""
 
 #: contents/ui/system/NotificationCenter.qml
+msgctxt "%1 is for example \"Copying\""
+msgid "%1 (failed)"
+msgstr ""
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "Failed"
+msgstr ""
+
+#: contents/ui/system/NotificationCenter.qml
+msgctxt "%1 is for example \"Copying\""
+msgid "%1 (finished)"
+msgstr ""
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "Finished"
+msgstr ""
+
+#: contents/ui/system/NotificationCenter.qml
+#: contents/ui/system/NotificationContent.qml
 msgid "Open"
 msgstr ""
 
 #: contents/ui/system/NotificationCenter.qml
-msgid "Reply"
+msgid "Your reply"
 msgstr ""
 
-#: contents/ui/system/NotificationCenter.qml
-msgid "Your reply"
+#: contents/ui/system/NotificationTurns.qml
+msgid "%1 and %2 more"
+msgstr ""
+
+#: contents/ui/system/NotificationTurns.qml
+msgid "During Do not disturb"
+msgstr ""
+
+#: contents/ui/system/NotificationTurns.qml
+msgid "While a window was full screen"
 msgstr ""
 
 #: contents/ui/system/Power.qml

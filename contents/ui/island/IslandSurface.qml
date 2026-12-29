@@ -46,11 +46,11 @@ Item {
     }
 
     Connections {
-        function onArrived() {
+        function onOpened() {
             surface.describe();
         }
 
-        target: surface.app.notifications
+        target: surface.app.turns
     }
 
     focus: true
@@ -66,6 +66,8 @@ Item {
             app.tileDrag.reset();
         else if (app.layout.editing)
             app.layout.cancelEdit();
+        else if (app.activities.keepsTime(island.goal))
+            island.goBack();
         else
             island.close();
     }

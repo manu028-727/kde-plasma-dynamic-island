@@ -59,7 +59,7 @@ FloatingWindow {
         // Next to the pill. With a screen edge here, Plasma puts the tooltip on top of it.
         location: PlasmaCore.Types.Floating
         mainText: pillWindow.app.activities.title
-        subText: [pillWindow.app.activities.subtitle, pillWindow.app.microphoneShown ? pillWindow.app.microphone.description : ""].filter((line) => line.length > 0).join("\n")
+        subText: [pillWindow.app.activities.subtitle, pillWindow.app.unreadText, pillWindow.app.microphoneShown ? pillWindow.app.microphone.description : ""].filter((line) => line.length > 0).join("\n")
 
         PillView {
             id: view

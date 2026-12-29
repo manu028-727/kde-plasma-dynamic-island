@@ -2,6 +2,33 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.7.0
+
+Notifications you can rely on, also without Plasma's own notification widget.
+
+### New
+
+- If Plasma's notification widget is switched off, the island now does its work: it tells applications when their notification is over, plays the sounds they send along, mutes notification sounds during Do not disturb, and adds new applications to Plasma's notification settings. If the widget is there, it goes on doing that itself.
+- The notifications in the control center are grouped by application, and new ones have a dot. A group opens with a click, and can be dismissed as a whole. A notification with buttons or a reply opens in full.
+- A small dot in the pill while there are new notifications in the control center. A setting turns it off. A bell at the top of the control center leads to them.
+- Finished and failed downloads and copies are shown, and stay in the list.
+- After a full-screen window or Do not disturb, the island says once what came meanwhile.
+- A click on a notification brings the window of its application to the front if there is nothing else to open.
+
+### Changed
+
+- A notification opens when it arrives, then leaves the pill and stays in the control center until you dismiss it. Only a critical one stays in the pill.
+- Several at once take turns, a critical one first. More than three are summed up in one message.
+- It stays open for as long as the application asks for, between 2 and 30 seconds, or else for as long as you have set.
+- Nothing opens over a full-screen window, also if the island doesn't hide there.
+- Plasma's settings for single applications count for the island, too: no pop-up, not in the history, or shown during Do not disturb. The same goes for its settings for low priority notifications.
+
+### Fixed
+
+- With several notifications at once only the last one was shown, even if there was a critical one among them.
+- Only the newest eight were kept.
+- A message that was interrupted by the volume or another short display didn't come back.
+
 ## 0.6.0
 
 Do more without leaving the island.

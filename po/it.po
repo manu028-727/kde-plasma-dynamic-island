@@ -231,6 +231,14 @@ msgid "Show them"
 msgstr "Mostrale"
 
 #: contents/ui/configGeneral.qml
+msgid "In the pill:"
+msgstr "Nella pillola:"
+
+#: contents/ui/configGeneral.qml
+msgid "A dot while there are new ones in the control center"
+msgstr "Un punto finché nel centro di controllo ce ne sono di nuove"
+
+#: contents/ui/configGeneral.qml
 msgid "Instead of Plasma's own pop-ups"
 msgstr "Al posto delle finestre a comparsa di Plasma"
 
@@ -375,6 +383,13 @@ msgstr "Modifica i riquadri"
 #: contents/ui/controlcenter/ControlCenterPage.qml
 msgid "Not saved"
 msgstr "Non salvato"
+
+#: contents/ui/controlcenter/ControlCenterPage.qml contents/ui/main.qml
+#: contents/ui/system/NotificationTurns.qml
+msgid "%1 new notification"
+msgid_plural "%1 new notifications"
+msgstr[0] "%1 nuova notifica"
+msgstr[1] "%1 nuove notifiche"
 
 #: contents/ui/controlcenter/ControlCenterPage.qml
 msgid "Cancel changes"
@@ -660,21 +675,56 @@ msgstr "Sistema"
 msgid "Refresh network status"
 msgstr "Aggiorna lo stato della rete"
 
+#: contents/ui/controlcenter/NotificationRow.qml
+#: contents/ui/controlcenter/NotificationsTile.qml
+#: contents/ui/system/NotificationCenter.qml
+msgid "%1 notification"
+msgid_plural "%1 notifications"
+msgstr[0] "%1 notifica"
+msgstr[1] "%1 notifiche"
+
+#: contents/ui/controlcenter/NotificationRow.qml
+msgctxt "a notification"
+msgid "New"
+msgstr "Nuova"
+
+#: contents/ui/controlcenter/NotificationRow.qml
+#: contents/ui/system/NotificationCenter.qml
+msgid "Reply"
+msgstr "Rispondi"
+
+#: contents/ui/controlcenter/NotificationRow.qml
+msgid "Show everything"
+msgstr "Mostra tutto"
+
+#: contents/ui/controlcenter/NotificationRow.qml
+msgid "Dismiss all"
+msgstr "Elimina tutte"
+
+#: contents/ui/controlcenter/NotificationRow.qml
+msgid "Dismiss"
+msgstr "Rimuovi"
+
 #: contents/ui/controlcenter/NotificationsTile.qml
 msgid "No notifications"
 msgstr "Nessuna notifica"
+
+#: contents/ui/controlcenter/NotificationsTile.qml
+msgctxt "%1 is an application"
+msgid "Clear notifications of %1"
+msgstr "Elimina le notifiche di %1"
 
 #: contents/ui/controlcenter/NotificationsTile.qml
 msgid "Clear notifications"
 msgstr "Elimina le notifiche"
 
 #: contents/ui/controlcenter/NotificationsTile.qml
-msgid "Notification settings"
-msgstr "Impostazioni delle notifiche"
+msgid "All notifications"
+msgstr "Tutte le notifiche"
 
 #: contents/ui/controlcenter/NotificationsTile.qml
-msgid "Dismiss"
-msgstr "Rimuovi"
+msgid "Notification settings"
+msgstr "Impostazioni delle notifiche"
 
 #: contents/ui/controlcenter/OutputsTile.qml
 msgid "Sound output"
@@ -1017,26 +1067,52 @@ msgid "Quiet"
 msgstr "Tutto tranquillo"
 
 #: contents/ui/system/NotificationCenter.qml
-msgid "%1 notification"
-msgid_plural "%1 notifications"
-msgstr[0] "%1 notifica"
-msgstr[1] "%1 notifiche"
+msgctxt "%1 is \"12 notifications\""
+msgid "%1, %2 new"
+msgstr "%1, %2 nuove"
 
 #: contents/ui/system/NotificationCenter.qml
 msgid "Notification"
 msgstr "Notifica"
 
 #: contents/ui/system/NotificationCenter.qml
+msgctxt "%1 is for example \"Copying\""
+msgid "%1 (failed)"
+msgstr "%1 (non riuscito)"
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "Failed"
+msgstr "Non riuscito"
+
+#: contents/ui/system/NotificationCenter.qml
+msgctxt "%1 is for example \"Copying\""
+msgid "%1 (finished)"
+msgstr "%1 (completato)"
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "Finished"
+msgstr "Completato"
+
+#: contents/ui/system/NotificationCenter.qml
+#: contents/ui/system/NotificationContent.qml
 msgid "Open"
 msgstr "Apri"
 
 #: contents/ui/system/NotificationCenter.qml
-msgid "Reply"
-msgstr "Rispondi"
-
-#: contents/ui/system/NotificationCenter.qml
 msgid "Your reply"
 msgstr "La tua risposta"
+
+#: contents/ui/system/NotificationTurns.qml
+msgid "%1 and %2 more"
+msgstr "%1 e altre %2"
+
+#: contents/ui/system/NotificationTurns.qml
+msgid "During Do not disturb"
+msgstr "Durante Non disturbare"
+
+#: contents/ui/system/NotificationTurns.qml
+msgid "While a window was full screen"
+msgstr "Mentre una finestra era a schermo intero"
 
 #: contents/ui/system/Power.qml
 msgid "AC"

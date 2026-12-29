@@ -52,6 +52,7 @@ QtObject {
     property size expandedSize: Qt.size(Theme.px(360), Theme.px(104))
     // How long it stays open when it opens by itself.
     property int autoCloseMs: 3000
+    property bool keepsTime: false
     // Whether it can be pushed aside with a swipe.
     property bool dismissable: false
 

@@ -1,10 +1,10 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 (29 December 2026), and expanded for 0.7 on the same day. Nothing in here is started. There are no dates: a version is released when its "Done when" list is true.
+Written after 0.6.0 and updated with 0.7.0 (29 December 2026). There are no dates: a version is released when its "Done when" list is true.
 
 | Version | What it is about |
 | --- | --- |
-| [0.7.0](#070-notifications-you-can-rely-on) | Notifications that work without Plasma's own widget |
+| 0.7.0 | Notifications that work without Plasma's own widget. Done, see the [changelog](CHANGELOG.md). |
 | [0.7.1](#071-two-things-at-once) | A second bubble, so two things show at once |
 | [0.7.2](#072-more-to-show) | A plain timer, all downloads, and signs for the camera and a shared screen |
 | [0.8](#08-the-phone) | Phone battery, and dropping a file on the island to send it |
@@ -16,6 +16,7 @@ Written after 0.6.0 (29 December 2026), and expanded for 0.7 on the same day. No
 
 - Plasma 6 only, in plain QML and JavaScript. Nothing to compile.
 - No network requests, no watching of folders, and nothing that runs regularly while the island is idle.
+- No notification ever opens over a full-screen window, not even a critical one.
 - An update never loses anything: position, settings and the arranged tiles stay as they were.
 - Everything works with the keyboard and a screen reader, in English and Italian.
 - What the system doesn't offer isn't shown, instead of showing a button that does nothing.
@@ -23,56 +24,7 @@ Written after 0.6.0 (29 December 2026), and expanded for 0.7 on the same day. No
 
 ## 0.7
 
-Three releases, each useful on its own. Notifications come first, because they have real gaps today, and because the bubble has to know what stays in the pill and what doesn't.
-
-## 0.7.0: Notifications you can rely on
-
-For somebody who has switched off Plasma's notification widget, the island is the only place where a message shows up. It wasn't built for that: Plasma's pop-up does some work that the island doesn't take over yet.
-
-### What is missing today
-
-Tried with Plasma 6.8, without Plasma's own widget and with eleven notifications at once:
-
-- The pill keeps showing the last message until it is dismissed.
-- Only the last one was ever shown. A critical one among them was never seen.
-- Only the newest eight are kept, so the critical one was missing from the list, too.
-- None of them was ended, not even one that asked to be gone after three seconds. An app that waits for that keeps waiting.
-
-And from Plasma's source, what only its own pop-up does:
-
-- playing the sound that an app sends along
-- following Plasma's notification settings for each app: no pop-up, not in the history, allowed during "Do not disturb"
-- adding new apps to those settings
-- bringing the app's window to the front on a click, if the notification offers nothing to open
-
-### How it behaves
-
-- A notification opens the island when it arrives, for as long as Plasma's settings or the app say. Then it leaves the pill, and whatever was there before comes back.
-- It stays in the notification tile of the control center until it is dismissed there, however many there are.
-- Only a critical one stays in the pill until it is dismissed.
-- What an app marks as brief, such as "volume changed", isn't kept at all. Low priority follows Plasma's settings.
-- Several at once take turns, up to three. With more, the island says "8 new notifications", and a click opens the list. A critical one always comes first.
-- While the pointer is on it, it stays open. While a reply is being typed, the others wait.
-- If the control center is open, a new one goes straight into the list.
-- What arrives during a full-screen window or "Do not disturb" goes into the list. Afterwards, the island says once how many there were.
-- A small dot on the pill says that something is unread. It goes away when the list is opened, and a setting turns it off.
-- The list is grouped by app, with the unread ones first. A group can be dismissed as a whole.
-
-### Steps
-
-1. **Who is in charge?** If Plasma's own widget is there, it goes on doing its work, or sounds would play twice and pop-ups would end too early. Try first whether the island can see that by itself. If not, it becomes a setting.
-2. **The rules** in plain JavaScript, with tests first: what is shown, for how long, in which order, and what is kept.
-3. **Ending them properly**, so that apps hear about it and buttons in the list still work.
-4. **Sound, Plasma's settings for each app, and the click that brings the app to the front.**
-5. **The list:** no limit of eight, groups, unread.
-6. **The summary** after full screen and "Do not disturb", and the dot.
-
-### Done when
-
-- The same eleven notifications are all in the list, the critical one was seen, and each app has been told what happened to its own.
-- With Plasma's widget switched on, nothing sounds or shows twice, and its pop-ups last as long as before.
-- Every setting on Plasma's notification page does the same as without the island.
-- A thousand notifications don't make the island slow.
+Three releases, each useful on its own. The first one, 0.7.0 with the notifications, is done.
 
 ## 0.7.1: Two things at once
 

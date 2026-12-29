@@ -38,6 +38,27 @@ Item {
         }
     }
 
+    // There is something new in the list. Above the other one if both are there.
+    Rectangle {
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.px(5)
+        anchors.verticalCenter: parent.verticalCenter
+        anchors.verticalCenterOffset: face.app.microphoneShown ? -Theme.px(face.app.microphone.muted ? 10 : 8) : 0
+        width: Theme.px(5)
+        height: width
+        radius: width / 2
+        color: Theme.sand
+        scale: face.app.unreadShown ? 1 : 0
+        visible: scale > 0
+
+        Behavior on scale {
+            NumberAnimation {
+                duration: Theme.fadeInDuration
+                easing.type: Easing.OutBack
+            }
+        }
+    }
+
     // It is listening, but hears nothing.
     Glyph {
         anchors.right: parent.right

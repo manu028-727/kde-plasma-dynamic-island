@@ -80,6 +80,9 @@
         <entry name="keyboardLayoutActivityEnabled" type="Bool">
             <default>true</default>
         </entry>
+        <entry name="unreadDotEnabled" type="Bool">
+            <default>true</default>
+        </entry>
         <entry name="notificationShowImages" type="Bool">
             <default>true</default>
         </entry>

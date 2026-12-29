@@ -241,7 +241,7 @@ Item {
         takesFocus = false;
         openedByUser = false;
         typing = false;
-        interrupted = "";
+        interrupted = [];
         menuOpen = false;
         hovered = false;
         shape.jumpTo(pillRect);
@@ -256,6 +256,7 @@ Item {
             return ;
 
         if (byUser) {
+            interrupted = [];
             takesFocus = true;
             openedByUser = true;
         } else if (!open) {
@@ -283,6 +284,7 @@ Item {
         // The keyboard is given back once the window closes. Asking for it again while it is
         // still open, because of a quick second click, would confuse KWin.
         menuOpen = false;
+        interrupted = [];
         closing();
         if (front === 0)
             finish();
@@ -345,18 +347,67 @@ Item {
         moveShape();
     }
 
+    // What was open before something took its place for a moment, the last one at the end.
+    property var interrupted: []
+
+    function interrupt(key) {
+        // Something that opened by itself has had its time, unless somebody else measures that.
+        if (open && goal !== key && (openedByUser || activities.keepsTime(goal)))
+            interrupted = interrupted.filter((name) => name !== goal).concat(goal);
+
+    }
+
     // Something small has happened. The pill shows it by itself, so this only matters while
     // something else is open. Afterwards that comes back.
-    property string interrupted: ""
-
     function hint(key) {
         if (!open || goal === "control" || typing || !activities.isActive(key))
             return ;
 
-        if (openedByUser && goal !== key && activities.priorityOf(goal) < activities.priorityOf(key) && interrupted === "")
-            interrupted = goal;
+        if (activities.priorityOf(goal) < activities.priorityOf(key))
+            interrupt(key);
 
         announce(key);
+    }
+
+    // For what keeps its own time: it opens on top of whatever is there, and calls leave() when
+    // it is over. Not before the island is receptive.
+    readonly property bool receptive: !blocked && !typing && goal !== "control" && !(open && goal !== "notice" && activities.priorityOf(goal) >= 400)
+
+    function present(key) {
+        interrupt(key);
+        show(key, false);
+    }
+
+    function leave(key) {
+        if (goal === key)
+            goBack();
+
+    }
+
+    // Opens something from the control center, which comes back afterwards.
+    function look(key) {
+        const before = open ? [goal] : [];
+        show(key, true);
+        interrupted = before;
+    }
+
+    // To what was there before. Returns whether there was something.
+    function goBack() {
+        const rest = interrupted.slice();
+        let before = "";
+        while (rest.length > 0 && before === "") {
+            const name = rest.pop();
+            if (name !== goal && (name === "control" || activities.isActive(name)))
+                before = name;
+
+        }
+        if (before === "") {
+            close();
+            return false;
+        }
+        interrupted = rest;
+        go(before);
+        return true;
     }
 
     // What was shown is over.
@@ -371,10 +422,8 @@ Item {
         if (!gone)
             return ;
 
-        const before = interrupted;
-        interrupted = "";
-        if (openedByUser && activities.isActive(before))
-            go(before);
+        if (interrupted.length > 0)
+            goBack();
         else if (activities.busy && openedByUser)
             go(activities.currentKey);
         else
@@ -388,8 +437,8 @@ Item {
         // Not while the pointer is on it: somebody is reading, or aiming at a button.
         running: false
         onTriggered: {
-            if (!island.openedByUser && island.goal !== "control" && !island.hovered)
-                island.close();
+            if (!island.openedByUser && island.goal !== "control" && !island.hovered && !island.activities.keepsTime(island.goal))
+                island.goBack();
 
         }
     }

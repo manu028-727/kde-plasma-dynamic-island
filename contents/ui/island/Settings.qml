@@ -6,6 +6,7 @@ QtObject {
     readonly property real islandSize: within(Plasmoid.configuration.islandSizePercent, 75, 150, 100) / 100
     readonly property real textSize: within(Plasmoid.configuration.textSizePercent, 80, 130, 100) / 100
     readonly property real transparency: within(Plasmoid.configuration.transparencyPercent, 0, 50, 0) / 100
+    readonly property bool hideInFullScreen: Plasmoid.configuration.hideInFullScreen !== false
     readonly property bool hideWhenIdle: Plasmoid.configuration.hideWhenIdle === true
 
     readonly property bool levelActivityEnabled: Plasmoid.configuration.levelActivityEnabled !== false
@@ -14,6 +15,7 @@ QtObject {
     // An island that doesn't show something must not take Plasma's pop-up for it away.
     readonly property bool replaceNotificationPopups: Plasmoid.configuration.replaceNotificationPopups === true && notificationActivityEnabled
     readonly property bool replaceLevelPopups: Plasmoid.configuration.replaceLevelPopups === true && levelActivityEnabled
+    readonly property bool unreadDotEnabled: Plasmoid.configuration.unreadDotEnabled !== false
     readonly property int focusMinutes: within(Plasmoid.configuration.focusMinutes, 1, 180, 25)
     readonly property int breakMinutes: within(Plasmoid.configuration.breakMinutes, 1, 60, 5)
 

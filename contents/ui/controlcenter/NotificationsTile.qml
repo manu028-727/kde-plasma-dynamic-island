@@ -1,134 +1,125 @@
 import QtQuick
 import ".."
-import "../activities" as Activities
+import "../system/NotificationRules.js" as Rules
 import "../theme"
 
-// The notifications Plasma has kept.
+// The notifications that nobody has dismissed yet, by application. One with several opens to
+// show each of them.
 ListTile {
     id: tile
 
     required property var app
     readonly property var notifications: app.notifications
+    readonly property var groups: Rules.groups(notifications.kept, notifications.isNew)
+    // The application whose notifications are shown, "" for all.
+    property string openGroup: ""
+    readonly property var inside: groups.find((group) => group.id === openGroup) ?? null
+    // What is in each row.
+    readonly property var entries: inside ? inside.keys.map((key) => ({
+            "id": "",
+            "name": inside.name,
+            "keys": [key],
+            "fresh": isFresh(key) ? 1 : 0
+        })) : groups
 
-    glyph: count > 0 ? "bell" : "bell-off"
-    title: i18n("Notifications")
-    status: notifications.statusText
-    active: count > 0
+    function isFresh(key) {
+        const one = notifications.entryOf(key);
+        return one !== null && notifications.isNew(one);
+    }
+
+    function forgetGroup() {
+        if (!inside)
+            openGroup = "";
+
+    }
+
+    // Rows stay when the list changes, and with them the keyboard. Only what is in them moves up.
+    // The last one is gone, though.
+    function focusRow(index) {
+        const row = list.itemAt(Math.min(index, list.count - 1));
+        // A screen reader doesn't notice that there is something else in the same row.
+        if (!row)
+            app.say([emptyText]);
+        else if (row.activeFocus)
+            app.say([row.title, row.body]);
+        else
+            row.forceActiveFocus();
+    }
+
+    // Not in the row, which is gone once they are closed.
+    function dismiss(keys, index, byKeyboard) {
+        awaited = byKeyboard ? { "index": index, "keys": keys } : null;
+        notifications.closeAll(keys);
+    }
+
+    // What the keyboard has dismissed, until it is gone. Plasma takes a moment for that.
+    property var awaited: null
+
+    onEntriesChanged: {
+        if (!awaited || awaited.keys.some((key) => notifications.entryOf(key) !== null))
+            return ;
+
+        Qt.callLater(focusRow, awaited.index);
+        awaited = null;
+    }
+
+    function enter(id, byKeyboard) {
+        openGroup = id;
+        first = 0;
+        if (byKeyboard)
+            Qt.callLater(focusRow, 0);
+
+    }
+
+    glyph: notifications.count > 0 ? "bell" : "bell-off"
+    title: inside ? inside.name : i18n("Notifications")
+    status: inside ? i18np("%1 notification", "%1 notifications", inside.keys.length) : notifications.statusText
+    active: notifications.count > 0
     accent: Theme.sand
-    count: notifications.count
+    count: entries.length
+    badge: notifications.count
     emptyText: i18n("No notifications")
     rowHeight: Math.max(Theme.px(48), Theme.line(31) + Theme.px(8))
     actions: [
         {
             "glyph": "trash",
-            "text": i18n("Clear notifications"),
-            "enabled": count > 0,
-            "run": () => notifications.clear()
+            "text": inside ? i18nc("%1 is an application", "Clear notifications of %1", inside.name) : i18n("Clear notifications"),
+            "enabled": notifications.count > 0,
+            "run": () => notifications.closeAll(inside ? inside.keys : notifications.kept.map((one) => one.key))
         },
-        {
+        inside ? {
+            "glyph": "back",
+            "text": i18n("All notifications"),
+            "run": () => enter("", false)
+        } : {
             "glyph": "settings",
             "text": i18n("Notification settings"),
             "run": () => app.session.openSettings("notifications")
         }
     ]
+    // Its last one is gone. A new one shall not open it again.
+    onInsideChanged: Qt.callLater(forgetGroup)
     Accessible.role: Accessible.Grouping
     Accessible.name: title
     Accessible.description: status
 
     Repeater {
-        model: tile.pageOf(tile.notifications.rows(0))
+        id: list
 
-        MouseArea {
-            id: row
+        readonly property var page: tile.pageOf(tile.entries)
 
-            required property int modelData
-            readonly property var notifications: tile.notifications
-            readonly property string body: notifications.body(modelData)
+        model: page.length
 
+        NotificationRow {
+            required property int index
+
+            entry: list.page[index] ?? nothing
             width: parent.width
             height: tile.rowHeight
-            hoverEnabled: true
+            app: tile.app
             enabled: !tile.app.layout.editing
-            activeFocusOnTab: enabled
-            Accessible.role: Accessible.Button
-            Accessible.name: notifications.title(modelData)
-            Accessible.description: [notifications.appName(modelData), body].filter((text) => text.length > 0).join(". ")
-            Accessible.onPressAction: notifications.open(modelData)
-            Keys.onSpacePressed: notifications.open(modelData)
-            Keys.onReturnPressed: notifications.open(modelData)
-            Keys.onEnterPressed: notifications.open(modelData)
-            Keys.onDeletePressed: notifications.close(modelData)
-            onClicked: notifications.open(modelData)
-
-            Rectangle {
-                anchors.fill: parent
-                radius: Theme.radiusRow
-                color: Theme.tileHover
-            }
-
-            TileHighlight {
-                area: row
-                radius: Theme.radiusRow
-                color: row.pressed ? Theme.raised : Theme.tilePressed
-            }
-
-            Activities.NotificationVisual {
-                id: visual
-
-                readonly property var picture: tile.app.settings.notificationImagesEnabled ? row.notifications.image(row.modelData) : null
-
-                x: Theme.px(9)
-                anchors.verticalCenter: parent.verticalCenter
-                width: Theme.px(30)
-                height: Theme.px(30)
-                radius: isPicture ? Theme.px(9) : Theme.px(15)
-                isPicture: picture !== null
-                source: picture ?? row.notifications.appIcon(row.modelData)
-            }
-
-            Column {
-                anchors.left: visual.right
-                anchors.leftMargin: Theme.px(10)
-                anchors.right: dismiss.left
-                anchors.rightMargin: Theme.px(4)
-                anchors.verticalCenter: parent.verticalCenter
-
-                PlasmaLabel {
-                    width: parent.width
-                    text: row.notifications.title(row.modelData)
-                    textFormat: Text.PlainText
-                    color: row.notifications.isCritical(row.modelData) ? Theme.coral : Theme.text
-                    font.pixelSize: Theme.fontBody
-                    font.weight: Font.DemiBold
-                    elide: Text.ElideRight
-                    maximumLineCount: 1
-                }
-
-                PlasmaLabel {
-                    width: parent.width
-                    text: row.body.length > 0 ? row.body.replace(/\s+/g, " ") : row.notifications.appName(row.modelData)
-                    textFormat: Text.PlainText
-                    color: Theme.textMuted
-                    font.pixelSize: Theme.fontSmall
-                    elide: Text.ElideRight
-                    maximumLineCount: 1
-                }
-            }
-
-            IslandButton {
-                id: dismiss
-
-                anchors.right: parent.right
-                anchors.rightMargin: Theme.px(6)
-                anchors.verticalCenter: parent.verticalCenter
-                bare: true
-                size: Theme.px(28)
-                glyph: "close"
-                tooltipText: i18n("Dismiss")
-                Accessible.description: row.notifications.title(row.modelData)
-                enabled: row.enabled && row.notifications.isClosable(row.modelData)
-                onClicked: row.notifications.close(row.modelData)
-            }
+            onUnfolded: (byKeyboard) => tile.enter(entry.id, byKeyboard)
+            onDismissed: (byKeyboard) => tile.dismiss(entry.keys, index, byKeyboard)
         }
     }
 }

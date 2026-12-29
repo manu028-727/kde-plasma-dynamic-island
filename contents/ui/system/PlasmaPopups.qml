@@ -36,8 +36,54 @@ Item {
     // Moves on when that is over.
     property double now: Date.now()
 
+    // Plasma has its own notification widget, which does what is below by itself.
+    property bool alone: false
+    // The island shows the notifications and nobody else does.
+    readonly property bool replacing: alone || wantsNotifications && isOurs
+    readonly property alias plasma: settings
+    // Like quiet, but also for what Plasma's settings add to it.
+    readonly property bool silent: quiet || (settings.inhibitNotificationsWhenScreensMirrored ?? false) && (settings.screensMirrored ?? false) || (settings.inhibitNotificationsWhenFullscreen ?? false) && (settings.fullscreenFocused ?? false)
+
     NotificationManager.Settings {
         id: settings
+    }
+
+    // ---- "Do not disturb", when Plasma's widget isn't there to follow it ----
+
+    readonly property bool enforces: alone && !leaving && silent
+
+    onEnforcesChanged: Qt.callLater(enforce)
+
+    function enforce() {
+        // Plasma's widget is back and sees to it itself.
+        if (!alone || !enforces && !enforcedLast) {
+            enforcedLast = false;
+            return ;
+        }
+        enforcedLast = enforces;
+        // Applications ask for this, and Plasma marks what comes meanwhile.
+        NotificationManager.Server.inhibited = enforces;
+        const player = sounds.item;
+        if (!player)
+            return ;
+
+        // The same note that Plasma's widget leaves, so that either can undo it.
+        if (enforces && !player.muted) {
+            settings.notificationSoundsInhibited = true;
+            player.setMuted(true);
+        } else if (!enforces && settings.notificationSoundsInhibited) {
+            settings.notificationSoundsInhibited = false;
+            player.setMuted(false);
+        }
+        settings.save();
+    }
+
+    property bool enforcedLast: false
+
+    Optional {
+        id: sounds
+
+        backend: "NotificationSounds"
     }
 
     // ---- "Do not disturb", as the user wants it ----

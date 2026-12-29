@@ -24,6 +24,7 @@ KCM.SimpleKCM {
     property alias cfg_notificationActivityEnabled: notificationActivityEnabled.checked
     property alias cfg_jobActivityEnabled: jobActivityEnabled.checked
     property alias cfg_keyboardLayoutActivityEnabled: keyboardLayoutActivityEnabled.checked
+    property alias cfg_unreadDotEnabled: unreadDotEnabled.checked
     property alias cfg_notificationShowImages: notificationShowImages.checked
     property alias cfg_notificationBodyCharacterLimit: notificationBodyCharacterLimit.value
     property alias cfg_notificationBodyLineLimit: notificationBodyLineLimit.value
@@ -194,6 +195,14 @@ KCM.SimpleKCM {
 
             Kirigami.FormData.label: i18n("Pictures:")
             text: i18n("Show them")
+        }
+
+        PlasmaCheckBox {
+            id: unreadDotEnabled
+
+            Kirigami.FormData.label: i18n("In the pill:")
+            enabled: notificationActivityEnabled.checked
+            text: i18n("A dot while there are new ones in the control center")
         }
 
         Kirigami.Separator {

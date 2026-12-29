@@ -61,6 +61,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 
    - media playback start, pause, previous, next, and the progress bar when the next song starts by itself, with more than one player, and closing the player, also while `playerctld` runs
    - a notification with a picture, one with buttons, and swiping one away
+   - ten notifications at once with a critical one among them, with Plasma's notification widget and without it
+   - notifications during a full-screen window and during Do not disturb: nothing opens until it is over
    - answering a message in the island, while another one arrives, and with Esc
    - jumping in a song, shuffle and repeat, two players, and a player that ignores a jump
    - a download or a large file copy, and two at once
@@ -83,8 +85,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.6.0-beta
-    git push origin v0.6.0-beta
+    git tag v0.7.0-beta
+    git push origin v0.7.0-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

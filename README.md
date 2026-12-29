@@ -35,8 +35,8 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 **In the pill**
 
 - Music and videos with album art, a ring for the progress, and an accent colour taken from the art. Open it to jump in the song, shuffle, repeat, switch between players or bring the player to the front.
-- Notifications with their icon, picture, text and buttons. Swipe sideways to dismiss one. Messages can be answered right there, if the application offers it.
-- Downloads and file transfers with their progress, and pause, resume and cancel when the application allows it.
+- Notifications with their icon, picture, text and buttons, when they arrive. Afterwards they are in the control center until you dismiss them, and a small dot says that there are new ones. Only a critical one stays in the pill. Messages can be answered right there, if the application offers it.
+- Downloads and file transfers with their progress, and pause, resume and cancel when the application allows it. It also says when one is finished or has failed.
 - A slim bar when the volume, the microphone or a brightness changes.
 - Short alerts: charger connected or removed, low battery, Bluetooth device connected, power mode changed.
 - A focus timer with breaks and a ring that counts down.
@@ -46,7 +46,7 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 **Around it**
 
 - Hold and drag it anywhere. Its position is saved per screen and survives restarts and changes of resolution or scale.
-- It hides while a window is full screen on its monitor, and only takes the keyboard when you click into it.
+- It hides while a window is full screen on its monitor, and only takes the keyboard when you click into it. No notification ever opens over a full-screen window; the island tells you afterwards.
 - It follows Plasma's animation speed, including no animations.
 - It speaks English and Italian, following Plasma's language.
 
@@ -114,11 +114,13 @@ Set a shortcut on the **Keyboard Shortcuts** page of the settings to open the co
 
 While the tiles are edited, the arrow keys move the selected one, Shift and the arrow keys resize it, and Delete hides it. Enter on a hidden one brings it back.
 
-Everything has a name for screen readers. With Qt 6.8 or later, alerts and the end of the focus timer are also spoken, and so are notifications and the volume if the island replaces Plasma's pop-ups for them.
+Everything has a name for screen readers. With Qt 6.8 or later, alerts and the end of the focus timer are also spoken, and so are notifications and the volume if the island shows them instead of Plasma.
 
 ### Instead of Plasma's own pop-ups
 
-Two settings, both off by default, switch off the pop-ups that the island replaces. Plasma has no finer switches for them, so they do a little more than that:
+The island can be the only one that shows notifications. Switch off **Notifications** in the settings of the system tray, under **Entries**. The island notices that, and from then on also plays the sounds, follows Do not disturb, and tells applications when their notification is over. Plasma's notification settings still count, also those for single applications.
+
+To keep Plasma's widget and only lose its pop-ups, there are two settings, both off by default. Plasma has no finer switches for them, so they do a little more than that:
 
 - **Notifications:** this turns on Plasma's Do not disturb, so notifications make no sound either.
 - **Volume and brightness:** this also hides Plasma's other messages of that kind, such as the one for the touchpad.
@@ -127,7 +129,7 @@ Both are put back when you untick them or remove the widget.
 
 ## Good to know
 
-- With Plasma 6.2 and 6.3, the buttons of a notification only work until Plasma's own pop-up is gone, which is after about five seconds.
+- With Plasma 6.2 and 6.3, the buttons of a notification only work until Plasma's own pop-up is gone, which is after about five seconds. Without Plasma's notification widget, they work for as long as the notification is there.
 - Downloads appear when the application reports them to Plasma, as file copies and Plasma's browser integration do.
 - It is developed on Wayland. X11 has not been tested.
 
@@ -218,7 +220,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Planned next. Items are not guaranteed and may change; [PLAN.md](PLAN.md) has the details.
 
-- **0.7** — notifications that work without Plasma's own widget, a second bubble, so that two things show at once, and a plain timer.
+- **0.7** — a second bubble, so that two things show at once, and a plain timer. The first part, notifications that work without Plasma's own widget, is there with 0.7.0.
 - **0.8** — the battery of your phone, and dropping a file on the island to send it.
 - **0.9** — colours, what the pill shows when nothing is going on, and more languages. See [Translations](#translations) to add yours.
 - **1.0** — the first release that isn't a beta. Until then, reports from other setups help most: X11, several monitors, touch, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.

@@ -45,13 +45,19 @@ PlasmoidItem {
     readonly property alias popups: popups
     readonly property alias power: power
     readonly property alias session: session
+    readonly property alias turns: turns
 
     readonly property bool inPanel: Plasmoid.formFactor === PlasmaCore.Types.Horizontal || Plasmoid.formFactor === PlasmaCore.Types.Vertical
     readonly property var screens: Placement.screensFrom(Application.screens)
     // Plasma keeps a removed widget for a minute, in case that is undone.
     property bool removed: false
     readonly property bool microphoneShown: settings.microphoneDotEnabled && microphone.inUse
+    readonly property string unreadText: unreadShown ? i18np("%1 new notification", "%1 new notifications", turns.unread) : ""
+    readonly property bool unreadShown: settings.unreadDotEnabled && turns.unread > 0 && island.pillKey !== "notice"
     readonly property bool controlCenterOpen: island.goal === "control"
+    readonly property bool outOfSight: fullScreenWatch.active && settings.hideInFullScreen
+    // The control center opens with the notifications in view.
+    property bool wantsNotifications: false
 
     // For a screen reader: what only the island shows. PillGestures.qml passes it on.
     signal said(string text)
@@ -72,6 +78,19 @@ PlasmoidItem {
         placeAtHost();
     }
 
+    // The whole notification, with its buttons.
+    function lookAt(key) {
+        turns.look(key);
+        island.look("notice");
+        // When it comes back.
+        wantsNotifications = true;
+    }
+
+    function showNotifications() {
+        wantsNotifications = true;
+        island.showControlCenter();
+    }
+
     function openSettings() {
         Plasmoid.internalAction("configure")?.trigger();
     }
@@ -90,15 +109,24 @@ PlasmoidItem {
     preferredRepresentation: fullRepresentation
     onScreensChanged: positionKeeper.screensMoved()
     onAvailableScreenRectChanged: positionKeeper.panelsMoved()
+    onOutOfSightChanged: {
+        if (outOfSight)
+            island.vanish();
+
+    }
     onControlCenterOpenChanged: {
         if (!controlCenterOpen)
             return ;
 
+        plasmaWidget.check();
         keyboardLayouts.stop();
         refreshConnections();
     }
     // So that the control center has something to show the first time it opens.
-    Component.onCompleted: refreshConnections()
+    Component.onCompleted: {
+        refreshConnections();
+        plasmaWidget.check();
+    }
 
     fullRepresentation: HostPlaceholder {
         editing: Plasmoid.containment?.corona?.editMode ?? false
@@ -190,7 +218,7 @@ PlasmoidItem {
     Clock {
         id: clock
 
-        watched: !fullScreenWatch.active
+        watched: !root.outOfSight
     }
 
     FocusTimer {
@@ -241,17 +269,55 @@ PlasmoidItem {
         id: notifications
 
         bodyCharacters: settings.notificationBodyCharacters
-        // "Do not disturb" goes for the island as well, except for what is critical.
-        onArrived: {
-            if (popups.quiet && !isCritical(latest))
-                return ;
+        plasma: popups.plasma
+        inCharge: popups.replacing && !root.removed
+        // Before anything is done with it: that widget may just have been switched on or off.
+        onArrived: plasmaWidget.check()
+    }
 
-            island.announce("notice");
-            // Plasma's own pop-up says it otherwise.
-            if (settings.replaceNotificationPopups)
-                root.say([appName(latest), title(latest), body(latest)]);
+    PlasmaWidget {
+        id: plasmaWidget
+
+        corona: Plasmoid.containment?.corona ?? null
+    }
+
+    NotificationTurns {
+        id: turns
+
+        center: notifications
+        watching: settings.notificationActivityEnabled
+        withJobs: settings.jobActivityEnabled && (popups.plasma.jobsInNotifications ?? true)
+        usualMs: settings.notificationPopupMs
+        receptive: island.receptive
+        onScreen: island.goal === "notice" && !island.blocked
+        held: island.hovered || island.typing
+        listOpen: root.controlCenterOpen
+        // Also if the island stays there: nothing opens over a full-screen window.
+        fullScreen: fullScreenWatch.active
+        quiet: popups.silent
+        onOpened: island.present("notice")
+        onOver: {
+            if (looked === "")
+                island.leave("notice");
 
         }
+        onSaid: (parts) => {
+            // Plasma's own pop-up says it otherwise.
+            if (popups.replacing)
+                root.say(parts);
+
+        }
+    }
+
+    // Closed, or something else has been opened. Not if it comes back in a moment.
+    Connections {
+        function onGoalChanged() {
+            if (island.goal !== "notice" && !island.interrupted.includes("notice"))
+                turns.putAway();
+
+        }
+
+        target: island
     }
 
     PlasmaPopups {
@@ -259,6 +325,7 @@ PlasmoidItem {
 
         commands: commandRunner
         leaving: root.removed
+        alone: plasmaWidget.missing
         replaceNotifications: settings.replaceNotificationPopups
         replaceLevels: settings.replaceLevelPopups
         previousDoNotDisturb: Plasmoid.configuration.previousDoNotDisturb
@@ -293,7 +360,7 @@ PlasmoidItem {
     Media {
         id: media
 
-        watched: !fullScreenWatch.active
+        watched: !root.outOfSight
         savedText: Plasmoid.configuration.songPosition
         onSaveRequested: (text) => Plasmoid.configuration.songPosition = text
         onChanged: island.announce("media")
@@ -362,15 +429,18 @@ PlasmoidItem {
 
         activities: root.activities
         mover: islandMover
-        blocked: root.removed || fullScreenWatch.active || !islandMover.placed || islandMover.lifted
+        blocked: root.removed || root.outOfSight || !islandMover.placed || islandMover.lifted
         hidesWhenIdle: settings.hideWhenIdle
-        hasMore: root.microphoneShown
+        hasMore: root.microphoneShown || root.unreadShown
         onPillFrameNeeded: pillWindow.requestDrawn()
         onClosing: {
             tileDrag.reset();
             controlLayout.cancelEdit();
         }
-        onClosed: keyboardLayouts.stop()
+        onClosed: {
+            keyboardLayouts.stop();
+            root.wantsNotifications = false;
+        }
     }
 
     ControlLayout {
@@ -438,12 +508,6 @@ PlasmoidItem {
         id: fullScreenWatch
 
         screen: islandMover.screen
-        watching: Plasmoid.configuration.hideInFullScreen
-        onActiveChanged: {
-            if (active)
-                island.vanish();
-
-        }
     }
 
     // ---- The windows ----
@@ -453,7 +517,7 @@ PlasmoidItem {
 
         app: root
         mover: islandMover
-        wanted: islandMover.placed && !root.removed && !fullScreenWatch.active && (!island.hidden || island.presence > 0)
+        wanted: islandMover.placed && !root.removed && !root.outOfSight && (!island.hidden || island.presence > 0)
         shown: island.pillShown
         listens: !island.open
         replaced: dragWindow.onScreen && islandMover.phase !== "landing"
