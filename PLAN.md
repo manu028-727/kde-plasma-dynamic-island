@@ -93,7 +93,7 @@ Uses KDE Connect, which has to be installed and paired. Without it, nothing of t
 - **Colour of the island:** black as today, or following Plasma's light and dark. Every text has to stay readable on it, which is checked by a test, not by eye.
 - **What the pill shows when nothing is going on:** time, date, battery, or any two of them.
 - **The settings page** gets groups, because it has grown with every version.
-- **One look everywhere:** the README banner still shows the old logo, and Plasma's widget list shows a play symbol. Check whether a widget can bring its own icon; if not, pick a better one from the system.
+- **Its own symbol in Plasma:** the widget list shows a play symbol instead of the island's logo. Check whether a widget can bring its own icon; if not, pick a better one from the system.
 
 ### Languages
 
