@@ -1,12 +1,13 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 and updated with 0.8.0 (29 December 2026). There are no dates: a version is released when its "Done when" list is true.
+Written after 0.6.0 and updated with 0.8.1 (29 December 2026). There are no dates: a version is released when its "Done when" list is true.
 
 | Version | What it is about |
 | --- | --- |
 | 0.7 | Notifications that work without Plasma's own widget, the bubble, a plain timer, all downloads, a sign for the camera. Done, see the [changelog](CHANGELOG.md). |
 | 0.8.0 | Phones and computers from KDE Connect: battery, and a view for each. Done, see the [changelog](CHANGELOG.md). |
-| [0.8.1](#081-drop-to-send) | Dropping a file on the island to send it, also to a phone that isn't there yet |
+| 0.8.1 | What plays on another device is shown with that device, not in the pill. Done, see the [changelog](CHANGELOG.md). |
+| [0.8.2](#082-drop-to-send) | Dropping a file on the island to send it, also to a phone that isn't there yet |
 | [0.9](#09-looks-and-languages) | Colours, what the pill shows when idle, more languages |
 | [0.9.x](#from-09-to-10) | Only fixes and tests |
 | [1.0](#from-09-to-10) | The first real release |
@@ -23,7 +24,7 @@ Written after 0.6.0 and updated with 0.8.0 (29 December 2026). There are no date
 
 ## 0.8
 
-0.8.0 with the battery and a view for each device is done. 0.8.1 is about sending. Both use KDE Connect, which has to be installed and paired. Without it, nothing of this is shown.
+0.8.0 with the battery and a view for each device is done. So is 0.8.1, which keeps the music of other devices out of the pill. 0.8.2 is about sending. All of it uses KDE Connect, which has to be installed and paired. Without it, nothing of this is shown.
 
 It is about every device that KDE Connect knows, not only phones. Another computer is there all the time and can do a lot. An iPhone can do much less, and only while its app is open on the screen: iOS doesn't let it run in the background. So the island must never look broken just because a phone isn't there.
 
@@ -36,7 +37,7 @@ It is about every device that KDE Connect knows, not only phones. Another comput
 | Its files | yes | no | no |
 | Commands that were set up there | no | no | yes |
 
-## 0.8.1: Drop to send
+## 0.8.2: Drop to send
 
 ### How it behaves
 

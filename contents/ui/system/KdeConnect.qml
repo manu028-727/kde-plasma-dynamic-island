@@ -17,6 +17,7 @@ Item {
 
     // See backends/DeviceLink.qml for what each of them has. Those that are there come first.
     readonly property var devices: DeviceState.sorted(backend.item ? backend.item.devices : fallback)
+    readonly property var names: devices.map((device) => device.name)
     readonly property int reachableCount: devices.filter((device) => device.reachable).length
     readonly property string summary: {
         if (devices.length === 0)

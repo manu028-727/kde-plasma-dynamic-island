@@ -1,5 +1,6 @@
 import QtQuick
 import ".."
+import "../system"
 import "../system/DeviceKind.js" as DeviceKind
 import "../theme"
 
@@ -50,6 +51,16 @@ ListTile {
             readonly property bool there: device?.reachable ?? false
             readonly property int charge: device ? tile.kdeConnect.chargeOf(device) : -1
             readonly property string stateText: device ? tile.kdeConnect.stateOf(device) : ""
+            readonly property string playing: there && media.active && media.playing ? i18nc("music or a video, on a phone", "Playing: %1", media.title) : ""
+
+            Media {
+                id: media
+
+                remote: true
+                device: row.device?.name ?? ""
+                deviceNames: tile.kdeConnect.names
+                watched: false
+            }
 
             function open() {
                 tile.app.showDevice(device.deviceId);
@@ -62,7 +73,7 @@ ListTile {
             activeFocusOnTab: enabled
             Accessible.role: Accessible.Button
             Accessible.name: device?.name ?? ""
-            Accessible.description: stateText
+            Accessible.description: [stateText, playing].filter((text) => text.length > 0).join(". ")
             Accessible.onPressAction: open()
             Keys.onSpacePressed: open()
             Keys.onReturnPressed: open()
@@ -121,7 +132,8 @@ ListTile {
 
                 PlasmaLabel {
                     width: parent.width
-                    text: row.stateText
+                    // The ring goes on showing the battery.
+                    text: row.playing || row.stateText
                     textFormat: Text.PlainText
                     color: Theme.textMuted
                     font.pixelSize: Theme.fontSmall

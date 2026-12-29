@@ -104,6 +104,11 @@ msgstr ""
 msgid "%1 was started"
 msgstr ""
 
+#: contents/ui/activities/DevicePlayer.qml
+#: contents/ui/activities/MusicExpanded.qml
+msgid "Show %1"
+msgstr ""
+
 #: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
 #: contents/ui/activities/TimerExpanded.qml
 msgid "Resume"
@@ -155,10 +160,6 @@ msgstr ""
 
 #: contents/ui/activities/MediaControls.qml
 msgid "Repeat"
-msgstr ""
-
-#: contents/ui/activities/MusicExpanded.qml
-msgid "Show %1"
 msgstr ""
 
 #: contents/ui/activities/ReplyField.qml
@@ -707,6 +708,11 @@ msgstr ""
 
 #: contents/ui/controlcenter/KdeConnectTile.qml
 msgid "Open KDE Connect"
+msgstr ""
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgctxt "music or a video, on a phone"
+msgid "Playing: %1"
 msgstr ""
 
 #: contents/ui/controlcenter/ListTile.qml

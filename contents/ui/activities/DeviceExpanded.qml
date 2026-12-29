@@ -8,6 +8,8 @@ Item {
     id: page
 
     required property var app
+    // What plays on it.
+    required property var media
     required property int buttonHeight
     readonly property var kdeConnect: app.kdeConnect
     readonly property var current: kdeConnect.deviceById(app.shownDevice)
@@ -219,6 +221,29 @@ Item {
                 }
             }
         }
+    }
+
+    DevicePlayer {
+        id: player
+
+        // It stays while the view fades out.
+        property bool wanted: false
+        readonly property bool plays: page.media.active
+
+        function keep() {
+            if (page.current)
+                wanted = plays;
+
+        }
+
+        onPlaysChanged: keep()
+        Component.onCompleted: keep()
+        visible: page.there && wanted
+        x: Theme.padding
+        y: buttons.y + Theme.px(54) + Theme.line(16)
+        width: parent.width - 2 * Theme.padding
+        height: Theme.px(56)
+        media: page.media
     }
 
     // What was set up on the other computer.

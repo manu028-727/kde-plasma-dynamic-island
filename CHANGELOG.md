@@ -2,6 +2,16 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.8.1
+
+What plays on your other devices stays with them.
+
+### Changed
+
+- Music and videos from devices that are connected through KDE Connect no longer show in the pill, in the bubble or in the media tile, and they no longer open the island. Before, a video on another computer could take over the island, and stay there while it was paused.
+- They are in the KDE Connect tile instead: "Playing: …" under the device. Click the device for its picture, previous, pause and next. If several players are open there, a button switches between them.
+- A browser that a device reports twice is shown once.
+
 ## 0.8.0
 
 Your phone and your other computers at a glance.

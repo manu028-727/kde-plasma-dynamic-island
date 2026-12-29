@@ -85,6 +85,50 @@ Item {
         }
     }
 
+    // As system/Media.qml, with nothing playing.
+    component FakeMedia: QtObject {
+        property bool active: false
+        property bool playing: true
+        property string title: "Midnight Ferry"
+        property string subtitle: "Paper Lanterns"
+        property string artwork: ""
+        property color accent: "blue"
+        property bool canGoPrevious: true
+        property bool canGoNext: false
+        property bool canPlayPause: true
+        property bool canShuffle: true
+        property bool canRepeat: true
+        property bool shuffled: false
+        property bool repeatsAll: false
+        property bool repeatsOne: false
+        property var other: null
+        property string otherName: "VLC"
+        property var calls: []
+
+        function previous() {
+            calls = calls.concat("previous");
+        }
+
+        function playPause() {
+            calls = calls.concat("playPause");
+        }
+
+        function next() {
+            calls = calls.concat("next");
+        }
+
+        function switchPlayer() {
+            calls = calls.concat("switch");
+        }
+    }
+
+    Component {
+        id: mediaComponent
+
+        FakeMedia {
+        }
+    }
+
     Component {
         id: pageComponent
 
@@ -92,13 +136,14 @@ Item {
             app: fakeApp
             buttonHeight: 30
             width: 360
-            height: 220
+            height: 280
         }
     }
 
     TestCase {
         property var page: null
         property var device: null
+        property var media: null
 
         name: "DeviceExpanded"
         when: windowShown
@@ -109,8 +154,15 @@ Item {
             fakeApp.shownDevice = "a";
             device = createTemporaryObject(deviceComponent, testRoot);
             fakeApp.device = device;
-            page = createTemporaryObject(pageComponent, testRoot);
+            media = createTemporaryObject(mediaComponent, testRoot);
+            page = pageComponent.createObject(testRoot, { "media": media });
             waitForRendering(page);
+        }
+
+        // Before what it shows.
+        function cleanup() {
+            page.destroy();
+            wait(0);
         }
 
         function all(type) {
@@ -158,6 +210,50 @@ Item {
             device.reachable = true;
             compare(all(IslandButton).length, 5);
             compare(fakeApp.said[1], "Pixel 82%");
+        }
+
+        // Below its own buttons, which stay where they are.
+        function test_whatPlaysOnIt() {
+            compare(all(DevicePlayer).length, 0);
+            const before = all(IslandButton).map((button) => button.mapToItem(page, 0, 0).y);
+            media.active = true;
+            waitForRendering(page);
+            const names = all(IslandButton).map((button) => button.tooltipText);
+            compare(names.slice(5), ["Previous", "Pause", "Next"]);
+            compare(all(IslandButton).slice(0, 5).map((button) => button.mapToItem(page, 0, 0).y), before);
+            const card = all(DevicePlayer)[0];
+            verify(card.y >= before[0] + 40 && card.y + card.height <= page.height);
+            all(IslandButton).slice(5).forEach((button) => mouseClick(button));
+            compare(media.calls, ["previous", "playPause"], "next is switched off");
+            media.playing = false;
+            compare(all(IslandButton)[6].tooltipText, "Play");
+            media.active = false;
+            compare(all(DevicePlayer).length, 0);
+        }
+
+        function test_anotherPlayer() {
+            media.active = true;
+            media.other = media;
+            const button = all(IslandButton).find((one) => one.tooltipText === "Show VLC");
+            verify(button);
+            mouseClick(button);
+            compare(media.calls, ["switch"]);
+        }
+
+        function test_playerGoesWithTheDevice() {
+            media.active = true;
+            compare(all(DevicePlayer).length, 1);
+            device.reachable = false;
+            compare(all(DevicePlayer).length, 0);
+            compare(all(IslandButton).length, 0);
+        }
+
+        // While the view fades out.
+        function test_playerStaysWhileItCloses() {
+            media.active = true;
+            fakeApp.shownDevice = "";
+            media.active = false;
+            compare(all(DevicePlayer).length, 1);
         }
 
         // While the view fades out.

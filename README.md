@@ -54,7 +54,7 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 **Control center**
 
 - A grid of tiles that you can move, resize and hide: user and power, media, volume, sound output, app volumes, microphone, brightness, network, Bluetooth devices, do not disturb, notifications, KDE Connect, battery, power mode, light and dark, theme, focus timer, plain timer and settings.
-- Phones, tablets and other computers through KDE Connect: their battery, also when they were last there, and a view for each with what it supports, such as sending files or the clipboard, ringing it, or opening its files.
+- Phones, tablets and other computers through KDE Connect: their battery, also when they were last there, and a view for each with what it supports, such as sending files or the clipboard, ringing it, or opening its files. Music and videos that play on them are there too, and not in the pill.
 - The network tiles show the active connection and its address, and the signal strength for Wi-Fi. They show that there is a network, not whether the Internet can be reached.
 
 ## Install

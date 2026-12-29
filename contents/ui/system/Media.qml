@@ -8,6 +8,14 @@ import "PlayerChoice.js" as PlayerChoice
 Item {
     id: media
 
+    // On another device of KDE Connect instead of this computer, and the names of all of them.
+    property bool remote: false
+    property string device: ""
+    property var deviceNames: []
+
+    onDeviceChanged: choosePlayer()
+    onDeviceNamesChanged: choosePlayer()
+
     // Off while nobody can see the position, so the player isn't asked for it.
     property bool watched: true
     // Where the song was, as it was saved, so the progress goes on after a restart.
@@ -49,7 +57,7 @@ Item {
         "track": current.track ?? "",
         "artistName": current.artist ?? "",
         "album": current.album ?? "",
-        "identity": current.identity ?? "",
+        "identity": nameOf(current),
         "artwork": String(current.artUrl ?? ""),
         "length": current.length ?? 0
     }
@@ -259,7 +267,11 @@ Item {
     property var picked: null
     // Which one comes next, or null if there is only one.
     property var other: null
-    readonly property string otherName: other?.identity || i18n("Media player")
+    readonly property string otherName: other && nameOf(other) || i18n("Media player")
+
+    function nameOf(player) {
+        return PlayerChoice.nameWithout(remote ? device : "", player.identity ?? "");
+    }
 
     function isPlaying(player) {
         return player.playbackStatus === Mpris.PlaybackStatus.Playing;
@@ -270,10 +282,11 @@ Item {
     }
 
     function choosePlayer(changed) {
-        const found = [];
+        const all = [];
         // The first row is the player Plasma picked, which comes again below.
         for (let i = 1; i < players.count; ++i)
-            found.push(players.objectAt(i)?.container);
+            all.push(players.objectAt(i)?.container);
+        const found = remote ? PlayerChoice.ofDevice(all, device, deviceNames, isPlaying) : all.filter(PlayerChoice.isLocal);
         if (picked && (!found.includes(picked) || changed && changed !== picked && isPlaying(changed) && !isPlaying(picked)))
             picked = null;
 

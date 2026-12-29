@@ -66,6 +66,7 @@ Use this before publishing a new GitHub release or KDE Store update.
    - answering a message in the island, while another one arrives, and with Esc
    - jumping in a song, shuffle and repeat, two players, and a player that ignores a jump
    - a download or a large file copy, and two at once
+   - a player on another device of KDE Connect, with and without music here: it is only in the KDE Connect tile and in the view of its device
    - scrolling on the island with a wheel and with a touchpad, volume keys, brightness keys, charger, Bluetooth device, and the microphone dot
    - focus timer: start, pause, end, break
    - plain timer: set with a click, by typing and from its tile, both timers at once, and both ending in the same minute
@@ -91,8 +92,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.8.0-beta
-    git push origin v0.8.0-beta
+    git tag v0.8.1-beta
+    git push origin v0.8.1-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

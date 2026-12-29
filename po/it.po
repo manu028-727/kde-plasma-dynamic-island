@@ -100,6 +100,11 @@ msgstr "Non è raggiungibile. Potrebbe essere spento o in un'altra rete."
 msgid "%1 was started"
 msgstr "%1 è stato avviato"
 
+#: contents/ui/activities/DevicePlayer.qml
+#: contents/ui/activities/MusicExpanded.qml
+msgid "Show %1"
+msgstr "Mostra %1"
+
 #: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
 #: contents/ui/activities/TimerExpanded.qml
 msgid "Resume"
@@ -152,10 +157,6 @@ msgstr "Ripete tutto"
 #: contents/ui/activities/MediaControls.qml
 msgid "Repeat"
 msgstr "Ripeti"
-
-#: contents/ui/activities/MusicExpanded.qml
-msgid "Show %1"
-msgstr "Mostra %1"
 
 #: contents/ui/activities/ReplyField.qml
 msgid "Send"
@@ -704,6 +705,11 @@ msgstr "Aggiorna i dispositivi"
 #: contents/ui/controlcenter/KdeConnectTile.qml
 msgid "Open KDE Connect"
 msgstr "Apri KDE Connect"
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgctxt "music or a video, on a phone"
+msgid "Playing: %1"
+msgstr "In riproduzione: %1"
 
 #: contents/ui/controlcenter/ListTile.qml
 msgid "Back to the first"
