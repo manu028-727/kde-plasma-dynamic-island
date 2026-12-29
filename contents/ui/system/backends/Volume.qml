@@ -6,11 +6,11 @@ QtObject {
     readonly property var sink: PreferredDevice.sink
     readonly property int normalVolume: PulseAudio.NormalVolume
 
-    function step(up) {
-        if (up)
-            GlobalService.volumeUp();
+    function step(up, small) {
+        if (small)
+            up ? GlobalService.volumeUpSmall() : GlobalService.volumeDownSmall();
         else
-            GlobalService.volumeDown();
+            up ? GlobalService.volumeUp() : GlobalService.volumeDown();
     }
 
     function muteEverything() {

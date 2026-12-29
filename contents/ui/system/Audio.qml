@@ -26,8 +26,9 @@ Item {
             volume.item?.muteEverything();
     }
 
-    function step(up) {
-        volume.item?.step(up);
+    // small: by one percent, else by what is set in Plasma.
+    function step(up, small) {
+        volume.item?.step(up, small);
     }
 
     Optional {

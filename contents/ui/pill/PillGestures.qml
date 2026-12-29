@@ -77,12 +77,13 @@ SwipeArea {
         else if (mouse.button === Qt.LeftButton)
             app.island.click();
     }
-    onWheel: (wheel) => {
-        // Of the system, not of the player: many players say they changed theirs and don't.
-        // Scrolling sideways, or the end of it on a touchpad, comes without a height.
-        if (wheel.angleDelta.y !== 0)
-            app.audio.step(wheel.angleDelta.y > 0);
+    onWheel: (wheel) => volumeWheel.scroll(wheel)
 
+    // Of the system, not of the player: many players say they changed theirs and don't.
+    VolumeWheel {
+        id: volumeWheel
+
+        onStep: (up, small) => gestures.app.audio.step(up, small)
     }
 
     Timer {

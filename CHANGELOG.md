@@ -2,6 +2,10 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.4.5
+
+- Scrolling with a touchpad changes the volume by how far the fingers move, one percent at a time. Before, every tiny movement counted as a whole step, so the volume jumped by large amounts. Mouse wheels work as before.
+
 ## 0.4.4
 
 - Scrolling on the island always changes the system volume. While something was playing, it asked the player to change its own volume, which many players ignore.
