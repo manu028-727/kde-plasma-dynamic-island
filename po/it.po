@@ -416,8 +416,8 @@ msgid "Ring device"
 msgstr "Fai squillare il dispositivo"
 
 #: contents/ui/controlcenter/KdeConnectTile.qml
-msgid "Mount files"
-msgstr "Monta i file"
+msgid "Open its files"
+msgstr "Apri i suoi file"
 
 #: contents/ui/controlcenter/ListTile.qml
 msgid "+%1 more"

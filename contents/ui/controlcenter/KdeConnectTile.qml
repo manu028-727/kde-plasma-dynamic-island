@@ -1,5 +1,6 @@
 import QtQuick
 import ".."
+import "../system"
 import "../theme"
 
 // Phones and what can be done with them.
@@ -39,6 +40,14 @@ ListTile {
             id: row
 
             required property var modelData
+            readonly property Optional files: Optional {
+                id: files
+
+                backend: "DeviceFiles"
+                initially: ({
+                    "deviceId": row.modelData.id
+                })
+            }
 
             width: parent.width
             height: tile.rowHeight
@@ -108,20 +117,21 @@ ListTile {
                         },
                         {
                             "glyph": "folder",
-                            "text": i18n("Mount files"),
-                            "action": "mount"
+                            "text": i18n("Open its files"),
+                            "action": "files"
                         }
                     ]
 
                     IslandButton {
                         required property var modelData
 
+                        visible: modelData.action !== "files" || (files.item?.available ?? false)
                         bare: true
                         size: Theme.px(30)
                         enabled: !tile.app.layout.editing
                         glyph: modelData.glyph
                         tooltipText: modelData.text
-                        onClicked: tile.kdeConnect.send(row.modelData.id, modelData.action)
+                        onClicked: modelData.action === "files" ? files.item.open() : tile.kdeConnect.send(row.modelData.id, modelData.action)
                     }
                 }
             }

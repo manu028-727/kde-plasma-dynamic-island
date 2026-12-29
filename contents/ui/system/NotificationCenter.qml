@@ -43,7 +43,10 @@ Item {
         return changed;
     }
 
-    Component.onCompleted: compareTexts()
+    Component.onCompleted: {
+        compareTexts();
+        keepButtons();
+    }
 
     function value(row, role, fallback) {
         revision;
@@ -139,16 +142,13 @@ Item {
     }
 
     function canOpen(row) {
-        return !value(row, NotificationManager.Notifications.ExpiredRole, true) && value(row, NotificationManager.Notifications.HasDefaultActionRole, false);
+        return value(row, NotificationManager.Notifications.HasDefaultActionRole, false);
     }
 
     // The buttons of a notification: { name, label }, where the empty name stands for opening
-    // it. Plasma takes them away when it moves the notification to the history, because the
-    // application isn't listening any more.
+    // it. Plasma takes them away once the application isn't listening any more. "Expired" does
+    // not mean that: since 6.4 it is only the pop-up that is over, and the buttons still work.
     function actions(row) {
-        if (value(row, NotificationManager.Notifications.ExpiredRole, true))
-            return [];
-
         const labels = Array.from(value(row, NotificationManager.Notifications.ActionLabelsRole, []));
         const found = Array.from(value(row, NotificationManager.Notifications.ActionNamesRole, [])).map((name, i) => ({
             "name": name,
@@ -161,6 +161,17 @@ Item {
             });
 
         return found;
+    }
+
+    // Without a pop-up, for example with "Do not disturb", Plasma ends a notification after a
+    // few minutes. One with buttons stays here, as it would after a pop-up.
+    function keepButtons() {
+        const brief = NotificationManager.Notifications.TransientRole;
+        for (const row of rows(0)) {
+            if (actions(row).length > 0 && !(brief !== undefined && value(row, brief, false)))
+                model.stopTimeout(model.index(row, 0));
+
+        }
     }
 
     function invoke(row, name) {
@@ -213,6 +224,7 @@ Item {
         function onRowsInserted(parent, first, last) {
             center.revision++;
             center.compareTexts();
+            center.keepButtons();
             for (let row = first; row <= last; ++row) {
                 if (center.typeOf(row) === NotificationManager.Notifications.NotificationType) {
                     center.arrived();
@@ -227,6 +239,7 @@ Item {
 
         function onDataChanged() {
             center.revision++;
+            center.keepButtons();
             if (center.compareTexts())
                 center.arrived();
 

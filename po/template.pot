@@ -420,7 +420,7 @@ msgid "Ring device"
 msgstr ""
 
 #: contents/ui/controlcenter/KdeConnectTile.qml
-msgid "Mount files"
+msgid "Open its files"
 msgstr ""
 
 #: contents/ui/controlcenter/ListTile.qml

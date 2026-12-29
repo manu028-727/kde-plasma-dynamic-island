@@ -43,7 +43,7 @@ Item {
         refresh();
     }
 
-    // action: "ping", "ring" or "mount"
+    // action: "ping" or "ring"
     function send(id, action) {
         if (id.length > 0)
             commands.run("kdeconnect-cli --device " + KdeConnectCli.shellQuote(id) + " --" + action);

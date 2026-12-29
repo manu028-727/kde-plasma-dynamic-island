@@ -141,7 +141,7 @@ These are optional. Without one, only what needs it is unavailable:
 | `org.kde.plasma.networkmanagement` and `nmcli` | Network |
 | `org.kde.bluezqt` | Bluetooth |
 | `org.kde.plasma.clock` | The time in the pill, without a timer of its own |
-| `kdeconnect-cli` | KDE Connect |
+| `kdeconnect-cli`, `org.kde.kdeconnect` | KDE Connect, and opening the files of a device that shares them |
 
 ## Development and testing
 

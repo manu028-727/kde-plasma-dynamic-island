@@ -2,6 +2,11 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.5.2
+
+- The buttons of a notification stay, and work, for as long as the notification is in the island. They used to disappear once Plasma's own pop-up was gone. With Plasma 6.2 and 6.3 they still do, because Plasma ends the notification there.
+- The folder button of a KDE Connect device now opens its files in the file manager. Before, it only mounted them without a word. It is only shown for devices that share their files, which iPhones and other computers don't.
+
 ## 0.5.1
 
 - Fixed the island not appearing at all with Plasma 6.3 and older. It has now been tried out with Plasma 6.2, 6.3, 6.4 and 6.6 as well as 6.8. The README says what is missing with 6.0.
