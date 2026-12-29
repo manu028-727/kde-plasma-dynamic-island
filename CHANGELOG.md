@@ -2,6 +2,12 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.8.3
+
+### Fixed
+
+- Tooltips could be far away from their button, or missing, after the island had gone from the control center to another view, such as a device, a notification or the timer, and back.
+
 ## 0.8.2
 
 Drop it on the island, and your phone has it.

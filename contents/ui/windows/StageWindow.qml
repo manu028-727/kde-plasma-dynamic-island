@@ -1,4 +1,5 @@
 import QtQuick
+import QtQuick.Controls as QQC2
 import "../controlcenter"
 import "../island"
 
@@ -41,6 +42,21 @@ FloatingWindow {
         width: stageWindow.stage.area.width
         height: stageWindow.stage.area.height
         opacity: stageWindow.settled ? stageWindow.island.presence : 0
+
+        // Tooltips are drawn in this layer over the whole window. When a window changes its size,
+        // Qt may compare the new size with the old one and moves the layer by half of the
+        // difference. It then stays there, and all tooltips are in the wrong place.
+        Connections {
+            function onXChanged() {
+                target.x = 0;
+            }
+
+            function onYChanged() {
+                target.y = 0;
+            }
+
+            target: host.QQC2.Overlay.overlay
+        }
 
         Loader {
             anchors.fill: parent

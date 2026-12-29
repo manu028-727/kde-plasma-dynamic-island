@@ -83,6 +83,7 @@ Use this before publishing a new GitHub release or KDE Store update.
    - power menu opens without closing the control center
    - edit mode save/cancel/reset
    - drag, drop-to-hide, adding from the tray, resize
+   - tooltips next to their buttons, also after opening a device or the timer from its tile and going back
    - brightness and volume sliders, including a missing audio sink/backlight
    - network tile: connected/disconnected Ethernet and Wi-Fi, networking disabled, multiple adapters, IPv6, refresh/settings buttons, and compact sizes
    - Bluetooth and KDE Connect lists with more than three devices
@@ -93,8 +94,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.8.2-beta
-    git push origin v0.8.2-beta
+    git tag v0.8.3-beta
+    git push origin v0.8.3-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.
