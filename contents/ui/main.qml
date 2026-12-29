@@ -198,7 +198,6 @@ PlasmoidItem {
         audio: root.audio
         brightness: root.brightness
         microphone: root.microphone
-        media: root.media
         watching: settings.levelActivityEnabled
         onChanged: island.hint("level")
     }
@@ -259,6 +258,8 @@ PlasmoidItem {
         id: media
 
         watched: !fullScreenWatch.active
+        savedText: Plasmoid.configuration.songPosition
+        onSaveRequested: (text) => Plasmoid.configuration.songPosition = text
         onChanged: island.announce("media")
     }
 

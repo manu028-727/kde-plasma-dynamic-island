@@ -20,6 +20,12 @@
 
 A KDE Plasma 6 widget inspired by the iOS/macOS Dynamic Island. You add it to the desktop once, and a small black pill floats above your windows, exactly where you put it. It shows what is going on, opens when something happens, and holds a control center.
 
+![The island open over a text editor, playing a song](assets/screenshots/music.webp)
+
+| What the pill shows | The control center |
+| --- | --- |
+| ![Seven states of the pill: music, a file transfer, the volume, a Bluetooth device, the focus timer, a notification, and the time with the battery](assets/screenshots/pill.webp) | ![The control center with tiles for the user, media, volume, brightness, Wi-Fi, Bluetooth, the focus timer and the appearance](assets/screenshots/control-center.webp) |
+
 ## Alpha
 
 This is alpha software. It is usable, but expect bugs and visual glitches, and differences between Plasma versions.
@@ -91,7 +97,7 @@ kpackagetool6 --type Plasma/LayoutTemplate --remove com.manu028.dynamicisland.pa
 | Click | Opens what the pill is showing, or the control center when nothing is going on |
 | Double-click | Opens the control center |
 | Middle-click | Plays or pauses |
-| Scroll | Changes the volume of the player |
+| Scroll | Changes the volume |
 | Swipe sideways | Dismisses a notification |
 | Hold and drag | Moves the island |
 | Right-click | Control center, focus timer, settings, lock position, reset position |
@@ -198,6 +204,8 @@ Planned and possible directions for the project. Items are not guaranteed and ma
 ## Credits
 
 Reading the accent colour of the album art with a canvas, because `Kirigami.ImageColors` could crash Plasma, is an idea from [KDE Dynamic Island](https://github.com/eslam733/kde-dynamic-island) by Eslam Mohamed (GPL-2.0-or-later). So is hiding the island behind full-screen windows.
+
+The wallpaper in the screenshots is "Altai" by Alesya Khoteeva ([CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)), from KDE's plasma-workspace-wallpapers, cropped and in one picture blurred.
 
 ## License
 

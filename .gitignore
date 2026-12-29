@@ -19,9 +19,10 @@ qmlcache/
 build/
 dist/
 
-# Keep only the README banner in Git
+# Keep only the README's pictures in Git
 assets/*
 !assets/readme-banner.svg
+!assets/screenshots/
 
 # Desktop/editor noise
 .directory

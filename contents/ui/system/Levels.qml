@@ -8,10 +8,9 @@ Item {
     required property Audio audio
     required property Brightness brightness
     required property Microphone microphone
-    required property Media media
 
     property bool watching: true
-    // "volume", "microphone", "brightness", "keyboard" or "player": the one that changed last.
+    // "volume", "microphone", "brightness" or "keyboard": the one that changed last.
     property string kind: "volume"
     readonly property bool showing: timer.running
 
@@ -24,8 +23,6 @@ Item {
             return brightness.percent;
         case "keyboard":
             return brightness.keyboardPercent;
-        case "player":
-            return media.volumePercent;
         default:
             return audio.percent;
         }
@@ -41,8 +38,6 @@ Item {
             return i18n("Brightness");
         case "keyboard":
             return i18n("Keyboard brightness");
-        case "player":
-            return media.identity || i18n("Media player");
         default:
             return i18n("Volume");
         }
@@ -55,8 +50,6 @@ Item {
             return "brightness";
         case "keyboard":
             return "keyboard";
-        case "player":
-            return "music";
         default:
             return muted ? "speaker-off" : percent < 45 ? "speaker-low" : "speaker";
         }

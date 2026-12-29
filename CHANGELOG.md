@@ -2,6 +2,13 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.4.4
+
+- Scrolling on the island always changes the system volume. While something was playing, it asked the player to change its own volume, which many players ignore.
+- Scrolling sideways on a touchpad no longer changes the volume.
+- Fixed the progress of a song being wrong after Plasma is restarted in the middle of it, with players that don't report where they are, such as Plexamp.
+- Added screenshots to the README.
+
 ## 0.4.3
 
 - Fixed notifications from scripts, such as `notify-send` with an icon, showing a bell instead of that icon in the pill, and in the control center's list.

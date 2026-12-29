@@ -10,6 +10,10 @@ Item {
 
     // Off while nobody can see the position, so the player isn't asked for it.
     property bool watched: true
+    // Where the song was, as it was saved, so the progress goes on after a restart.
+    property string savedText: ""
+
+    signal saveRequested(string text)
 
     property var current: null
     readonly property int status: current?.playbackStatus ?? Mpris.PlaybackStatus.Unknown
@@ -65,6 +69,7 @@ Item {
     property var clock: PlaybackClock.start(0, false, 0)
     property var clockPlayer: null
     property string clockSong: ""
+    readonly property double startedAt: Date.now()
 
     function setClock(changed) {
         clock = PlaybackClock.repeat(changed, length, Date.now());
@@ -72,11 +77,16 @@ Item {
     }
 
     function followSong() {
+        const now = Date.now();
         const song = [track, artistName, album].join("\n");
         if (current !== clockPlayer) {
-            setClock(PlaybackClock.setRate(PlaybackClock.start(current.position, playing, Date.now()), rate, Date.now()));
+            // Only right after a restart. Later on, the player has been started anew as well.
+            const before = now - startedAt < 10000 ? PlaybackClock.restore(savedText, songId(song), current.position, playing, length, now) : null;
+            setClock(PlaybackClock.setRate(before ?? PlaybackClock.start(current.position, playing, now), rate, now));
+            saveTimer.restart();
         } else if (song !== clockSong) {
-            setClock(PlaybackClock.nextSong(clock, Date.now()));
+            setClock(PlaybackClock.nextSong(clock, now));
+            saveTimer.restart();
             // Plasma only does this if the player numbers its songs.
             current.updatePosition();
         }
@@ -86,12 +96,38 @@ Item {
 
     onReportedChanged: {
         // Another player's position comes with followSong().
-        if (current && current === clockPlayer)
-            setClock(PlaybackClock.report(clock, reported, Date.now()));
+        if (!current || current !== clockPlayer)
+            return ;
+
+        const expected = PlaybackClock.at(clock, length, Date.now());
+        setClock(PlaybackClock.report(clock, reported, Date.now()));
+        // Not every second, only when it jumps.
+        if (Math.abs(reported - expected) > 2000000)
+            saveTimer.restart();
 
     }
-    onPlayingChanged: setClock(PlaybackClock.play(clock, playing, Date.now()))
+    onPlayingChanged: {
+        setClock(PlaybackClock.play(clock, playing, Date.now()));
+        saveTimer.restart();
+    }
     onRateChanged: setClock(PlaybackClock.setRate(clock, rate, Date.now()))
+
+    // Enough to recognise the song, without writing down what is listened to.
+    function songId(song) {
+        return Qt.md5((current?.objectName ?? "") + "\n" + song);
+    }
+
+    // A moment later, when the player has said everything about it.
+    Timer {
+        id: saveTimer
+
+        interval: 1000
+        onTriggered: {
+            if (media.current)
+                media.saveRequested(PlaybackClock.save(media.clock, media.songId(media.clockSong)));
+
+        }
+    }
 
     readonly property string title: track || identity || i18n("Media")
     readonly property string subtitle: artistName || album || identity
@@ -131,13 +167,6 @@ Item {
     function next() {
         if (active && canGoNext)
             current.Next();
-    }
-
-    readonly property int volumePercent: Math.round((current?.volume ?? 0) * 100)
-
-    // Plasma shows its own pop-up for this if asked to.
-    function stepVolume(up, withPlasmaPopup) {
-        current.changeVolume(up ? 0.04 : -0.04, withPlasmaPopup);
     }
 
     function formatTime(microseconds) {

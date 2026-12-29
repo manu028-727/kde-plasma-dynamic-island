@@ -49,6 +49,10 @@
         <entry name="focusTimer" type="String">
             <default></default>
         </entry>
+        <!-- Where the current song is, for after a restart. Written by system/Media.qml. -->
+        <entry name="songPosition" type="String">
+            <default></default>
+        </entry>
         <!-- Whether Plasma's own pop-ups are off, and what was set before that, so it can be put
              back. An empty "previous" value means that nothing has been changed. Written by
              system/PlasmaPopups.qml. -->

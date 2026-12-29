@@ -70,3 +70,28 @@ test('a repeated song starts again, unless the player stays at the end', () => {
     assert.equal(clocks.repeat(waiting, length, 260000), waiting);
     assert.equal(clocks.repeat(silent, 0, 260000), silent, 'a radio has no end');
 });
+
+// Song "a" of 200 seconds, saved by a player that keeps saying the same position.
+const restore = (clock, position, playing, now, song = 'a') => clocks.restore(clocks.save(clock, 'a'), song, position * S, playing, 200 * S, now * 1000);
+
+test('it goes on after a restart, although the player keeps saying the same', () => {
+    assert.equal(seconds(restore(start(0, true, 0), 0, true, 90), 95), 95);
+    const resumed = report(play(play(start(0, true, 0), false, 40), true, 60), 40, 60);
+    assert.equal(seconds(restore(resumed, 40, true, 70), 75), 55);
+    const paused = report(play(start(0, true, 0), false, 40), 40, 40);
+    assert.equal(seconds(restore(paused, 40, false, 5000), 5005), 40);
+});
+
+test('after a restart, a player that says something new is right', () => {
+    assert.equal(seconds(restore(start(0, true, 0), 120, true, 90), 95), 125);
+    assert.equal(seconds(restore(start(0, true, 0), 60, false, 90), 95), 60, 'paused in the meantime');
+});
+
+test('what was saved is forgotten when it no longer fits', () => {
+    const clock = start(0, true, 100);
+    assert.equal(restore(clock, 0, true, 110, 'b'), null, 'another song');
+    assert.equal(restore(clock, 0, true, 301), null, 'the song must be over');
+    assert.equal(restore(clock, 0, true, 90), null, 'saved in the future');
+    for (const text of ['', 'null', '{', '{"song":"a"}', '[]'])
+        assert.equal(clocks.restore(text, 'a', 0, true, 200 * S, 0), null, text);
+});

@@ -78,13 +78,11 @@ SwipeArea {
             app.island.click();
     }
     onWheel: (wheel) => {
-        // Of the player if there is one, else of the system.
-        if (app.media.active) {
-            app.media.stepVolume(wheel.angleDelta.y > 0, !app.settings.levelActivityEnabled);
-            app.levels.show("player");
-        } else {
+        // Of the system, not of the player: many players say they changed theirs and don't.
+        // Scrolling sideways, or the end of it on a touchpad, comes without a height.
+        if (wheel.angleDelta.y !== 0)
             app.audio.step(wheel.angleDelta.y > 0);
-        }
+
     }
 
     Timer {

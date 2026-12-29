@@ -65,3 +65,34 @@ function repeat(clock, length, now) {
 
     return Object.assign({}, clock, { "base": past % length, "since": now });
 }
+
+// ---- For after a restart of Plasma ----
+
+function save(clock, song) {
+    return JSON.stringify({
+        "song": song,
+        "base": clock.base,
+        "since": clock.since,
+        "playing": clock.playing,
+        "rate": clock.rate,
+        "reported": clock.reported
+    });
+}
+
+// The saved clock, or null if it doesn't fit any more: another song, or this one must be over.
+// What the player says now still wins, unless it only repeats what it said before.
+function restore(text, song, position, playing, length, now) {
+    let saved = null;
+    try {
+        saved = JSON.parse(text || "null");
+    } catch (e) {
+    }
+    if (!saved || saved.song !== song || ![saved.base, saved.since, saved.rate, saved.reported].every(Number.isFinite) || saved.since > now)
+        return null;
+
+    const clock = Object.assign(start(saved.base, saved.playing === true, saved.since), { "rate": saved.rate, "reported": saved.reported });
+    if (length > 0 && at(clock, 0, now) > length)
+        return null;
+
+    return report(play(clock, playing, now), position, now);
+}
