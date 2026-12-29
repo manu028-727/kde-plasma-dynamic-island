@@ -45,6 +45,7 @@ ActivityProvider {
     expandedComponent: Component {
         MusicExpanded {
             media: provider.media
+            levels: provider.app.levels
         }
     }
 }

@@ -23,6 +23,15 @@ msgctxt "a percentage"
 msgid "%1%"
 msgstr "%1%"
 
+#: contents/ui/activities/Cover.qml contents/ui/controlcenter/MediaTile.qml
+#: contents/ui/system/Media.qml
+msgid "Media player"
+msgstr "Lettore multimediale"
+
+#: contents/ui/activities/Cover.qml
+msgid "Open %1"
+msgstr "Apri %1"
+
 #: contents/ui/activities/JobExpanded.qml
 #: contents/ui/activities/TimerExpanded.qml
 msgid "Resume"
@@ -44,6 +53,10 @@ msgid "Keyboard layout"
 msgstr "Mappatura della tastiera"
 
 #: contents/ui/activities/MediaControls.qml
+msgid "Shuffle"
+msgstr "Casuale"
+
+#: contents/ui/activities/MediaControls.qml
 msgid "Previous"
 msgstr "Precedente"
 
@@ -54,6 +67,30 @@ msgstr "Riproduci"
 #: contents/ui/activities/MediaControls.qml
 msgid "Next"
 msgstr "Successivo"
+
+#: contents/ui/activities/MediaControls.qml
+msgid "Repeats this song"
+msgstr "Ripete questo brano"
+
+#: contents/ui/activities/MediaControls.qml
+msgid "Repeats everything"
+msgstr "Ripete tutto"
+
+#: contents/ui/activities/MediaControls.qml
+msgid "Repeat"
+msgstr "Ripeti"
+
+#: contents/ui/activities/MusicExpanded.qml
+msgid "Show %1"
+msgstr "Mostra %1"
+
+#: contents/ui/activities/ReplyField.qml
+msgid "Send"
+msgstr "Invia"
+
+#: contents/ui/activities/SeekBar.qml
+msgid "Position in the song"
+msgstr "Posizione nel brano"
 
 #: contents/ui/activities/TimerExpanded.qml
 msgid "Five more minutes"
@@ -268,10 +305,67 @@ msgid_plural "%1 seconds"
 msgstr[0] "%1 secondo"
 msgstr[1] "%1 secondi"
 
+#: contents/ui/controlcenter/AppVolumesTile.qml
+msgid "App volumes"
+msgstr "Volume delle applicazioni"
+
+#: contents/ui/controlcenter/AppVolumesTile.qml
+msgid "%1 app plays"
+msgid_plural "%1 apps play"
+msgstr[0] "%1 applicazione in riproduzione"
+msgstr[1] "%1 applicazioni in riproduzione"
+
+#: contents/ui/controlcenter/AppVolumesTile.qml
+#: contents/ui/controlcenter/MediaTile.qml
+msgid "Nothing playing"
+msgstr "Niente in riproduzione"
+
+#: contents/ui/controlcenter/AppVolumesTile.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Unmute"
+msgstr "Riattiva l'audio"
+
+#: contents/ui/controlcenter/AppVolumesTile.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Mute"
+msgstr "Silenzia"
+
 #: contents/ui/controlcenter/BatteryTile.qml
 #: contents/ui/controlcenter/ModuleTile.qml
 msgid "Power settings"
 msgstr "Impostazioni di alimentazione"
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Bluetooth.qml
+msgid "No adapter"
+msgstr "Nessun adattatore"
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+msgid "Bluetooth is off"
+msgstr "Il Bluetooth è spento"
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+msgid "No paired devices"
+msgstr "Nessun dispositivo associato"
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+msgid "Switch off"
+msgstr "Spegni"
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+msgid "Switch on"
+msgstr "Accendi"
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Bluetooth settings"
+msgstr "Impostazioni Bluetooth"
 
 #: contents/ui/controlcenter/ControlCenterPage.qml
 #: contents/ui/island/IslandSurface.qml
@@ -326,13 +420,25 @@ msgid "Network"
 msgstr "Rete"
 
 #: contents/ui/controlcenter/ControlLayout.qml
-#: contents/ui/controlcenter/ModuleTile.qml
-msgid "Bluetooth"
-msgstr "Bluetooth"
+msgid "Bluetooth Devices"
+msgstr "Dispositivi Bluetooth"
 
 #: contents/ui/controlcenter/ControlLayout.qml
-msgid "Bluetooth Discovery"
-msgstr "Ricerca Bluetooth"
+msgid "Sound Output"
+msgstr "Uscita audio"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "App Volumes"
+msgstr "Volume delle applicazioni"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Levels.qml
+msgid "Microphone"
+msgstr "Microfono"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Do Not Disturb"
+msgstr "Non disturbare"
 
 #: contents/ui/controlcenter/ControlLayout.qml
 msgid "Battery Status"
@@ -440,39 +546,30 @@ msgstr "Apri i suoi file"
 msgid "+%1 more"
 msgstr "+%1 ancora"
 
+#: contents/ui/controlcenter/ListTile.qml
+msgid "Back to the first"
+msgstr "Torna ai primi"
+
 #: contents/ui/controlcenter/MediaTile.qml
 msgid "No activity"
 msgstr "Nessuna attività"
-
-#: contents/ui/controlcenter/MediaTile.qml
-msgid "Nothing playing"
-msgstr "Niente in riproduzione"
-
-#: contents/ui/controlcenter/MediaTile.qml
-msgid "Media player"
-msgstr "Lettore multimediale"
 
 #: contents/ui/controlcenter/ModuleCard.qml
 msgid "Arrow keys move it, Shift and arrow keys resize it, Delete hides it."
 msgstr "Le frecce lo spostano, Maiusc e le frecce lo ridimensionano, Canc lo nasconde."
 
 #: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/OutputsTile.qml
 msgid "No output"
 msgstr "Nessuna uscita"
 
 #: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Levels.qml
+#: contents/ui/system/Microphone.qml
 msgid "Muted"
 msgstr "Silenziato"
 
 #: contents/ui/controlcenter/ModuleTile.qml
-msgid "Unmute"
-msgstr "Riattiva l'audio"
-
-#: contents/ui/controlcenter/ModuleTile.qml
-msgid "Mute"
-msgstr "Silenzia"
-
-#: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/OutputsTile.qml
 msgid "Audio settings"
 msgstr "Impostazioni audio"
 
@@ -488,10 +585,6 @@ msgstr "Accendi o spegni la luce della tastiera"
 msgid "Display settings"
 msgstr "Impostazioni dello schermo"
 
-#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Bluetooth.qml
-msgid "No adapter"
-msgstr "Nessun adattatore"
-
 #: contents/ui/controlcenter/ModuleTile.qml
 #, javascript-format
 msgid "Signal %1%"
@@ -503,17 +596,8 @@ msgid "Network settings"
 msgstr "Impostazioni di rete"
 
 #: contents/ui/controlcenter/ModuleTile.qml
-msgid "Bluetooth settings"
-msgstr "Impostazioni Bluetooth"
-
-#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Alerts.qml
-#: contents/ui/system/Bluetooth.qml
-msgid "Connected"
-msgstr "Connesso"
-
-#: contents/ui/controlcenter/ModuleTile.qml
-msgid "Add a device"
-msgstr "Aggiungi un dispositivo"
+msgid "No microphone"
+msgstr "Nessun microfono"
 
 #: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Power.qml
 msgid "Power"
@@ -592,6 +676,47 @@ msgstr "Impostazioni delle notifiche"
 msgid "Dismiss"
 msgstr "Rimuovi"
 
+#: contents/ui/controlcenter/OutputsTile.qml
+msgid "Sound output"
+msgstr "Uscita audio"
+
+#: contents/ui/controlcenter/QuietTile.qml
+msgid "Until %1"
+msgstr "Fino alle %1"
+
+#: contents/ui/controlcenter/QuietTile.qml
+msgid "Until tomorrow, %1"
+msgstr "Fino a domani, %1"
+
+#: contents/ui/controlcenter/QuietTile.qml
+msgctxt "short for Do not disturb"
+msgid "Quiet"
+msgstr "Silenzio"
+
+#: contents/ui/controlcenter/QuietTile.qml
+msgid "Do not disturb"
+msgstr "Non disturbare"
+
+#: contents/ui/controlcenter/QuietTile.qml contents/ui/system/Bluetooth.qml
+msgid "On"
+msgstr "Acceso"
+
+#: contents/ui/controlcenter/QuietTile.qml contents/ui/system/Bluetooth.qml
+msgid "Off"
+msgstr "Spento"
+
+#: contents/ui/controlcenter/QuietTile.qml
+msgid "For one hour"
+msgstr "Per un'ora"
+
+#: contents/ui/controlcenter/QuietTile.qml
+msgid "Until tomorrow morning"
+msgstr "Fino a domani mattina"
+
+#: contents/ui/controlcenter/QuietTile.qml
+msgid "Until I switch it off"
+msgstr "Finché non lo disattivo"
+
 #: contents/ui/controlcenter/UserPowerTile.qml
 msgid "User"
 msgstr "Utente"
@@ -652,6 +777,14 @@ msgstr[0] "Concentrazione per %1 minuto"
 msgstr[1] "Concentrazione per %1 minuti"
 
 #: contents/ui/pill/PillMenu.qml
+msgid "Unmute the microphone"
+msgstr "Riattiva il microfono"
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Mute the microphone"
+msgstr "Silenzia il microfono"
+
+#: contents/ui/pill/PillMenu.qml
 msgid "Settings…"
 msgstr "Impostazioni…"
 
@@ -686,13 +819,36 @@ msgstr "A batteria"
 msgid "%1% left"
 msgstr "%1% rimanente"
 
-#: contents/ui/system/Bluetooth.qml
-msgid "Off"
-msgstr "Spento"
+#: contents/ui/system/Alerts.qml contents/ui/system/Bluetooth.qml
+msgid "Connected"
+msgstr "Connesso"
 
 #: contents/ui/system/Bluetooth.qml
-msgid "On"
-msgstr "Acceso"
+msgid "Disconnecting…"
+msgstr "Disconnessione…"
+
+#: contents/ui/system/Bluetooth.qml
+msgid "Connecting…"
+msgstr "Connessione…"
+
+#: contents/ui/system/Bluetooth.qml
+msgid "Could not connect"
+msgstr "Connessione non riuscita"
+
+#: contents/ui/system/Bluetooth.qml
+msgctxt "a Bluetooth device"
+msgid "Not connected"
+msgstr "Non connesso"
+
+#: contents/ui/system/Bluetooth.qml
+#, javascript-format
+msgid "Connected, %1%"
+msgstr "Connesso, %1%"
+
+#: contents/ui/system/Bluetooth.qml
+msgctxt "a Bluetooth device"
+msgid "Connected"
+msgstr "Connesso"
 
 #: contents/ui/system/Bluetooth.qml
 msgid "%1 device"
@@ -796,10 +952,6 @@ msgid "paired"
 msgstr "associato"
 
 #: contents/ui/system/Levels.qml
-msgid "Microphone"
-msgstr "Microfono"
-
-#: contents/ui/system/Levels.qml
 msgid "Keyboard brightness"
 msgstr "Luminosità della tastiera"
 
@@ -877,6 +1029,14 @@ msgstr "Notifica"
 #: contents/ui/system/NotificationCenter.qml
 msgid "Open"
 msgstr "Apri"
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "Reply"
+msgstr "Rispondi"
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "Your reply"
+msgstr "La tua risposta"
 
 #: contents/ui/system/Power.qml
 msgid "AC"

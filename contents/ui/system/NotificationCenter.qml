@@ -12,7 +12,16 @@ Item {
 
     readonly property int count: rows(0).length
     // The one that arrived or was updated last.
-    readonly property int latest: rows(0).reduce((best, row) => best < 0 || timeOf(row) > timeOf(best) ? row : best, -1)
+    readonly property int latest: {
+        const all = rows(0);
+        // Whoever is being answered stays, whatever else comes in.
+        const answered = heldId > 0 ? all.find((row) => idOf(row) === heldId) : undefined;
+        return answered ?? all.reduce((best, row) => best < 0 || timeOf(row) > timeOf(best) ? row : best, -1);
+    }
+    property int heldId: 0
+    // What has been typed so far, in case the island closes.
+    property string draft: ""
+    property int draftId: 0
     readonly property string statusText: count === 0 ? i18n("Quiet") : i18np("%1 notification", "%1 notifications", count)
 
     // The model is read through functions, which bindings can't see into. Reading this makes
@@ -21,6 +30,10 @@ Item {
 
     // A new one, or one that says something new.
     signal arrived()
+
+    function idOf(row) {
+        return value(row, NotificationManager.Notifications.IdRole, 0);
+    }
 
     function timeOf(row) {
         const updated = value(row, NotificationManager.Notifications.UpdatedRole, null)?.getTime();
@@ -35,7 +48,7 @@ Item {
         const now = {};
         let changed = false;
         for (const row of rows(0)) {
-            const id = value(row, NotificationManager.Notifications.IdRole, 0);
+            const id = idOf(row);
             now[id] = (title(row) + "\n" + body(row)).replace(/\d+/g, "");
             changed = changed || id in texts && texts[id] !== now[id] && !value(row, NotificationManager.Notifications.ExpiredRole, true);
         }
@@ -163,24 +176,43 @@ Item {
         return found;
     }
 
+    // Some applications take an answer as well: { label, hint }, or null.
+    function replyOf(row) {
+        if (!value(row, NotificationManager.Notifications.HasReplyActionRole, false))
+            return null;
+
+        const text = (role) => TextUtils.cleanText(value(row, role, ""));
+        return {
+            "label": text(NotificationManager.Notifications.ReplyActionLabelRole) || i18n("Reply"),
+            "hint": text(NotificationManager.Notifications.ReplyPlaceholderTextRole) || i18n("Your reply")
+        };
+    }
+
+    function reply(row, text) {
+        model.reply(model.index(row, 0), text, afterwards(row));
+    }
+
+    // A resident one stays until its application takes it back.
+    function afterwards(row) {
+        return value(row, NotificationManager.Notifications.ResidentRole, false) ? NotificationManager.Notifications.None : NotificationManager.Notifications.Close;
+    }
+
     // Without a pop-up, for example with "Do not disturb", Plasma ends a notification after a
     // few minutes. One with buttons stays here, as it would after a pop-up.
     function keepButtons() {
         const brief = NotificationManager.Notifications.TransientRole;
         for (const row of rows(0)) {
-            if (actions(row).length > 0 && !(brief !== undefined && value(row, brief, false)))
+            if ((actions(row).length > 0 || replyOf(row)) && !(brief !== undefined && value(row, brief, false)))
                 model.stopTimeout(model.index(row, 0));
 
         }
     }
 
     function invoke(row, name) {
-        // A resident one stays until its application takes it back.
-        const then = value(row, NotificationManager.Notifications.ResidentRole, false) ? NotificationManager.Notifications.None : NotificationManager.Notifications.Close;
         if (name.length > 0)
-            model.invokeAction(model.index(row, 0), name, then);
+            model.invokeAction(model.index(row, 0), name, afterwards(row));
         else
-            model.invokeDefaultAction(model.index(row, 0), then);
+            model.invokeDefaultAction(model.index(row, 0), afterwards(row));
     }
 
     // What clicking the notification in Plasma would do.

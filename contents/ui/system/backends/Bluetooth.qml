@@ -8,6 +8,8 @@ QtObject {
     readonly property bool powered: BluezQt.Manager.bluetoothOperational
     readonly property string adapterName: BluezQt.Manager.usableAdapter?.name ?? ""
     readonly property var devices: BluezQt.Manager.connectedDevices
+    // Whether they are here or not.
+    readonly property var paired: BluezQt.Manager.devices.filter((device) => device.paired)
 
     function setPowered(on) {
         BluezQt.Manager.bluetoothBlocked = !on;

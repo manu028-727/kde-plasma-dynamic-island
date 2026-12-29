@@ -71,6 +71,15 @@ Item {
     readonly property var stages: [firstStage, secondStage]
 
     property bool takesFocus: false
+    // Somebody is writing. Nothing may take the place of that.
+    property bool typing: false
+
+    // For something that opened by itself and turns out to need it.
+    function takeKeyboard() {
+        takesFocus = true;
+        openedByUser = true;
+    }
+
     property bool menuOpen: false
 
     // Asks for pillDrawn(), once that window shows the pill.
@@ -231,6 +240,7 @@ Item {
         secondStage.mapped = false;
         takesFocus = false;
         openedByUser = false;
+        typing = false;
         interrupted = "";
         menuOpen = false;
         hovered = false;
@@ -315,7 +325,7 @@ Item {
 
     // Something has happened: show it for a moment, unless something more important is there.
     function announce(key) {
-        if (!activities.isActive(key) || goal === "control")
+        if (!activities.isActive(key) || goal === "control" || typing)
             return ;
 
         if (open && activities.priorityOf(key) < activities.priorityOf(goal))
@@ -340,7 +350,7 @@ Item {
     property string interrupted: ""
 
     function hint(key) {
-        if (!open || goal === "control" || !activities.isActive(key))
+        if (!open || goal === "control" || typing || !activities.isActive(key))
             return ;
 
         if (openedByUser && goal !== key && activities.priorityOf(goal) < activities.priorityOf(key) && interrupted === "")

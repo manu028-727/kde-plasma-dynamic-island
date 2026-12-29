@@ -27,7 +27,7 @@ Item {
         height: width
         radius: width / 2
         color: Theme.mint
-        scale: face.app.microphoneShown ? 1 : 0
+        scale: face.app.microphoneShown && !face.app.microphone.muted ? 1 : 0
         visible: scale > 0
 
         Behavior on scale {
@@ -36,6 +36,19 @@ Item {
                 easing.type: Easing.OutBack
             }
         }
+    }
+
+    // It is listening, but hears nothing.
+    Glyph {
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.px(2)
+        anchors.verticalCenter: parent.verticalCenter
+        name: "mic-off"
+        size: Theme.px(12)
+        weight: 2.6
+        color: Theme.coral
+        scale: face.app.microphoneShown && face.app.microphone.muted ? size / 12 : 0
+        visible: scale > 0
     }
 
     Repeater {

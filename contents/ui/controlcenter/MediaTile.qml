@@ -27,11 +27,11 @@ Item {
         glyph: "music"
         glyphColor: tile.media.active ? tile.media.accent : Theme.textFaint
 
-        // Too small for buttons, so the picture is one.
+        // Too small for buttons, so the picture is one. Else it brings the player to the front.
         MouseArea {
             anchors.fill: parent
-            enabled: tile.pictureOnly && tile.media.canPlayPause
-            onClicked: tile.media.playPause()
+            enabled: tile.pictureOnly ? tile.media.canPlayPause : tile.media.canRaise
+            onClicked: tile.pictureOnly ? tile.media.playPause() : tile.media.raise()
         }
     }
 
@@ -77,7 +77,7 @@ Item {
         media: tile.media
     }
 
-    ProgressBar {
+    SeekBar {
         id: progress
 
         visible: tile.large && tile.media.active && tile.media.length > 0
@@ -85,8 +85,7 @@ Item {
         anchors.right: parent.right
         anchors.top: picture.bottom
         anchors.margins: Theme.tilePadding
-        value: tile.media.progress
-        color: tile.media.accent
+        media: tile.media
     }
 
     MediaControls {

@@ -2,6 +2,28 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.6.0
+
+Do more without leaving the island.
+
+### New
+
+- Answer messages in the island, if the application offers it. While you type, nothing else takes its place, and what you haven't sent yet is still there when you come back.
+- Music: jump in the song by dragging the bar, shuffle and repeat, switch between players, and click the cover to bring the player to the front. Only what the player supports is shown.
+- Scrolling on the open music changes the volume, too.
+- New tiles for the sound output, the volume of every app, the microphone, and Do not disturb: for an hour, until tomorrow morning, or until you switch it off.
+- The Bluetooth tile lists your paired devices with their battery. A click connects or disconnects one.
+- Mute the microphone from the right-click menu. The pill shows a crossed out microphone while an app is listening and it is muted.
+
+### Changed
+
+- The default control center has the new tiles in it. A layout you have changed stays as it is; the new tiles are in the tray of the edit mode.
+- "+2 more" in a list is a button that shows the next ones.
+
+### Fixed
+
+- The colour of an album cover was missing when the same cover came back after a song without one.
+
 ## 0.5.3
 
 Better with the keyboard and with a screen reader, tried out with Orca.

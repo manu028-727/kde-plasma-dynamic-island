@@ -11,6 +11,7 @@ ActivityProvider {
     readonly property int row: notifications.latest
     // Three fit. Plasma lets an application send more.
     readonly property var buttons: notifications.actions(row).slice(0, 3)
+    readonly property bool hasButtons: buttons.length > 0 || notifications.replyOf(row) !== null
 
     key: "notice"
     active: app.settings.notificationActivityEnabled && notifications.count > 0
@@ -48,7 +49,7 @@ ActivityProvider {
         }
     }
     // Tall enough for the text, up to the number of lines in the settings.
-    expandedSize: Qt.size(Theme.px(360), Math.max(Theme.px(76), Theme.px(33) + Theme.line(15) + Theme.line(19) + (body.text.length > 0 ? Theme.px(3) + Math.min(body.lineCount, body.maximumLineCount) * body.lineHeight : 0)) + (buttons.length > 0 ? Theme.px(38) : 0))
+    expandedSize: Qt.size(Theme.px(360), Math.max(Theme.px(76), Theme.px(33) + Theme.line(15) + Theme.line(19) + (body.text.length > 0 ? Theme.px(3) + Math.min(body.lineCount, body.maximumLineCount) * body.lineHeight : 0)) + (hasButtons ? Theme.px(38) : 0))
     expandedComponent: Component {
         NotificationExpanded {
             app: provider.app

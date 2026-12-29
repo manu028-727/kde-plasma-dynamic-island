@@ -89,6 +89,19 @@ Item {
                 if (!swiped)
                     surface.island.click();
             }
+            // The control center scrolls itself.
+            onWheel: (wheel) => {
+                if (surface.island.goal === "control")
+                    wheel.accepted = false;
+                else
+                    volumeWheel.scroll(wheel);
+            }
+        }
+
+        VolumeWheel {
+            id: volumeWheel
+
+            onStep: (up, small) => surface.app.audio.step(up, small)
         }
 
         HoverHandler {

@@ -42,6 +42,7 @@ PlasmoidItem {
     readonly property alias microphone: microphone
     readonly property alias network: network
     readonly property alias notifications: notifications
+    readonly property alias popups: popups
     readonly property alias power: power
     readonly property alias session: session
 
@@ -213,7 +214,10 @@ PlasmoidItem {
         microphone: root.microphone
         watching: settings.levelActivityEnabled
         onChanged: {
-            island.hint("level");
+            // The open music shows the volume by itself, or it would go away while scrolling on it.
+            if (kind !== "volume" || island.goal !== "media")
+                island.hint("level");
+
             // Plasma's own pop-up says it otherwise.
             if (settings.replaceLevelPopups)
                 levelSpoken.restart();

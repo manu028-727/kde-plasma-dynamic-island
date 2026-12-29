@@ -7,6 +7,8 @@ Item {
     // 0 to 1
     property real value: 0
     property color color: Theme.sea
+    // It is being dragged and must not lag behind.
+    property bool dragged: false
 
     implicitHeight: Theme.px(4)
 
@@ -23,6 +25,8 @@ Item {
         color: bar.color
 
         Behavior on width {
+            enabled: !bar.dragged
+
             NumberAnimation {
                 duration: Theme.progressDuration
                 easing.type: Easing.OutCubic

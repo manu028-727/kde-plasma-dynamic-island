@@ -1,0 +1,20 @@
+import QtQuick
+import QtTest
+
+// Every file that can be used by itself has to load. In the widget one that doesn't takes the
+// whole island with it.
+TestCase {
+    name: "Loading"
+
+    function test_files_data() {
+        return ["activities/JobExpanded", "activities/KeyboardLayoutExpanded", "activities/MusicExpanded", "activities/NotificationExpanded", "activities/TimerExpanded", "configGeneral", "controlcenter/ControlCenterPage", "island/IslandSurface", "island/IslandState", "pill/PillFace", "pill/PillGestures", "pill/PillMenu", "pill/PillView", "system/Alerts", "system/Audio", "system/Bluetooth", "system/Brightness", "system/Commands", "system/FocusTimer", "system/Jobs", "system/KdeConnect", "system/KeyboardLayouts", "system/Levels", "system/Media", "system/Microphone", "system/Network", "system/NotificationCenter", "system/PlasmaPopups", "system/Power", "system/Session", "windows/FloatingWindow", "windows/FullScreenWatch", "windows/StageWindow"].map((file) => ({
+                "tag": file
+            }));
+    }
+
+    function test_files(data) {
+        const component = Qt.createComponent("../contents/ui/" + data.tag + ".qml");
+        compare(component.errorString(), "");
+        compare(component.status, Component.Ready);
+    }
+}

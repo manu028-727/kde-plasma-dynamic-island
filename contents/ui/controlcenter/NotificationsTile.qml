@@ -36,7 +36,7 @@ ListTile {
     Accessible.description: status
 
     Repeater {
-        model: tile.notifications.rows(tile.capacity)
+        model: tile.pageOf(tile.notifications.rows(0))
 
         MouseArea {
             id: row

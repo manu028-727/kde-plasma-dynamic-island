@@ -57,6 +57,11 @@ function nextSong(clock, now) {
     return Object.assign({}, clock, { "base": 0, "since": now, "resumed": -Infinity });
 }
 
+// Somebody jumped in the song from here. What the player keeps saying is still no news.
+function jump(clock, position, now) {
+    return Object.assign({}, clock, { "base": position, "since": now });
+}
+
 // A song that is repeated starts again without a word. Not for players that stay at the end.
 function repeat(clock, length, now) {
     const past = clock.base + elapsed(clock, now) - length;

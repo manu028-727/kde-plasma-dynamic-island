@@ -95,3 +95,12 @@ test('what was saved is forgotten when it no longer fits', () => {
     for (const text of ['', 'null', '{', '{"song":"a"}', '[]'])
         assert.equal(clocks.restore(text, 'a', 0, true, 200 * S, 0), null, text);
 });
+
+test('a jump counts from there, and the old position again is no news', () => {
+    const before = start(0, true, 0);
+    const jumped = clocks.jump(before, 150 * S, 10000);
+    assert.equal(seconds(jumped, 12), 152);
+    assert.equal(seconds(report(jumped, 0, 12), 13), 153, 'it keeps saying 0');
+    assert.equal(seconds(report(jumped, 149, 12), 13), 150, 'the player knows better');
+    assert.equal(seconds(before, 13), 13, 'and if it ignored the jump, the old clock went on');
+});

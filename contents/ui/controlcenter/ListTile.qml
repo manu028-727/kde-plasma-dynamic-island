@@ -13,6 +13,8 @@ Item {
     property bool active: false
     property color accent: Theme.sea
     property int count: 0
+    // The number on the symbol, while there is only that.
+    property int badge: count
     property var actions: []
     // What to say instead of rows.
     property string emptyText: ""
@@ -24,6 +26,29 @@ Item {
     readonly property int fitting: Math.max(1, Math.floor((height - headerHeight - 2 * Theme.tilePadding + Theme.px(4)) / (rowHeight + rowGap)))
     readonly property bool symbolOnly: width < Theme.px(140) || height < Theme.px(100)
     default property alias rows: list.data
+    // Which of them is the first one shown, when there are more than fit.
+    property int first: 0
+    readonly property int remaining: count - first - capacity
+
+    // The rows to show out of these.
+    function pageOf(all) {
+        return all.slice(first, first + capacity);
+    }
+
+    onCountChanged: {
+        if (first >= count)
+            first = 0;
+
+    }
+    onCapacityChanged: first = 0
+
+    signal symbolClicked()
+
+    MouseArea {
+        anchors.fill: parent
+        enabled: tile.symbolOnly
+        onClicked: tile.symbolClicked()
+    }
 
     Rectangle {
         id: circle
@@ -44,7 +69,7 @@ Item {
     }
 
     Rectangle {
-        visible: tile.symbolOnly && tile.count > 0
+        visible: tile.symbolOnly && tile.badge > 0
         x: circle.x + circle.width - width * 0.6
         y: circle.y - Theme.px(3)
         width: Math.max(Theme.px(17), number.implicitWidth + Theme.px(9))
@@ -56,7 +81,7 @@ Item {
             id: number
 
             anchors.centerIn: parent
-            text: tile.count
+            text: tile.badge
             color: Theme.ink
             font.pixelSize: Theme.fontSmall
             font.weight: Font.Bold
@@ -115,15 +140,47 @@ Item {
         spacing: tile.rowGap
     }
 
-    PlasmaLabel {
+    MouseArea {
+        id: more
+
         visible: !tile.symbolOnly && tile.count > tile.capacity
         anchors.right: parent.right
-        anchors.rightMargin: Theme.tilePadding
+        anchors.rightMargin: Theme.px(6)
         anchors.bottom: parent.bottom
-        anchors.bottomMargin: Theme.px(6)
-        text: i18n("+%1 more", tile.count - tile.capacity)
-        color: Theme.textMuted
-        font.pixelSize: Theme.fontSmall
+        anchors.bottomMargin: Theme.px(2)
+        width: moreLabel.implicitWidth + Theme.px(12)
+        height: Theme.px(18)
+        hoverEnabled: true
+        activeFocusOnTab: visible
+        Accessible.role: Accessible.Button
+        Accessible.name: moreLabel.text
+        Accessible.onPressAction: turn()
+        Keys.onSpacePressed: turn()
+        Keys.onReturnPressed: turn()
+        Keys.onEnterPressed: turn()
+        onClicked: turn()
+
+        function turn() {
+            tile.first = tile.remaining > 0 ? tile.first + tile.capacity : 0;
+        }
+
+        Rectangle {
+            anchors.fill: parent
+            radius: height / 2
+            color: more.pressed ? Theme.raised : more.containsMouse ? Theme.tilePressed : "transparent"
+            border.color: Theme.sea
+            border.width: more.activeFocus && !more.containsMouse ? 2 : 0
+        }
+
+        PlasmaLabel {
+            id: moreLabel
+
+            anchors.centerIn: parent
+            text: tile.remaining > 0 ? i18n("+%1 more", tile.remaining) : i18n("Back to the first")
+            color: more.containsMouse ? Theme.textSoft : Theme.textMuted
+            font.pixelSize: Theme.fontSmall
+            Accessible.ignored: true
+        }
     }
 
     PlasmaLabel {

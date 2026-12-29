@@ -31,6 +31,50 @@ Item {
         volume.item?.step(up, small);
     }
 
+    // ---- Where the sound comes out ----
+
+    // Plasma's objects: { description, default, … }
+    readonly property var outputs: sound.item?.outputs ?? []
+    readonly property var output: outputs.find((device) => device.default) ?? null
+
+    function nameOf(device) {
+        return device?.description || device?.name || "";
+    }
+
+    function useOutput(device) {
+        device.default = true;
+    }
+
+    function nextOutput() {
+        if (outputs.length > 1)
+            useOutput(outputs[(outputs.indexOf(output) + 1) % outputs.length]);
+
+    }
+
+    // ---- What plays ----
+
+    // Plasma's objects: { name, client, volume, muted, … }
+    readonly property var streams: sound.item?.streams ?? []
+
+    function appOf(stream) {
+        return stream?.client?.name || stream?.name || "";
+    }
+
+    function percentOf(stream) {
+        return Math.max(0, Math.round((stream?.volume ?? 0) / (volume.item?.normalVolume ?? 65536) * 100));
+    }
+
+    function setPercentOf(stream, value) {
+        stream.muted = false;
+        stream.volume = Math.round((volume.item?.normalVolume ?? 65536) * Math.max(0, Math.min(100, value)) / 100);
+    }
+
+    Optional {
+        id: sound
+
+        backend: "Sound"
+    }
+
     Optional {
         id: volume
 

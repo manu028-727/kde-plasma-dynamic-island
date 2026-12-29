@@ -13,6 +13,10 @@ Item {
     property bool emphasized: false
     // No background until the pointer is on it.
     property bool bare: false
+    // Something it switches on and off.
+    property bool checkable: false
+    property bool checked: false
+    property color checkedColor: Theme.sea
     // Reached with the Tab key, not with a click.
     readonly property bool focusedByKeyboard: activeFocus && mouse.byKeyboard
 
@@ -24,6 +28,8 @@ Item {
     activeFocusOnTab: enabled
     Accessible.role: Accessible.Button
     Accessible.name: tooltipText.length > 0 ? tooltipText : glyph
+    Accessible.checkable: checkable
+    Accessible.checked: checked
     Accessible.onPressAction: clicked()
     Keys.onSpacePressed: clicked()
     Keys.onReturnPressed: clicked()
@@ -55,7 +61,7 @@ Item {
         anchors.centerIn: parent
         name: button.glyph
         size: Math.round(button.height * 0.54)
-        color: button.emphasized ? Theme.ink : Theme.text
+        color: button.emphasized ? Theme.ink : !button.checkable ? Theme.text : button.checked ? button.checkedColor : Theme.textMuted
     }
 
     MouseArea {

@@ -14,6 +14,44 @@ Item {
     }))
     readonly property var names: devices.map((device) => device.name)
 
+    // All that are paired, the connected ones first: { name, address, battery, connected }
+    readonly property var paired: Array.from(backend.item?.paired ?? []).map((device) => ({
+        "name": device.name,
+        "address": device.address,
+        "battery": device.connected ? device.battery?.percentage ?? -1 : -1,
+        "connected": device.connected
+    })).sort((left, right) => right.connected - left.connected || left.name.localeCompare(right.name))
+    // The one that is being connected or disconnected, and the one where that went wrong.
+    property string busyAddress: ""
+    property string failedAddress: ""
+
+    function toggleDevice(address) {
+        const device = Array.from(backend.item?.paired ?? []).find((one) => one.address === address);
+        if (!device || busyAddress.length > 0)
+            return ;
+
+        failedAddress = "";
+        busyAddress = address;
+        const wasConnected = device.connected;
+        const call = wasConnected ? device.disconnectFromDevice() : device.connectToDevice();
+        call.finished.connect((answer) => {
+            busyAddress = "";
+            if (answer.error)
+                failedAddress = address;
+
+        });
+    }
+
+    function stateOf(device) {
+        if (device.address === busyAddress)
+            return device.connected ? i18n("Disconnecting…") : i18n("Connecting…");
+        if (device.address === failedAddress && !device.connected)
+            return i18n("Could not connect");
+        if (!device.connected)
+            return i18nc("a Bluetooth device", "Not connected");
+        return device.battery >= 0 ? i18n("Connected, %1%", device.battery) : i18nc("a Bluetooth device", "Connected");
+    }
+
     readonly property string summary: {
         if (!available)
             return i18n("No adapter");

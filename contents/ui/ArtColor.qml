@@ -33,13 +33,22 @@ Canvas {
         else if (isImageLoaded(source))
             requestPaint();
         else
-            loadImage(source);
+            load();
     }
     Component.onCompleted: {
         if (source.length > 0 && !isImageLoaded(source))
-            loadImage(source);
+            load();
 
     }
+
+    // One that has been here before is there at once, and then nothing tells.
+    function load() {
+        loadImage(source);
+        if (isImageLoaded(source))
+            requestPaint();
+
+    }
+
     onImageLoaded: {
         if (isImageError(source))
             picked("transparent");

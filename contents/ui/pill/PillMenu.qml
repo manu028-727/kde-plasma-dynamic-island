@@ -8,11 +8,14 @@ PlasmaExtras.Menu {
     property bool canConfigure: true
     property bool timerRunning: false
     property int focusMinutes: 25
+    property bool hasMicrophone: false
+    property bool microphoneMuted: false
 
     signal configureRequested()
     signal lockToggled()
     signal resetRequested()
     signal timerRequested()
+    signal microphoneToggled()
     signal controlCenterRequested()
 
     PlasmaExtras.MenuItem {
@@ -25,6 +28,13 @@ PlasmaExtras.Menu {
         text: menu.timerRunning ? i18n("Stop the timer") : i18np("Focus for %1 minute", "Focus for %1 minutes", menu.focusMinutes)
         icon: menu.timerRunning ? "media-playback-stop" : "chronometer-start"
         onClicked: menu.timerRequested()
+    }
+
+    PlasmaExtras.MenuItem {
+        visible: menu.hasMicrophone
+        text: menu.microphoneMuted ? i18n("Unmute the microphone") : i18n("Mute the microphone")
+        icon: menu.microphoneMuted ? "microphone-sensitivity-high" : "microphone-sensitivity-muted"
+        onClicked: menu.microphoneToggled()
     }
 
     PlasmaExtras.MenuItem {

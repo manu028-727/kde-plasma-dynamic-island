@@ -15,6 +15,10 @@ Loader {
         "wifiDevices": network,
         "bluetooth": bluetooth,
         "bluetoothDiscovery": bluetoothDevices,
+        "microphone": microphone,
+        "soundOutput": outputs,
+        "appVolumes": appVolumes,
+        "doNotDisturb": quiet,
         "notifications": notifications,
         "batteryStatus": battery,
         "batteryPercent": batteryPercent,
@@ -162,17 +166,63 @@ Loader {
     Component {
         id: bluetoothDevices
 
-        ButtonTile {
-            readonly property var adapter: app.bluetooth
+        BluetoothTile {
+            app: tile.app
+        }
+    }
+
+    Component {
+        id: outputs
+
+        OutputsTile {
+            app: tile.app
+        }
+    }
+
+    Component {
+        id: appVolumes
+
+        AppVolumesTile {
+            app: tile.app
+        }
+    }
+
+    Component {
+        id: quiet
+
+        QuietTile {
+            app: tile.app
+        }
+    }
+
+    Component {
+        id: microphone
+
+        SliderTile {
+            readonly property var microphone: app.microphone
 
             app: tile.app
-            glyph: "bluetooth"
-            title: !adapter.available ? i18n("Bluetooth") : adapter.devices.length > 0 ? i18n("Connected") : i18n("Add a device")
-            subtitle: adapter.summary
-            detail: adapter.devices.length > 1 ? adapter.names.join(", ") : ""
-            active: adapter.devices.length > 0
-            available: adapter.available
-            onTriggered: app.session.openSettings("bluetooth")
+            title: i18n("Microphone")
+            glyph: microphone.muted ? "mic-off" : "mic"
+            valueText: !microphone.available ? i18n("No microphone") : microphone.muted ? i18n("Muted") : microphone.percent + "%"
+            value: microphone.percent
+            dimmed: microphone.muted
+            sliderEnabled: microphone.available
+            actions: [
+                {
+                    "glyph": microphone.muted ? "mic" : "mic-off",
+                    "text": microphone.muted ? i18n("Unmute") : i18n("Mute"),
+                    "enabled": !app.layout.editing,
+                    "run": () => microphone.toggleMute()
+                },
+                {
+                    "glyph": "settings",
+                    "text": i18n("Audio settings"),
+                    "enabled": !app.layout.editing,
+                    "run": () => app.session.openSettings("audio")
+                }
+            ]
+            onMoved: (value) => microphone.setPercent(value)
         }
     }
 

@@ -34,7 +34,7 @@ ListTile {
     Accessible.description: status
 
     Repeater {
-        model: tile.kdeConnect.devices.slice(0, tile.capacity)
+        model: tile.pageOf(tile.kdeConnect.devices)
 
         Rectangle {
             id: row

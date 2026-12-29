@@ -29,10 +29,38 @@ Item {
     readonly property var until: settings.notificationsInhibitedUntil
     readonly property bool isOurs: Boolean(until) && !isNaN(until.getTime()) && until.getFullYear() >= 2100
     // The user, or an application on their behalf, really doesn't want to be disturbed.
-    readonly property bool quiet: settings.notificationsInhibitedByApplication || !isOurs && Boolean(until) && !isNaN(until.getTime()) && until.getTime() > Date.now()
+    readonly property bool quiet: quietByApplication || quietUntil !== null
+    readonly property bool quietByApplication: settings.notificationsInhibitedByApplication
+    // When it ends, or null.
+    readonly property var quietUntil: !isOurs && Boolean(until) && !isNaN(until.getTime()) && until.getTime() > now ? until : null
+    // Moves on when that is over.
+    property double now: Date.now()
 
     NotificationManager.Settings {
         id: settings
+    }
+
+    // ---- "Do not disturb", as the user wants it ----
+
+    function beQuiet(until) {
+        setUntil(until);
+    }
+
+    function beLoud() {
+        if (quietByApplication)
+            settings.revokeApplicationInhibitions();
+
+        if (quietUntil !== null)
+            setUntil(wantsNotifications && previousDoNotDisturb !== "" ? ours : undefined);
+
+    }
+
+    Timer {
+        // A timer can't wait longer than 24 days at once.
+        interval: Math.max(1000, Math.min(2147483647, (popups.quietUntil?.getTime() ?? 0) - popups.now + 500))
+        running: popups.quietUntil !== null
+        repeat: true
+        onTriggered: popups.now = Date.now()
     }
 
     // ---- Notifications ----
@@ -69,7 +97,10 @@ Item {
         }
     }
 
-    onUntilChanged: Qt.callLater(checkUntil)
+    onUntilChanged: {
+        now = Date.now();
+        Qt.callLater(checkUntil);
+    }
 
     function checkUntil() {
         if (!completed || !wantsNotifications || previousDoNotDisturb === "" || isOurs)

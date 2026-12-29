@@ -24,7 +24,7 @@ A KDE Plasma 6 widget inspired by the iOS/macOS Dynamic Island. You add it to th
 
 | What the pill shows | The control center |
 | --- | --- |
-| ![Seven states of the pill: music, a file transfer, the volume, a Bluetooth device, the focus timer, a notification, and the time with the battery](assets/screenshots/pill.webp) | ![The control center with tiles for the user, media, volume, brightness, Wi-Fi, Bluetooth, the focus timer and the appearance](assets/screenshots/control-center.webp) |
+| ![Seven states of the pill: music, a file transfer, the volume, a Bluetooth device, the focus timer, a notification, and the time with the battery](assets/screenshots/pill.webp) | ![The control center with tiles for the user, media, volume, brightness, Wi-Fi, Bluetooth, the focus timer, do not disturb and the appearance](assets/screenshots/control-center.webp) |
 
 ## Beta
 
@@ -34,13 +34,13 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 
 **In the pill**
 
-- Music and videos with album art, a ring for the progress, and an accent colour taken from the art.
-- Notifications with their icon, picture, text and buttons. Swipe sideways to dismiss one.
+- Music and videos with album art, a ring for the progress, and an accent colour taken from the art. Open it to jump in the song, shuffle, repeat, switch between players or bring the player to the front.
+- Notifications with their icon, picture, text and buttons. Swipe sideways to dismiss one. Messages can be answered right there, if the application offers it.
 - Downloads and file transfers with their progress, and pause, resume and cancel when the application allows it.
 - A slim bar when the volume, the microphone or a brightness changes.
 - Short alerts: charger connected or removed, low battery, Bluetooth device connected, power mode changed.
 - A focus timer with breaks and a ring that counts down.
-- Keyboard layout changes, and a small dot while the microphone is in use.
+- Keyboard layout changes, and a small dot while the microphone is in use, or a crossed out microphone if it is muted meanwhile.
 - When nothing is going on: the time, and the battery or the date.
 
 **Around it**
@@ -52,7 +52,7 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 
 **Control center**
 
-- A grid of tiles that you can move, resize and hide: user and power, media, volume, brightness, network, Bluetooth, notifications, KDE Connect, battery, power mode, light and dark, theme, focus timer and settings.
+- A grid of tiles that you can move, resize and hide: user and power, media, volume, sound output, app volumes, microphone, brightness, network, Bluetooth devices, do not disturb, notifications, KDE Connect, battery, power mode, light and dark, theme, focus timer and settings.
 - The network tiles show the active connection and its address, and the signal strength for Wi-Fi. They show that there is a network, not whether the Internet can be reached.
 
 ## Install
@@ -98,7 +98,7 @@ kpackagetool6 --type Plasma/LayoutTemplate --remove com.manu028.dynamicisland.pa
 | Click | Opens what the pill is showing, or the control center when nothing is going on |
 | Double-click | Opens the control center |
 | Middle-click | Plays or pauses |
-| Scroll | Changes the volume |
+| Scroll on the pill or the open music | Changes the volume |
 | Swipe sideways | Dismisses a notification |
 | Hold and drag | Moves the island |
 | Right-click | Control center, focus timer, settings, lock position, reset position |
@@ -143,7 +143,7 @@ These are optional. Without one, only what needs it is unavailable:
 
 | Module | Used for |
 | --- | --- |
-| `org.kde.plasma.private.volume` | Volume, and the microphone dot |
+| `org.kde.plasma.private.volume` | Volume, sound output, app volumes, and everything about the microphone |
 | `org.kde.plasma.private.brightnesscontrolplugin` | Brightness, light and dark |
 | `org.kde.plasma.private.battery`, `org.kde.plasma.private.batterymonitor` | Battery, power mode |
 | `org.kde.plasma.networkmanagement` and `nmcli` | Network |

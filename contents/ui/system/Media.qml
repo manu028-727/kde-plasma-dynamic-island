@@ -79,6 +79,9 @@ Item {
     function followSong() {
         const now = Date.now();
         const song = [track, artistName, album].join("\n");
+        if (current !== clockPlayer || song !== clockSong)
+            seekTimer.stop();
+
         if (current !== clockPlayer) {
             // Only right after a restart. Later on, the player has been started anew as well.
             const before = now - startedAt < 10000 ? PlaybackClock.restore(savedText, songId(song), current.position, playing, length, now) : null;
@@ -129,6 +132,41 @@ Item {
         }
     }
 
+    // ---- Jumping ----
+
+    readonly property bool canSeek: active && length > 0 && (current?.canSeek ?? false)
+    // How it was before the jump, and what the player said then.
+    property var clockBefore: null
+    property real reportedBefore: 0
+
+    // In microseconds.
+    function seek(to) {
+        if (!canSeek)
+            return ;
+
+        const now = Date.now();
+        if (!seekTimer.running) {
+            clockBefore = clock;
+            reportedBefore = reported;
+        }
+        setClock(PlaybackClock.jump(clock, Math.max(0, Math.min(length, to)), now));
+        current.position = Math.round(position);
+        seekTimer.restart();
+        saveTimer.restart();
+    }
+
+    // Some players say they can do it and don't. Then the song goes on where it was.
+    Timer {
+        id: seekTimer
+
+        interval: 1500
+        onTriggered: {
+            if (media.current && media.current === media.clockPlayer && media.reported === media.reportedBefore)
+                media.setClock(media.clockBefore);
+
+        }
+    }
+
     readonly property string title: track || identity || i18n("Media")
     readonly property string subtitle: artistName || album || identity
 
@@ -141,6 +179,15 @@ Item {
     readonly property bool canGoPrevious: current?.canGoPrevious ?? false
     readonly property bool canGoNext: current?.canGoNext ?? false
     readonly property bool canPlayPause: (current?.canPlay ?? false) || (current?.canPause ?? false)
+
+    // Only players that have these say how they are set.
+    readonly property bool canShuffle: active && (current?.canControl ?? false) && (current?.shuffle ?? Mpris.ShuffleStatus.Unknown) !== Mpris.ShuffleStatus.Unknown
+    readonly property bool shuffled: current?.shuffle === Mpris.ShuffleStatus.On
+    readonly property bool canRepeat: active && (current?.canControl ?? false) && (current?.loopStatus ?? Mpris.LoopStatus.Unknown) !== Mpris.LoopStatus.Unknown
+    readonly property bool repeatsAll: current?.loopStatus === Mpris.LoopStatus.Playlist
+    readonly property bool repeatsOne: current?.loopStatus === Mpris.LoopStatus.Track
+    // Whether its window can be brought to the front.
+    readonly property bool canRaise: active && (current?.canRaise ?? false)
 
     // Something started, stopped, or another track came on.
     signal changed()
@@ -169,6 +216,25 @@ Item {
             current.Next();
     }
 
+    function toggleShuffle() {
+        if (canShuffle)
+            current.shuffle = shuffled ? Mpris.ShuffleStatus.Off : Mpris.ShuffleStatus.On;
+
+    }
+
+    // Not at all, everything, this song.
+    function cycleRepeat() {
+        if (canRepeat)
+            current.loopStatus = repeatsOne ? Mpris.LoopStatus.None : repeatsAll ? Mpris.LoopStatus.Track : Mpris.LoopStatus.Playlist;
+
+    }
+
+    function raise() {
+        if (canRaise)
+            current.Raise();
+
+    }
+
     function formatTime(microseconds) {
         const seconds = Math.max(0, Math.floor(microseconds / 1000000));
         const minutes = Math.floor(seconds / 60);
@@ -189,14 +255,38 @@ Item {
 
     // ---- Which player, see PlayerChoice.js ----
 
-    function choosePlayer() {
+    // By hand, until it quits or another one starts to play while this one doesn't.
+    property var picked: null
+    // Which one comes next, or null if there is only one.
+    property var other: null
+    readonly property string otherName: other?.identity || i18n("Media player")
+
+    function isPlaying(player) {
+        return player.playbackStatus === Mpris.PlaybackStatus.Playing;
+    }
+
+    function hasSong(player) {
+        return isPlaying(player) || player.playbackStatus === Mpris.PlaybackStatus.Paused && (player.track ?? "").length > 0;
+    }
+
+    function choosePlayer(changed) {
         const found = [];
         // The first row is the player Plasma picked, which comes again below.
         for (let i = 1; i < players.count; ++i)
             found.push(players.objectAt(i)?.container);
-        current = PlayerChoice.choose(found, current, (player) => {
-            return player.playbackStatus === Mpris.PlaybackStatus.Playing;
-        });
+        if (picked && (!found.includes(picked) || changed && changed !== picked && isPlaying(changed) && !isPlaying(picked)))
+            picked = null;
+
+        current = PlayerChoice.choose(found, current, isPlaying, picked);
+        other = PlayerChoice.after(found, current, hasSong);
+    }
+
+    function switchPlayer() {
+        if (!other)
+            return ;
+
+        picked = other;
+        choosePlayer();
     }
 
     // Not later: Plasma deletes a player right after it is removed here.
@@ -209,7 +299,7 @@ Item {
             required property var container
             readonly property int status: container?.playbackStatus ?? Mpris.PlaybackStatus.Unknown
 
-            onStatusChanged: media.choosePlayer()
+            onStatusChanged: media.choosePlayer(container)
         }
         onObjectAdded: media.choosePlayer()
         onObjectRemoved: media.choosePlayer()

@@ -6,26 +6,27 @@ Item {
     id: page
 
     required property var media
+    required property var levels
     readonly property bool timed: media.length > 0
+    // Scrolling here changes the volume, so it is shown here as well.
+    readonly property bool showsVolume: levels.showing && levels.kind === "volume"
 
-    Artwork {
+    Cover {
         id: artwork
+
+        media: page.media
 
         anchors.left: parent.left
         anchors.top: parent.top
         anchors.margins: Theme.padding
         width: Theme.px(60)
         height: Theme.px(60)
-        radius: Theme.radiusPicture
-        source: page.media.artwork
-        glyph: "music"
-        glyphColor: page.media.accent
     }
 
     Column {
         anchors.left: artwork.right
         anchors.leftMargin: Theme.px(14)
-        anchors.right: bars.left
+        anchors.right: other.visible ? other.left : bars.left
         anchors.rightMargin: Theme.px(12)
         anchors.verticalCenter: artwork.verticalCenter
         spacing: 1
@@ -43,12 +44,26 @@ Item {
         PlasmaLabel {
             width: parent.width
             visible: text.length > 0
-            text: page.media.subtitle
+            text: page.showsVolume ? page.levels.title + " " + page.levels.text : page.media.subtitle
             color: Theme.textMuted
             font.pixelSize: Theme.fontPill
             elide: Text.ElideRight
             maximumLineCount: 1
         }
+    }
+
+    IslandButton {
+        id: other
+
+        anchors.right: bars.left
+        anchors.rightMargin: Theme.px(10)
+        anchors.verticalCenter: artwork.verticalCenter
+        visible: page.media.other !== null
+        glyph: "swap"
+        bare: true
+        size: Theme.px(30)
+        tooltipText: i18n("Show %1", page.media.otherName)
+        onClicked: page.media.switchPlayer()
     }
 
     AudioBars {
@@ -63,7 +78,7 @@ Item {
         color: page.media.accent
     }
 
-    ProgressBar {
+    SeekBar {
         id: progress
 
         anchors.left: parent.left
@@ -74,15 +89,14 @@ Item {
         anchors.topMargin: Theme.px(14)
         height: Theme.px(4)
         visible: page.timed
-        value: page.media.progress
-        color: page.media.accent
+        media: page.media
     }
 
     PlasmaLabel {
         anchors.left: progress.left
         anchors.verticalCenter: controls.verticalCenter
         visible: page.timed
-        text: page.media.formatTime(page.media.position)
+        text: page.media.formatTime(progress.shownPosition)
         color: Theme.textMuted
         font.pixelSize: Theme.fontSmall
     }
@@ -103,5 +117,6 @@ Item {
         anchors.bottom: parent.bottom
         anchors.bottomMargin: Theme.px(10)
         media: page.media
+        complete: true
     }
 }

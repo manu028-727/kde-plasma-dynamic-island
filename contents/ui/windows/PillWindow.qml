@@ -100,6 +100,9 @@ FloatingWindow {
             focusMinutes: pillWindow.app.focusTimer.focusMinutes
             onTimerRequested: pillWindow.app.focusTimer.active ? pillWindow.app.focusTimer.stop() : pillWindow.app.focusTimer.start("focus")
             onControlCenterRequested: pillWindow.app.island.showControlCenter()
+            hasMicrophone: pillWindow.app.microphone.available
+            microphoneMuted: pillWindow.app.microphone.muted
+            onMicrophoneToggled: pillWindow.app.microphone.toggleMute()
         }
     }
 }

@@ -29,6 +29,14 @@ Item {
         property bool canGoPrevious: true
         property bool canGoNext: true
         property bool canPlayPause: true
+        property bool canSeek: false
+        property bool canShuffle: false
+        property bool canRepeat: false
+        property bool canRaise: false
+        property bool shuffled: false
+        property bool repeatsAll: false
+        property bool repeatsOne: false
+        property real position: 0
         property var calls: []
 
         function previous() {
