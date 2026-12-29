@@ -55,6 +55,7 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 
 - A grid of tiles that you can move, resize and hide: user and power, media, volume, sound output, app volumes, microphone, brightness, network, Bluetooth devices, do not disturb, notifications, KDE Connect, battery, power mode, light and dark, theme, focus timer, plain timer and settings.
 - Phones, tablets and other computers through KDE Connect: their battery, also when they were last there, and a view for each with what it supports, such as sending files or the clipboard, ringing it, or opening its files. Music and videos that play on them are there too, and not in the pill.
+- Hold files, a link or text over the island to send them: it opens with a field for each device, and you drop them on the right one. For a phone that isn't there, they wait for up to ten minutes.
 - The network tiles show the active connection and its address, and the signal strength for Wi-Fi. They show that there is a network, not whether the Internet can be reached.
 
 ## Install
@@ -229,7 +230,6 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Planned next. Items are not guaranteed and may change; [PLAN.md](PLAN.md) has the details.
 
-- **0.8** — dropping a file on the island to send it to your phone or another computer. The battery and a view for each device are there with 0.8.0.
 - **0.9** — colours, what the pill shows when nothing is going on, and more languages. See [Translations](#translations) to add yours.
 - **1.0** — the first release that isn't a beta. Until then, reports from other setups help most: X11, several monitors, touch, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.
 

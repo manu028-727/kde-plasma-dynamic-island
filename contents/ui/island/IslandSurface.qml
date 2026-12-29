@@ -137,6 +137,11 @@ Item {
             }
         }
 
+        DropCatcher {
+            anchors.fill: parent
+            outbox: surface.app.outbox
+        }
+
         VolumeWheel {
             id: volumeWheel
 

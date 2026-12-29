@@ -110,6 +110,9 @@
         <entry name="keyboardLayoutActivityEnabled" type="Bool">
             <default>true</default>
         </entry>
+        <entry name="dropToSendEnabled" type="Bool">
+            <default>true</default>
+        </entry>
         <entry name="unreadDotEnabled" type="Bool">
             <default>true</default>
         </entry>

@@ -172,6 +172,9 @@ Item {
     property bool takesFocus: false
     // Somebody is writing. Nothing may take the place of that.
     property bool typing: false
+    // Something is held over it or was dropped on it, and is on its way to a device.
+    property bool receiving: false
+    readonly property bool occupied: typing || receiving
 
     // For something that opened by itself and turns out to need it.
     function takeKeyboard() {
@@ -498,7 +501,7 @@ Item {
         if (activities.hiddenKey === key)
             activities.hiddenKey = "";
 
-        if (!activities.isActive(key) || goal === "control" || typing)
+        if (!activities.isActive(key) || goal === "control" || occupied)
             return ;
 
         if (open && activities.priorityOf(key) < activities.priorityOf(goal))
@@ -531,7 +534,7 @@ Item {
     // Something small has happened. The pill shows it by itself, so this only matters while
     // something else is open. Afterwards that comes back.
     function hint(key) {
-        if (!open || goal === "control" || typing || !activities.isActive(key))
+        if (!open || goal === "control" || occupied || !activities.isActive(key))
             return ;
 
         if (activities.priorityOf(goal) < activities.priorityOf(key))
@@ -542,7 +545,7 @@ Item {
 
     // For what keeps its own time: it opens on top of whatever is there, and calls leave() when
     // it is over. Not before the island is receptive.
-    readonly property bool receptive: !blocked && !typing && goal !== "control" && !(open && goal !== "notice" && activities.priorityOf(goal) >= 400)
+    readonly property bool receptive: !blocked && !occupied && goal !== "control" && !(open && goal !== "notice" && activities.priorityOf(goal) >= 400)
 
     function present(key) {
         interrupt(key);

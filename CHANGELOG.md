@@ -2,6 +2,18 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.8.2
+
+Drop it on the island, and your phone has it.
+
+### New
+
+- Hold files, a link or text over the island for a moment, and it opens with a field for each phone, tablet and computer that is paired through KDE Connect. Drop it on one of them to send it. The heading says who gets it before you let go.
+- If you drop it beside the fields, or on the pill before it opens, nothing is sent yet: the island asks for the device, and you click it. With only one device there is no question.
+- A phone that isn't there can be chosen as well. The files wait for it for up to ten minutes and are sent as soon as it appears. With an iPhone, that is when you open KDE Connect on it. Meanwhile, the pill or the bubble shows what is waiting, and a click lets you call it off.
+- Folders and files on the network can't be sent this way. The island says so, and sends the rest.
+- A setting turns all of this off.
+
 ## 0.8.1
 
 What plays on your other devices stays with them.

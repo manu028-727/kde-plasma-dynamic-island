@@ -39,6 +39,10 @@ QtObject {
         urls.forEach((url) => call("--share " + KdeConnectCli.shellQuote(String(url))));
     }
 
+    function sendText(text) {
+        call("--share-text " + KdeConnectCli.shellQuote(text));
+    }
+
     function sendClipboard() {
         call("--send-clipboard");
     }

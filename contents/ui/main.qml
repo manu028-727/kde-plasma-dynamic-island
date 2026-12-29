@@ -43,6 +43,7 @@ PlasmoidItem {
     readonly property alias microphone: microphone
     readonly property alias network: network
     readonly property alias notifications: notifications
+    readonly property alias outbox: outbox
     readonly property alias popups: popups
     readonly property alias plainTimer: plainTimer
     readonly property alias power: power
@@ -108,6 +109,13 @@ PlasmoidItem {
         shownDevice = id;
         island.look("device");
         wantedTile = "kdeConnect";
+    }
+
+    // Before the answer opens. What was open before comes back by itself.
+    function sendingIsOver() {
+        if (island.goal === "send" && island.interrupted.length === 0)
+            island.close();
+
     }
 
     function setTimer() {
@@ -408,6 +416,9 @@ PlasmoidItem {
             if (island.goal !== "device" && !island.interrupted.includes("device"))
                 root.shownDevice = "";
 
+            if (island.goal !== "send")
+                outbox.putAway();
+
         }
 
         target: island
@@ -453,6 +464,57 @@ PlasmoidItem {
                 "subtitle": i18n("%1 isn't in reach", name)
             }, 7)
         onSaveRequested: (text) => Plasmoid.configuration.deviceStates = text
+    }
+
+    Outbox {
+        id: outbox
+
+        kdeConnect: root.kdeConnect
+        commands: commandRunner
+        open: settings.dropToSendEnabled && !root.removed && !island.blocked && island.goal !== "control" && !fullScreenWatch.active
+        onOpened: {
+            if (phase === "dragging") {
+                island.present("send");
+                return ;
+            }
+            // Now it can be clicked, or chosen with the keyboard.
+            if (island.goal !== "send") {
+                island.show("send", true);
+                return ;
+            }
+            island.takeKeyboard();
+            // A view that was open before isn't read out again.
+            root.say([titleFor(content), i18n("Send to…")]);
+        }
+        onSent: (name, content) => {
+            root.sendingIsOver();
+            root.tell({
+                "glyph": glyphFor(content),
+                "title": i18nc("2 files for My phone", "%1 for %2", titleFor(content), name),
+                "subtitle": content.refused > 0 ? i18np("%1 other can't be sent", "%1 others can't be sent", content.refused) : i18n("Handed over to KDE Connect")
+            }, content.refused > 0 ? 7 : 3);
+        }
+        onWaits: (name) => {
+            root.sendingIsOver();
+            // It says what to do.
+            island.show("outbox", false);
+            root.say([i18n("Waiting for %1", name)]);
+        }
+        onGaveUp: (name) => root.tell({
+                "mood": "trouble",
+                "glyph": "phone",
+                "title": i18n("Not sent"),
+                "subtitle": i18n("%1 didn't come", name)
+            }, 10)
+        onRefused: {
+            root.sendingIsOver();
+            root.tell({
+                "mood": "trouble",
+                "glyph": "file",
+                "title": i18n("Not sent"),
+                "subtitle": i18n("Only files, links and text can be sent")
+            }, 7);
+        }
     }
 
     KeyboardLayouts {
@@ -525,6 +587,12 @@ PlasmoidItem {
             Activities.DeviceActivity {
                 app: root
             },
+            Activities.SendActivity {
+                app: root
+            },
+            Activities.WaitingActivity {
+                app: root
+            },
             Activities.KeyboardActivity {
                 app: root
             },
@@ -550,6 +618,7 @@ PlasmoidItem {
         mover: islandMover
         preferredSide: settings.bubbleSide
         onBubbleFrameNeeded: bubbleWindow.requestDrawn()
+        receiving: outbox.phase !== ""
         blocked: root.removed || root.outOfSight || !islandMover.placed || islandMover.lifted
         hidesWhenIdle: settings.hideWhenIdle
         hasMore: root.microphoneShown || root.cameraShown || root.unreadShown

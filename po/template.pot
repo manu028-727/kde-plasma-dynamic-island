@@ -170,6 +170,31 @@ msgstr ""
 msgid "Position in the song"
 msgstr ""
 
+#: contents/ui/activities/SendActivity.qml
+#: contents/ui/activities/SendExpanded.qml contents/ui/main.qml
+msgid "Send to…"
+msgstr ""
+
+#: contents/ui/activities/SendActivity.qml
+#: contents/ui/activities/SendExpanded.qml
+#: contents/ui/activities/SendTarget.qml contents/ui/system/KdeConnect.qml
+msgid "Send to %1"
+msgstr ""
+
+#: contents/ui/activities/SendExpanded.qml
+msgctxt "files, a link or a text"
+msgid "Send %1 to…"
+msgstr ""
+
+#: contents/ui/activities/SendExpanded.qml
+msgid "Send to %1 once it is there"
+msgstr ""
+
+#: contents/ui/activities/SendTarget.qml
+msgctxt "files, to a phone that isn't there yet"
+msgid "Sent later"
+msgstr ""
+
 #: contents/ui/activities/TimerExpanded.qml
 msgid "Five more minutes"
 msgstr ""
@@ -238,6 +263,30 @@ msgstr[1] ""
 
 #: contents/ui/activities/TimerSetupActivity.qml
 msgid "How long?"
+msgstr ""
+
+#: contents/ui/activities/WaitingActivity.qml
+msgid "Waiting for %1 device"
+msgid_plural "Waiting for %1 devices"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/activities/WaitingActivity.qml
+#: contents/ui/activities/WaitingExpanded.qml contents/ui/main.qml
+msgid "Waiting for %1"
+msgstr ""
+
+#: contents/ui/activities/WaitingExpanded.qml
+msgctxt "2 files, until 14:15"
+msgid "%1, until %2"
+msgstr ""
+
+#: contents/ui/activities/WaitingExpanded.qml
+msgid "Open KDE Connect on %1"
+msgstr ""
+
+#: contents/ui/activities/WaitingExpanded.qml
+msgid "Don't send"
 msgstr ""
 
 #: contents/ui/configGeneral.qml
@@ -335,6 +384,18 @@ msgstr ""
 
 #: contents/ui/configGeneral.qml
 msgid "For music, downloads and keyboard layouts. It stays open longer while the pointer is on it."
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Drag and drop:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Send what is dropped on the island"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Hold files, a link or text over the island, and it asks for the device. That is for phones and computers that are connected through KDE Connect."
 msgstr ""
 
 #: contents/ui/configGeneral.qml
@@ -1000,6 +1061,25 @@ msgstr ""
 msgid "%1 isn't in reach"
 msgstr ""
 
+#: contents/ui/main.qml
+msgctxt "2 files for My phone"
+msgid "%1 for %2"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "%1 other can't be sent"
+msgid_plural "%1 others can't be sent"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/main.qml
+msgid "%1 didn't come"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Only files, links and text can be sent"
+msgstr ""
+
 #: contents/ui/pill/PillMenu.qml
 msgid "Swap pill and bubble"
 msgstr ""
@@ -1220,10 +1300,6 @@ msgctxt "battery, date"
 msgid "%1% on %2"
 msgstr ""
 
-#: contents/ui/system/KdeConnect.qml
-msgid "Send to %1"
-msgstr ""
-
 #: contents/ui/system/Levels.qml
 msgid "Keyboard brightness"
 msgstr ""
@@ -1336,6 +1412,29 @@ msgstr ""
 #: contents/ui/system/NotificationTurns.qml
 msgid "While a window was full screen"
 msgstr ""
+
+#: contents/ui/system/Outbox.qml
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/system/Outbox.qml
+msgid "%1 link"
+msgid_plural "%1 links"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/system/Outbox.qml
+msgctxt "something that is sent, like 2 files"
+msgid "text"
+msgstr ""
+
+#: contents/ui/system/Outbox.qml
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] ""
+msgstr[1] ""
 
 #: contents/ui/system/Power.qml
 msgid "AC"

@@ -17,6 +17,7 @@ KCM.SimpleKCM {
     property alias cfg_alertActivityEnabled: alertActivityEnabled.checked
     property alias cfg_microphoneDotEnabled: microphoneDotEnabled.checked
     property alias cfg_cameraSignEnabled: cameraSignEnabled.checked
+    property alias cfg_dropToSendEnabled: dropToSendEnabled.checked
     property alias cfg_timerSoundEnabled: timerSoundEnabled.checked
     property alias cfg_focusMinutes: focusMinutes.value
     property alias cfg_breakMinutes: breakMinutes.value
@@ -164,6 +165,17 @@ KCM.SimpleKCM {
 
         Hint {
             text: i18n("For music, downloads and keyboard layouts. It stays open longer while the pointer is on it.")
+        }
+
+        PlasmaCheckBox {
+            id: dropToSendEnabled
+
+            Kirigami.FormData.label: i18n("Drag and drop:")
+            text: i18n("Send what is dropped on the island")
+        }
+
+        Hint {
+            text: i18n("Hold files, a link or text over the island, and it asks for the device. That is for phones and computers that are connected through KDE Connect.")
         }
 
         Kirigami.Separator {

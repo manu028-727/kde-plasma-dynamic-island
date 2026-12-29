@@ -41,6 +41,10 @@ QtObject {
         share?.shareUrls(urls.map(String));
     }
 
+    function sendText(text) {
+        share?.shareText(text);
+    }
+
     function sendClipboard() {
         KDEConnect.ClipboardDbusInterfaceFactory.create(deviceId).sendClipboard();
     }

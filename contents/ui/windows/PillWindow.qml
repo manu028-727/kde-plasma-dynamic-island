@@ -58,6 +58,11 @@ RestingWindow {
             }
         }
 
+        DropCatcher {
+            anchors.fill: parent
+            outbox: pillWindow.app.outbox
+        }
+
         PillMenu {
             id: menu
 

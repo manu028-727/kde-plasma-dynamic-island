@@ -166,6 +166,31 @@ msgstr "Invia"
 msgid "Position in the song"
 msgstr "Posizione nel brano"
 
+#: contents/ui/activities/SendActivity.qml
+#: contents/ui/activities/SendExpanded.qml contents/ui/main.qml
+msgid "Send to…"
+msgstr "Invia a…"
+
+#: contents/ui/activities/SendActivity.qml
+#: contents/ui/activities/SendExpanded.qml
+#: contents/ui/activities/SendTarget.qml contents/ui/system/KdeConnect.qml
+msgid "Send to %1"
+msgstr "Invia a %1"
+
+#: contents/ui/activities/SendExpanded.qml
+msgctxt "files, a link or a text"
+msgid "Send %1 to…"
+msgstr "Invia %1 a…"
+
+#: contents/ui/activities/SendExpanded.qml
+msgid "Send to %1 once it is there"
+msgstr "Invia a %1 appena è disponibile"
+
+#: contents/ui/activities/SendTarget.qml
+msgctxt "files, to a phone that isn't there yet"
+msgid "Sent later"
+msgstr "Invio più tardi"
+
 #: contents/ui/activities/TimerExpanded.qml
 msgid "Five more minutes"
 msgstr "Altri cinque minuti"
@@ -235,6 +260,30 @@ msgstr[1] "%1 min"
 #: contents/ui/activities/TimerSetupActivity.qml
 msgid "How long?"
 msgstr "Per quanto tempo?"
+
+#: contents/ui/activities/WaitingActivity.qml
+msgid "Waiting for %1 device"
+msgid_plural "Waiting for %1 devices"
+msgstr[0] "In attesa di %1 dispositivo"
+msgstr[1] "In attesa di %1 dispositivi"
+
+#: contents/ui/activities/WaitingActivity.qml
+#: contents/ui/activities/WaitingExpanded.qml contents/ui/main.qml
+msgid "Waiting for %1"
+msgstr "In attesa di %1"
+
+#: contents/ui/activities/WaitingExpanded.qml
+msgctxt "2 files, until 14:15"
+msgid "%1, until %2"
+msgstr "%1, fino alle %2"
+
+#: contents/ui/activities/WaitingExpanded.qml
+msgid "Open KDE Connect on %1"
+msgstr "Apri KDE Connect su %1"
+
+#: contents/ui/activities/WaitingExpanded.qml
+msgid "Don't send"
+msgstr "Non inviare"
 
 #: contents/ui/configGeneral.qml
 msgid "Island"
@@ -332,6 +381,18 @@ msgstr "Si apre da sola per:"
 #: contents/ui/configGeneral.qml
 msgid "For music, downloads and keyboard layouts. It stays open longer while the pointer is on it."
 msgstr "Per musica, scaricamenti e mappature della tastiera. Resta aperta finché tieni il puntatore su di essa."
+
+#: contents/ui/configGeneral.qml
+msgid "Drag and drop:"
+msgstr "Trascinamento:"
+
+#: contents/ui/configGeneral.qml
+msgid "Send what is dropped on the island"
+msgstr "Invia ciò che viene rilasciato sull'isola"
+
+#: contents/ui/configGeneral.qml
+msgid "Hold files, a link or text over the island, and it asks for the device. That is for phones and computers that are connected through KDE Connect."
+msgstr "Tieni file, un collegamento o del testo sopra l'isola, e ti chiederà a quale dispositivo inviarli. Vale per telefoni e computer collegati tramite KDE Connect."
 
 #: contents/ui/configGeneral.qml
 msgid "Two things at once"
@@ -996,6 +1057,25 @@ msgstr "Non inviato"
 msgid "%1 isn't in reach"
 msgstr "%1 non è raggiungibile"
 
+#: contents/ui/main.qml
+msgctxt "2 files for My phone"
+msgid "%1 for %2"
+msgstr "%1 per %2"
+
+#: contents/ui/main.qml
+msgid "%1 other can't be sent"
+msgid_plural "%1 others can't be sent"
+msgstr[0] "%1 altro non può essere inviato"
+msgstr[1] "%1 altri non possono essere inviati"
+
+#: contents/ui/main.qml
+msgid "%1 didn't come"
+msgstr "%1 non si è collegato"
+
+#: contents/ui/main.qml
+msgid "Only files, links and text can be sent"
+msgstr "Si possono inviare solo file, collegamenti e testo"
+
 #: contents/ui/pill/PillMenu.qml
 msgid "Swap pill and bubble"
 msgstr "Scambia pillola e bolla"
@@ -1216,10 +1296,6 @@ msgctxt "battery, date"
 msgid "%1% on %2"
 msgstr "%1% il %2"
 
-#: contents/ui/system/KdeConnect.qml
-msgid "Send to %1"
-msgstr "Invia a %1"
-
 #: contents/ui/system/Levels.qml
 msgid "Keyboard brightness"
 msgstr "Luminosità della tastiera"
@@ -1332,6 +1408,29 @@ msgstr "Durante Non disturbare"
 #: contents/ui/system/NotificationTurns.qml
 msgid "While a window was full screen"
 msgstr "Mentre una finestra era a schermo intero"
+
+#: contents/ui/system/Outbox.qml
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 file"
+msgstr[1] "%1 file"
+
+#: contents/ui/system/Outbox.qml
+msgid "%1 link"
+msgid_plural "%1 links"
+msgstr[0] "%1 collegamento"
+msgstr[1] "%1 collegamenti"
+
+#: contents/ui/system/Outbox.qml
+msgctxt "something that is sent, like 2 files"
+msgid "text"
+msgstr "testo"
+
+#: contents/ui/system/Outbox.qml
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 elemento"
+msgstr[1] "%1 elementi"
 
 #: contents/ui/system/Power.qml
 msgid "AC"
