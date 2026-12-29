@@ -1,5 +1,5 @@
 import QtQuick
-import org.kde.kirigami as Kirigami
+import "../theme"
 import "IslandPlacement.js" as Placement
 
 // Knows where the pill rests and moves it while it is dragged.
@@ -159,7 +159,7 @@ QtObject {
 
             target: mover
             property: "dragX"
-            duration: Kirigami.Units.shortDuration
+            duration: Theme.slideDuration
             easing.type: Easing.OutCubic
         }
 
@@ -168,7 +168,7 @@ QtObject {
 
             target: mover
             property: "dragY"
-            duration: Kirigami.Units.shortDuration
+            duration: Theme.slideDuration
             easing.type: Easing.OutCubic
         }
 

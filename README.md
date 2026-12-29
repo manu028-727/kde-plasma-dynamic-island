@@ -48,7 +48,7 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 
 - Hold and drag it anywhere. Its position is saved per screen and survives restarts and changes of resolution or scale.
 - It hides while a window is full screen on its monitor, and only takes the keyboard when you click into it. No notification ever opens over a full-screen window; the island tells you afterwards.
-- It follows Plasma's animation speed, including no animations.
+- It follows Plasma's animation speed, including no animations. With a very quick one it goes only part of the way, so that nothing seems to jump.
 - It speaks English and Italian, following Plasma's language.
 
 **Control center**

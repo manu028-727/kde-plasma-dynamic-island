@@ -1,6 +1,6 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 and updated with 0.8.2 (29 December 2026). There are no dates: a version is released when its "Done when" list is true.
+Written after 0.6.0 and updated with 0.8.4 (29 December 2026). There are no dates: a version is released when its "Done when" list is true.
 
 | Version | What it is about |
 | --- | --- |

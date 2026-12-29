@@ -180,7 +180,13 @@ Item {
 
     // Taken from the picture, by ArtColor.qml.
     property color artworkColor: "transparent"
-    readonly property color accent: artworkColor.a > 0 ? artworkColor : Theme.sea
+    property color accent: artworkColor.a > 0 ? artworkColor : Theme.sea
+
+    Behavior on accent {
+        ColorAnimation {
+            duration: Theme.fadeInDuration
+        }
+    }
 
     readonly property real progress: length > 0 ? Math.max(0, Math.min(1, position / length)) : 0
 

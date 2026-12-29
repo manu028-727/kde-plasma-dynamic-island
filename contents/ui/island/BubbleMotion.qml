@@ -1,7 +1,8 @@
 import QtQuick
 import "../theme"
 
-// How far the bubble has come out of the island: from 0, inside, to 1, beside it.
+// How far the bubble has come out of the island: from 0, inside, to 1, beside it. On its way
+// out it goes a little further and comes back, like a drop that has let go.
 QtObject {
     id: motion
 
@@ -14,12 +15,14 @@ QtObject {
 
     function jumpTo(isOut) {
         moving = false;
-        animation.stop();
+        leaving.stop();
+        returning.stop();
         out = isOut;
         apart = isOut ? 1 : 0;
     }
 
-    function moveTo(isOut) {
+    // wait is in milliseconds. While the island itself moves, nobody would see the bubble leave.
+    function moveTo(isOut, wait) {
         if (out === isOut)
             return ;
 
@@ -27,20 +30,47 @@ QtObject {
             jumpTo(isOut);
             return ;
         }
+        leaving.stop();
+        returning.stop();
         out = isOut;
         moving = true;
-        animation.to = isOut ? 1 : 0;
-        animation.restart();
+        if (isOut) {
+            pause.duration = wait ?? 0;
+            leaving.restart();
+        } else {
+            returning.restart();
+        }
     }
 
-    property NumberAnimation animation: NumberAnimation {
+    function arrive() {
+        moving = false;
+        settled();
+    }
+
+    property SequentialAnimation leaving: SequentialAnimation {
+        PauseAnimation {
+            id: pause
+        }
+
+        NumberAnimation {
+            target: motion
+            property: "apart"
+            to: 1
+            duration: Theme.splitDuration
+            easing.type: Easing.BezierSpline
+            // Slowly while the neck gets thinner, then a little past its place.
+            easing.bezierCurve: [0.42, 0.05, 0.38, 1.1, 1, 1]
+        }
+
+        onFinished: motion.arrive()
+    }
+
+    property NumberAnimation returning: NumberAnimation {
         target: motion
         property: "apart"
-        duration: Theme.splitDuration
-        easing.type: motion.out ? Easing.OutCubic : Easing.InOutCubic
-        onFinished: {
-            motion.moving = false;
-            motion.settled();
-        }
+        to: 0
+        duration: Theme.mergeDuration
+        easing.type: Easing.InOutQuad
+        onFinished: motion.arrive()
     }
 }

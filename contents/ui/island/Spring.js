@@ -32,6 +32,21 @@ function advance(state, target, seconds, swing, damping) {
     return { "x": target + e * (d * c + b * s), "v": e * (v * c - (d * wd + damping * w * b) * s) };
 }
 
+// The same for something that has to start softly as well: the spring follows a point that is
+// itself on its way to the target, instead of pulling with full force at once. state also has
+// that point as `lead`. lag is how far the point is behind, in seconds.
+function follow(state, target, seconds, swing, damping, lag) {
+    const steps = Math.max(1, Math.ceil(seconds * 480));
+    const part = seconds / steps;
+    const pull = 1 - Math.exp(-part / lag);
+    let { x, v, lead } = state;
+    for (let i = 0; i < steps; ++i) {
+        lead += (target - lead) * pull;
+        ({ x, v } = advance({ "x": x, "v": v }, lead, part, swing, damping));
+    }
+    return { "x": x, "v": v, "lead": lead };
+}
+
 function atRest(state, target) {
     return Math.abs(state.x - target) < 0.3 && Math.abs(state.v) < 12;
 }

@@ -100,8 +100,16 @@ Item {
             readonly property string key: face.keys[index]
             readonly property real swipe: face.app.activities.providerByKey(key)?.dismissable ? face.app.island.swipe : 0
 
+            // The old one keeps its width, or what is at its end would jump to the new end.
+            property real held: face.width
+
+            onWidthChanged: {
+                if (shown)
+                    held = width;
+
+            }
             x: swipe
-            width: face.width
+            width: shown ? face.width : held
             height: face.height
             shown: face.current === index
             opacity: presence * (1 - Math.min(1, Math.abs(swipe) / Math.max(1, width)))

@@ -144,19 +144,47 @@ Item {
     // until something else has taken its place.
     property real swipe: 0
 
+    // What was pushed away, until that is settled.
+    property string swipedKey: ""
+    property string swipedBefore: ""
+    readonly property string swipedText: {
+        const provider = swipedKey === "" ? null : activities.providerByKey(swipedKey);
+        return provider ? [provider.active, provider.title, provider.subtitle].join("\n") : "";
+    }
+
+    onSwipedTextChanged: Qt.callLater(followSwipe)
+
     function settleSwipe() {
-        const name = open ? view : pillKey;
-        if (activities.isActive(name) || !activities.providerByKey(name))
-            swipe = 0;
-        else
+        swipedKey = open ? view : pillKey;
+        swipedBefore = swipedText;
+        // It may take a moment until it is really gone.
+        swipeTimer.interval = activities.isActive(swipedKey) ? 500 : 1000;
+        swipeTimer.restart();
+    }
+
+    // The next one has come, or it is over. Then it stays away while the island closes.
+    function followSwipe() {
+        if (swipedKey === "" || swipedText === swipedBefore)
+            return ;
+
+        if (activities.isActive(swipedKey)) {
+            endSwipe();
+        } else {
+            swipeTimer.interval = 1000;
             swipeTimer.restart();
+        }
+    }
+
+    function endSwipe() {
+        swipeTimer.stop();
+        swipedKey = "";
+        swipe = 0;
     }
 
     Timer {
         id: swipeTimer
 
-        interval: 1000
-        onTriggered: island.swipe = 0
+        onTriggered: island.endSwipe()
     }
 
     // ---- The windows ----
@@ -195,6 +223,9 @@ Item {
         property rect area: Qt.rect(0, 0, 1, 1)
         // What it can show besides the pill.
         property var views: []
+        // Something in it comes back in a moment. It stays when the window closes, so that it is
+        // still as it was then, and doesn't have to be built again.
+        readonly property bool kept: views.some((name) => island.interrupted.includes(name))
         // Only the pill changes its width. Its own window still gets the clicks.
         readonly property bool onlyPill: views.length === 0
         // It has room for the bubble and draws it.
@@ -262,15 +293,20 @@ Item {
 
         const views = [view, name].filter((entry, i, all) => entry !== "pill" && all.indexOf(entry) === i);
         const stage = front > 0 ? stages[front - 1] : null;
-        if (!stage || !hasRoom(stage, name, rectOf(name)) || !views.every((entry) => stage.views.includes(entry))) {
+        if (!stage || stage.onlyPill || !hasRoom(stage, name, rectOf(name))) {
             changeStage(name, views);
             return ;
         }
-        // It fits the window in front.
+        // It fits the window in front, so it can start at once.
+        const more = views.filter((entry) => !stage.views.includes(entry));
+        if (more.length > 0)
+            stage.views = stage.views.concat(more);
+
         if (nextFront > 0)
             stages[nextFront - 1].mapped = false;
 
         nextFront = 0;
+        setContentDelay(name);
         view = name;
         nextView = "";
         pillReturning = false;
@@ -296,6 +332,7 @@ Item {
         waitTimer.stop();
         front = nextFront;
         nextFront = 0;
+        setContentDelay(name);
         // In this order, so that the goal doesn't change.
         view = name;
         nextView = "";
@@ -305,6 +342,16 @@ Item {
             stages[old - 1].mapped = false;
 
         arrive(name);
+    }
+
+    // How long the next content waits before it appears, in milliseconds. While the island grows,
+    // that is until there is room for most of it.
+    property int contentDelay: 0
+
+    function setContentDelay(name) {
+        const rect = rectOf(name);
+        const wider = Math.max(rect.width - shape.width, rect.height - shape.height);
+        contentDelay = name !== "pill" && wider > 0 ? 340 * Theme.swingFor(wider, true) * Theme.speed : 0.6 * Theme.fadeOutDuration;
     }
 
     function arrive(name) {
@@ -326,8 +373,11 @@ Item {
         if (wantedBubble !== "")
             bubbleKey = wantedBubble;
 
-        bubble.moveTo(wantedBubble !== "");
+        const far = Math.max(Math.abs(rect.width - shape.width), Math.abs(rect.height - shape.height));
+        shape.cornerTarget = view === "control" ? Theme.radiusControlCenter : Theme.radiusActivity;
         shape.moveTo(rect, rect.height > shape.height || rect.width > shape.width);
+        // It leaves once the island has almost arrived.
+        bubble.moveTo(wantedBubble !== "", far > Theme.bubbleGap ? 700 * shape.swing * Theme.speed : 0);
     }
 
     function arrived() {
@@ -579,8 +629,9 @@ Item {
             close();
             return false;
         }
-        interrupted = rest;
+        // In this order: until its window is open again, it stays because of that list.
         go(before);
+        interrupted = rest;
         return true;
     }
 

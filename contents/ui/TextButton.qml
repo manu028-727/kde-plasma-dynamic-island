@@ -24,8 +24,8 @@ Rectangle {
     Keys.onSpacePressed: clicked()
     Keys.onReturnPressed: clicked()
     Keys.onEnterPressed: clicked()
-    onActiveFocusChanged: {
-        if (!activeFocus)
+    onFocusChanged: {
+        if (!focus)
             mouse.byKeyboard = true;
 
     }

@@ -99,17 +99,30 @@ QtObject {
 
     // ---- Motion. All of it follows the animation speed set in Plasma. ----
 
-    // 1 at Plasma's normal speed, 0 when animations are switched off.
-    readonly property real speed: Kirigami.Units.longDuration / 200
+    // 1 at Plasma's normal speed, less if it is faster, 0 when animations are switched off.
+    readonly property real plasmaSpeed: Kirigami.Units.longDuration / 200
+    // The island covers long distances. At twice the speed, it would only have a handful of
+    // frames for them and seem to jump, so it only follows a part of the way.
+    // Switched off it is 0, or a single millisecond.
+    readonly property real speed: plasmaSpeed < 0.05 || plasmaSpeed >= 1 ? plasmaSpeed : 0.6 + 0.4 * plasmaSpeed
     readonly property bool animated: speed > 0
-    // How long the shape takes to swing once, in seconds: opening, and closing.
-    readonly property real openingSwing: 0.38
-    readonly property real closingSwing: 0.3
+    // How long the shape takes to swing once, in seconds: opening, and closing. A short way
+    // takes a little less, a long one a little more.
+    readonly property real openingSwing: 0.46
+    readonly property real closingSwing: 0.4
+
+    function swingFor(distance, isOpening) {
+        return (isOpening ? openingSwing : closingSwing) * (0.8 + 0.3 * Math.min(1, distance / px(500)));
+    }
+
     // In milliseconds. Content leaves faster than it arrives.
-    readonly property int fadeOutDuration: Math.round(90 * speed)
-    readonly property int fadeInDuration: Math.round(200 * speed)
-    readonly property int quickDuration: Math.round(120 * speed)
-    // The bubble coming out of the pill.
-    readonly property int splitDuration: Math.round(340 * speed)
+    readonly property int fadeOutDuration: Math.round(110 * speed)
+    readonly property int fadeInDuration: Math.round(240 * speed)
+    readonly property int quickDuration: Math.round(140 * speed)
+    // Something that slides to another place.
+    readonly property int slideDuration: Math.round(280 * speed)
+    // The bubble coming out of the pill, slowly enough to see how it lets go, and going back in.
+    readonly property int splitDuration: Math.round(620 * speed)
+    readonly property int mergeDuration: Math.round(420 * speed)
     readonly property int progressDuration: Math.round(260 * speed)
 }

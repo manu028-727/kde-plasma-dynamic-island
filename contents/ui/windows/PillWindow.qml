@@ -20,6 +20,12 @@ RestingWindow {
 
     wantedPlace: app.island.pillRect
     takesInput: listens
+    // Not in front of what is opening.
+    onListensChanged: {
+        if (!listens)
+            toolTip.hideImmediately();
+
+    }
 
     mainItem: PlasmaCore.ToolTipArea {
         id: toolTip

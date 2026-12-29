@@ -28,8 +28,9 @@ Rectangle {
             highlight.area.forceActiveFocus();
         }
 
-        function onActiveFocusChanged() {
-            if (!highlight.area.activeFocus)
+        // Not when only the view changes: it comes back with the same one in focus.
+        function onFocusChanged() {
+            if (!highlight.area.focus)
                 highlight.byKeyboard = true;
 
         }

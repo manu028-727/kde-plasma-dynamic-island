@@ -19,8 +19,16 @@ QtObject {
     readonly property real width: right - left
     readonly property real height: bottom - top
 
-    property var speeds: [0, 0, 0, 0]
-    property var damping: [1, 1, 1, 1]
+    // How round the corners are. A pill is as round as it can be anyway.
+    property real corner: 0
+    property real cornerTarget: Theme.radiusActivity
+
+    property var speeds: [0, 0, 0, 0, 0]
+    property var damping: [1, 1, 1, 1, 1]
+    // Where the springs are pulled to, see Spring.js.
+    property var leads: [0, 0, 0, 0, 0]
+    property real swing: Theme.openingSwing
+    readonly property real lag: 0.028
     property bool moving: false
 
     signal settled()
@@ -29,10 +37,19 @@ QtObject {
         return [rect.x, rect.y, rect.x + rect.width, rect.y + rect.height];
     }
 
+    function goals() {
+        return edges(target).concat(cornerTarget);
+    }
+
+    function take(values) {
+        [left, top, right, bottom, corner] = values;
+    }
+
     function jumpTo(rect) {
         target = rect;
-        [left, top, right, bottom] = edges(rect);
-        speeds = [0, 0, 0, 0];
+        take(goals());
+        leads = goals();
+        speeds = [0, 0, 0, 0, 0];
         moving = false;
     }
 
@@ -44,22 +61,28 @@ QtObject {
             Qt.callLater(settled);
             return ;
         }
-        const now = [left, top, right, bottom];
-        damping = edges(rect).map((edge, i) => Spring.dampingFor(edge - now[i], isOpening ? 0.03 : 0, overshoot));
+        const now = [left, top, right, bottom, corner];
+        const ways = goals().map((goal, i) => goal - now[i]);
+        damping = ways.map((way) => Spring.dampingFor(way, isOpening ? 0.03 : 0, overshoot));
+        // All of them arrive together.
+        swing = Theme.swingFor(Math.max(...ways.map(Math.abs)), isOpening);
+        if (!moving)
+            leads = now;
+
         moving = true;
     }
 
     function advance(seconds) {
-        const goal = edges(target);
-        const swing = opening ? Theme.openingSwing : Theme.closingSwing;
-        const now = [left, top, right, bottom].map((edge, i) => Spring.advance({ "x": edge, "v": speeds[i] }, goal[i], seconds, swing, damping[i]));
+        const goal = goals();
+        const now = [left, top, right, bottom, corner].map((edge, i) => Spring.follow({ "x": edge, "v": speeds[i], "lead": leads[i] }, goal[i], seconds, swing, damping[i], lag));
         if (now.every((edge, i) => Spring.atRest(edge, goal[i]))) {
             jumpTo(target);
             settled();
             return ;
         }
         speeds = now.map((edge) => edge.v);
-        [left, top, right, bottom] = now.map((edge) => edge.x);
+        leads = now.map((edge) => edge.lead);
+        take(now.map((edge) => edge.x));
     }
 
     property FrameAnimation frames: FrameAnimation {

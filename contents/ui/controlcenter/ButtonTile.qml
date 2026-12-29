@@ -48,6 +48,8 @@ MouseArea {
     onClicked: triggered()
 
     TileHighlight {
+        id: highlight
+
         area: tile
     }
 
@@ -140,7 +142,7 @@ MouseArea {
     QQC2.ToolTip {
         id: toolTip
 
-        visible: tile.enabled && (tile.containsMouse || tile.activeFocus && !tile.pressed) && !tile.large
+        visible: tile.enabled && (tile.containsMouse || tile.activeFocus && highlight.byKeyboard) && !tile.large
         delay: 500
         text: [tile.title, tile.subtitle, tile.detail].filter((line) => line.length > 0).join("\n")
         contentItem: PlasmaLabel {

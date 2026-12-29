@@ -2,6 +2,24 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.8.4
+
+Smoother, everywhere.
+
+### Changed
+
+- The bubble takes its time: it only leaves once the island has almost arrived, swells out of it, and you can see the neck between them get thin and break.
+- The island starts and stops more softly, and long ways take a little longer than short ones. It still follows the animation speed that is set in Plasma, but with a very quick setting it no longer rushes so much that it seems to jump.
+- From the control center to a device, a notification or the timer, it moves at once instead of waiting for another window. Going back, the control center is exactly as you left it.
+- What is in the island appears once there is room for it, instead of being cut off while it opens.
+- Album art and its colour fade into the next one. The sound bars start and stop gently.
+
+### Fixed
+
+- A message that was swiped away came back for a moment before it was gone.
+- When the pill changed what it shows, the old content jumped to the side.
+- In the edit mode, a dropped tile and its preview came flying in from the corner.
+
 ## 0.8.3
 
 ### Fixed

@@ -10,6 +10,9 @@ QtObject {
     readonly property var saved: LayoutMath.parse(savedText)
     property var draft: []
     property bool editing: false
+    // When that began, and when it was over.
+    property double editingSince: 0
+    property double editedUntil: 0
 
     readonly property var tiles: editing ? draft : saved
     readonly property bool changed: editing && !LayoutMath.same(draft, saved)
@@ -43,6 +46,7 @@ QtObject {
     signal saveRequested(string text)
 
     function beginEdit() {
+        editingSince = Date.now();
         draft = saved;
         editing = true;
     }
@@ -51,10 +55,12 @@ QtObject {
         if (changed)
             saveRequested(JSON.stringify(draft));
 
+        editedUntil = Date.now();
         editing = false;
     }
 
     function cancelEdit() {
+        editedUntil = Date.now();
         editing = false;
     }
 

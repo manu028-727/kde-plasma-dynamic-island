@@ -66,6 +66,8 @@ PlasmoidItem {
     readonly property bool outOfSight: fullScreenWatch.active && settings.hideInFullScreen
     // The control center opens with this tile in view, "" for the top.
     property string wantedTile: ""
+    // How far down it is. It comes back like that from something that was opened in it.
+    property real controlCenterScroll: 0
 
     // For a screen reader: what only the island shows. PillGestures.qml passes it on.
     signal said(string text)
@@ -90,8 +92,6 @@ PlasmoidItem {
     function lookAt(key) {
         turns.look(key);
         island.look("notice");
-        // When it comes back.
-        wantedTile = "notifications";
     }
 
     // What has become of something that the user has just done. It opens by itself.
@@ -108,7 +108,6 @@ PlasmoidItem {
         say([device?.name ?? "", device ? kdeConnect.stateOf(device) : ""]);
         shownDevice = id;
         island.look("device");
-        wantedTile = "kdeConnect";
     }
 
     // Before the answer opens. What was open before comes back by itself.
@@ -120,12 +119,10 @@ PlasmoidItem {
 
     function setTimer() {
         settingTimer = true;
-        if (island.goal === "control") {
+        if (island.goal === "control")
             island.look("setup");
-            wantedTile = "plainTimer";
-        } else {
+        else
             island.show("setup", true);
-        }
     }
 
     function startTimer(minutes) {
@@ -630,6 +627,7 @@ PlasmoidItem {
         onClosed: {
             keyboardLayouts.stop();
             root.wantedTile = "";
+            root.controlCenterScroll = 0;
         }
     }
 

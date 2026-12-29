@@ -12,12 +12,34 @@ Item {
     readonly property ControlLayout layout: app.layout
     readonly property TileDrag drag: app.tileDrag
 
+    // Whether this one is on screen. While the island goes from one window to another, there are
+    // two, and both have to look the same.
+    property bool leading: true
+
     Component.onCompleted: {
         drag.page = page;
-        if (app.wantedTile !== "")
-            Qt.callLater(showTile, app.wantedTile);
-
+        Qt.callLater(goTo, app.wantedTile);
         app.wantedTile = "";
+    }
+
+    // Where it was, or at once to the tile that is wanted.
+    function goTo(id) {
+        const end = Math.max(0, gridView.contentHeight - gridView.height);
+        const place = grid.packed.tiles[id];
+        gridView.contentY = Math.min(end, place ? place.row * grid.pitch : app.controlCenterScroll);
+        settled = true;
+    }
+
+    property bool settled: false
+
+    Connections {
+        function onControlCenterScrollChanged() {
+            if (!page.leading && page.settled)
+                gridView.contentY = page.app.controlCenterScroll;
+
+        }
+
+        target: page.app
     }
     Component.onDestruction: {
         if (drag.page === page)
@@ -60,8 +82,8 @@ Item {
 
         target: gridView
         property: "contentY"
-        duration: Theme.quickDuration
-        easing.type: Easing.OutCubic
+        duration: Theme.slideDuration
+        easing.type: Easing.InOutCubic
     }
 
     // The buttons for editing go away, so the focus needs a new place.
@@ -217,14 +239,20 @@ Item {
     Flickable {
         id: gridView
 
+        onContentYChanged: {
+            if (page.leading && page.settled)
+                page.app.controlCenterScroll = contentY;
+
+        }
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: heading.bottom
-        anchors.bottom: hiddenTiles.visible ? hiddenTiles.top : parent.bottom
+        // Not before the tray covers what is below.
+        anchors.bottom: page.layout.editing && hiddenTiles.opacity === 1 ? hiddenTiles.top : parent.bottom
         anchors.leftMargin: Theme.padding
         anchors.rightMargin: Theme.padding
         anchors.topMargin: Theme.px(8)
-        anchors.bottomMargin: hiddenTiles.visible ? Theme.gap : Theme.padding
+        anchors.bottomMargin: page.layout.editing && hiddenTiles.opacity === 1 ? Theme.gap : Theme.padding
         boundsBehavior: Flickable.StopAtBounds
         clip: true
         interactive: !page.drag.busy
@@ -265,6 +293,8 @@ Item {
                     required property var modelData
                     // The tile being dragged isn't in the preview.
                     readonly property var place: grid.packed.tiles[modelData.id] ?? { "col": 0, "row": 0, "w": 1, "h": 1 }
+
+                    placed: grid.packed.tiles[modelData.id] !== undefined
 
                     app: page.app
                     moduleId: modelData.id
@@ -312,12 +342,19 @@ Item {
     HiddenTiles {
         id: hiddenTiles
 
-        visible: page.layout.editing
+        visible: opacity > 0
+        opacity: page.layout.editing ? 1 : 0
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: Theme.padding
         height: Theme.px(122)
         app: page.app
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Theme.fadeInDuration
+            }
+        }
     }
 }

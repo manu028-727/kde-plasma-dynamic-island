@@ -18,6 +18,28 @@ Rectangle {
     readonly property bool fromPalette: false
     readonly property TileDrag drag: app.tileDrag
     readonly property bool editing: app.layout.editing
+    // Off while it has no place in the preview. It is there at once then, instead of coming from
+    // the corner of the grid.
+    property bool placed: true
+    property bool settled: false
+
+    onPlacedChanged: settle()
+
+    function settle() {
+        if (placed)
+            Qt.callLater(() => settled = card.placed);
+        else
+            settled = false;
+    }
+
+    // What is in it. The tiles are often made anew when the edit mode ends.
+    property bool waking: !editing && Date.now() - app.layout.editedUntil < 200
+    property real contentPresence: editing || waking ? 0 : 1
+
+    Behavior on contentPresence {
+        Glide {
+        }
+    }
 
     // Already heard, when it gets the focus back after a step.
     property bool explained: false
@@ -47,6 +69,8 @@ Rectangle {
     Keys.enabled: editing
     Keys.onPressed: (event) => press(event)
     Component.onCompleted: {
+        waking = false;
+        settle();
         if (editing && app.layout.focusedId === moduleId) {
             app.layout.focusedId = "";
             explained = true;
@@ -59,7 +83,7 @@ Rectangle {
     opacity: drag.active && drag.source === card ? 0 : 1
 
     component Glide: NumberAnimation {
-        duration: Theme.quickDuration
+        duration: Theme.fadeInDuration
         easing.type: Easing.OutCubic
     }
 
@@ -69,28 +93,28 @@ Rectangle {
     }
 
     Behavior on x {
-        enabled: card.editing
+        enabled: card.editing && card.settled
 
         Glide {
         }
     }
 
     Behavior on y {
-        enabled: card.editing
+        enabled: card.editing && card.settled
 
         Glide {
         }
     }
 
     Behavior on width {
-        enabled: card.editing
+        enabled: card.editing && card.settled
 
         Glide {
         }
     }
 
     Behavior on height {
-        enabled: card.editing
+        enabled: card.editing && card.settled
 
         Glide {
         }
@@ -105,13 +129,8 @@ Rectangle {
         anchors.fill: parent
         app: card.app
         moduleId: card.moduleId
-        opacity: card.editing ? 0 : 1
+        opacity: card.contentPresence
         visible: opacity > 0
-
-        Behavior on opacity {
-            Glide {
-            }
-        }
     }
 
     Loader {
@@ -124,6 +143,29 @@ Rectangle {
         id: editHandles
 
         Item {
+            id: handles
+
+            // Once what was in the tile has mostly gone. Later on, the tiles are often made anew,
+            // and then nothing has to fade.
+            readonly property bool arriving: Date.now() - card.app.layout.editingSince < 200
+
+            opacity: arriving ? 0 : 1
+
+            SequentialAnimation {
+                running: handles.arriving
+
+                PauseAnimation {
+                    duration: Theme.fadeOutDuration
+                }
+
+                NumberAnimation {
+                    target: handles
+                    property: "opacity"
+                    to: 1
+                    duration: Theme.fadeInDuration
+                }
+            }
+
             Rectangle {
                 anchors.fill: parent
                 radius: card.radius

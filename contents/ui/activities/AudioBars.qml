@@ -1,7 +1,8 @@
 import QtQuick
 import "../theme"
 
-// Four bars that dance while music plays and rest while it is paused.
+// Four bars that dance while music plays and rest while it is paused. The clock sets the beat:
+// when the island goes on in another window, the bars there are just as high.
 Item {
     id: bars
 
@@ -9,7 +10,17 @@ Item {
     property color color: Theme.sea
     readonly property real barWidth: Math.max(2, Math.round(width / 7))
 
-    opacity: playing ? 1 : 0.55
+    // From 0, at rest, to 1.
+    property real liveliness: playing ? 1 : 0
+    readonly property bool dancing: Theme.animated && liveliness > 0
+
+    Behavior on liveliness {
+        NumberAnimation {
+            duration: Theme.slideDuration
+        }
+    }
+
+    opacity: 0.55 + 0.45 * liveliness
 
     Repeater {
         model: [
@@ -24,7 +35,23 @@ Item {
 
             required property var modelData
             required property int index
-            property real level: modelData.low
+            // Up and down once is 1.
+            property real beat: 0
+            property real start: 0
+            readonly property real level: modelData.low + bars.liveliness * (modelData.high - modelData.low) * (1 - Math.cos(2 * Math.PI * beat)) / 2
+            readonly property bool dancing: bars.dancing
+
+            function dance() {
+                if (!dancing) {
+                    animation.stop();
+                    return ;
+                }
+                start = Date.now() % animation.duration / animation.duration;
+                animation.restart();
+            }
+
+            onDancingChanged: dance()
+            Component.onCompleted: dance()
 
             x: index * (bars.width - width) / 3
             anchors.verticalCenter: parent.verticalCenter
@@ -33,21 +60,15 @@ Item {
             radius: width / 2
             color: bars.color
 
-            SequentialAnimation on level {
-                running: bars.playing && Theme.animated
+            NumberAnimation {
+                id: animation
+
+                target: bar
+                property: "beat"
                 loops: Animation.Infinite
-
-                NumberAnimation {
-                    to: bar.modelData.high
-                    duration: bar.modelData.ms
-                    easing.type: Easing.InOutSine
-                }
-
-                NumberAnimation {
-                    to: bar.modelData.low
-                    duration: bar.modelData.ms
-                    easing.type: Easing.InOutSine
-                }
+                from: bar.start
+                to: bar.start + 1
+                duration: 2 * bar.modelData.ms
             }
         }
     }

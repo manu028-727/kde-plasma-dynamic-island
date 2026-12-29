@@ -80,8 +80,8 @@ Item {
         onClicked: button.clicked()
     }
 
-    onActiveFocusChanged: {
-        if (!activeFocus)
+    onFocusChanged: {
+        if (!focus)
             mouse.byKeyboard = true;
 
     }

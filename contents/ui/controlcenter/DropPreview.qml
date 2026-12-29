@@ -15,27 +15,45 @@ Rectangle {
     border.color: accent
     border.width: 1.5
 
+    // It appears where the tile is, and only moves from there.
+    property bool settled: false
+
+    onVisibleChanged: {
+        settled = false;
+        if (visible)
+            Qt.callLater(() => settled = preview.visible);
+
+    }
+
     component Glide: NumberAnimation {
-        duration: Theme.quickDuration
+        duration: Theme.fadeInDuration
         easing.type: Easing.OutCubic
     }
 
     Behavior on x {
+        enabled: preview.settled
+
         Glide {
         }
     }
 
     Behavior on y {
+        enabled: preview.settled
+
         Glide {
         }
     }
 
     Behavior on width {
+        enabled: preview.settled
+
         Glide {
         }
     }
 
     Behavior on height {
+        enabled: preview.settled
+
         Glide {
         }
     }

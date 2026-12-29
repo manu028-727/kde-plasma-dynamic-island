@@ -1,5 +1,4 @@
 import QtQuick
-import org.kde.kirigami as Kirigami
 import "../pill"
 import "../placement"
 import "../theme"
@@ -41,7 +40,7 @@ FloatingWindow {
 
         Behavior on opacity {
             NumberAnimation {
-                duration: Kirigami.Units.shortDuration
+                duration: Theme.quickDuration
             }
         }
     }
@@ -68,7 +67,7 @@ FloatingWindow {
                 enabled: dragWindow.onScreen
 
                 NumberAnimation {
-                    duration: Kirigami.Units.shortDuration
+                    duration: Theme.slideDuration
                     easing.type: Easing.InOutCubic
                 }
             }
@@ -84,7 +83,7 @@ FloatingWindow {
 
             Behavior on scale {
                 NumberAnimation {
-                    duration: Kirigami.Units.shortDuration
+                    duration: Theme.quickDuration
                     easing.type: Easing.OutCubic
                 }
             }

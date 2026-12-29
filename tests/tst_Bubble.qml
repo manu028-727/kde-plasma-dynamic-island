@@ -79,6 +79,13 @@ Item {
         }
     }
 
+    Component {
+        id: motionComponent
+
+        BubbleMotion {
+        }
+    }
+
     TestCase {
         id: testCase
 
@@ -129,6 +136,30 @@ Item {
             timer.active = true;
             wait(0);
             rest();
+        }
+
+        // While the island itself moves, nobody would see it leave.
+        function test_waitsForTheIsland() {
+            const motion = createTemporaryObject(motionComponent, testRoot);
+            motion.moveTo(true, 300);
+            wait(200);
+            compare([motion.moving, motion.out, motion.apart], [true, true, 0]);
+            // Called back before it has left.
+            motion.moveTo(false);
+            tryCompare(motion, "moving", false, 1500);
+            compare(motion.apart, 0);
+            const started = Date.now();
+            let broken = 0;
+            motion.apartChanged.connect(() => {
+                if (motion.apart > 0.93 && broken === 0)
+                    broken = Date.now() - started;
+
+            });
+            motion.moveTo(true);
+            tryCompare(motion, "moving", false, 2000);
+            compare(motion.apart, 1);
+            // The neck is there for long enough to be seen.
+            verify(broken > 250, broken);
         }
 
         function test_comesOutAndGoesBackIn() {

@@ -62,7 +62,7 @@ FloatingWindow {
             anchors.fill: parent
             // A Loader is a focus scope: without this, Esc never reaches the page inside.
             focus: true
-            active: stageWindow.stage.mapped
+            active: stageWindow.stage.mapped || stageWindow.stage.kept
             sourceComponent: IslandSurface {
                 app: stageWindow.app
                 stage: stageWindow.stage

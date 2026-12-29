@@ -123,6 +123,77 @@ Item {
             return island.stages[island.front - 1];
         }
 
+        // From the control center to something smaller: it starts at once, in the same window.
+        function test_whatFitsNeedsNoOtherWindow() {
+            island.showControlCenter();
+            finishMoving();
+            const stage = frontStage();
+            media.active = true;
+            island.look("media");
+            compare([island.view, island.nextFront, island.shape.moving], ["media", 0, true]);
+            compare([frontStage(), stage.views], [stage, ["control", "media"]]);
+            finishMoving();
+            // Then a smaller window takes over, and the control center stays as it was.
+            verify(frontStage() !== stage);
+            compare([stage.mapped, stage.kept], [false, true]);
+            island.goBack();
+            compare([stage.mapped, island.nextView], [true, "control"]);
+            finishMoving();
+            compare([island.view, frontStage(), stage.kept], ["control", stage, false]);
+        }
+
+        // Plasma takes a moment to close a message. It must not come back for that long.
+        function test_whatWasPushedAwayStaysAway() {
+            notice.active = true;
+            notice.title = "Mia";
+            island.present("notice");
+            finishMoving();
+            island.swipe = 360;
+            island.settleSwipe();
+            compare(island.swipedKey, "notice");
+            wait(100);
+            compare(island.swipe, 360);
+            notice.active = false;
+            wait(0);
+            finishMoving();
+            compare([island.view, island.swipe], ["pill", 360]);
+            tryCompare(island, "swipe", 0, 1500);
+            // The next one takes its place.
+            notice.active = true;
+            island.present("notice");
+            finishMoving();
+            island.swipe = 360;
+            island.settleSwipe();
+            // A binding of the settled text comes first, the new message after it.
+            wait(20);
+            compare(island.swipe, 360);
+            notice.title = "Jon";
+            tryCompare(island, "swipe", 0, 100);
+            // One that can't be closed comes back.
+            island.swipe = 360;
+            island.settleSwipe();
+            tryCompare(island, "swipe", 0, 900);
+            notice.title = "";
+        }
+
+        // It is not in the way while the island grows, and at once there when it gets smaller.
+        function test_contentWaitsForRoom() {
+            island.showControlCenter();
+            draw();
+            const growing = island.contentDelay;
+            finishMoving();
+            island.close();
+            verify(growing > 2 * island.contentDelay, growing + " and " + island.contentDelay);
+        }
+
+        function test_theCornersMoveAlong() {
+            island.showControlCenter();
+            draw();
+            compare(island.shape.corner, Theme.radiusActivity);
+            finishMoving();
+            compare(island.shape.corner, Theme.radiusControlCenter);
+        }
+
         function test_theWindowsSwapWithoutAGap() {
             island.click();
             // The pill stays until the next window shows the same picture.

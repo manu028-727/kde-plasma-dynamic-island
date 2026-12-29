@@ -14,6 +14,8 @@ Item {
     readonly property IslandState island: app.island
     readonly property IslandShape shape: island.shape
 
+    readonly property bool inFront: island.front > 0 && island.stages[island.front - 1] === stage
+
     // What has opened, or is about to.
     readonly property var shown: app.activities.providerByKey(island.goal)
     // For a screen reader. Not a binding: a countdown in it would be read out every second. All
@@ -27,7 +29,10 @@ Item {
             spokenName = [shown?.title, shown?.subtitle].filter((text) => text).join(". ") || i18n("Dynamic Island");
     }
 
-    Component.onCompleted: describe()
+    Component.onCompleted: {
+        describe();
+        takeViews();
+    }
 
     Connections {
         function onGoalChanged() {
@@ -97,8 +102,12 @@ Item {
 
         readonly property rect place: surface.island.bubbleRectFor(Qt.rect(surface.shape.left, surface.shape.top, surface.shape.width, surface.shape.height), surface.island.bubble.apart)
 
-        visible: surface.stage.bubble && surface.island.bubbleKey !== ""
-        x: place.x - surface.stage.area.x
+        // An open view has rounder corners than the bubble, which would peek out of them. So it
+        // starts further inside.
+        readonly property real inside: Math.max(0, 1 - surface.island.bubble.apart) * Math.max(0, outline.radius - width / 2)
+
+        visible: surface.stage.bubble && surface.island.bubbleKey !== "" && surface.island.bubble.apart > 0
+        x: place.x - surface.stage.area.x + (surface.island.bubbleSide === "left" ? inside : -inside)
         y: place.y - surface.stage.area.y
         app: surface.app
         live: visible
@@ -116,7 +125,7 @@ Item {
         y: surface.shape.top - surface.stage.area.y
         width: surface.shape.width
         height: surface.shape.height
-        radius: Math.min(height / 2, surface.island.view === "control" ? Theme.radiusControlCenter : Theme.radiusActivity)
+        radius: Math.min(height / 2, surface.shape.corner)
         color: splitting ? "transparent" : Theme.island
         border.color: Theme.islandEdge
         border.width: splitting ? 0 : 1
@@ -149,7 +158,12 @@ Item {
         }
 
         HoverHandler {
-            onHoveredChanged: surface.island.hovered = hovered
+            // Not when the window goes and another one goes on.
+            onHoveredChanged: {
+                if (hovered || surface.inFront)
+                    surface.island.hovered = hovered;
+
+            }
         }
 
         // Clips the content to a rectangle that stays clear of the round corners.
@@ -166,7 +180,9 @@ Item {
                 y: -outline.y - opening.y - surface.stage.area.y
 
                 Fader {
-                    x: surface.island.pillRect.x
+                    // While only the pill changes its width, what is in it moves along with its
+                    // edge. Otherwise it is where the pill will be, or has been.
+                    x: surface.stage.onlyPill ? surface.shape.left : surface.island.pillRect.x
                     y: surface.island.pillRect.y
                     width: surface.island.pillRect.width
                     height: surface.island.pillRect.height
@@ -180,27 +196,28 @@ Item {
                 }
 
                 Repeater {
-                    model: surface.stage.views
+                    model: pages
 
                     Fader {
                         id: page
 
-                        required property string modelData
-                        readonly property rect place: surface.island.rectOf(modelData)
-                        readonly property real swipe: surface.app.activities.providerByKey(modelData)?.dismissable ? surface.island.swipe : 0
+                        required property string name
+                        readonly property rect place: surface.island.rectOf(name)
+                        readonly property real swipe: surface.app.activities.providerByKey(name)?.dismissable ? surface.island.swipe : 0
 
                         x: place.x + swipe
                         y: place.y
                         width: place.width
                         height: place.height
-                        shown: surface.island.view === modelData
+                        delay: surface.island.contentDelay
+                        shown: surface.island.view === name
                         focus: shown
                         opacity: presence * (1 - Math.min(1, Math.abs(swipe) / width))
 
                         Loader {
                             anchors.fill: parent
                             focus: true
-                            sourceComponent: page.modelData === "control" ? controlCenter : surface.app.activities.providerByKey(page.modelData)?.expandedComponent ?? null
+                            sourceComponent: page.name === "control" ? controlCenter : surface.app.activities.providerByKey(page.name)?.expandedComponent ?? null
                         }
                     }
                 }
@@ -208,11 +225,38 @@ Item {
         }
     }
 
+    // What this window can show. Not the list itself as the model: with every change, all of it
+    // would be built again.
+    ListModel {
+        id: pages
+    }
+
+    function takeViews() {
+        for (let i = pages.count - 1; i >= 0; --i) {
+            if (!stage.views.includes(pages.get(i).name))
+                pages.remove(i);
+
+        }
+        const there = [];
+        for (let i = 0; i < pages.count; ++i)
+            there.push(pages.get(i).name);
+        stage.views.filter((name) => !there.includes(name)).forEach((name) => pages.append({ "name": name }));
+    }
+
+    Connections {
+        function onViewsChanged() {
+            surface.takeViews();
+        }
+
+        target: surface.stage
+    }
+
     Component {
         id: controlCenter
 
         ControlCenterPage {
             app: surface.app
+            leading: surface.inFront
         }
     }
 }
