@@ -1,10 +1,12 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 (29 December 2026). Nothing in here is started. There are no dates: a version is released when its "Done when" list is true.
+Written after 0.6.0 (29 December 2026), and expanded for 0.7 on the same day. Nothing in here is started. There are no dates: a version is released when its "Done when" list is true.
 
 | Version | What it is about |
 | --- | --- |
-| [0.7](#07-two-things-at-once) | A second bubble, so two things show at once |
+| [0.7.0](#070-notifications-you-can-rely-on) | Notifications that work without Plasma's own widget |
+| [0.7.1](#071-two-things-at-once) | A second bubble, so two things show at once |
+| [0.7.2](#072-more-to-show) | A plain timer, all downloads, and signs for the camera and a shared screen |
 | [0.8](#08-the-phone) | Phone battery, and dropping a file on the island to send it |
 | [0.9](#09-looks-and-languages) | Colours, what the pill shows when idle, more languages |
 | [0.9.x](#from-09-to-10) | Only fixes and tests |
@@ -19,41 +21,120 @@ Written after 0.6.0 (29 December 2026). Nothing in here is started. There are no
 - What the system doesn't offer isn't shown, instead of showing a button that does nothing.
 - Before a release: the [release checklist](RELEASE_CHECKLIST.md), a try on Plasma 6.2 as well as the current version, and the idle load compared with the version before.
 
-## 0.7: Two things at once
+## 0.7
+
+Three releases, each useful on its own. Notifications come first, because they have real gaps today, and because the bubble has to know what stays in the pill and what doesn't.
+
+## 0.7.0: Notifications you can rely on
+
+For somebody who has switched off Plasma's notification widget, the island is the only place where a message shows up. It wasn't built for that: Plasma's pop-up does some work that the island doesn't take over yet.
+
+### What is missing today
+
+Tried with Plasma 6.8, without Plasma's own widget and with eleven notifications at once:
+
+- The pill keeps showing the last message until it is dismissed.
+- Only the last one was ever shown. A critical one among them was never seen.
+- Only the newest eight are kept, so the critical one was missing from the list, too.
+- None of them was ended, not even one that asked to be gone after three seconds. An app that waits for that keeps waiting.
+
+And from Plasma's source, what only its own pop-up does:
+
+- playing the sound that an app sends along
+- following Plasma's notification settings for each app: no pop-up, not in the history, allowed during "Do not disturb"
+- adding new apps to those settings
+- bringing the app's window to the front on a click, if the notification offers nothing to open
+
+### How it behaves
+
+- A notification opens the island when it arrives, for as long as Plasma's settings or the app say. Then it leaves the pill, and whatever was there before comes back.
+- It stays in the notification tile of the control center until it is dismissed there, however many there are.
+- Only a critical one stays in the pill until it is dismissed.
+- What an app marks as brief, such as "volume changed", isn't kept at all. Low priority follows Plasma's settings.
+- Several at once take turns, up to three. With more, the island says "8 new notifications", and a click opens the list. A critical one always comes first.
+- While the pointer is on it, it stays open. While a reply is being typed, the others wait.
+- If the control center is open, a new one goes straight into the list.
+- What arrives during a full-screen window or "Do not disturb" goes into the list. Afterwards, the island says once how many there were.
+- A small dot on the pill says that something is unread. It goes away when the list is opened, and a setting turns it off.
+- The list is grouped by app, with the unread ones first. A group can be dismissed as a whole.
+
+### Steps
+
+1. **Who is in charge?** If Plasma's own widget is there, it goes on doing its work, or sounds would play twice and pop-ups would end too early. Try first whether the island can see that by itself. If not, it becomes a setting.
+2. **The rules** in plain JavaScript, with tests first: what is shown, for how long, in which order, and what is kept.
+3. **Ending them properly**, so that apps hear about it and buttons in the list still work.
+4. **Sound, Plasma's settings for each app, and the click that brings the app to the front.**
+5. **The list:** no limit of eight, groups, unread.
+6. **The summary** after full screen and "Do not disturb", and the dot.
+
+### Done when
+
+- The same eleven notifications are all in the list, the critical one was seen, and each app has been told what happened to its own.
+- With Plasma's widget switched on, nothing sounds or shows twice, and its pop-ups last as long as before.
+- Every setting on Plasma's notification page does the same as without the island.
+- A thousand notifications don't make the island slow.
+
+## 0.7.1: Two things at once
 
 Today the pill shows one thing, the most important one. If music plays during a focus timer, the music is out of sight.
 
 ### How it behaves
 
-- A small round bubble sits next to the pill, as high as the pill. It shows the second most important thing: the cover with its ring, the timer's ring, or the progress of a file transfer.
-- Only things that last get a bubble: focus timer, file transfer, unread notification, music. Volume, brightness, alerts and the keyboard layout still use the pill for a moment, and the bubble stays as it is meanwhile.
-- Never more than two. A third thing waits, and is in the control center.
+- The pill splits in two, as in the logo: a small round bubble comes out of it, as high as the pill. When one of the two ends, the bubble slides back in.
+- What has a text goes into the pill, and what a ring can show goes into the bubble:
+
+  | Going on | Pill | Bubble |
+  | --- | --- | --- |
+  | Music and a timer | Song title | Ring with the minutes left |
+  | Music and a download | Song title | Ring with its progress |
+  | Download and a timer | File name | Ring with the minutes left |
+  | Critical message and music | The message | Album cover |
+
+- Only things that last get a bubble. Volume, brightness, alerts, the keyboard layout and normal notifications use the pill for a moment, and the bubble stays as it is meanwhile.
+- Never more than two. A third thing waits.
 - A click on the bubble opens what it shows. It grows out of the bubble and goes back into it.
+- While one of the two is open, the other stays next to it as a bubble. A click switches between them.
+- A middle click on the bubble pauses the music or the timer. A swipe hides the bubble until something new happens. "Swap" is in the right-click menu.
 - The pill stays exactly where it was put. The bubble is on its right, or on its left if there is no room.
 - Holding and dragging either of them moves both.
-- When one of the two ends, the bubble slides back into the pill.
-- A setting turns it off. It is on by default.
+- Settings: the bubble on or off, what may appear in it, and its side.
 
 ### Steps
 
-1. **Choosing.** `ActivityController` finds the first and the second activity. `ActivityProvider` says whether it lasts. This is plain logic, so its tests come first.
+1. **Choosing.** `ActivityController` finds both activities. `ActivityProvider` says whether it lasts and whether a ring is enough. This is plain logic, so its tests come first.
 2. **The window.** The bubble gets a window of its own, exactly as large as the bubble, so that clicks in the gap reach the window below. It uses `FloatingWindow`, like the pill.
 3. **Place.** `IslandPlacement.js` works out the side and keeps both on the screen, also with fractional scaling and next to panels.
-4. **Opening.** `IslandState` lets a view start from the bubble instead of the pill.
-5. **Moving.** `DragWindow` carries both.
-6. **Everything around it:** full screen, "hide when idle", island size, no animations, middle click and scrolling on the bubble, its name for screen readers, the setting, translations.
+4. **Splitting.** The movement is drawn in one of the stage windows, like the pill when it changes its width. The two small windows take over once it is done.
+5. **Opening and switching.** `IslandState` lets a view start from the bubble instead of the pill.
+6. **Moving.** `DragWindow` carries both.
+7. **Everything around it:** full screen, "hide when idle", island size, no animations, its name for screen readers, the settings, translations.
 
 ### What could go wrong
 
 - Two windows may not move in the same frame on Wayland. If that is visible while the pill changes its width, the bubble waits until the pill has settled.
-- Things that swap places too often are worse than one pill. The two only swap when something new starts, never because of a small change.
+- Things that swap places too often are worse than one pill. The two only swap when something new starts or when the user asks for it.
 
 ### Done when
 
-- Music with a timer, music with a transfer, and a timer with a transfer each show both, and both can be opened.
+- Every row of the table shows both, and both can be opened.
 - A click between the two reaches the window below.
 - Starting and ending things quickly leaves no empty bubble behind.
-- With only one thing going on, the island looks and costs the same as in 0.6.
+- With only one thing going on, the island looks and costs the same as before.
+
+The new logo goes to the KDE Store with this release, because it shows the pill splitting.
+
+## 0.7.2: More to show
+
+- **A plain timer** next to the focus timer: 5, 10, 15 or 30 minutes, or any other time. Both can run at once, and both survive a restart.
+- **All downloads and copies.** The island only shows the newest one today. The ring shows all of them together, and the open view lists each with pause and cancel.
+- **A sign while the camera is in use**, like the one for the microphone. Plasma reports it by itself, so nothing runs in the background.
+- **A sign while the screen is shared or recorded.** Plasma has a place for this, too. Try first whether it is reliable; if not, it is left out.
+
+### Done when
+
+- Two timers that end in the same minute are both noticed.
+- Three copies, one of them paused and one cancelled, leave the right progress in the ring.
+- The camera sign appears and disappears together with Plasma's own.
 
 ## 0.8: The phone
 
@@ -144,5 +225,6 @@ Then the "beta" label goes, in the README, the release tag and the KDE Store.
 
 - Joining new Wi-Fi networks. Plasma does that well, and the tile opens its settings.
 - Finding downloads that an app doesn't announce. That would need watching folders.
+- A third bubble, and a stopwatch
 - Calendar, weather, lyrics, clipboard history, prayer times, health reminders, GitHub checks, Claude Code integration
 - Plasma 5 and GNOME

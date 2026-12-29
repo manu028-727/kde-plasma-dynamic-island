@@ -218,7 +218,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Planned next. Items are not guaranteed and may change; [PLAN.md](PLAN.md) has the details.
 
-- **0.7** — a second bubble, so that two things show at once, such as music and a timer.
+- **0.7** — notifications that work without Plasma's own widget, a second bubble, so that two things show at once, and a plain timer.
 - **0.8** — the battery of your phone, and dropping a file on the island to send it.
 - **0.9** — colours, what the pill shows when nothing is going on, and more languages. See [Translations](#translations) to add yours.
 - **1.0** — the first release that isn't a beta. Until then, reports from other setups help most: X11, several monitors, touch, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.
