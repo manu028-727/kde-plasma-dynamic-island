@@ -25,6 +25,8 @@ Item {
         anchors.margins: visual.isPicture ? 0 : Math.round(visual.width * 0.17)
         source: visual.source
         fallback: "notifications"
+        // Only for icons of a single colour, which would be dark with a light colour scheme.
+        color: Theme.text
         roundToIconSize: false
         layer.enabled: visual.isPicture
         layer.effect: MultiEffect {

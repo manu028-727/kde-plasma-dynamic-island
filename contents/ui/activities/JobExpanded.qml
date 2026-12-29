@@ -26,6 +26,8 @@ Item {
             height: Theme.px(28)
             source: page.jobs.icon
             fallback: "folder-download"
+            // See NotificationVisual.qml.
+            color: Theme.text
         }
     }
 
