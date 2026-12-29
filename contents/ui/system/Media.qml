@@ -2,15 +2,16 @@ import QtQuick
 import org.kde.plasma.private.mpris as Mpris
 import "../theme"
 import "PlaybackClock.js" as PlaybackClock
+import "PlayerChoice.js" as PlayerChoice
 
-// What is playing. Plasma picks the player: the one that plays, else the one used last.
+// What is playing: the player that plays, else the one used last.
 Item {
     id: media
 
     // Off while nobody can see the position, so the player isn't asked for it.
     property bool watched: true
 
-    readonly property var current: mpris.currentPlayer
+    property var current: null
     readonly property int status: current?.playbackStatus ?? Mpris.PlaybackStatus.Unknown
     readonly property bool playing: status === Mpris.PlaybackStatus.Playing
     // Browsers and idle players stay registered with nothing to show.
@@ -157,8 +158,32 @@ Item {
     onStatusChanged: Qt.callLater(tell)
     onTrackChanged: Qt.callLater(tell)
 
-    Mpris.Mpris2Model {
-        id: mpris
+    // ---- Which player, see PlayerChoice.js ----
+
+    function choosePlayer() {
+        const found = [];
+        // The first row is the player Plasma picked, which comes again below.
+        for (let i = 1; i < players.count; ++i)
+            found.push(players.objectAt(i)?.container);
+        current = PlayerChoice.choose(found, current, (player) => {
+            return player.playbackStatus === Mpris.PlaybackStatus.Playing;
+        });
+    }
+
+    // Not later: Plasma deletes a player right after it is removed here.
+    Instantiator {
+        id: players
+
+        model: Mpris.Mpris2Model {
+        }
+        delegate: QtObject {
+            required property var container
+            readonly property int status: container?.playbackStatus ?? Mpris.PlaybackStatus.Unknown
+
+            onStatusChanged: media.choosePlayer()
+        }
+        onObjectAdded: media.choosePlayer()
+        onObjectRemoved: media.choosePlayer()
     }
 
     // Players don't announce their position.

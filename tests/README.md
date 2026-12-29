@@ -1,4 +1,4 @@
-Run the JavaScript tests with Node.js 18 or later. They cover the output parsers, notification text, the position of a song, island placement and the control center's layout:
+Run the JavaScript tests with Node.js 18 or later. They cover the output parsers, notification text, which player is shown, the position of a song, island placement and the control center's layout:
 
 ```bash
 for test in tests/*.test.cjs; do node "$test"; done

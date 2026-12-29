@@ -2,6 +2,10 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.4.1
+
+- Fixed the last song staying on the island after the player was closed, until Plasma was restarted. This happened while `playerctld` was running: Plasma lists it as a player of its own and does not notice when it has nothing left to repeat. The island now only follows the real players.
+
 ## 0.4.0
 
 The island floats above your windows in its own window, and has a new look.
