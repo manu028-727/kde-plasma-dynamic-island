@@ -44,6 +44,9 @@ PlasmaCore.Dialog {
     property int framesBegun: 0
     property int framesSynced: 0
     property int frameNeeded: 0
+    // Before Plasma 6.4 a window doesn't say when it begins one. Then only the finished ones are
+    // counted, and at most two of those can still be from before a change.
+    readonly property bool tellsBeginning: floatingWindow.afterAnimating !== undefined && floatingWindow.afterSynchronizing !== undefined
 
     // Answers requestDrawn(): what the window shows now has reached the screen.
     signal drawn()
@@ -54,7 +57,7 @@ PlasmaCore.Dialog {
     }
 
     function needNewFrame() {
-        frameNeeded = framesBegun + 1;
+        frameNeeded = tellsBeginning ? framesBegun + 1 : framesSynced + 3;
         update();
     }
 
@@ -113,9 +116,10 @@ PlasmaCore.Dialog {
         else if (active)
             holdPosition();
     }
-    onAfterAnimating: framesBegun++
-    onAfterSynchronizing: framesSynced++
     onFrameSwapped: {
+        if (!tellsBeginning)
+            framesSynced++;
+
         if (!visible || step === stepFocusing || settled && !nudged && !drawnRequested)
             return ;
 
@@ -132,11 +136,26 @@ PlasmaCore.Dialog {
         }
     }
 
+    // Not as handlers of the window itself: where it doesn't have them, that would be an error.
+    property Connections frames: Connections {
+        target: floatingWindow.tellsBeginning ? floatingWindow : null
+
+        function onAfterAnimating() {
+            floatingWindow.framesBegun++;
+        }
+
+        function onAfterSynchronizing() {
+            floatingWindow.framesSynced++;
+        }
+    }
+
     // In case the focus is not granted, or a frame never comes because the screen is off.
     property Timer patienceTimer: Timer {
         interval: 250
         onTriggered: {
-            floatingWindow.framesSynced = floatingWindow.framesBegun;
+            if (floatingWindow.tellsBeginning)
+                floatingWindow.framesSynced = floatingWindow.framesBegun;
+
             floatingWindow.nextStep();
         }
     }

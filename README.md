@@ -28,7 +28,7 @@ A KDE Plasma 6 widget inspired by the iOS/macOS Dynamic Island. You add it to th
 
 ## Beta
 
-This is beta software. It has been tested on a desktop computer with Plasma 6.8 on Wayland and on a laptop, but not much is known about other setups yet. Please [report](https://github.com/manu028-727/kde-plasma-dynamic-island/issues) what doesn't work on yours.
+This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayland and on a laptop, and has been tried out with Plasma 6.2, 6.3, 6.4 and 6.6 in a test environment. Not much is known about other setups yet. Please [report](https://github.com/manu028-727/kde-plasma-dynamic-island/issues) what doesn't work on yours.
 
 ## Features
 
@@ -125,7 +125,7 @@ Both are put back when you untick them or remove the widget.
 
 ## Requirements
 
-Plasma 6. The island uses these parts of it, which most distributions install with the desktop:
+Plasma 6.2 or later. The island also starts with 6.0, but without the volume, the brightness, the battery and connected Bluetooth devices. It uses these parts of it, which most distributions install with the desktop:
 
 - `org.kde.plasma.plasmoid`, `org.kde.plasma.core`, `org.kde.plasma.extras`, `org.kde.plasma.plasma5support`
 - `org.kde.plasma.private.mpris`, `org.kde.notificationmanager`, `org.kde.taskmanager`, `org.kde.plasma.workspace.keyboardlayout`

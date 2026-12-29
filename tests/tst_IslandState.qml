@@ -215,6 +215,21 @@ Item {
             notice.expandedSize = Qt.size(360, 90);
         }
 
+        // The pill is about to change its width, and somebody opens the control center.
+        function test_aWindowNeverGrowsWhileItOpens() {
+            media.active = true;
+            wait(0);
+            const stage = island.stages[0];
+            compare([island.nextFront, stage.mapped], [1, true]);
+            const sizes = [];
+            stage.areaChanged.connect(() => sizes.push(stage.mapped));
+            island.showControlCenter();
+            compare(sizes, [false], "it gets its size while it is closed");
+            compare([island.nextFront, stage.mapped], [1, true]);
+            finishMoving();
+            compare([island.view, island.shape.height], ["control", 560]);
+        }
+
         function test_onlyAClickTakesTheKeyboard() {
             media.active = true;
             finishMoving();

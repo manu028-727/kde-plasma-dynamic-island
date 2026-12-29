@@ -145,6 +145,9 @@ Item {
         nextFront = front === 1 ? 2 : 1;
         nextView = name;
         const stage = stages[nextFront - 1];
+        // It may be opening for something else already. Then it starts again: a window that has
+        // to grow while it opens can end up with the size it had before.
+        stage.mapped = false;
         stage.views = views;
         stage.area = Qt.rect(area.x, area.y, area.width, area.height);
         stage.mapped = true;

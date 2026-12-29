@@ -103,6 +103,11 @@ Item {
 
     onWantsLevelsChanged: Qt.callLater(updateLevels)
 
+    // Without --notify where that isn't known yet, as with Plasma 6.2.
+    function writeConfig(change) {
+        commands.run("kwriteconfig6 --notify " + change + " || kwriteconfig6 " + change);
+    }
+
     function updateLevels() {
         if (!completed)
             return ;
@@ -112,10 +117,10 @@ Item {
             commands.run("kreadconfig6 " + key + " --default unset", (text) => {
                 const previous = text.trim();
                 previousOsdEnabledChosen(["true", "false"].includes(previous) ? previous : "unset");
-                commands.run("kwriteconfig6 --notify " + key + " --type bool false");
+                writeConfig(key + " --type bool false");
             });
         } else if (!wantsLevels && previousOsdEnabled !== "") {
-            commands.run("kwriteconfig6 --notify " + key + (previousOsdEnabled === "unset" ? " --delete" : " --type bool " + previousOsdEnabled));
+            writeConfig(key + (previousOsdEnabled === "unset" ? " --delete" : " --type bool " + previousOsdEnabled));
             previousOsdEnabledChosen("");
         }
     }

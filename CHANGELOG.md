@@ -2,6 +2,12 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.5.1
+
+- Fixed the island not appearing at all with Plasma 6.3 and older. It has now been tried out with Plasma 6.2, 6.3, 6.4 and 6.6 as well as 6.8. The README says what is missing with 6.0.
+- Fixed only a corner of the control center being drawn when it was opened just as the pill changed its width, for example at the end of an alert.
+- Fixed the setting that replaces Plasma's pop-ups for volume and brightness doing nothing with Plasma 6.2.
+
 ## 0.5.0
 
 The first beta.
