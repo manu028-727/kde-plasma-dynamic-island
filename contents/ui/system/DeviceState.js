@@ -33,6 +33,12 @@ function remember(known, id, charge, now) {
     return next;
 }
 
+// The charge of KDE Connect's battery, -1 if there is none or nobody knows.
+// Older versions (24.08) have no hasBattery: there, only the charge says it.
+function chargeOf(battery) {
+    return battery && battery.hasBattery !== false && battery.charge >= 0 ? battery.charge : -1;
+}
+
 // Those that are there first, then the paired ones, by name.
 function sorted(devices) {
     const rank = (device) => (device.reachable ? 2 : 0) + (device.paired ? 1 : 0);

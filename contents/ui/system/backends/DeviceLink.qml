@@ -1,5 +1,6 @@
 import QtQuick
 import org.kde.kdeconnect as KDEConnect
+import "../DeviceState.js" as DeviceState
 
 // One device of KDE Connect, from its own QML module. Everything here changes by itself.
 // What a device can do depends on it and on its settings, and is only known while it is there.
@@ -17,7 +18,7 @@ QtObject {
     readonly property bool paired: device?.isPaired ?? false
 
     // -1 if there is no battery or nobody knows.
-    readonly property int charge: batteryPlugin.available && battery?.hasBattery ? battery.charge : -1
+    readonly property int charge: batteryPlugin.available ? DeviceState.chargeOf(battery) : -1
     readonly property bool charging: charge >= 0 && battery.isCharging
 
     readonly property bool canPing: pingPlugin.available

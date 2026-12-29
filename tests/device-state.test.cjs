@@ -29,3 +29,13 @@ test('those that are there come first', () => {
     const names = state.sorted([device('Zebra', false), device('new one', true, false), device('Phone', true), device('Alpha', false), device('stranger', false, false)]).map((one) => one.name);
     assert.deepEqual(plain(names), ['Phone', 'new one', 'Alpha', 'Zebra', 'stranger']);
 });
+
+test('a battery counts with old and new versions of KDE Connect', () => {
+    assert.equal(state.chargeOf({ charge: 82, hasBattery: true }), 82);
+    assert.equal(state.chargeOf({ charge: 82 }), 82);
+    assert.equal(state.chargeOf({ charge: 0, hasBattery: true }), 0);
+    assert.equal(state.chargeOf({ charge: 0, hasBattery: false }), -1);
+    assert.equal(state.chargeOf({ charge: -1 }), -1);
+    assert.equal(state.chargeOf({}), -1);
+    assert.equal(state.chargeOf(null), -1);
+});
