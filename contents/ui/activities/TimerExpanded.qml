@@ -6,6 +6,7 @@ Item {
     id: page
 
     required property var timer
+    required property string symbol
     property color accent: Theme.sea
 
     Component.onCompleted: timer.watchers++
@@ -26,7 +27,7 @@ Item {
         Glyph {
             anchors.centerIn: parent
             visible: page.timer.over
-            name: page.timer.kind === "break" ? "cup" : "hands"
+            name: page.symbol
             size: Theme.px(24)
             color: page.accent
         }
@@ -98,13 +99,44 @@ Item {
         }
     }
 
+    // When the plain one is over.
+    Row {
+        id: again
+
+        readonly property real buttonWidth: (width - 2 * spacing) / 3
+
+        visible: page.timer.over && page.timer.plain
+        anchors.fill: next
+        anchors.margins: 0
+        spacing: next.spacing
+
+        TextButton {
+            width: again.buttonWidth
+            emphasized: true
+            text: i18n("Done")
+            onClicked: page.timer.stop()
+        }
+
+        TextButton {
+            width: again.buttonWidth
+            text: i18n("5 more min")
+            onClicked: page.timer.startPlain(5)
+        }
+
+        TextButton {
+            width: again.buttonWidth
+            text: i18n("Again, %1 min", page.timer.lengthMinutes)
+            onClicked: page.timer.startPlain(page.timer.lengthMinutes)
+        }
+    }
+
     // When it is over: what next?
     Row {
         id: next
 
         readonly property real buttonWidth: (width - 2 * spacing) / 3
 
-        visible: page.timer.over
+        visible: page.timer.over && !page.timer.plain
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom

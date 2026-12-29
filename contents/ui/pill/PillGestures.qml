@@ -28,7 +28,7 @@ SwipeArea {
     cursorShape: mover.lifted ? Qt.ClosedHandCursor : Qt.ArrowCursor
     Accessible.role: Accessible.Button
     Accessible.name: i18n("Dynamic Island")
-    Accessible.description: [app.activities.title, app.activities.subtitle, app.unreadText].filter((text) => text.length > 0).join(". ")
+    Accessible.description: [app.activities.title, app.activities.subtitle, app.unreadText, app.cameraShown ? app.camera.description : "", app.microphoneShown ? app.microphone.description : ""].filter((text) => text.length > 0).join(". ")
     Accessible.onPressAction: app.island.toggleControlCenter()
 
     // Here, because the pill is always there. Needs Qt 6.8.

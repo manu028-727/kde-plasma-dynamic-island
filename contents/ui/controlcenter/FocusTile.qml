@@ -5,7 +5,7 @@ import "../theme"
 ButtonTile {
     readonly property var timer: app.focusTimer
 
-    glyph: timer.paused ? "pause" : timer.kind === "break" && timer.active ? "cup" : timer.active && !timer.over ? "hands" : "timer"
+    glyph: timer.paused ? "pause" : timer.kind === "break" && timer.active ? "cup" : timer.active && !timer.over ? "hands" : "focus"
     title: timer.active ? timer.title : i18n("Focus")
     subtitle: timer.over ? timer.detail : timer.active ? timer.leftText : i18np("%1 minute", "%1 minutes", timer.focusMinutes)
     detail: timer.active ? timer.over ? "" : timer.detail : i18n("Click to start")

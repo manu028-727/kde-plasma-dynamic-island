@@ -200,13 +200,6 @@ Item {
         return value(row, NotificationManager.Notifications.TypeRole, NotificationManager.Notifications.NoType);
     }
 
-    // The newest job that still runs, or else the newest one.
-    function firstJob() {
-        revision;
-        const running = lines.findIndex((one) => one.running);
-        return running >= 0 ? running : lines.findIndex((one) => one.job);
-    }
-
     // ---- What one of them says ----
 
     function appName(row) {
@@ -278,7 +271,7 @@ Item {
         if (!isJob(row) || value(row, NotificationManager.Notifications.JobErrorRole, 0) !== 0)
             return "";
 
-        return String(value(row, NotificationManager.Notifications.JobDetailsRole, null)?.effectiveDestUrl ?? "");
+        return String(detailsOf(lines[row]?.key ?? "")?.effectiveDestUrl ?? "");
     }
 
     function canOpen(row) {
@@ -440,6 +433,46 @@ Item {
     }
 
     // ---- Plasma's model ----
+
+    // Plasma's objects with the details of the jobs, by their keys.
+    //
+    // Never read them with model.data(): what a function returns belongs to JavaScript, which
+    // deletes it when it isn't needed here any more. Plasma still has it in its list then, and
+    // crashes. The property of a delegate leaves it alone.
+    property var jobDetails: ({})
+
+    function detailsOf(key) {
+        return jobDetails[key] ?? null;
+    }
+
+    function collectDetails() {
+        const found = {};
+        for (let i = 0; i < jobEntries.count; ++i) {
+            const entry = jobEntries.objectAt(i);
+            if (entry)
+                found["job" + entry.number] = entry.details;
+
+        }
+        jobDetails = found;
+    }
+
+    Instantiator {
+        id: jobEntries
+
+        model: NotificationManager.Notifications {
+            showNotifications: false
+            showJobs: true
+            showExpired: true
+            showDismissed: true
+        }
+        onObjectAdded: Qt.callLater(center.collectDetails)
+        onObjectRemoved: Qt.callLater(center.collectDetails)
+
+        delegate: QtObject {
+            readonly property int number: model.notificationId ?? 0
+            readonly property var details: model.jobDetails ?? null
+        }
+    }
 
     readonly property alias model: notificationModel
 

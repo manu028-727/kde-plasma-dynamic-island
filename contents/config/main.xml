@@ -54,6 +54,18 @@
         <entry name="bubbleTimer" type="Bool">
             <default>true</default>
         </entry>
+        <entry name="cameraSignEnabled" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="timerSoundEnabled" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="timerMinutes" type="Int">
+            <default>10</default>
+        </entry>
+        <entry name="plainTimer" type="String">
+            <default></default>
+        </entry>
         <entry name="focusMinutes" type="Int">
             <default>25</default>
         </entry>

@@ -2,17 +2,19 @@ import QtQuick
 import ".."
 import "../theme"
 
-// The focus timer. Its ring empties as the time goes by.
+// A timer: the one for focus and breaks, or the plain one. Its ring empties as the time goes by.
 ActivityProvider {
     id: provider
 
-    required property var app
-    readonly property var timer: app.focusTimer
+    required property var timer
+    // The plain one is more urgent: something is on the stove.
+    readonly property int base: timer.plain ? 325 : 320
+    readonly property string symbol: timer.kind === "break" ? "cup" : timer.plain ? "timer" : "hands"
 
-    key: "timer"
+    key: timer.plain ? "plainTimer" : "timer"
     active: timer.active
     // Once it is over it wants to be seen.
-    priority: timer.over ? 420 : 320
+    priority: timer.over ? base + 100 : base
     lasts: true
     // Then it has something to say.
     ringFit: timer.over ? 0 : 2
@@ -30,7 +32,7 @@ ActivityProvider {
 
             Glyph {
                 anchors.centerIn: parent
-                name: provider.timer.paused ? "pause" : provider.timer.kind === "break" ? "cup" : "hands"
+                name: provider.timer.paused ? "pause" : provider.symbol
                 size: Theme.px(15)
                 weight: 2.4
                 color: provider.accent
@@ -62,7 +64,7 @@ ActivityProvider {
 
                 anchors.centerIn: parent
                 visible: provider.timer.paused || provider.timer.over
-                name: provider.timer.paused ? "pause" : "hands"
+                name: provider.timer.paused ? "pause" : provider.symbol
                 size: Theme.px(14)
                 weight: 2.4
                 color: provider.accent
@@ -73,6 +75,7 @@ ActivityProvider {
     expandedComponent: Component {
         TimerExpanded {
             timer: provider.timer
+            symbol: provider.symbol
             accent: provider.accent
         }
     }

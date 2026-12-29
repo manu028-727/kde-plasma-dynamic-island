@@ -30,6 +30,12 @@ PlasmaExtras.Menu {
     }
 
     PlasmaExtras.MenuItem {
+        text: menu.app.plainTimer.active ? i18n("Stop the plain timer") : i18n("Set a timer…")
+        icon: menu.app.plainTimer.active ? "media-playback-stop" : "player-time"
+        onClicked: menu.app.plainTimer.active ? menu.app.plainTimer.stop() : menu.app.setTimer()
+    }
+
+    PlasmaExtras.MenuItem {
         visible: menu.app.microphone.available
         text: menu.app.microphone.muted ? i18n("Unmute the microphone") : i18n("Mute the microphone")
         icon: menu.app.microphone.muted ? "microphone-sensitivity-high" : "microphone-sensitivity-muted"

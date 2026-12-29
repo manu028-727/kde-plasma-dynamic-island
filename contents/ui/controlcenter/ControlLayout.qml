@@ -36,6 +36,7 @@ QtObject {
         "media": i18n("Media"),
         "kdeConnect": "KDE Connect",
         "focusTimer": i18n("Focus Timer"),
+        "plainTimer": i18n("Timer"),
         "settings": i18n("Settings")
     })
 

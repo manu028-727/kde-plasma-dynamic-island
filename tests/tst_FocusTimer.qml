@@ -51,6 +51,39 @@ Item {
             return saves.signalArguments[saves.count - 1][0];
         }
 
+        function test_plainOne() {
+            create({ "plain": true });
+            timer.startPlain(12);
+            compare([timer.running, timer.kind, timer.title, timer.leftText, timer.lengthMinutes], [true, "plain", "Timer", "12 min", 12]);
+            const text = saved();
+            timer.finish();
+            compare([timer.over, timer.title, timer.detail], [true, "Time is up", "12 minutes are over"]);
+            // It goes on after a restart, and stays a plain one.
+            create({ "plain": true, "savedText": text });
+            compare([timer.running, timer.kind, timer.lengthMinutes], [true, "plain", 12]);
+            timer.startPlain(0);
+            compare(timer.lengthMinutes, 1);
+            timer.startPlain(99999);
+            compare(timer.lengthMinutes, 1440);
+        }
+
+        // Both end at the same moment, and nobody loses the other's signal.
+        function test_twoAtOnce() {
+            create();
+            const focus = timer;
+            const focusDone = finished;
+            create({ "plain": true });
+            for (const one of [focus, timer]) {
+                one.start("focus");
+                one.length = 60;
+                one.endsAt = Date.now() + 60;
+                one.now = Date.now();
+            }
+            tryCompare(focusDone, "count", 1, 2000);
+            tryCompare(finished, "count", 1, 2000);
+            compare([focus.over, timer.over], [true, true]);
+        }
+
         function test_startAndStop() {
             create();
             compare([timer.active, timer.progress], [false, 0]);

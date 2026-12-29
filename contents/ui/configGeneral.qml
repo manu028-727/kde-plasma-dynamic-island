@@ -16,6 +16,8 @@ KCM.SimpleKCM {
     property alias cfg_levelActivityEnabled: levelActivityEnabled.checked
     property alias cfg_alertActivityEnabled: alertActivityEnabled.checked
     property alias cfg_microphoneDotEnabled: microphoneDotEnabled.checked
+    property alias cfg_cameraSignEnabled: cameraSignEnabled.checked
+    property alias cfg_timerSoundEnabled: timerSoundEnabled.checked
     property alias cfg_focusMinutes: focusMinutes.value
     property alias cfg_breakMinutes: breakMinutes.value
     property alias cfg_replaceNotificationPopups: replaceNotificationPopups.checked
@@ -146,6 +148,12 @@ KCM.SimpleKCM {
             id: microphoneDotEnabled
 
             text: i18n("A dot while the microphone is in use")
+        }
+
+        PlasmaCheckBox {
+            id: cameraSignEnabled
+
+            text: i18n("A sign while the camera is in use")
         }
 
         SecondsBox {
@@ -302,7 +310,7 @@ KCM.SimpleKCM {
 
         Kirigami.Separator {
             Kirigami.FormData.isSection: true
-            Kirigami.FormData.label: i18n("Focus timer")
+            Kirigami.FormData.label: i18n("Timers")
         }
 
         MinutesBox {
@@ -319,8 +327,15 @@ KCM.SimpleKCM {
             to: 60
         }
 
+        PlasmaCheckBox {
+            id: timerSoundEnabled
+
+            Kirigami.FormData.label: i18n("Sound:")
+            text: i18n("Play one when a timer is over")
+        }
+
         Hint {
-            text: i18n("Start it from the island's right-click menu, or from its tile in the control center.")
+            text: i18n("You hear it during Do not disturb as well. Start a timer from the island's right-click menu, or from its tile in the control center.")
         }
 
         Kirigami.Separator {

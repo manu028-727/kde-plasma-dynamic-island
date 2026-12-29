@@ -1,6 +1,7 @@
 import QtQuick
 
-// A countdown for working without interruptions, and for the break after it.
+// A countdown: one for working without interruptions and for the break after it, or a plain one
+// for anything else.
 Item {
     id: timer
 
@@ -11,8 +12,10 @@ Item {
     // How many views show the seconds right now.
     property int watchers: 0
 
-    // "focus" or "break"
+    // "focus", "break" or "plain"
     property string kind: "focus"
+    // It is only ever the plain one.
+    property bool plain: false
     // "" if there is none, else "running", "paused" or "over".
     property string phase: ""
     readonly property bool active: phase !== ""
@@ -30,8 +33,11 @@ Item {
     readonly property real progress: length > 0 ? Math.max(0, Math.min(1, remaining / length)) : 0
     readonly property bool lastMinute: running && remaining < 60000
     readonly property string leftText: over ? i18n("Time is up") : lastMinute ? clock(remaining) : i18np("%1 min", "%1 min", Math.ceil(remaining / 60000))
-    readonly property string title: kind === "break" ? over ? i18n("Break is over") : i18n("Break") : over ? i18n("Time is up") : i18n("Focus")
+    readonly property int lengthMinutes: Math.max(1, Math.round(length / 60000))
+    readonly property string title: kind === "plain" ? over ? i18n("Time is up") : i18n("Timer") : kind === "break" ? over ? i18n("Break is over") : i18n("Break") : over ? i18n("Time is up") : i18n("Focus")
     readonly property string detail: {
+        if (over && kind === "plain")
+            return i18np("%1 minute is over", "%1 minutes are over", lengthMinutes);
         if (over)
             return kind === "break" ? i18n("Ready for the next round?") : i18n("Take a break?");
         if (paused)
@@ -49,7 +55,16 @@ Item {
 
     function start(which) {
         kind = which;
-        length = (which === "break" ? breakMinutes : focusMinutes) * 60000;
+        begin(which === "break" ? breakMinutes : focusMinutes);
+    }
+
+    function startPlain(minutes) {
+        kind = "plain";
+        begin(Math.max(1, Math.min(1440, Math.round(minutes))));
+    }
+
+    function begin(minutes) {
+        length = minutes * 60000;
         now = Date.now();
         endsAt = now + length;
         phase = "running";
@@ -112,7 +127,7 @@ Item {
             saveRequested("");
             return ;
         }
-        kind = saved.kind === "break" ? "break" : "focus";
+        kind = plain ? "plain" : saved.kind === "break" ? "break" : "focus";
         length = saved.length;
         endsAt = saved.endsAt;
         pausedWith = Math.max(0, Math.min(saved.length, saved.left || 0));

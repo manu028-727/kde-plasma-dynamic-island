@@ -28,6 +28,7 @@ Loader {
         "media": media,
         "kdeConnect": kdeConnect,
         "focusTimer": focusTimer,
+        "plainTimer": plainTimer,
         "settings": settings
     })
 
@@ -320,6 +321,14 @@ Loader {
         id: focusTimer
 
         FocusTile {
+            app: tile.app
+        }
+    }
+
+    Component {
+        id: plainTimer
+
+        TimerTile {
             app: tile.app
         }
     }

@@ -1,12 +1,10 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 and updated with 0.7.1 (29 December 2026). There are no dates: a version is released when its "Done when" list is true.
+Written after 0.6.0 and updated with 0.7.2 (29 December 2026). There are no dates: a version is released when its "Done when" list is true.
 
 | Version | What it is about |
 | --- | --- |
-| 0.7.0 | Notifications that work without Plasma's own widget. Done, see the [changelog](CHANGELOG.md). |
-| 0.7.1 | A second bubble, so two things show at once. Done. |
-| [0.7.2](#072-more-to-show) | A plain timer, all downloads, and signs for the camera and a shared screen |
+| 0.7 | Notifications that work without Plasma's own widget, the bubble, a plain timer, all downloads, a sign for the camera. Done, see the [changelog](CHANGELOG.md). |
 | [0.8](#08-the-phone) | Phone battery, and dropping a file on the island to send it |
 | [0.9](#09-looks-and-languages) | Colours, what the pill shows when idle, more languages |
 | [0.9.x](#from-09-to-10) | Only fixes and tests |
@@ -21,23 +19,6 @@ Written after 0.6.0 and updated with 0.7.1 (29 December 2026). There are no date
 - Everything works with the keyboard and a screen reader, in English and Italian.
 - What the system doesn't offer isn't shown, instead of showing a button that does nothing.
 - Before a release: the [release checklist](RELEASE_CHECKLIST.md), a try on Plasma 6.2 as well as the current version, and the idle load compared with the version before.
-
-## 0.7
-
-Three releases, each useful on its own. 0.7.0 with the notifications and 0.7.1 with the bubble are done.
-
-## 0.7.2: More to show
-
-- **A plain timer** next to the focus timer: 5, 10, 15 or 30 minutes, or any other time. Both can run at once, and both survive a restart.
-- **All downloads and copies.** The island only shows the newest one today. The ring shows all of them together, and the open view lists each with pause and cancel.
-- **A sign while the camera is in use**, like the one for the microphone. Plasma reports it by itself, so nothing runs in the background.
-- **A sign while the screen is shared or recorded.** Plasma has a place for this, too. Try first whether it is reliable; if not, it is left out.
-
-### Done when
-
-- Two timers that end in the same minute are both noticed.
-- Three copies, one of them paused and one cancelled, leave the right progress in the ring.
-- The camera sign appears and disappears together with Plasma's own.
 
 ## 0.8: The phone
 
@@ -126,6 +107,7 @@ Then the "beta" label goes, in the README, the release tag and the KDE Store.
 
 ## Not planned
 
+- A sign while the screen is shared or recorded. KWin doesn't mark its recordings in a way that Plasma's own monitor finds (tried with 6.8), and they look the same as the previews in the task bar.
 - Joining new Wi-Fi networks. Plasma does that well, and the tile opens its settings.
 - Finding downloads that an app doesn't announce. That would need watching folders.
 - A third bubble, and a stopwatch

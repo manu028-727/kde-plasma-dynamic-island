@@ -3,10 +3,32 @@ import org.kde.kirigami as Kirigami
 import ".."
 import "../theme"
 
+// The only download or copy, in detail.
 Item {
     id: page
 
-    required property var jobs
+    required property var job
+    // They stay as they were when it is cancelled, so that they can fade out.
+    property string title: ""
+    property string name: ""
+    property string status: ""
+
+    component Kept: Binding {
+        when: page.job.row >= 0
+        restoreMode: Binding.RestoreNone
+    }
+
+    Kept on title {
+        value: page.job.title + (page.job.percentage >= 0 ? " " + page.job.percentage + "%" : "")
+    }
+
+    Kept on name {
+        value: page.job.fileName || (page.job.subtitle !== page.job.title ? page.job.subtitle : "")
+    }
+
+    Kept on status {
+        value: page.job.statusText
+    }
 
     Ring {
         id: ring
@@ -17,14 +39,14 @@ Item {
         width: Theme.px(52)
         height: Theme.px(52)
         thickness: Theme.px(3)
-        value: Math.max(0, page.jobs.percentage) / 100
-        color: page.jobs.suspended ? Theme.sand : Theme.sea
+        value: Math.max(0, page.job.percentage) / 100
+        color: page.job.suspended ? Theme.sand : Theme.sea
 
         Kirigami.Icon {
             anchors.centerIn: parent
             width: Theme.px(28)
             height: Theme.px(28)
-            source: page.jobs.icon
+            source: page.job.icon
             fallback: "folder-download"
             // See NotificationVisual.qml.
             color: Theme.text
@@ -41,7 +63,7 @@ Item {
 
         PlasmaLabel {
             width: parent.width
-            text: page.jobs.title + (page.jobs.percentage >= 0 ? " " + page.jobs.percentage + "%" : "")
+            text: page.title
             color: Theme.text
             font.pixelSize: Theme.fontTitle
             font.weight: Font.DemiBold
@@ -52,7 +74,7 @@ Item {
         PlasmaLabel {
             width: parent.width
             visible: text.length > 0
-            text: page.jobs.fileName || (page.jobs.subtitle !== page.jobs.title ? page.jobs.subtitle : "")
+            text: page.name
             color: Theme.textSoft
             font.pixelSize: Theme.fontBody
             elide: Text.ElideMiddle
@@ -62,7 +84,7 @@ Item {
         PlasmaLabel {
             width: parent.width
             visible: text.length > 0
-            text: page.jobs.statusText
+            text: page.status
             color: Theme.textMuted
             font.pixelSize: Theme.fontSmall
             elide: Text.ElideRight
@@ -79,17 +101,17 @@ Item {
         spacing: Theme.px(6)
 
         IslandButton {
-            visible: page.jobs.canSuspend
-            glyph: page.jobs.suspended ? "play" : "pause"
-            tooltipText: page.jobs.suspended ? i18n("Resume") : i18n("Pause")
-            onClicked: page.jobs.toggleSuspended()
+            visible: page.job.canSuspend
+            glyph: page.job.suspended ? "play" : "pause"
+            tooltipText: page.job.suspended ? i18n("Resume") : i18n("Pause")
+            onClicked: page.job.setSuspended(!page.job.suspended)
         }
 
         IslandButton {
-            visible: page.jobs.canCancel
+            visible: page.job.canCancel
             glyph: "close"
             tooltipText: i18n("Cancel")
-            onClicked: page.jobs.cancel()
+            onClicked: page.job.cancel()
         }
     }
 }

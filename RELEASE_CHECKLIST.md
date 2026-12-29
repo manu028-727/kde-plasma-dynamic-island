@@ -68,6 +68,9 @@ Use this before publishing a new GitHub release or KDE Store update.
    - a download or a large file copy, and two at once
    - scrolling on the island with a wheel and with a touchpad, volume keys, brightness keys, charger, Bluetooth device, and the microphone dot
    - focus timer: start, pause, end, break
+   - plain timer: set with a click, by typing and from its tile, both timers at once, and both ending in the same minute
+   - several downloads at once, one paused and one cancelled, and what is left after they have finished
+   - the camera sign, together with the dot for the microphone
    - music with a timer, music with a download, and all three: the bubble comes out and goes back in, opens, switches, moves along when the island is dragged, and changes sides at the edge of the screen
    - a click in the gap between the pill and the bubble reaches the window below
    - both "Instead of Plasma's own pop-ups" settings: on, off, and removing the widget while they are on
@@ -87,8 +90,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.7.1-beta
-    git push origin v0.7.1-beta
+    git tag v0.7.2-beta
+    git push origin v0.7.2-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

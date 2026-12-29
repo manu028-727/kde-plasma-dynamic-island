@@ -40,10 +40,14 @@ ActivityProvider {
     // As wide as "100%", so the pill keeps still while it counts.
     trailingWidth: jobs.percentage >= 0 ? Math.ceil(percentMetrics.advanceWidth) + 1 : 0
     trailingComponent: jobs.percentage >= 0 ? percent : null
-    expandedSize: Qt.size(Theme.px(360), Math.max(Theme.px(92), Theme.line(54) + Theme.px(30)))
+    readonly property int shownRows: Math.min(4, jobs.count)
+    readonly property int rowHeight: Math.max(Theme.px(44), Theme.line(31) + Theme.px(10))
+    expandedSize: Qt.size(Theme.px(360), jobs.several ? shownRows * rowHeight + Theme.px(20) + (jobs.count > shownRows ? Theme.px(18) : 0) : Math.max(Theme.px(92), Theme.line(54) + Theme.px(30)))
     expandedComponent: Component {
-        JobExpanded {
+        JobsExpanded {
             jobs: provider.jobs
+            shownRows: provider.shownRows
+            rowHeight: provider.rowHeight
         }
     }
 

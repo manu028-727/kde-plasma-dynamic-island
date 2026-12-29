@@ -36,19 +36,24 @@ msgstr ""
 msgid "Open %1"
 msgstr ""
 
-#: contents/ui/activities/JobExpanded.qml
+#: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
 #: contents/ui/activities/TimerExpanded.qml
 msgid "Resume"
 msgstr ""
 
-#: contents/ui/activities/JobExpanded.qml
+#: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
 #: contents/ui/activities/MediaControls.qml
 #: contents/ui/activities/TimerExpanded.qml
 msgid "Pause"
 msgstr ""
 
-#: contents/ui/activities/JobExpanded.qml
+#: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
 msgid "Cancel"
+msgstr ""
+
+#: contents/ui/activities/JobsExpanded.qml
+#: contents/ui/controlcenter/ListTile.qml
+msgid "+%1 more"
 msgstr ""
 
 #: contents/ui/activities/KeyboardActivity.qml
@@ -101,8 +106,21 @@ msgid "Five more minutes"
 msgstr ""
 
 #: contents/ui/activities/TimerExpanded.qml
-#: contents/ui/controlcenter/FocusTile.qml contents/ui/pill/PillMenu.qml
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/pill/PillMenu.qml
 msgid "Stop the timer"
+msgstr ""
+
+#: contents/ui/activities/TimerExpanded.qml
+msgid "Done"
+msgstr ""
+
+#: contents/ui/activities/TimerExpanded.qml
+msgid "5 more min"
+msgstr ""
+
+#: contents/ui/activities/TimerExpanded.qml
+msgid "Again, %1 min"
 msgstr ""
 
 #: contents/ui/activities/TimerExpanded.qml
@@ -113,8 +131,44 @@ msgstr ""
 msgid "Focus, %1 min"
 msgstr ""
 
-#: contents/ui/activities/TimerExpanded.qml
-msgid "Done"
+#: contents/ui/activities/TimerSetup.qml contents/ui/configGeneral.qml
+#: contents/ui/controlcenter/FocusTile.qml
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/activities/TimerSetup.qml
+#: contents/ui/activities/TimerSetupActivity.qml
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/system/FocusTimer.qml
+msgid "Timer"
+msgstr ""
+
+#: contents/ui/activities/TimerSetup.qml contents/ui/system/FocusTimer.qml
+msgid "Ends at %1"
+msgstr ""
+
+#: contents/ui/activities/TimerSetup.qml
+msgid "Less"
+msgstr ""
+
+#: contents/ui/activities/TimerSetup.qml
+msgid "More"
+msgstr ""
+
+#: contents/ui/activities/TimerSetup.qml
+msgid "Start"
+msgstr ""
+
+#: contents/ui/activities/TimerSetup.qml contents/ui/system/FocusTimer.qml
+msgid "%1 min"
+msgid_plural "%1 min"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/activities/TimerSetupActivity.qml
+msgid "How long?"
 msgstr ""
 
 #: contents/ui/configGeneral.qml
@@ -200,6 +254,10 @@ msgstr ""
 
 #: contents/ui/configGeneral.qml
 msgid "A dot while the microphone is in use"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "A sign while the camera is in use"
 msgstr ""
 
 #: contents/ui/configGeneral.qml
@@ -303,7 +361,7 @@ msgid "Everything is put back when you untick this or remove the widget."
 msgstr ""
 
 #: contents/ui/configGeneral.qml
-msgid "Focus timer"
+msgid "Timers"
 msgstr ""
 
 #: contents/ui/configGeneral.qml
@@ -315,7 +373,15 @@ msgid "Break:"
 msgstr ""
 
 #: contents/ui/configGeneral.qml
-msgid "Start it from the island's right-click menu, or from its tile in the control center."
+msgid "Sound:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Play one when a timer is over"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "You hear it during Do not disturb as well. Start a timer from the island's right-click menu, or from its tile in the control center."
 msgstr ""
 
 #: contents/ui/configGeneral.qml
@@ -336,12 +402,6 @@ msgstr ""
 #: contents/ui/configGeneral.qml
 msgid "To arrange the tiles, double-click the island and then click the pencil."
 msgstr ""
-
-#: contents/ui/configGeneral.qml contents/ui/controlcenter/FocusTile.qml
-msgid "%1 minute"
-msgid_plural "%1 minutes"
-msgstr[0] ""
-msgstr[1] ""
 
 #: contents/ui/configGeneral.qml
 msgid "%1 second"
@@ -594,10 +654,6 @@ msgid "Open its files"
 msgstr ""
 
 #: contents/ui/controlcenter/ListTile.qml
-msgid "+%1 more"
-msgstr ""
-
-#: contents/ui/controlcenter/ListTile.qml
 msgid "Back to the first"
 msgstr ""
 
@@ -803,6 +859,14 @@ msgstr ""
 msgid "Until I switch it off"
 msgstr ""
 
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Set one"
+msgstr ""
+
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Click to set it"
+msgstr ""
+
 #: contents/ui/controlcenter/UserPowerTile.qml
 msgid "User"
 msgstr ""
@@ -865,6 +929,14 @@ msgid "Focus for %1 minute"
 msgid_plural "Focus for %1 minutes"
 msgstr[0] ""
 msgstr[1] ""
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Stop the plain timer"
+msgstr ""
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Set a timer…"
+msgstr ""
 
 #: contents/ui/pill/PillMenu.qml
 msgid "Unmute the microphone"
@@ -963,6 +1035,16 @@ msgstr ""
 msgid "No connected devices"
 msgstr ""
 
+#: contents/ui/system/Camera.qml
+msgid "%1 camera in use"
+msgid_plural "%1 cameras in use"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/system/Camera.qml
+msgid "Camera in use"
+msgstr ""
+
 #: contents/ui/system/Clock.qml
 msgctxt "a short date, as in Mon 28 Dec"
 msgid "ddd d MMM"
@@ -973,18 +1055,18 @@ msgid "Time is up"
 msgstr ""
 
 #: contents/ui/system/FocusTimer.qml
-msgid "%1 min"
-msgid_plural "%1 min"
-msgstr[0] ""
-msgstr[1] ""
-
-#: contents/ui/system/FocusTimer.qml
 msgid "Break is over"
 msgstr ""
 
 #: contents/ui/system/FocusTimer.qml
 msgid "Break"
 msgstr ""
+
+#: contents/ui/system/FocusTimer.qml
+msgid "%1 minute is over"
+msgid_plural "%1 minutes are over"
+msgstr[0] ""
+msgstr[1] ""
 
 #: contents/ui/system/FocusTimer.qml
 msgid "Ready for the next round?"
@@ -994,21 +1076,23 @@ msgstr ""
 msgid "Take a break?"
 msgstr ""
 
-#: contents/ui/system/FocusTimer.qml contents/ui/system/Jobs.qml
+#: contents/ui/system/FocusTimer.qml contents/ui/system/Job.qml
 msgid "Paused"
 msgstr ""
 
-#: contents/ui/system/FocusTimer.qml
-msgid "Ends at %1"
-msgstr ""
-
-#: contents/ui/system/Jobs.qml
+#: contents/ui/system/Job.qml
 msgid "Working"
 msgstr ""
 
-#: contents/ui/system/Jobs.qml
+#: contents/ui/system/Job.qml
 msgid "%1 of %2"
 msgstr ""
+
+#: contents/ui/system/Jobs.qml
+msgid "%1 transfer"
+msgid_plural "%1 transfers"
+msgstr[0] ""
+msgstr[1] ""
 
 #: contents/ui/system/KdeConnect.qml
 msgid "No devices"

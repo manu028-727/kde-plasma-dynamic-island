@@ -20,12 +20,14 @@ const modules = [
     { "id": "theme", "glyph": "palette", "defaultW": 2, "defaultH": 2 },
     { "id": "media", "glyph": "music", "defaultW": 6, "defaultH": 3, "minW": 2, "minH": 2 },
     { "id": "kdeConnect", "glyph": "phone", "defaultW": 8, "defaultH": 4 },
-    { "id": "focusTimer", "glyph": "timer", "defaultW": 4, "defaultH": 2 },
+    { "id": "focusTimer", "glyph": "focus", "defaultW": 2, "defaultH": 2 },
+    { "id": "plainTimer", "glyph": "timer", "defaultW": 2, "defaultH": 2 },
     { "id": "settings", "glyph": "settings", "defaultW": 2, "defaultH": 1 }
 ];
 
 const defaultLayoutItems = [
-    { "id": "focusTimer", "w": 4, "h": 2, "v": 2, "col": 0, "row": 8 },
+    { "id": "focusTimer", "w": 2, "h": 2, "v": 2, "col": 0, "row": 8 },
+    { "id": "plainTimer", "w": 2, "h": 2, "v": 2, "col": 2, "row": 8 },
     { "id": "doNotDisturb", "w": 2, "h": 2, "v": 2, "col": 4, "row": 8 },
     { "id": "appearanceMode", "w": 2, "h": 2, "v": 2, "col": 6, "row": 8 },
     { "id": "soundOutput", "w": 4, "h": 3, "v": 2, "col": 0, "row": 10 },

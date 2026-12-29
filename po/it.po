@@ -32,20 +32,25 @@ msgstr "Lettore multimediale"
 msgid "Open %1"
 msgstr "Apri %1"
 
-#: contents/ui/activities/JobExpanded.qml
+#: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
 #: contents/ui/activities/TimerExpanded.qml
 msgid "Resume"
 msgstr "Riprendi"
 
-#: contents/ui/activities/JobExpanded.qml
+#: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
 #: contents/ui/activities/MediaControls.qml
 #: contents/ui/activities/TimerExpanded.qml
 msgid "Pause"
 msgstr "Pausa"
 
-#: contents/ui/activities/JobExpanded.qml
+#: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
 msgid "Cancel"
 msgstr "Annulla"
+
+#: contents/ui/activities/JobsExpanded.qml
+#: contents/ui/controlcenter/ListTile.qml
+msgid "+%1 more"
+msgstr "+%1 ancora"
 
 #: contents/ui/activities/KeyboardActivity.qml
 #: contents/ui/activities/KeyboardLayoutExpanded.qml
@@ -97,9 +102,22 @@ msgid "Five more minutes"
 msgstr "Altri cinque minuti"
 
 #: contents/ui/activities/TimerExpanded.qml
-#: contents/ui/controlcenter/FocusTile.qml contents/ui/pill/PillMenu.qml
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/pill/PillMenu.qml
 msgid "Stop the timer"
 msgstr "Ferma il timer"
+
+#: contents/ui/activities/TimerExpanded.qml
+msgid "Done"
+msgstr "Fatto"
+
+#: contents/ui/activities/TimerExpanded.qml
+msgid "5 more min"
+msgstr "Altri 5 min"
+
+#: contents/ui/activities/TimerExpanded.qml
+msgid "Again, %1 min"
+msgstr "Di nuovo, %1 min"
 
 #: contents/ui/activities/TimerExpanded.qml
 msgid "Break, %1 min"
@@ -109,9 +127,45 @@ msgstr "Pausa, %1 min"
 msgid "Focus, %1 min"
 msgstr "Concentrazione, %1 min"
 
-#: contents/ui/activities/TimerExpanded.qml
-msgid "Done"
-msgstr "Fatto"
+#: contents/ui/activities/TimerSetup.qml contents/ui/configGeneral.qml
+#: contents/ui/controlcenter/FocusTile.qml
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 minuto"
+msgstr[1] "%1 minuti"
+
+#: contents/ui/activities/TimerSetup.qml
+#: contents/ui/activities/TimerSetupActivity.qml
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/system/FocusTimer.qml
+msgid "Timer"
+msgstr "Timer"
+
+#: contents/ui/activities/TimerSetup.qml contents/ui/system/FocusTimer.qml
+msgid "Ends at %1"
+msgstr "Termina alle %1"
+
+#: contents/ui/activities/TimerSetup.qml
+msgid "Less"
+msgstr "Meno"
+
+#: contents/ui/activities/TimerSetup.qml
+msgid "More"
+msgstr "Più"
+
+#: contents/ui/activities/TimerSetup.qml
+msgid "Start"
+msgstr "Avvia"
+
+#: contents/ui/activities/TimerSetup.qml contents/ui/system/FocusTimer.qml
+msgid "%1 min"
+msgid_plural "%1 min"
+msgstr[0] "%1 min"
+msgstr[1] "%1 min"
+
+#: contents/ui/activities/TimerSetupActivity.qml
+msgid "How long?"
+msgstr "Per quanto tempo?"
 
 #: contents/ui/configGeneral.qml
 msgid "Island"
@@ -197,6 +251,10 @@ msgstr "Cambi della mappatura della tastiera"
 #: contents/ui/configGeneral.qml
 msgid "A dot while the microphone is in use"
 msgstr "Un punto mentre il microfono è in uso"
+
+#: contents/ui/configGeneral.qml
+msgid "A sign while the camera is in use"
+msgstr "Un simbolo mentre la fotocamera è in uso"
 
 #: contents/ui/configGeneral.qml
 msgid "Open by itself for:"
@@ -299,8 +357,8 @@ msgid "Everything is put back when you untick this or remove the widget."
 msgstr "Tutto torna come prima quando deselezioni la casella o rimuovi l'oggetto."
 
 #: contents/ui/configGeneral.qml
-msgid "Focus timer"
-msgstr "Timer di concentrazione"
+msgid "Timers"
+msgstr "Timer"
 
 #: contents/ui/configGeneral.qml
 msgid "Focus:"
@@ -311,8 +369,16 @@ msgid "Break:"
 msgstr "Pausa:"
 
 #: contents/ui/configGeneral.qml
-msgid "Start it from the island's right-click menu, or from its tile in the control center."
-msgstr "Avvialo dal menu del clic destro sull'isola, o dal suo riquadro nel centro di controllo."
+msgid "Sound:"
+msgstr "Suono:"
+
+#: contents/ui/configGeneral.qml
+msgid "Play one when a timer is over"
+msgstr "Riproducilo quando un timer è finito"
+
+#: contents/ui/configGeneral.qml
+msgid "You hear it during Do not disturb as well. Start a timer from the island's right-click menu, or from its tile in the control center."
+msgstr "Si sente anche durante Non disturbare. Avvia un timer dal menu contestuale dell'isola o dal suo riquadro nel centro di controllo."
 
 #: contents/ui/configGeneral.qml
 #: contents/ui/controlcenter/ControlCenterPage.qml
@@ -332,12 +398,6 @@ msgstr "Torna alla disposizione predefinita"
 #: contents/ui/configGeneral.qml
 msgid "To arrange the tiles, double-click the island and then click the pencil."
 msgstr "Per disporre i riquadri, fai doppio clic sull'isola e poi clic sulla matita."
-
-#: contents/ui/configGeneral.qml contents/ui/controlcenter/FocusTile.qml
-msgid "%1 minute"
-msgid_plural "%1 minutes"
-msgstr[0] "%1 minuto"
-msgstr[1] "%1 minuti"
 
 #: contents/ui/configGeneral.qml
 msgid "%1 second"
@@ -590,10 +650,6 @@ msgid "Open its files"
 msgstr "Apri i suoi file"
 
 #: contents/ui/controlcenter/ListTile.qml
-msgid "+%1 more"
-msgstr "+%1 ancora"
-
-#: contents/ui/controlcenter/ListTile.qml
 msgid "Back to the first"
 msgstr "Torna ai primi"
 
@@ -799,6 +855,14 @@ msgstr "Fino a domani mattina"
 msgid "Until I switch it off"
 msgstr "Finché non lo disattivo"
 
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Set one"
+msgstr "Impostane uno"
+
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Click to set it"
+msgstr "Fai clic per impostarlo"
+
 #: contents/ui/controlcenter/UserPowerTile.qml
 msgid "User"
 msgstr "Utente"
@@ -861,6 +925,14 @@ msgid "Focus for %1 minute"
 msgid_plural "Focus for %1 minutes"
 msgstr[0] "Concentrazione per %1 minuto"
 msgstr[1] "Concentrazione per %1 minuti"
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Stop the plain timer"
+msgstr "Ferma il timer semplice"
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Set a timer…"
+msgstr "Imposta un timer…"
 
 #: contents/ui/pill/PillMenu.qml
 msgid "Unmute the microphone"
@@ -959,6 +1031,16 @@ msgstr "Batteria %1%"
 msgid "No connected devices"
 msgstr "Nessun dispositivo connesso"
 
+#: contents/ui/system/Camera.qml
+msgid "%1 camera in use"
+msgid_plural "%1 cameras in use"
+msgstr[0] "%1 fotocamera in uso"
+msgstr[1] "%1 fotocamere in uso"
+
+#: contents/ui/system/Camera.qml
+msgid "Camera in use"
+msgstr "Fotocamera in uso"
+
 #: contents/ui/system/Clock.qml
 msgctxt "a short date, as in Mon 28 Dec"
 msgid "ddd d MMM"
@@ -969,18 +1051,18 @@ msgid "Time is up"
 msgstr "Tempo scaduto"
 
 #: contents/ui/system/FocusTimer.qml
-msgid "%1 min"
-msgid_plural "%1 min"
-msgstr[0] "%1 min"
-msgstr[1] "%1 min"
-
-#: contents/ui/system/FocusTimer.qml
 msgid "Break is over"
 msgstr "Pausa finita"
 
 #: contents/ui/system/FocusTimer.qml
 msgid "Break"
 msgstr "Pausa"
+
+#: contents/ui/system/FocusTimer.qml
+msgid "%1 minute is over"
+msgid_plural "%1 minutes are over"
+msgstr[0] "%1 minuto è passato"
+msgstr[1] "%1 minuti sono passati"
 
 #: contents/ui/system/FocusTimer.qml
 msgid "Ready for the next round?"
@@ -990,21 +1072,23 @@ msgstr "Si ricomincia?"
 msgid "Take a break?"
 msgstr "Fai una pausa?"
 
-#: contents/ui/system/FocusTimer.qml contents/ui/system/Jobs.qml
+#: contents/ui/system/FocusTimer.qml contents/ui/system/Job.qml
 msgid "Paused"
 msgstr "In pausa"
 
-#: contents/ui/system/FocusTimer.qml
-msgid "Ends at %1"
-msgstr "Termina alle %1"
-
-#: contents/ui/system/Jobs.qml
+#: contents/ui/system/Job.qml
 msgid "Working"
 msgstr "In corso"
 
-#: contents/ui/system/Jobs.qml
+#: contents/ui/system/Job.qml
 msgid "%1 of %2"
 msgstr "%1 di %2"
+
+#: contents/ui/system/Jobs.qml
+msgid "%1 transfer"
+msgid_plural "%1 transfers"
+msgstr[0] "%1 trasferimento"
+msgstr[1] "%1 trasferimenti"
 
 #: contents/ui/system/KdeConnect.qml
 msgid "No devices"

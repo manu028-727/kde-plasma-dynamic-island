@@ -24,7 +24,7 @@ A KDE Plasma 6 widget inspired by the iOS/macOS Dynamic Island. You add it to th
 
 | What the pill shows | The control center |
 | --- | --- |
-| ![Seven states of the pill: music with the focus timer in a bubble next to it, a file transfer, the volume, a Bluetooth device, music, a critical notification, and the time with the battery](assets/screenshots/pill.webp) | ![The control center with tiles for the user, media, volume, brightness, Wi-Fi, Bluetooth, the focus timer, do not disturb and the appearance](assets/screenshots/control-center.webp) |
+| ![Seven states of the pill: music with the focus timer in a bubble next to it, a file transfer, the volume, a Bluetooth device, music, a critical notification, and the time with the battery](assets/screenshots/pill.webp) | ![The control center with tiles for the user, media, volume, brightness, Wi-Fi, Bluetooth, two timers, do not disturb and the appearance](assets/screenshots/control-center.webp) |
 
 ## Beta
 
@@ -36,11 +36,11 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 
 - Music and videos with album art, a ring for the progress, and an accent colour taken from the art. Open it to jump in the song, shuffle, repeat, switch between players or bring the player to the front.
 - Notifications with their icon, picture, text and buttons, when they arrive. Afterwards they are in the control center until you dismiss them, and a small dot says that there are new ones. Only a critical one stays in the pill. Messages can be answered right there, if the application offers it.
-- Downloads and file transfers with their progress, and pause, resume and cancel when the application allows it. It also says when one is finished or has failed.
+- Downloads and file transfers with their progress, and pause, resume and cancel when the application allows it. Several are shown together, and each one when you open them. It also says when one is finished or has failed.
 - A slim bar when the volume, the microphone or a brightness changes.
 - Short alerts: charger connected or removed, low battery, Bluetooth device connected, power mode changed.
-- A focus timer with breaks and a ring that counts down.
-- Keyboard layout changes, and a small dot while the microphone is in use, or a crossed out microphone if it is muted meanwhile.
+- A focus timer with breaks, and a plain timer for anything else, with a ring that counts down and a sound at the end. Both can run at once.
+- Keyboard layout changes, and small signs while the camera or the microphone is in use, or a crossed out microphone if it is muted meanwhile.
 - Two things at once: the pill splits, and a small bubble next to it shows the second one, such as the minutes left on the timer while the song stays in the pill.
 - When nothing is going on: the time, and the battery or the date.
 
@@ -53,7 +53,7 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 
 **Control center**
 
-- A grid of tiles that you can move, resize and hide: user and power, media, volume, sound output, app volumes, microphone, brightness, network, Bluetooth devices, do not disturb, notifications, KDE Connect, battery, power mode, light and dark, theme, focus timer and settings.
+- A grid of tiles that you can move, resize and hide: user and power, media, volume, sound output, app volumes, microphone, brightness, network, Bluetooth devices, do not disturb, notifications, KDE Connect, battery, power mode, light and dark, theme, focus timer, plain timer and settings.
 - The network tiles show the active connection and its address, and the signal strength for Wi-Fi. They show that there is a network, not whether the Internet can be reached.
 
 ## Install
@@ -105,12 +105,12 @@ kpackagetool6 --type Plasma/LayoutTemplate --remove com.manu028.dynamicisland.pa
 | Middle-click the bubble | Pauses the music, the timer or the download |
 | Swipe the bubble | Puts it away until it has something new |
 | Hold and drag | Moves the island |
-| Right-click | Control center, swap pill and bubble, focus timer, settings, lock position, reset position |
+| Right-click | Control center, swap pill and bubble, focus timer, plain timer, settings, lock position, reset position |
 | Esc, or click elsewhere | Closes it |
 
 To arrange the tiles, open the control center and click the pencil. Drag a tile onto another one to swap them, use its corner to resize it, and drag it to the tray at the bottom to hide it.
 
-The settings cover the island's size, text size and transparency, hiding it while nothing is going on, what it shows and for how long, the bubble, and the lengths of the focus timer. A shortcut on the **Keyboard Shortcuts** page opens the control center.
+The settings cover the island's size, text size and transparency, hiding it while nothing is going on, what it shows and for how long, the bubble, the lengths of the focus timer, and the sound of the timers. A shortcut on the **Keyboard Shortcuts** page opens the control center.
 
 ### With the keyboard or a screen reader
 
@@ -154,6 +154,8 @@ These are optional. Without one, only what needs it is unavailable:
 | `org.kde.plasma.private.battery`, `org.kde.plasma.private.batterymonitor` | Battery, power mode |
 | `org.kde.plasma.networkmanagement` and `nmcli` | Network |
 | `org.kde.bluezqt` | Bluetooth |
+| `org.kde.pipewire.monitor` | The sign for the camera |
+| `pw-play` or `paplay`, and a sound theme with `alarm-clock-elapsed` | The sound of the timers |
 | `org.kde.plasma.clock` | The time in the pill, without a timer of its own |
 | `kdeconnect-cli`, `org.kde.kdeconnect` | KDE Connect, and opening the files of a device that shares them |
 
@@ -224,7 +226,6 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Planned next. Items are not guaranteed and may change; [PLAN.md](PLAN.md) has the details.
 
-- **0.7** — a plain timer, all downloads instead of the newest one, and signs for the camera and a shared screen. Notifications that work without Plasma's own widget (0.7.0) and the bubble (0.7.1) are there already.
 - **0.8** — the battery of your phone, and dropping a file on the island to send it.
 - **0.9** — colours, what the pill shows when nothing is going on, and more languages. See [Translations](#translations) to add yours.
 - **1.0** — the first release that isn't a beta. Until then, reports from other setups help most: X11, several monitors, touch, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.

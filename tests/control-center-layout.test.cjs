@@ -31,7 +31,7 @@ test('the oldest layouts, with cells twice as large and no positions, are conver
 
 test('unusable layouts fall back to the default one', () => {
     const standard = plain(layout.parse(''));
-    assert.equal(standard.length, 14);
+    assert.equal(standard.length, 15);
     assertNoOverlap(plain(layout.pack(standard).tiles));
     for (const text of ['[]', '{}', '7', 'null', '[{"id":"gone"}]', '[null]'])
         assert.deepEqual(plain(layout.parse(text)), standard, text);

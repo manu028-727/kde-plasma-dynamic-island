@@ -1,95 +1,102 @@
 import QtQuick
-import org.kde.notificationmanager as NotificationManager
-import "../TextUtils.js" as TextUtils
+import "JobProgress.js" as JobProgress
 
-// The newest download, copy or other job that Plasma keeps track of.
+// The downloads, copies and other jobs that are running, the newest first.
 Item {
     id: jobs
 
     required property NotificationCenter notifications
 
-    readonly property bool active: runningCount > 0
-    readonly property int runningCount: notifications.model.activeJobsCount
-    readonly property int row: notifications.firstJob()
-    readonly property var details: notifications.value(row, NotificationManager.Notifications.JobDetailsRole, null)
-
-    readonly property string title: read("summary", NotificationManager.Notifications.SummaryRole) || i18n("Working")
-    readonly property string subtitle: read("text", NotificationManager.Notifications.BodyRole) || appName
-    readonly property string appName: read("applicationName", NotificationManager.Notifications.ApplicationNameRole)
-    readonly property var icon: details?.applicationIconName || notifications.value(row, NotificationManager.Notifications.ApplicationIconNameRole, "") || read("desktopEntry", NotificationManager.Notifications.DesktopEntryRole) || "folder-download"
-    // Of the file it writes, or of the folder if there are several.
-    readonly property string fileName: nameIn(String(details?.descriptionUrl || details?.effectiveDestUrl || ""))
-    // -1 while it is not known.
-    readonly property int percentage: Math.max(-1, Math.min(100, details?.percentage ?? notifications.value(row, NotificationManager.Notifications.PercentageRole, -1)))
-    readonly property bool suspended: (details?.state ?? notifications.value(row, NotificationManager.Notifications.JobStateRole, 0)) === NotificationManager.Notifications.JobStateSuspended
-    readonly property bool canSuspend: details?.suspendable ?? notifications.value(row, NotificationManager.Notifications.SuspendableRole, false)
-    readonly property bool canCancel: details?.killable ?? notifications.value(row, NotificationManager.Notifications.KillableRole, false)
-    readonly property string statusText: {
-        if (suspended)
-            return i18n("Paused");
-        if (!details)
-            return "";
-        if (details.speed > 0)
-            return formatSize(details.speed) + "/s";
-        if (details.totalBytes > 0)
-            return i18n("%1 of %2", formatSize(details.processedBytes), formatSize(details.totalBytes));
-        return appName;
+    property var keys: []
+    property var all: []
+    readonly property int count: all.length
+    readonly property bool active: count > 0
+    readonly property var newest: all[0] ?? null
+    readonly property bool several: count > 1
+    // The newest one, also for as long as its view fades out.
+    readonly property Job latest: Job {
+        center: jobs.notifications
+        key: jobs.latestKey
     }
+    property string latestKey: ""
+
+    // Of the only one, or of all of them together.
+    readonly property string title: several ? i18np("%1 transfer", "%1 transfers", count) : newest?.title ?? ""
+    readonly property string subtitle: several ? all.map((job) => job.name).join(", ") : newest?.subtitle ?? ""
+    readonly property string fileName: several ? "" : newest?.fileName ?? ""
+    readonly property int percentage: several ? JobProgress.overall(all, done) : newest?.percentage ?? -1
+    readonly property bool suspended: active && all.every((job) => job.suspended)
+    // The sizes of those that have finished since the first of these began.
+    property var done: []
 
     signal started()
 
-    // The details object first, since the model's own roles leave some things out.
-    function read(property, role) {
-        return TextUtils.cleanText(details?.[property] || notifications.value(row, role, ""));
-    }
-
-    function nameIn(url) {
-        const name = url.replace(/\/+$/, "").split("/").pop();
-        try {
-            return decodeURIComponent(name);
-        } catch (error) {
-            // Not every file name is valid text.
-            return name;
-        }
-    }
-
-    function formatSize(bytes) {
-        const units = ["B", "KiB", "MiB", "GiB", "TiB"];
-        let value = Math.max(0, bytes);
-        let unit = 0;
-        while (value >= 1024 && unit < units.length - 1) {
-            value /= 1024;
-            unit++;
-        }
-        return value.toFixed(unit === 0 || value >= 100 ? 0 : value >= 10 ? 1 : 2) + " " + units[unit];
-    }
-
     function toggleSuspended() {
-        if (row < 0 || !canSuspend)
+        const on = !suspended;
+        all.forEach((job) => job.setSuspended(on));
+    }
+
+    function refresh() {
+        const now = notifications.lines.filter((one) => one.running).map((one) => one.key);
+        if (now.join() === keys.join())
             return ;
 
-        const index = notifications.model.index(row, 0);
-        if (suspended)
-            notifications.model.resumeJob(index);
-        else
-            notifications.model.suspendJob(index);
+        const ended = all.filter((job) => !now.includes(job.key) && isDone(job.key)).map((job) => job.total);
+        const more = now.some((key) => !keys.includes(key));
+        done = now.length > 0 ? done.concat(ended) : [];
+        keys = now;
+        if (ready && more)
+            Qt.callLater(started);
+
     }
 
-    function cancel() {
-        if (row >= 0 && canCancel)
-            notifications.model.killJob(notifications.model.index(row, 0));
+    // Neither cancelled nor failed.
+    function isDone(key) {
+        const one = notifications.entryOf(key);
+        return one !== null && !one.running && !one.canceled && !one.failed;
+    }
+
+    function collect() {
+        const found = [];
+        for (let i = 0; i < entries.count; ++i) {
+            if (entries.objectAt(i))
+                found.push(entries.objectAt(i));
+
+        }
+        all = found;
+        if (found.length > 0)
+            latestKey = found[0].key;
 
     }
 
     // Not for jobs that were already running when the island was loaded.
     property bool ready: false
-    property int lastRunningCount: 0
-    onRunningCountChanged: {
-        // Later, when everything that depends on the count has been updated as well.
-        if (ready && runningCount > lastRunningCount)
-            Qt.callLater(started);
 
-        lastRunningCount = runningCount;
+    Component.onCompleted: {
+        refresh();
+        ready = true;
     }
-    Component.onCompleted: Qt.callLater(() => ready = true)
+
+    Connections {
+        function onListRevisionChanged() {
+            jobs.refresh();
+        }
+
+        target: jobs.notifications
+    }
+
+    Instantiator {
+        id: entries
+
+        model: jobs.keys
+        onObjectAdded: jobs.collect()
+        onObjectRemoved: Qt.callLater(jobs.collect)
+
+        delegate: Job {
+            required property string modelData
+
+            center: jobs.notifications
+            key: modelData
+        }
+    }
 }

@@ -18,58 +18,76 @@ Item {
         current = next;
     }
 
-    // Something is listening.
-    Rectangle {
-        anchors.right: parent.right
-        anchors.rightMargin: Theme.px(5)
-        anchors.verticalCenter: parent.verticalCenter
-        width: Theme.px(5)
-        height: width
-        radius: width / 2
-        color: Theme.mint
-        scale: face.app.microphoneShown && !face.app.microphone.muted ? 1 : 0
-        visible: scale > 0
+    // Small signs at the end, one above the other: something new in the list, a camera or the
+    // microphone in use.
+    Column {
+        id: signs
 
-        Behavior on scale {
-            NumberAnimation {
-                duration: Theme.fadeInDuration
-                easing.type: Easing.OutBack
-            }
-        }
-    }
+        // Then the outer ones have to stay clear of the round corners.
+        readonly property bool full: face.app.unreadShown && face.app.cameraShown && face.app.microphoneShown
 
-    // There is something new in the list. Above the other one if both are there.
-    Rectangle {
-        anchors.right: parent.right
-        anchors.rightMargin: Theme.px(5)
-        anchors.verticalCenter: parent.verticalCenter
-        anchors.verticalCenterOffset: face.app.microphoneShown ? -Theme.px(face.app.microphone.muted ? 10 : 8) : 0
-        width: Theme.px(5)
-        height: width
-        radius: width / 2
-        color: Theme.sand
-        scale: face.app.unreadShown ? 1 : 0
-        visible: scale > 0
-
-        Behavior on scale {
-            NumberAnimation {
-                duration: Theme.fadeInDuration
-                easing.type: Easing.OutBack
-            }
-        }
-    }
-
-    // It is listening, but hears nothing.
-    Glyph {
         anchors.right: parent.right
         anchors.rightMargin: Theme.px(2)
         anchors.verticalCenter: parent.verticalCenter
-        name: "mic-off"
-        size: Theme.px(12)
-        weight: 2.6
-        color: Theme.coral
-        scale: face.app.microphoneShown && face.app.microphone.muted ? size / 12 : 0
+        width: Theme.px(12)
+        spacing: full ? Theme.px(2) : Theme.px(3)
+
+        Sign {
+            shown: face.app.unreadShown
+            color: Theme.sand
+        }
+
+        Sign {
+            shown: face.app.cameraShown
+            glyph: "camera"
+        }
+
+        Sign {
+            shown: face.app.microphoneShown
+            glyph: face.app.microphone.muted ? "mic-off" : ""
+            color: face.app.microphone.muted ? Theme.coral : Theme.mint
+        }
+    }
+
+    // A dot, or a symbol where a dot wouldn't say enough.
+    component Sign: Item {
+        id: sign
+
+        property bool shown: false
+        property string glyph: ""
+        property color color: Theme.mint
+
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.horizontalCenterOffset: signs.full && glyph === "" ? -Theme.px(3) : 0
+        width: parent.width
+        height: glyph === "" ? Theme.px(5) : Theme.px(11)
         visible: scale > 0
+        scale: shown ? 1 : 0
+
+        Behavior on scale {
+            NumberAnimation {
+                duration: Theme.fadeInDuration
+                easing.type: Easing.OutBack
+            }
+        }
+
+        Rectangle {
+            visible: sign.glyph === ""
+            anchors.centerIn: parent
+            width: Theme.px(5)
+            height: width
+            radius: width / 2
+            color: sign.color
+        }
+
+        Glyph {
+            visible: sign.glyph !== ""
+            anchors.centerIn: parent
+            name: sign.glyph || "mic-off"
+            size: Theme.px(12)
+            weight: 2.6
+            color: sign.color
+        }
     }
 
     Repeater {

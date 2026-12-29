@@ -2,6 +2,25 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.7.2
+
+More to show, and a crash fixed.
+
+### Fixed
+
+- Plasma could crash some time after a download or a copy had finished. This was in every version since 0.3.1, so please update.
+
+### New
+
+- A plain timer for tea or laundry, next to the focus timer. "Set a timer…" in the right-click menu, or its tile in the control center, asks how long: 5, 10, 15 or 30 minutes start it at once, any other time can be set with the buttons, the wheel or by typing it. Both timers can run together, and both go on after a restart.
+- A sound when a timer is over, also during Do not disturb. A setting turns it off.
+- All downloads and copies instead of only the newest one. The ring shows them together, and opening it lists each one with pause and cancel.
+- A small sign in the pill while an application uses the camera, like the dot for the microphone. A setting turns it off.
+
+### Changed
+
+- The default control center has the new timer tile next to a smaller one for the focus timer. A layout you have changed stays as it is; the new tile is in the tray of the edit mode.
+
 ## 0.7.1
 
 Two things at once.

@@ -75,7 +75,7 @@ Item {
             app.tileDrag.reset();
         else if (app.layout.editing)
             app.layout.cancelEdit();
-        else if (app.activities.keepsTime(island.goal))
+        else if (app.activities.keepsTime(island.goal) || island.interrupted.includes("control"))
             island.goBack();
         else
             island.close();

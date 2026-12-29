@@ -12,6 +12,9 @@ QtObject {
     readonly property bool levelActivityEnabled: Plasmoid.configuration.levelActivityEnabled !== false
     readonly property bool alertActivityEnabled: Plasmoid.configuration.alertActivityEnabled !== false
     readonly property bool microphoneDotEnabled: Plasmoid.configuration.microphoneDotEnabled !== false
+    readonly property bool cameraSignEnabled: Plasmoid.configuration.cameraSignEnabled !== false
+    readonly property bool timerSoundEnabled: Plasmoid.configuration.timerSoundEnabled !== false
+    readonly property int timerMinutes: within(Plasmoid.configuration.timerMinutes, 1, 1440, 10)
     // An island that doesn't show something must not take Plasma's pop-up for it away.
     readonly property bool replaceNotificationPopups: Plasmoid.configuration.replaceNotificationPopups === true && notificationActivityEnabled
     readonly property bool replaceLevelPopups: Plasmoid.configuration.replaceLevelPopups === true && levelActivityEnabled
@@ -24,7 +27,8 @@ QtObject {
         const names = {
             "media": "bubbleMedia",
             "job": "bubbleJobs",
-            "timer": "bubbleTimer"
+            "timer": "bubbleTimer",
+            "plainTimer": "bubbleTimer"
         };
         return !names[key] || Plasmoid.configuration[names[key]] !== false;
     }

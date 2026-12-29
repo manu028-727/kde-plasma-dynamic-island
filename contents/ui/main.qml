@@ -32,6 +32,7 @@ PlasmoidItem {
     readonly property alias audio: audio
     readonly property alias bluetooth: bluetooth
     readonly property alias brightness: brightness
+    readonly property alias camera: camera
     readonly property alias clock: clock
     readonly property alias focusTimer: focusTimer
     readonly property alias jobs: jobs
@@ -43,6 +44,7 @@ PlasmoidItem {
     readonly property alias network: network
     readonly property alias notifications: notifications
     readonly property alias popups: popups
+    readonly property alias plainTimer: plainTimer
     readonly property alias power: power
     readonly property alias session: session
     readonly property alias turns: turns
@@ -52,6 +54,9 @@ PlasmoidItem {
     // Plasma keeps a removed widget for a minute, in case that is undone.
     property bool removed: false
     readonly property bool microphoneShown: settings.microphoneDotEnabled && microphone.inUse
+    readonly property bool cameraShown: settings.cameraSignEnabled && camera.inUse
+    // The island asks how long the plain timer shall run.
+    property bool settingTimer: false
     readonly property string unreadText: unreadShown ? i18np("%1 new notification", "%1 new notifications", turns.unread) : ""
     readonly property bool unreadShown: settings.unreadDotEnabled && turns.unread > 0 && island.pillKey !== "notice"
     readonly property bool controlCenterOpen: island.goal === "control"
@@ -84,6 +89,42 @@ PlasmoidItem {
         island.look("notice");
         // When it comes back.
         wantsNotifications = true;
+    }
+
+    function setTimer() {
+        settingTimer = true;
+        if (island.goal === "control")
+            island.look("setup");
+        else
+            island.show("setup", true);
+    }
+
+    function startTimer(minutes) {
+        Plasmoid.configuration.timerMinutes = minutes;
+        plainTimer.startPlain(minutes);
+        settingTimer = false;
+        // The pill shows it from now on. The control center comes back by itself.
+        if (island.goal === "setup" && island.interrupted.length === 0)
+            island.close();
+
+    }
+
+    // A timer is over. Each has a function of its own, or callLater() would only keep the last
+    // one if both are over at once.
+    function announceFocus() {
+        island.announce("timer");
+    }
+
+    function announcePlainTimer() {
+        island.announce("plainTimer");
+    }
+
+    // From the system's own collection. Not as a notification sound: "Do not disturb" would mute
+    // that, but whoever sets a timer wants to hear it.
+    function ring() {
+        if (settings.timerSoundEnabled)
+            commandRunner.run("IFS=:; for d in ${XDG_DATA_DIRS:-/usr/local/share:/usr/share}; do for t in ocean freedesktop; do f=\"$d/sounds/$t/stereo/alarm-clock-elapsed.oga\"; if [ -e \"$f\" ]; then pw-play --media-role=Alarm \"$f\" || paplay \"$f\"; exit; fi; done; done");
+
     }
 
     function showNotifications() {
@@ -236,9 +277,27 @@ PlasmoidItem {
         savedText: Plasmoid.configuration.focusTimer
         onSaveRequested: (text) => Plasmoid.configuration.focusTimer = text
         onFinished: {
-            Qt.callLater(island.announce, "timer");
+            Qt.callLater(root.announceFocus);
+            root.ring();
             root.say([title, detail]);
         }
+    }
+
+    FocusTimer {
+        id: plainTimer
+
+        plain: true
+        savedText: Plasmoid.configuration.plainTimer
+        onSaveRequested: (text) => Plasmoid.configuration.plainTimer = text
+        onFinished: {
+            Qt.callLater(root.announcePlainTimer);
+            root.ring();
+            root.say([title, detail]);
+        }
+    }
+
+    Camera {
+        id: camera
     }
 
     Levels {
@@ -321,6 +380,9 @@ PlasmoidItem {
         function onGoalChanged() {
             if (island.goal !== "notice" && !island.interrupted.includes("notice"))
                 turns.putAway();
+
+            if (island.goal !== "setup" && !island.interrupted.includes("setup"))
+                root.settingTimer = false;
 
         }
 
@@ -414,6 +476,12 @@ PlasmoidItem {
                 app: root
             },
             Activities.TimerActivity {
+                timer: focusTimer
+            },
+            Activities.TimerActivity {
+                timer: plainTimer
+            },
+            Activities.TimerSetupActivity {
                 app: root
             },
             Activities.KeyboardActivity {
@@ -443,7 +511,7 @@ PlasmoidItem {
         onBubbleFrameNeeded: bubbleWindow.requestDrawn()
         blocked: root.removed || root.outOfSight || !islandMover.placed || islandMover.lifted
         hidesWhenIdle: settings.hideWhenIdle
-        hasMore: root.microphoneShown || root.unreadShown
+        hasMore: root.microphoneShown || root.cameraShown || root.unreadShown
         onPillFrameNeeded: pillWindow.requestDrawn()
         onClosing: {
             tileDrag.reset();
