@@ -181,3 +181,22 @@ function without(layout, index) {
         return i !== index;
     });
 }
+
+// The tiles as they are read, line by line, each with its index in the layout.
+function inReadingOrder(layout) {
+    const tiles = pack(layout).tiles;
+    return layout.map(function(item, index) {
+        return Object.assign({ "index": index }, item);
+    }).sort(function(left, right) {
+        return tiles[left.id].row - tiles[right.id].row || tiles[left.id].col - tiles[right.id].col;
+    });
+}
+
+// One step with the keyboard. It moves past whatever is in its way.
+function moveBy(layout, index, cols, rows) {
+    const item = layout[index];
+    const place = pack(layout).tiles[item.id];
+    const col = clampInt(place.col + cols, 0, COLUMNS - place.w);
+    const row = Math.max(0, place.row + rows);
+    return col === place.col && row === place.row ? layout : insertAt(without(layout, index), item, col, row);
+}

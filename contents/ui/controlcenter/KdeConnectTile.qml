@@ -131,6 +131,7 @@ ListTile {
                         enabled: !tile.app.layout.editing
                         glyph: modelData.glyph
                         tooltipText: modelData.text
+                        Accessible.description: row.modelData.name
                         onClicked: modelData.action === "files" ? files.item.open() : tile.kdeConnect.send(row.modelData.id, modelData.action)
                     }
                 }

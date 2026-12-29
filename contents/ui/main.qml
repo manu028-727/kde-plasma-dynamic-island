@@ -52,6 +52,13 @@ PlasmoidItem {
     readonly property bool microphoneShown: settings.microphoneDotEnabled && microphone.inUse
     readonly property bool controlCenterOpen: island.goal === "control"
 
+    // For a screen reader: what only the island shows. PillGestures.qml passes it on.
+    signal said(string text)
+
+    function say(parts) {
+        said(parts.filter((part) => part.length > 0).join(". "));
+    }
+
     // The first position is wherever the widget was dropped. From then on only the saved one
     // counts, until it is reset.
     function placeAtHost() {
@@ -161,7 +168,10 @@ PlasmoidItem {
         power: root.power
         bluetooth: root.bluetooth
         watching: settings.alertActivityEnabled
-        onRaised: island.hint("alert")
+        onRaised: {
+            island.hint("alert");
+            root.say([title, subtitle]);
+        }
     }
 
     Audio {
@@ -189,7 +199,10 @@ PlasmoidItem {
         breakMinutes: settings.breakMinutes
         savedText: Plasmoid.configuration.focusTimer
         onSaveRequested: (text) => Plasmoid.configuration.focusTimer = text
-        onFinished: Qt.callLater(island.announce, "timer")
+        onFinished: {
+            Qt.callLater(island.announce, "timer");
+            root.say([title, detail]);
+        }
     }
 
     Levels {
@@ -199,7 +212,21 @@ PlasmoidItem {
         brightness: root.brightness
         microphone: root.microphone
         watching: settings.levelActivityEnabled
-        onChanged: island.hint("level")
+        onChanged: {
+            island.hint("level");
+            // Plasma's own pop-up says it otherwise.
+            if (settings.replaceLevelPopups)
+                levelSpoken.restart();
+
+        }
+    }
+
+    // Only where it ends up, not every step.
+    Timer {
+        id: levelSpoken
+
+        interval: 300
+        onTriggered: root.say([levels.title, levels.text])
     }
 
     Microphone {
@@ -212,8 +239,13 @@ PlasmoidItem {
         bodyCharacters: settings.notificationBodyCharacters
         // "Do not disturb" goes for the island as well, except for what is critical.
         onArrived: {
-            if (!popups.quiet || isCritical(latest))
-                island.announce("notice");
+            if (popups.quiet && !isCritical(latest))
+                return ;
+
+            island.announce("notice");
+            // Plasma's own pop-up says it otherwise.
+            if (settings.replaceNotificationPopups)
+                root.say([appName(latest), title(latest), body(latest)]);
 
         }
     }
@@ -342,6 +374,7 @@ PlasmoidItem {
 
         savedText: Plasmoid.configuration.controlCenterLayoutJson
         onSaveRequested: (text) => Plasmoid.configuration.controlCenterLayoutJson = text
+        onSaid: (text) => root.said(text)
     }
 
     TileDrag {

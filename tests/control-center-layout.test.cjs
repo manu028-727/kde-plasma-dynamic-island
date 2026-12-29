@@ -77,3 +77,26 @@ test('settling a settled layout changes nothing', () => {
     assert.deepEqual(plain(layout.settle(once)), once);
     assert.ok(layout.same(once, layout.parse(JSON.stringify(once))));
 });
+
+test('the tiles are read line by line, whatever order they were saved in', () => {
+    const saved = [tile('theme', 3, 2, 4, 2), tile('media', 6, 2, 0, 0), tile('volume', 1, 4, 7, 0), tile('wifi', 4, 2, 0, 2)];
+    assert.deepEqual(plain(layout.inReadingOrder(saved)).map((t) => [t.id, t.index]), [['media', 1], ['volume', 2], ['wifi', 3], ['theme', 0]]);
+});
+
+test('with the keyboard a tile moves one cell at a time, past the others', () => {
+    let tiles = [tile('wifi', 2, 2, 0, 0), tile('theme', 2, 2, 2, 0)];
+    const move = (cols, rows) => {
+        const index = tiles.findIndex((t) => t.id === 'wifi');
+        tiles = plain(layout.settle(layout.moveBy(tiles, index, cols, rows)));
+        const places = Object.fromEntries(tiles.map((t) => [t.id, t]));
+        assertNoOverlap(places);
+        return [places.wifi.col, places.wifi.row];
+    };
+    assert.deepEqual(move(-1, 0), [0, 0], 'it stays at the edge');
+    assert.deepEqual(move(1, 0), [1, 0]);
+    assert.deepEqual(move(1, 0), [2, 0]);
+    assert.deepEqual(move(0, 1), [2, 1]);
+    for (let i = 0; i < 9; ++i)
+        move(1, 0);
+    assert.deepEqual(move(1, 0), [6, 1], 'and at the other one');
+});

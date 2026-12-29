@@ -13,6 +13,8 @@ Item {
     property bool emphasized: false
     // No background until the pointer is on it.
     property bool bare: false
+    // Reached with the Tab key, not with a click.
+    readonly property bool focusedByKeyboard: activeFocus && mouse.byKeyboard
 
     signal clicked()
 
@@ -40,7 +42,7 @@ Item {
             return button.bare ? "transparent" : Theme.raised;
         }
         border.color: Theme.sea
-        border.width: button.activeFocus && mouse.byKeyboard ? 2 : 0
+        border.width: button.focusedByKeyboard ? 2 : 0
 
         Behavior on color {
             ColorAnimation {
@@ -78,7 +80,7 @@ Item {
 
     }
 
-    QQC2.ToolTip.visible: button.visible && (mouse.containsMouse || button.activeFocus && mouse.byKeyboard) && button.tooltipText.length > 0
+    QQC2.ToolTip.visible: button.visible && (mouse.containsMouse || button.focusedByKeyboard) && button.tooltipText.length > 0
     QQC2.ToolTip.text: button.tooltipText
     QQC2.ToolTip.delay: 500
 }

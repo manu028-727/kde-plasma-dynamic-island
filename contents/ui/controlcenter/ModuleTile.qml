@@ -37,6 +37,11 @@ Loader {
     }
 
     sourceComponent: components[moduleId] ?? null
+    onLoaded: {
+        if (item.kind !== undefined)
+            item.kind = Qt.binding(() => tile.app.layout.names[tile.moduleId]);
+
+    }
 
     Component {
         id: userPower
@@ -121,6 +126,7 @@ Loader {
             detail: network.wifiEnabled && network.overview.wifiSignal >= 0 ? i18n("Signal %1%", network.overview.wifiSignal) : ""
             active: network.wifiEnabled && network.wifiAvailable
             available: network.wifiAvailable
+            toggles: available
             actions: tile.settingsAction("network", i18n("Network settings"))
             onTriggered: network.wifiAvailable ? network.toggleWifi() : app.session.openSettings("network")
         }
@@ -147,6 +153,7 @@ Loader {
             detail: adapter.available && adapter.powered ? adapter.detail : ""
             active: adapter.powered && adapter.available
             available: adapter.available
+            toggles: available
             actions: tile.settingsAction("bluetooth", i18n("Bluetooth settings"))
             onTriggered: adapter.available ? adapter.togglePower() : app.session.openSettings("bluetooth")
         }
@@ -226,6 +233,7 @@ Loader {
             title: !control.darkModeAvailable ? i18n("Appearance") : control.dark ? i18n("Dark") : i18n("Light")
             subtitle: control.darkModeAvailable ? i18n("Appearance") : i18n("Open settings")
             active: control.dark
+            toggles: control.darkModeAvailable
             onTriggered: control.darkModeAvailable ? control.toggleDark() : app.session.openSettings("appearance")
         }
     }

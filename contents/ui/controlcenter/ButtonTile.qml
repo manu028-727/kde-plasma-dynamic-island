@@ -11,6 +11,10 @@ MouseArea {
     required property var app
     property string glyph: ""
     property string title: ""
+    // What it is, for a screen reader, where the title only says how it is: "Connected".
+    property string kind: ""
+    // A click switches it on and off.
+    property bool toggles: false
     property string subtitle: ""
     // Only where there is room, and in the tooltip.
     property string detail: ""
@@ -33,8 +37,10 @@ MouseArea {
     enabled: !app.layout.editing
     activeFocusOnTab: enabled
     Accessible.role: Accessible.Button
-    Accessible.name: title
-    Accessible.description: subtitle + (detail.length > 0 ? ". " + detail : "")
+    Accessible.name: kind.length > 0 && kind !== title ? kind + ": " + title : title
+    Accessible.description: [subtitle, detail].filter((text) => text.length > 0).join(". ")
+    Accessible.checkable: toggles
+    Accessible.checked: toggles && active
     Accessible.onPressAction: triggered()
     Keys.onSpacePressed: triggered()
     Keys.onReturnPressed: triggered()
@@ -88,6 +94,7 @@ MouseArea {
             width: parent.width
             text: tile.title
             textFormat: Text.PlainText
+            Accessible.ignored: true
             color: Theme.text
             font.pixelSize: tile.large ? Theme.fontTitle : Theme.fontBody
             font.weight: Font.DemiBold
@@ -100,6 +107,7 @@ MouseArea {
             visible: text.length > 0
             text: tile.subtitle
             textFormat: Text.PlainText
+            Accessible.ignored: true
             color: Theme.textMuted
             font.pixelSize: tile.large ? Theme.fontBody : Theme.fontSmall
             elide: Text.ElideRight
@@ -111,6 +119,7 @@ MouseArea {
             visible: tile.large && text.length > 0
             text: tile.detail.split("\n")[0]
             textFormat: Text.PlainText
+            Accessible.ignored: true
             color: Theme.textMuted
             font.pixelSize: Theme.fontSmall
             elide: Text.ElideRight

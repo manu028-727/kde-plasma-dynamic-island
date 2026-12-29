@@ -243,7 +243,7 @@ msgstr ""
 
 #: contents/ui/configGeneral.qml
 #: contents/ui/controlcenter/ControlCenterPage.qml
-#: contents/ui/pill/PillMenu.qml
+#: contents/ui/island/IslandSurface.qml contents/ui/pill/PillMenu.qml
 msgid "Control center"
 msgstr ""
 
@@ -278,6 +278,7 @@ msgid "Power settings"
 msgstr ""
 
 #: contents/ui/controlcenter/ControlCenterPage.qml
+#: contents/ui/island/IslandSurface.qml
 msgid "Edit tiles"
 msgstr ""
 
@@ -371,6 +372,18 @@ msgstr ""
 msgid "Settings"
 msgstr ""
 
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Column %1, row %2"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "%1 wide, %2 high"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "%1 is hidden"
+msgstr ""
+
 #: contents/ui/controlcenter/FocusTile.qml contents/ui/system/FocusTimer.qml
 msgid "Focus"
 msgstr ""
@@ -393,6 +406,10 @@ msgstr ""
 
 #: contents/ui/controlcenter/HiddenTiles.qml
 msgid "Drop a tile here to hide it."
+msgstr ""
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Hidden. Press Enter to show it."
 msgstr ""
 
 #: contents/ui/controlcenter/KdeConnectTile.qml
@@ -437,6 +454,10 @@ msgstr ""
 
 #: contents/ui/controlcenter/MediaTile.qml
 msgid "Media player"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleCard.qml
+msgid "Arrow keys move it, Shift and arrow keys resize it, Delete hides it."
 msgstr ""
 
 #: contents/ui/controlcenter/ModuleTile.qml

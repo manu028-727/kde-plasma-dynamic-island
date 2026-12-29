@@ -91,6 +91,7 @@ Rectangle {
 
             x: Theme.px(33)
             height: parent.height
+            Accessible.ignored: true
             text: tray.app.layout.names[entry.moduleId]
             color: Theme.text
             font.pixelSize: Theme.fontBody
@@ -110,10 +111,11 @@ Rectangle {
             cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
             Accessible.role: Accessible.Button
             Accessible.name: tray.app.layout.names[entry.moduleId]
-            Accessible.onPressAction: entry.add()
-            Keys.onSpacePressed: entry.add()
-            Keys.onReturnPressed: entry.add()
-            Keys.onEnterPressed: entry.add()
+            Accessible.description: i18n("Hidden. Press Enter to show it.")
+            Accessible.onPressAction: tray.app.layout.show(entry.moduleId)
+            Keys.onSpacePressed: tray.app.layout.show(entry.moduleId)
+            Keys.onReturnPressed: tray.app.layout.show(entry.moduleId)
+            Keys.onEnterPressed: tray.app.layout.show(entry.moduleId)
             onPressed: (mouse) => {
                 start = Qt.point(mouse.x, mouse.y);
                 moved = false;

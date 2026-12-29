@@ -239,7 +239,7 @@ msgstr "Avvialo dal menu del clic destro sull'isola, o dal suo riquadro nel cent
 
 #: contents/ui/configGeneral.qml
 #: contents/ui/controlcenter/ControlCenterPage.qml
-#: contents/ui/pill/PillMenu.qml
+#: contents/ui/island/IslandSurface.qml contents/ui/pill/PillMenu.qml
 msgid "Control center"
 msgstr "Centro di controllo"
 
@@ -274,6 +274,7 @@ msgid "Power settings"
 msgstr "Impostazioni di alimentazione"
 
 #: contents/ui/controlcenter/ControlCenterPage.qml
+#: contents/ui/island/IslandSurface.qml
 msgid "Edit tiles"
 msgstr "Modifica i riquadri"
 
@@ -367,6 +368,18 @@ msgstr "Timer di concentrazione"
 msgid "Settings"
 msgstr "Impostazioni"
 
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Column %1, row %2"
+msgstr "Colonna %1, riga %2"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "%1 wide, %2 high"
+msgstr "Larghezza %1, altezza %2"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "%1 is hidden"
+msgstr "Nascosto: %1"
+
 #: contents/ui/controlcenter/FocusTile.qml contents/ui/system/FocusTimer.qml
 msgid "Focus"
 msgstr "Concentrazione"
@@ -390,6 +403,10 @@ msgstr "Riquadri nascosti. Trascinali nella griglia, o qui per nasconderli."
 #: contents/ui/controlcenter/HiddenTiles.qml
 msgid "Drop a tile here to hide it."
 msgstr "Rilascia qui un riquadro per nasconderlo."
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Hidden. Press Enter to show it."
+msgstr "Nascosto. Premi Invio per mostrarlo."
 
 #: contents/ui/controlcenter/KdeConnectTile.qml
 msgid "KDE Connect"
@@ -434,6 +451,10 @@ msgstr "Niente in riproduzione"
 #: contents/ui/controlcenter/MediaTile.qml
 msgid "Media player"
 msgstr "Lettore multimediale"
+
+#: contents/ui/controlcenter/ModuleCard.qml
+msgid "Arrow keys move it, Shift and arrow keys resize it, Delete hides it."
+msgstr "Le frecce lo spostano, Maiusc e le frecce lo ridimensionano, Canc lo nasconde."
 
 #: contents/ui/controlcenter/ModuleTile.qml
 msgid "No output"

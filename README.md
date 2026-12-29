@@ -108,6 +108,14 @@ To arrange the tiles, open the control center and click the pencil. Drag a tile 
 
 The settings cover the island's size, text size and transparency, hiding it while nothing is going on, what it shows and for how long, and the lengths of the focus timer. A shortcut on the **Keyboard Shortcuts** page opens the control center.
 
+### With the keyboard or a screen reader
+
+Set a shortcut on the **Keyboard Shortcuts** page of the settings to open the control center. In it, Tab goes from tile to tile, Enter or Space uses one, the arrow keys change a slider, and Esc closes it. Delete dismisses a notification.
+
+While the tiles are edited, the arrow keys move the selected one, Shift and the arrow keys resize it, and Delete hides it. Enter on a hidden one brings it back.
+
+Everything has a name for screen readers. With Qt 6.8 or later, alerts and the end of the focus timer are also spoken, and so are notifications and the volume if the island replaces Plasma's pop-ups for them.
+
 ### Instead of Plasma's own pop-ups
 
 Two settings, both off by default, switch off the pop-ups that the island replaces. Plasma has no finer switches for them, so they do a little more than that:
@@ -211,7 +219,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 Planned and possible directions for the project. Items are not guaranteed and may change.
 
 - **More languages** — English and Italian are there. See [Translations](#translations) to add yours.
-- **Accessibility** — core controls now expose accessible names, roles, keyboard activation, and focus indicators; broader screen-reader QA is still planned.
+- **Accessibility** — the island has been tried out with the Orca screen reader, but not by somebody who depends on one. Reports are very welcome.
 - **Theming options** — the size, text size and transparency can be set; corners and accent colours may follow.
 
 ## Credits

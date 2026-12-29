@@ -161,6 +161,7 @@ KCM.SimpleKCM {
             id: notificationPopupDurationSeconds
 
             Kirigami.FormData.label: i18n("Open by itself for:")
+            spokenName: i18n("Notifications") + ": " + Kirigami.FormData.label
             enabled: notificationActivityEnabled.checked
         }
 
@@ -178,6 +179,7 @@ KCM.SimpleKCM {
         PlasmaSpinBox {
             id: notificationBodyCharacterLimit
 
+            spokenName: notificationBodyLineLimit.spokenName
             enabled: notificationActivityEnabled.checked
             from: 40
             to: 1000
@@ -205,9 +207,12 @@ KCM.SimpleKCM {
             Kirigami.FormData.label: i18n("Switch off:")
             enabled: notificationActivityEnabled.checked
             text: i18n("Plasma's notification pop-ups")
+            Accessible.description: notificationHint.text
         }
 
         Hint {
+            id: notificationHint
+
             text: i18n("Plasma can only do this with Do not disturb. It stays on while this is ticked, and notifications make no sound. Ending Do not disturb in Plasma unticks this.")
         }
 
@@ -216,9 +221,13 @@ KCM.SimpleKCM {
 
             enabled: levelActivityEnabled.checked
             text: i18n("Plasma's pop-ups for volume and brightness")
+            Accessible.name: replaceNotificationPopups.Kirigami.FormData.label + " " + text
+            Accessible.description: levelHint.text
         }
 
         Hint {
+            id: levelHint
+
             text: i18n("Plasma has one switch for all its pop-ups of this kind, so some others go as well, for example when the touchpad is switched off.")
         }
 

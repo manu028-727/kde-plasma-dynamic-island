@@ -52,7 +52,7 @@ ListTile {
             activeFocusOnTab: enabled
             Accessible.role: Accessible.Button
             Accessible.name: notifications.title(modelData)
-            Accessible.description: notifications.appName(modelData)
+            Accessible.description: [notifications.appName(modelData), body].filter((text) => text.length > 0).join(". ")
             Accessible.onPressAction: notifications.open(modelData)
             Keys.onSpacePressed: notifications.open(modelData)
             Keys.onReturnPressed: notifications.open(modelData)
@@ -125,6 +125,7 @@ ListTile {
                 size: Theme.px(28)
                 glyph: "close"
                 tooltipText: i18n("Dismiss")
+                Accessible.description: row.notifications.title(row.modelData)
                 enabled: row.enabled && row.notifications.isClosable(row.modelData)
                 onClicked: row.notifications.close(row.modelData)
             }

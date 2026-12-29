@@ -79,8 +79,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.5.2-beta
-    git push origin v0.5.2-beta
+    git tag v0.5.3-beta
+    git push origin v0.5.3-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

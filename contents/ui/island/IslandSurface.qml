@@ -14,10 +14,53 @@ Item {
     readonly property IslandState island: app.island
     readonly property IslandShape shape: island.shape
 
+    // What has opened, or is about to.
+    readonly property var shown: app.activities.providerByKey(island.goal)
+    // For a screen reader. Not a binding: a countdown in it would be read out every second. All
+    // in one, because Orca reads a description twice.
+    property string spokenName: i18n("Dynamic Island")
+
+    function describe() {
+        if (island.goal === "control")
+            spokenName = app.layout.editing ? i18n("Edit tiles") : i18n("Control center");
+        else
+            spokenName = [shown?.title, shown?.subtitle].filter((text) => text).join(". ") || i18n("Dynamic Island");
+    }
+
+    Component.onCompleted: describe()
+
+    Connections {
+        function onGoalChanged() {
+            surface.describe();
+        }
+
+        target: surface.island
+    }
+
+    Connections {
+        function onEditingChanged() {
+            surface.describe();
+        }
+
+        target: surface.app.layout
+    }
+
+    Connections {
+        function onArrived() {
+            surface.describe();
+        }
+
+        target: surface.app.notifications
+    }
+
     focus: true
     Accessible.role: Accessible.Grouping
-    Accessible.name: i18n("Dynamic Island")
-    Accessible.description: app.activities.title + ". " + app.activities.subtitle
+    Accessible.name: spokenName
+    Keys.onDeletePressed: {
+        if (shown?.dismissable)
+            shown.dismiss();
+
+    }
     Keys.onEscapePressed: {
         if (app.tileDrag.busy)
             app.tileDrag.reset();

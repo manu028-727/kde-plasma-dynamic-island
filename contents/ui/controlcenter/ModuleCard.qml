@@ -19,6 +19,41 @@ Rectangle {
     readonly property TileDrag drag: app.tileDrag
     readonly property bool editing: app.layout.editing
 
+    // Already heard, when it gets the focus back after a step.
+    property bool explained: false
+
+    // Arrow keys move it, with Shift they resize it.
+    function press(event) {
+        const cols = event.key === Qt.Key_Left ? -1 : event.key === Qt.Key_Right ? 1 : 0;
+        const rows = event.key === Qt.Key_Up ? -1 : event.key === Qt.Key_Down ? 1 : 0;
+        if (cols || rows) {
+            if (event.modifiers & Qt.ShiftModifier)
+                app.layout.growBy(moduleIndex, cols, rows);
+            else
+                app.layout.moveBy(moduleIndex, cols, rows);
+        } else if (event.key === Qt.Key_Delete || event.key === Qt.Key_Backspace) {
+            app.layout.hide(moduleIndex);
+        } else {
+            return ;
+        }
+        event.accepted = true;
+    }
+
+    activeFocusOnTab: editing
+    Accessible.role: editing ? Accessible.Button : Accessible.NoRole
+    Accessible.ignored: !editing
+    Accessible.name: app.layout.names[moduleId]
+    Accessible.description: explained ? "" : i18n("Arrow keys move it, Shift and arrow keys resize it, Delete hides it.")
+    Keys.enabled: editing
+    Keys.onPressed: (event) => press(event)
+    Component.onCompleted: {
+        if (editing && app.layout.focusedId === moduleId) {
+            app.layout.focusedId = "";
+            explained = true;
+            forceActiveFocus();
+        }
+    }
+
     radius: Math.min(Theme.radiusTile, width / 2, height / 2)
     color: Theme.tile
     opacity: drag.active && drag.source === card ? 0 : 1
@@ -93,8 +128,8 @@ Rectangle {
                 anchors.fill: parent
                 radius: card.radius
                 color: dragArea.containsMouse || resizeHandle.containsMouse ? Qt.alpha(Theme.text, 0.05) : "transparent"
-                border.color: dragArea.containsMouse || resizeHandle.containsMouse ? Theme.sea : Theme.raisedHover
-                border.width: 1
+                border.color: card.activeFocus || dragArea.containsMouse || resizeHandle.containsMouse ? Theme.sea : Theme.raisedHover
+                border.width: card.activeFocus ? 2 : 1
             }
 
             // What it is, instead of what it shows.
@@ -116,6 +151,7 @@ Rectangle {
 
                     width: parent.width
                     visible: card.width >= Theme.px(80)
+                    Accessible.ignored: true
                     text: card.app.layout.names[card.moduleId]
                     color: Theme.text
                     font.pixelSize: Theme.fontBody

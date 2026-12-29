@@ -37,6 +37,53 @@ Item {
         return col + size.w <= LayoutMath.COLUMNS ? { "col": col, "row": row } : { "refused": true };
     }
 
+    // The buttons for editing go away, so the focus needs a new place.
+    function leave(byKeyboard, how) {
+        how();
+        if (byKeyboard)
+            pencil.forceActiveFocus();
+
+    }
+
+    // Brings what the keyboard has reached into view. Never pulls anything away from under the
+    // pointer, so a click doesn't move it.
+    function reveal() {
+        const item = Window.window?.activeFocusItem ?? null;
+        let parent = item;
+        while (parent && parent !== grid)
+            parent = parent.parent;
+
+        if (!parent || item === grid)
+            return ;
+
+        const at = pointer.point.position;
+        if (pointer.hovered && item.contains(item.mapFromItem(page, at.x, at.y)))
+            return ;
+
+        const top = item.mapToItem(grid, 0, 0).y - Theme.gap;
+        // Clear of the shade at the bottom.
+        const bottom = top + item.height + Theme.px(28);
+        const end = gridView.contentHeight - gridView.height;
+        if (top < gridView.contentY || bottom - top > gridView.height)
+            gridView.contentY = Math.max(0, Math.min(end, top));
+        else if (bottom > gridView.contentY + gridView.height)
+            gridView.contentY = Math.max(0, Math.min(end, bottom - gridView.height));
+
+    }
+
+    Connections {
+        function onActiveFocusItemChanged() {
+            // Later, when new tiles have their place.
+            Qt.callLater(page.reveal);
+        }
+
+        target: page.Window.window
+    }
+
+    HoverHandler {
+        id: pointer
+    }
+
     // A click between the tiles closes the island, but not while they are edited.
     MouseArea {
         anchors.fill: parent
@@ -90,7 +137,7 @@ Item {
             visible: page.layout.editing
             glyph: "close"
             tooltipText: page.layout.changed ? i18n("Cancel changes") : i18n("Exit edit mode")
-            onClicked: page.layout.cancelEdit()
+            onClicked: page.leave(focusedByKeyboard, () => page.layout.cancelEdit())
         }
 
         IslandButton {
@@ -99,15 +146,23 @@ Item {
             enabled: page.layout.changed
             emphasized: page.layout.changed
             tooltipText: page.layout.changed ? i18n("Save layout") : i18n("No changes")
-            onClicked: page.layout.saveEdit()
+            onClicked: page.leave(focusedByKeyboard, () => page.layout.saveEdit())
         }
 
         IslandButton {
+            id: pencil
+
             visible: !page.layout.editing
             glyph: "pencil"
             bare: true
             tooltipText: i18n("Edit layout")
-            onClicked: page.layout.beginEdit()
+            onClicked: {
+                const byKeyboard = focusedByKeyboard;
+                page.layout.beginEdit();
+                if (byKeyboard)
+                    cards.itemAt(0)?.forceActiveFocus();
+
+            }
         }
     }
 
@@ -153,17 +208,19 @@ Item {
             }
 
             Repeater {
-                model: page.layout.tiles
+                id: cards
+
+                // In this order, the Tab key goes through them.
+                model: LayoutMath.inReadingOrder(page.layout.tiles)
 
                 delegate: ModuleCard {
                     required property var modelData
-                    required property int index
                     // The tile being dragged isn't in the preview.
                     readonly property var place: grid.packed.tiles[modelData.id] ?? { "col": 0, "row": 0, "w": 1, "h": 1 }
 
                     app: page.app
                     moduleId: modelData.id
-                    moduleIndex: index
+                    moduleIndex: modelData.index
                     moduleWidthUnits: modelData.w
                     moduleHeightUnits: modelData.h
                     gridPitch: grid.pitch

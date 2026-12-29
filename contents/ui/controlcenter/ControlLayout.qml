@@ -73,4 +73,47 @@ QtObject {
     function remove(index) {
         setDraft(LayoutMath.without(tiles, index));
     }
+
+    // ---- With the keyboard ----
+
+    // The tiles are made anew with every change. This one gets the focus back.
+    property string focusedId: ""
+
+    signal said(string text)
+
+    function placeOf(id) {
+        return LayoutMath.pack(tiles).tiles[id];
+    }
+
+    function moveBy(index, cols, rows) {
+        const id = tiles[index].id;
+        focusedId = id;
+        setDraft(LayoutMath.moveBy(tiles, index, cols, rows));
+        const place = placeOf(id);
+        said(i18n("Column %1, row %2", place.col + 1, place.row + 1));
+    }
+
+    function growBy(index, cols, rows) {
+        const id = tiles[index].id;
+        const size = placeOf(id);
+        focusedId = id;
+        setDraft(LayoutMath.resize(tiles, index, size.w + cols, size.h + rows));
+        const place = placeOf(id);
+        said(i18n("%1 wide, %2 high", place.w, place.h));
+    }
+
+    // The next one gets the focus.
+    function hide(index) {
+        const order = LayoutMath.inReadingOrder(tiles);
+        const at = order.findIndex((tile) => tile.index === index);
+        focusedId = (order[at + 1] ?? order[at - 1])?.id ?? "";
+        const name = names[tiles[index].id];
+        remove(index);
+        said(i18n("%1 is hidden", name));
+    }
+
+    function show(id) {
+        focusedId = id;
+        add(id);
+    }
 }

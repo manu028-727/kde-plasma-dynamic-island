@@ -13,6 +13,11 @@ Item {
     property string valueText: ""
     property real value: 0
     property real maximum: 100
+    // By these names, a screen reader finds them. It works out a percentage from them, and the
+    // value is one already, also with a volume that goes up to 150.
+    readonly property real minimumValue: 0
+    readonly property real maximumValue: 100
+    readonly property real stepSize: keyboardStep
     // Muted: the slider still works, but looks switched off.
     property bool dimmed: false
     // Without an output or a backlight there is nothing to slide, but the buttons still work.
@@ -36,7 +41,8 @@ Item {
     activeFocusOnTab: usable
     Accessible.role: Accessible.Slider
     Accessible.name: title
-    Accessible.description: valueText
+    // The number is read anyway.
+    Accessible.description: /^\d/.test(valueText) ? "" : valueText
     Accessible.onIncreaseAction: adjustBy(keyboardStep)
     Accessible.onDecreaseAction: adjustBy(-keyboardStep)
     Keys.onLeftPressed: adjustBy(-keyboardStep)
@@ -49,6 +55,7 @@ Item {
         x: Theme.tilePadding
         anchors.verticalCenter: corner.verticalCenter
         width: corner.x - x - Theme.px(8)
+        Accessible.ignored: true
         text: tile.title + "  " + tile.valueText
         color: Theme.text
         font.pixelSize: Theme.fontBody
@@ -121,6 +128,7 @@ Item {
             anchors.right: parent.right
             anchors.rightMargin: Theme.px(12)
             anchors.verticalCenter: parent.verticalCenter
+            Accessible.ignored: true
             text: tile.valueText
             color: tile.ratio > 0.85 && !tile.dimmed ? Theme.ink : Theme.textMuted
             font.pixelSize: Theme.fontBody

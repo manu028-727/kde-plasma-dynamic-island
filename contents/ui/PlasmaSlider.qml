@@ -15,6 +15,7 @@ RowLayout {
     QQC2.Slider {
         id: slider
 
+        Accessible.name: row.Kirigami.FormData.label.replace(/\s*:$/, "")
         Layout.preferredWidth: Kirigami.Units.gridUnit * 12
         snapMode: QQC2.Slider.SnapAlways
         wheelEnabled: false

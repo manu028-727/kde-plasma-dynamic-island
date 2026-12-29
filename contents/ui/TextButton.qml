@@ -36,6 +36,7 @@ Rectangle {
         anchors.fill: parent
         anchors.leftMargin: Theme.px(10)
         anchors.rightMargin: Theme.px(10)
+        Accessible.ignored: true
         text: button.text
         textFormat: Text.PlainText
         color: button.emphasized ? Theme.ink : Theme.text

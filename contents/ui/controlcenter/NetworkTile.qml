@@ -25,6 +25,5 @@ ButtonTile {
             "run": () => app.session.openSettings("network")
         }
     ]
-    Accessible.description: overview.title + ". " + overview.detail
     onTriggered: app.session.openSettings("network")
 }

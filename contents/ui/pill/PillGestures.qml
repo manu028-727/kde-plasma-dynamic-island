@@ -31,6 +31,18 @@ SwipeArea {
     Accessible.description: app.activities.title + ". " + app.activities.subtitle
     Accessible.onPressAction: app.island.toggleControlCenter()
 
+    // Here, because the pill is always there. Needs Qt 6.8.
+    Connections {
+        function onSaid(text) {
+            if (typeof gestures.Accessible.announce === "function")
+                gestures.Accessible.announce(text);
+
+        }
+
+        target: gestures.app
+    }
+
+
     onPressed: (mouse) => {
         dragged = false;
         if (mouse.button === Qt.RightButton) {

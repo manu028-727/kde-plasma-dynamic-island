@@ -2,6 +2,16 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.5.3
+
+Better with the keyboard and with a screen reader, tried out with Orca.
+
+- The tiles can be moved, resized, hidden and brought back with the keyboard while they are edited. The README says how.
+- The Tab key goes through the control center line by line, and the view scrolls along.
+- Delete also dismisses a notification that is open.
+- Screen readers get clearer names: "Bluetooth Discovery: Connected" instead of "Connected", which phone a button is for, the text of a notification, and names for all the fields in the settings.
+- Alerts and the end of the focus timer are spoken, and so are notifications and the volume while the island replaces Plasma's pop-ups for them.
+
 ## 0.5.2
 
 - The buttons of a notification stay, and work, for as long as the notification is in the island. They used to disappear once Plasma's own pop-up was gone. With Plasma 6.2 and 6.3 they still do, because Plasma ends the notification there.
