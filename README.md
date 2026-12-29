@@ -226,7 +226,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Planned next. Items are not guaranteed and may change; [PLAN.md](PLAN.md) has the details.
 
-- **0.8** — the battery of your phone, and dropping a file on the island to send it.
+- **0.8** — your phone and other computers through KDE Connect: their battery, and dropping a file on the island to send it.
 - **0.9** — colours, what the pill shows when nothing is going on, and more languages. See [Translations](#translations) to add yours.
 - **1.0** — the first release that isn't a beta. Until then, reports from other setups help most: X11, several monitors, touch, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.
 

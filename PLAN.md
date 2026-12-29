@@ -5,7 +5,8 @@ Written after 0.6.0 and updated with 0.7.2 (29 December 2026). There are no date
 | Version | What it is about |
 | --- | --- |
 | 0.7 | Notifications that work without Plasma's own widget, the bubble, a plain timer, all downloads, a sign for the camera. Done, see the [changelog](CHANGELOG.md). |
-| [0.8](#08-the-phone) | Phone battery, and dropping a file on the island to send it |
+| [0.8.0](#080-your-devices-at-a-glance) | Phones and computers from KDE Connect: battery, and sending from the island |
+| [0.8.1](#081-drop-to-send) | Dropping a file on the island to send it, also to a phone that isn't there yet |
 | [0.9](#09-looks-and-languages) | Colours, what the pill shows when idle, more languages |
 | [0.9.x](#from-09-to-10) | Only fixes and tests |
 | [1.0](#from-09-to-10) | The first real release |
@@ -20,35 +21,69 @@ Written after 0.6.0 and updated with 0.7.2 (29 December 2026). There are no date
 - What the system doesn't offer isn't shown, instead of showing a button that does nothing.
 - Before a release: the [release checklist](RELEASE_CHECKLIST.md), a try on Plasma 6.2 as well as the current version, and the idle load compared with the version before.
 
-## 0.8: The phone
+## 0.8
 
-Uses KDE Connect, which has to be installed and paired. Without it, nothing of this is shown.
+Both releases use KDE Connect, which has to be installed and paired. Without it, nothing of this is shown.
+
+It is about every device that KDE Connect knows, not only phones. Another computer is there all the time and can do a lot. An iPhone can do much less, and only while its app is open on the screen: iOS doesn't let it run in the background. So the island must never look broken just because a phone isn't there.
+
+| | Android | iPhone | Another computer |
+| --- | --- | --- | --- |
+| Battery and charging | yes | while the app is open | yes, if it has one |
+| Files, links and text to it | yes | while the app is open | yes |
+| Clipboard to it | yes | while the app is open | yes |
+| Ring it | yes | not certain: the app gets the request, but no sound was found in its source | yes |
+| Its files | yes | no | no |
+| Commands that were set up there | no | no | yes |
+
+## 0.8.0: Your devices at a glance
 
 ### What is new
 
-- **Phone battery** in the KDE Connect tile, with a sign while it charges.
-- **An alert when the phone's battery is low**, like the one for the computer. Once per discharge, and it can be turned off.
-- **Drop a file on the island to send it.** While a file is held over the pill, it opens and says "Send to My phone". With several devices in reach, it shows one field for each. Links and text can be dropped, too.
-- **Send the clipboard**, as a button next to the ones a device already has. Only what is in it at that moment; the island keeps no history.
+- **Battery** for each device in the KDE Connect tile, with a sign while it charges.
+- **The last known state.** When a device goes away, the tile says "62% at 14:05" instead of nothing. For an iPhone that is the normal case.
+- **A view for each device.** A click on it opens a large battery ring and what can be done with it, only what that device really supports:
+  - send a file, with a file dialog
+  - send the clipboard: only what is in it at that moment, the island keeps no history
+  - ring it, or open its files
+  - run a command that was set up on another computer
+- **A phone that isn't there says what to do:** "Open KDE Connect on the phone", instead of buttons that do nothing.
+- **Changes show at once.** Today the island starts a program every 30 seconds while the control center is open. KDE Connect's own QML module tells by itself when something changes. The program stays as the fallback where that module is missing.
 
 ### Steps
 
-1. **Try dropping first**, before anything is built on it: does the pill's window get files that are dragged over it, on Wayland and X11, and does the drag survive when the island opens under it? If not, the drop goes to the KDE Connect tile instead.
-2. **Battery.** KDE Connect's QML module has it and tells when it changes, so nothing has to be asked regularly. Older versions of KDE Connect may not have it; then the tile stays as it is today.
-3. **Sending**, through KDE Connect's own share function. Check whether it reports progress. If it doesn't, the island only says "Sent to My phone" once KDE Connect has taken the file, and doesn't pretend to know more.
-4. **The low battery alert**, in `Alerts`.
-5. **The clipboard button**, only if the device supports it.
+1. **The devices from KDE Connect's module** instead of the command line, with the same tile as before.
+2. **Battery and the last known state**, saved so that it survives a restart.
+3. **The view**, which asks each device what it supports.
+4. **Sending** with KDE Connect's own functions. It seems to report transfers to Plasma, so they should be in the list of downloads by themselves. Check that with a real device.
 
-### What could go wrong
-
-- The device can go out of reach during the drag. The island has to say that it wasn't sent.
-- Holding a file over the island by accident, on the way to another window, must not send or cover anything. It only opens after a short moment and closes when the file leaves.
+A low battery needs nothing: KDE Connect sends a notification for that, and the island shows it.
 
 ### Done when
 
-- One file, several files, a link and a text arrive on a real phone.
-- A device that disappears leads to a message, not to silence.
-- The battery agrees with the phone, also after it reconnects.
+- The battery agrees with the device, also after it was away.
+- A device that disappears while its view is open leads to a message, not to silence.
+- A file sent from the view arrives, with progress in the island.
+- With an iPhone, no button is offered that can't work.
+
+## 0.8.1: Drop to send
+
+### How it behaves
+
+- Hold a file over the pill for a moment, and it opens: "Send to My phone". With several devices, there is one field for each. Links and text can be dropped, too.
+- It only opens after a short moment and closes when the file leaves, so nothing happens on the way to another window.
+- **A phone that isn't there is offered as well.** The island keeps the file waiting, says "Open KDE Connect on the phone", and sends it as soon as the phone appears. Waiting shows in the pill or the bubble, can be cancelled, and ends by itself after ten minutes.
+- Nothing opens over a full-screen window.
+
+### What is known already
+
+Tried on Wayland: the pill gets files that are dragged over it, and the drag survives when the island opens under it. Reading the address of the file couldn't be tried, because the test session doesn't pass it on between any two windows. X11 hasn't been tried.
+
+### Done when
+
+- One file, several files, a link and a text arrive on a real phone and on another computer.
+- A file for an iPhone whose app is closed arrives once the app is opened.
+- What can't be sent is said clearly, and the file is never touched.
 
 ## 0.9: Looks and languages
 
@@ -108,6 +143,8 @@ Then the "beta" label goes, in the README, the release tag and the KDE Store.
 ## Not planned
 
 - A sign while the screen is shared or recorded. KWin doesn't mark its recordings in a way that Plasma's own monitor finds (tried with 6.8), and they look the same as the previews in the task bar.
+- Incoming calls in the pill, and the mobile signal. KDE Connect only has them with Android, and nobody has offered to test that yet.
+- Writing text messages. KDE Connect has its own application for that, and messages can be answered already.
 - Joining new Wi-Fi networks. Plasma does that well, and the tile opens its settings.
 - Finding downloads that an app doesn't announce. That would need watching folders.
 - A third bubble, and a stopwatch
