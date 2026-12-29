@@ -1,11 +1,11 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 and updated with 0.7.2 (29 December 2026). There are no dates: a version is released when its "Done when" list is true.
+Written after 0.6.0 and updated with 0.8.0 (29 December 2026). There are no dates: a version is released when its "Done when" list is true.
 
 | Version | What it is about |
 | --- | --- |
 | 0.7 | Notifications that work without Plasma's own widget, the bubble, a plain timer, all downloads, a sign for the camera. Done, see the [changelog](CHANGELOG.md). |
-| [0.8.0](#080-your-devices-at-a-glance) | Phones and computers from KDE Connect: battery, and sending from the island |
+| 0.8.0 | Phones and computers from KDE Connect: battery, and a view for each. Done, see the [changelog](CHANGELOG.md). |
 | [0.8.1](#081-drop-to-send) | Dropping a file on the island to send it, also to a phone that isn't there yet |
 | [0.9](#09-looks-and-languages) | Colours, what the pill shows when idle, more languages |
 | [0.9.x](#from-09-to-10) | Only fixes and tests |
@@ -23,7 +23,7 @@ Written after 0.6.0 and updated with 0.7.2 (29 December 2026). There are no date
 
 ## 0.8
 
-Both releases use KDE Connect, which has to be installed and paired. Without it, nothing of this is shown.
+0.8.0 with the battery and a view for each device is done. 0.8.1 is about sending. Both use KDE Connect, which has to be installed and paired. Without it, nothing of this is shown.
 
 It is about every device that KDE Connect knows, not only phones. Another computer is there all the time and can do a lot. An iPhone can do much less, and only while its app is open on the screen: iOS doesn't let it run in the background. So the island must never look broken just because a phone isn't there.
 
@@ -36,36 +36,6 @@ It is about every device that KDE Connect knows, not only phones. Another comput
 | Its files | yes | no | no |
 | Commands that were set up there | no | no | yes |
 
-## 0.8.0: Your devices at a glance
-
-### What is new
-
-- **Battery** for each device in the KDE Connect tile, with a sign while it charges.
-- **The last known state.** When a device goes away, the tile says "62% at 14:05" instead of nothing. For an iPhone that is the normal case.
-- **A view for each device.** A click on it opens a large battery ring and what can be done with it, only what that device really supports:
-  - send a file, with a file dialog
-  - send the clipboard: only what is in it at that moment, the island keeps no history
-  - ring it, or open its files
-  - run a command that was set up on another computer
-- **A phone that isn't there says what to do:** "Open KDE Connect on the phone", instead of buttons that do nothing.
-- **Changes show at once.** Today the island starts a program every 30 seconds while the control center is open. KDE Connect's own QML module tells by itself when something changes. The program stays as the fallback where that module is missing.
-
-### Steps
-
-1. **The devices from KDE Connect's module** instead of the command line, with the same tile as before.
-2. **Battery and the last known state**, saved so that it survives a restart.
-3. **The view**, which asks each device what it supports.
-4. **Sending** with KDE Connect's own functions. It seems to report transfers to Plasma, so they should be in the list of downloads by themselves. Check that with a real device.
-
-A low battery needs nothing: KDE Connect sends a notification for that, and the island shows it.
-
-### Done when
-
-- The battery agrees with the device, also after it was away.
-- A device that disappears while its view is open leads to a message, not to silence.
-- A file sent from the view arrives, with progress in the island.
-- With an iPhone, no button is offered that can't work.
-
 ## 0.8.1: Drop to send
 
 ### How it behaves
@@ -76,6 +46,8 @@ A low battery needs nothing: KDE Connect sends a notification for that, and the 
 - Nothing opens over a full-screen window.
 
 ### What is known already
+
+KDE Connect reports a transfer to Plasma with its progress, so it is in the island's list of downloads by itself. That was tried with a real Android tablet.
 
 Tried on Wayland: the pill gets files that are dragged over it, and the drag survives when the island opens under it. Reading the address of the file couldn't be tried, because the test session doesn't pass it on between any two windows. X11 hasn't been tried.
 
