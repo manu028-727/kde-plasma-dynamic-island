@@ -1,4 +1,5 @@
 import QtQuick
+import "ActivityChoice.js" as Choice
 
 // Decides which of the providers the island shows. The idle one is always active.
 QtObject {
@@ -6,22 +7,54 @@ QtObject {
 
     property list<ActivityProvider> providers
 
-    readonly property ActivityProvider currentProvider: highestPriorityProvider()
+    // Two at once: one in the pill and one in the bubble.
+    property bool sharing: false
+    property var allowed: (key) => true
+    // Pushed aside, until it is over or has something new.
+    property string hiddenKey: ""
+    // The pair that the user has turned around.
+    property string swapped: ""
+    readonly property var chosen: {
+        const all = [];
+        for (let i = 0; i < providers.length; ++i)
+            all.push(providers[i]);
+        return Choice.choose(all, {
+            "enabled": sharing,
+            "allowed": allowed,
+            "hidden": hiddenKey,
+            "swapped": swapped
+        });
+    }
+    // In the pill, and in the bubble, "" if there is none.
+    readonly property ActivityProvider currentProvider: providerByKey(chosen.pill)
     readonly property string currentKey: currentProvider?.key ?? "idle"
+    readonly property string bubbleKey: chosen.bubble
+    // The one that shares the island with it. Something short may have taken its place.
+    readonly property string partnerKey: chosen.partner
+    readonly property bool hiddenIsActive: hiddenKey !== "" && isActive(hiddenKey)
+
+    onHiddenIsActiveChanged: {
+        if (!hiddenIsActive)
+            hiddenKey = "";
+
+    }
+    onBubbleKeyChanged: {
+        if (bubbleKey === "")
+            swapped = "";
+
+    }
+
+    function swap() {
+        if (bubbleKey === "")
+            return ;
+
+        const pair = Choice.pairOf(bubbleKey, partnerKey);
+        swapped = swapped === pair ? "" : pair;
+    }
+
     readonly property bool busy: currentKey !== "idle"
     readonly property string title: currentProvider?.title ?? ""
     readonly property string subtitle: currentProvider?.subtitle ?? ""
-
-    function highestPriorityProvider() {
-        let selected = null;
-        for (let i = 0; i < providers.length; ++i) {
-            const candidate = providers[i];
-            if (candidate && candidate.active && (!selected || candidate.priority > selected.priority))
-                selected = candidate;
-
-        }
-        return selected;
-    }
 
     function providerByKey(key) {
         for (let i = 0; i < providers.length; ++i) {

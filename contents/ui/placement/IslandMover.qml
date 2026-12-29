@@ -16,6 +16,9 @@ QtObject {
     property string savedText: ""
     property real pillWidth: 1
     property real pillHeight: 1
+    // For the bubble next to it, 0 if there is none.
+    property real bubbleRoom: 0
+    property string preferredSide: "right"
 
     signal positionChosen(string text)
 
@@ -43,6 +46,14 @@ QtObject {
     property point pointer: Qt.point(0, 0)
     property bool pointerMoved: false
     property var landingSpot: null
+    // Where the bubble has room while the pill is being moved.
+    readonly property string dragSide: {
+        if (!lifted || bubbleRoom <= 0)
+            return "";
+
+        const at = Placement.nearestScreen(screens, dragX + pillWidth / 2, dragY + pillHeight / 2);
+        return at ? Placement.bubbleSide({ "x": dragX, "y": dragY, "width": pillWidth, "height": pillHeight }, bubbleRoom, 0, at, preferredSide) : "";
+    }
 
     function lift(globalPoint) {
         if (!placed || lifted)

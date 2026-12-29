@@ -32,6 +32,8 @@ ActivityProvider {
     key: "notice"
     active: app.settings.notificationActivityEnabled && turns.key !== ""
     priority: !summing && content.critical ? 400 : 200
+    // It stays in the pill until it is dismissed, unlike the others.
+    lasts: !summing && content.critical && turns.queue.now === ""
     title: summing ? turns.summaryTitle : content.title
     subtitle: summing ? turns.summaryText : content.body
     accent: summing ? Theme.sand : content.accent

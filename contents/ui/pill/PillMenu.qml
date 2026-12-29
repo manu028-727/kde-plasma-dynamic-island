@@ -1,40 +1,39 @@
 import org.kde.plasma.extras as PlasmaExtras
+import org.kde.plasma.plasmoid
 
-// The right-click menu. A native menu, because the pill's own window is too small for one.
+// The right-click menu of the pill and the bubble. A native menu, because their own windows are
+// too small for one.
 PlasmaExtras.Menu {
     id: menu
 
-    property bool locked: false
-    property bool canConfigure: true
-    property bool timerRunning: false
-    property int focusMinutes: 25
-    property bool hasMicrophone: false
-    property bool microphoneMuted: false
-
-    signal configureRequested()
-    signal lockToggled()
-    signal resetRequested()
-    signal timerRequested()
-    signal microphoneToggled()
-    signal controlCenterRequested()
+    required property var app
+    readonly property bool locked: Plasmoid.configuration.positionLocked === true
+    readonly property bool timerRunning: app.focusTimer.active
 
     PlasmaExtras.MenuItem {
         text: i18n("Control center")
         icon: "configure-shortcuts"
-        onClicked: menu.controlCenterRequested()
+        onClicked: menu.app.island.showControlCenter()
     }
 
     PlasmaExtras.MenuItem {
-        text: menu.timerRunning ? i18n("Stop the timer") : i18np("Focus for %1 minute", "Focus for %1 minutes", menu.focusMinutes)
+        visible: menu.app.activities.bubbleKey !== ""
+        text: i18n("Swap pill and bubble")
+        icon: "exchange-positions"
+        onClicked: menu.app.activities.swap()
+    }
+
+    PlasmaExtras.MenuItem {
+        text: menu.timerRunning ? i18n("Stop the timer") : i18np("Focus for %1 minute", "Focus for %1 minutes", menu.app.focusTimer.focusMinutes)
         icon: menu.timerRunning ? "media-playback-stop" : "chronometer-start"
-        onClicked: menu.timerRequested()
+        onClicked: menu.timerRunning ? menu.app.focusTimer.stop() : menu.app.focusTimer.start("focus")
     }
 
     PlasmaExtras.MenuItem {
-        visible: menu.hasMicrophone
-        text: menu.microphoneMuted ? i18n("Unmute the microphone") : i18n("Mute the microphone")
-        icon: menu.microphoneMuted ? "microphone-sensitivity-high" : "microphone-sensitivity-muted"
-        onClicked: menu.microphoneToggled()
+        visible: menu.app.microphone.available
+        text: menu.app.microphone.muted ? i18n("Unmute the microphone") : i18n("Mute the microphone")
+        icon: menu.app.microphone.muted ? "microphone-sensitivity-high" : "microphone-sensitivity-muted"
+        onClicked: menu.app.microphone.toggleMute()
     }
 
     PlasmaExtras.MenuItem {
@@ -44,8 +43,7 @@ PlasmaExtras.Menu {
     PlasmaExtras.MenuItem {
         text: i18n("Settings…")
         icon: "configure"
-        enabled: menu.canConfigure
-        onClicked: menu.configureRequested()
+        onClicked: menu.app.openSettings()
     }
 
     PlasmaExtras.MenuItem {
@@ -56,13 +54,13 @@ PlasmaExtras.Menu {
         text: i18n("Lock position")
         checkable: true
         checked: menu.locked
-        onClicked: menu.lockToggled()
+        onClicked: Plasmoid.configuration.positionLocked = !menu.locked
     }
 
     PlasmaExtras.MenuItem {
         text: i18n("Reset position")
         icon: "edit-undo"
         enabled: !menu.locked
-        onClicked: menu.resetRequested()
+        onClicked: menu.app.resetPosition()
     }
 }

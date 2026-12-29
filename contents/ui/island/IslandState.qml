@@ -12,6 +12,10 @@ import "../theme"
 // and there are two "stages" for everything else. To go somewhere that doesn't fit the
 // window in front, another one opens with room for the whole movement. It shows exactly the
 // same picture, takes over with its first frame, and only then the shape starts to move.
+//
+// When two things go on, a bubble is next to that shape. It sticks to its edge, so it moves
+// along by itself. At rest it has a window of its own, or the gap would swallow clicks, too.
+// Whenever it moves, comes out or goes back in, the stage draws it.
 Item {
     id: island
 
@@ -32,6 +36,7 @@ Item {
     // Opened by a click, so it stays until it is closed. Otherwise it closes by itself.
     property bool openedByUser: false
     property bool hovered: false
+    property bool bubbleHovered: false
 
     // The activity in the pill and the pill's width. They change together with the shape, not
     // as soon as something happens.
@@ -40,6 +45,100 @@ Item {
     readonly property rect pillRect: Qt.rect(mover.rest.x, mover.rest.y, pillWidth, Theme.pillHeight)
     readonly property string wantedKey: activities.currentKey
     readonly property int wantedWidth: activities.currentProvider?.pillWidth ?? pillWidth
+
+    // ---- The bubble ----
+
+    // What is in it now. It keeps that until it is back inside.
+    property string bubbleKey: ""
+    readonly property BubbleMotion bubble: BubbleMotion {
+        onSettled: island.arrived()
+    }
+    // The side it is on if there is room.
+    property string preferredSide: "right"
+    readonly property int bubbleSize: Theme.pillHeight
+    readonly property string bubbleSide: mover.screen ? Placement.bubbleSide(pillRect, bubbleSize, Theme.bubbleGap, mover.screen, preferredSide) : ""
+    // Where it is at rest, next to what is shown.
+    readonly property rect bubbleRect: bubbleRectFor(rectOf(view), 1)
+    // What should be in it, and whether that is what is.
+    readonly property string wantedBubble: companionOf(goal)
+    readonly property bool bubbleIsRight: bubble.out === (wantedBubble !== "") && (!bubble.out || bubbleKey === wantedBubble)
+    // Its own window has it. While that is coming back, both do.
+    property bool bubbleReturning: false
+    readonly property bool bubbleShown: bubbleKey !== "" && bubble.out && (front === 0 || !stages[front - 1].bubble || bubbleReturning)
+    property bool pillBack: false
+    property bool bubbleBack: false
+
+    // Next to an open view it is the other one of the two. The control center has everything.
+    function companionOf(name) {
+        if (name === "control" || bubbleSide === "")
+            return "";
+
+        return name === activities.bubbleKey ? activities.partnerKey : activities.bubbleKey;
+    }
+
+    function bubbleRectFor(rect, apart) {
+        const place = Placement.bubblePlace(rect, bubbleSize, Theme.bubbleGap, bubbleSide, mover.inTopHalf, apart);
+        return Qt.rect(place.x, place.y, place.width, place.height);
+    }
+
+    function currentRect() {
+        return Qt.rect(shape.left, shape.top, shape.width, shape.height);
+    }
+
+    // Whether the bubble is somewhere else when the shape is there.
+    function bubbleMoves(name, rect) {
+        const comes = companionOf(name) !== "";
+        if (!comes && !bubble.out && bubble.apart === 0)
+            return false;
+
+        return comes !== bubble.out || bubble.moving || bubbleRectFor(rect, 1) !== bubbleRectFor(currentRect(), 1);
+    }
+
+    onWantedBubbleChanged: Qt.callLater(updateBubble)
+
+    function updateBubble() {
+        if (bubbleIsRight || mover.lifted)
+            return ;
+
+        if (view === "pill" && nextFront === 0) {
+            updatePill();
+            return ;
+        }
+        // On its way. It looks again when it arrives.
+        if (nextFront > 0 || shape.moving || bubble.moving || !open)
+            return ;
+
+        if (bubble.out && wantedBubble !== "")
+            bubbleKey = wantedBubble;
+        else
+            changeStage(view, [view]);
+    }
+
+    // Without a movement.
+    function takeBubble() {
+        bubbleKey = wantedBubble;
+        bubble.jumpTo(wantedBubble !== "");
+    }
+
+    // The bubble's own window shows it.
+    function bubbleDrawn() {
+        if (!bubbleReturning)
+            return ;
+
+        bubbleBack = true;
+        handOver();
+    }
+
+    // Once every window that takes over has its picture.
+    function handOver() {
+        if (bubbleReturning && !bubbleBack)
+            return ;
+
+        if (view !== "pill")
+            fitStage();
+        else if (pillBack)
+            finish();
+    }
 
     // How far a notification has been pushed aside, in pixels. What was pushed away stays there
     // until something else has taken its place.
@@ -82,8 +181,9 @@ Item {
 
     property bool menuOpen: false
 
-    // Asks for pillDrawn(), once that window shows the pill.
+    // Asks for pillDrawn(), once that window shows the pill, and for bubbleDrawn().
     signal pillFrameNeeded()
+    signal bubbleFrameNeeded()
     signal closing()
     signal closed()
 
@@ -94,6 +194,8 @@ Item {
         property var views: []
         // Only the pill changes its width. Its own window still gets the clicks.
         readonly property bool onlyPill: views.length === 0
+        // It has room for the bubble and draws it.
+        property bool bubble: false
 
         // Asks for stageDrawn(), once the window shows the current picture.
         signal frameNeeded()
@@ -119,8 +221,36 @@ Item {
 
         const size = name === "control" ? controlCenterSize : activities.providerByKey(name).expandedSize;
         const room = Placement.area(mover.screen);
-        const place = Placement.over(pillRect, Math.min(size.width, room.right - room.left), Math.min(size.height, room.bottom - room.top), mover.screen);
+        const place = Placement.over(pillRect, Math.min(size.width, room.right - room.left), Math.min(size.height, room.bottom - room.top), mover.screen, companionOf(name) !== "" ? bubbleSide : "", bubbleSize + Theme.bubbleGap);
         return Qt.rect(place.x, place.y, place.width, place.height);
+    }
+
+    // Whether a stage has room for going there.
+    function hasRoom(stage, name, rect) {
+        return Placement.holds(stage.area, rect) && (!bubbleMoves(name, rect) || stage.bubble && Placement.holds(stage.area, bubbleRectFor(rect, companionOf(name) !== "" ? 1 : 0)));
+    }
+
+    // Opens a stage for the way from here to there.
+    function prepareStage(number, name, views, rect) {
+        const now = Placement.around(shape.target, currentRect(), 0);
+        const stage = stages[number - 1];
+        let area = Placement.around(now, rect, shape.overshoot + 1);
+        const withBubble = bubbleMoves(name, rect);
+        if (withBubble) {
+            const from = bubbleRectFor(currentRect(), bubble.apart);
+            area = Placement.union(area, Placement.around(from, bubbleRectFor(rect, companionOf(name) !== "" ? 1 : 0), shape.overshoot + 1));
+        }
+        nextFront = number;
+        nextView = name;
+        // It may be opening for something else already. Then it starts again: a window that has
+        // to grow while it opens can end up with the size it had before.
+        stage.mapped = false;
+        stage.views = views;
+        stage.bubble = withBubble;
+        stage.area = Qt.rect(area.x, area.y, area.width, area.height);
+        stage.mapped = true;
+        waitTimer.restart();
+        stage.frameNeeded();
     }
 
     function go(name) {
@@ -129,7 +259,7 @@ Item {
 
         const views = [view, name].filter((entry, i, all) => entry !== "pill" && all.indexOf(entry) === i);
         const stage = front > 0 ? stages[front - 1] : null;
-        if (!stage || !Placement.holds(stage.area, rectOf(name)) || !views.every((entry) => stage.views.includes(entry))) {
+        if (!stage || !hasRoom(stage, name, rectOf(name)) || !views.every((entry) => stage.views.includes(entry))) {
             changeStage(name, views);
             return ;
         }
@@ -141,6 +271,7 @@ Item {
         view = name;
         nextView = "";
         pillReturning = false;
+        bubbleReturning = false;
         waitTimer.stop();
         arrive(name);
     }
@@ -149,19 +280,7 @@ Item {
         if (front === 0 && nextFront === 0)
             shape.jumpTo(pillRect);
 
-        const now = Placement.around(shape.target, Qt.rect(shape.left, shape.top, shape.width, shape.height), 0);
-        const area = Placement.around(now, rectOf(name), shape.overshoot + 1);
-        nextFront = front === 1 ? 2 : 1;
-        nextView = name;
-        const stage = stages[nextFront - 1];
-        // It may be opening for something else already. Then it starts again: a window that has
-        // to grow while it opens can end up with the size it had before.
-        stage.mapped = false;
-        stage.views = views;
-        stage.area = Qt.rect(area.x, area.y, area.width, area.height);
-        stage.mapped = true;
-        waitTimer.restart();
-        stage.frameNeeded();
+        prepareStage(front === 1 ? 2 : 1, name, views, rectOf(name));
     }
 
     // The new window shows the same picture as the old one, exactly on top of it.
@@ -178,6 +297,7 @@ Item {
         view = name;
         nextView = "";
         pillReturning = false;
+        bubbleReturning = false;
         if (old > 0)
             stages[old - 1].mapped = false;
 
@@ -196,36 +316,60 @@ Item {
         const rect = rectOf(view);
         // It has become larger than the window was made for, for example because a longer
         // notification has come in the meantime.
-        if (!Placement.holds(stages[front - 1].area, rect)) {
+        if (!hasRoom(stages[front - 1], view, rect)) {
             changeStage(view, view === "pill" ? [] : [view]);
             return ;
         }
+        if (wantedBubble !== "")
+            bubbleKey = wantedBubble;
+
+        bubble.moveTo(wantedBubble !== "");
         shape.moveTo(rect, rect.height > shape.height || rect.width > shape.width);
     }
 
     function arrived() {
-        if (front === 0 || nextFront !== 0)
+        if (front === 0 || nextFront !== 0 || shape.moving || bubble.moving)
             return ;
 
-        if (view === "pill") {
-            pillReturning = true;
-            waitTimer.restart();
-            pillFrameNeeded();
+        if (!bubble.out)
+            bubbleKey = "";
+
+        const stage = stages[front - 1];
+        pillReturning = view === "pill";
+        bubbleReturning = stage.bubble && bubble.out;
+        pillBack = false;
+        bubbleBack = false;
+        if (!pillReturning && !bubbleReturning) {
+            fitStage();
             return ;
         }
-        // It has become smaller and would swallow clicks around it.
+        waitTimer.restart();
+        if (pillReturning)
+            pillFrameNeeded();
+
+        if (bubbleReturning)
+            bubbleFrameNeeded();
+
+    }
+
+    // It has become smaller, or the bubble has its own window now. This one would swallow the
+    // clicks around it.
+    function fitStage() {
         const stage = stages[front - 1];
         const spare = 2 * (shape.overshoot + 1);
-        if (stage.area.width > shape.target.width + spare || stage.area.height > shape.target.height + spare)
+        if (stage.bubble || stage.area.width > shape.target.width + spare || stage.area.height > shape.target.height + spare)
             changeStage(view, [view]);
-
+        else
+            Qt.callLater(updateBubble);
     }
 
     // The closed island is back underneath.
     function pillDrawn() {
-        if (pillReturning)
-            finish();
+        if (!pillReturning)
+            return ;
 
+        pillBack = true;
+        handOver();
     }
 
     function finish() {
@@ -236,6 +380,7 @@ Item {
         front = 0;
         nextFront = 0;
         pillReturning = false;
+        bubbleReturning = false;
         firstStage.mapped = false;
         secondStage.mapped = false;
         takesFocus = false;
@@ -244,7 +389,15 @@ Item {
         interrupted = [];
         menuOpen = false;
         hovered = false;
+        bubbleHovered = false;
         shape.jumpTo(pillRect);
+        if (blocked)
+            takeBubble();
+        else
+            bubble.jumpTo(bubble.out);
+        if (!bubble.out)
+            bubbleKey = "";
+
         if (wasOpen)
             closed();
 
@@ -325,8 +478,26 @@ Item {
             showControlCenter();
     }
 
+    // On the bubble: what is in it opens, and what was open goes in there.
+    function clickBubble() {
+        if (bubbleKey !== "" && activities.isActive(bubbleKey))
+            show(bubbleKey, true);
+
+    }
+
+    // Out of the way, until it has something new.
+    function pushBubbleAway() {
+        activities.hiddenKey = bubbleKey;
+        if (open)
+            close();
+
+    }
+
     // Something has happened: show it for a moment, unless something more important is there.
     function announce(key) {
+        if (activities.hiddenKey === key)
+            activities.hiddenKey = "";
+
         if (!activities.isActive(key) || goal === "control" || typing)
             return ;
 
@@ -437,7 +608,7 @@ Item {
         // Not while the pointer is on it: somebody is reading, or aiming at a button.
         running: false
         onTriggered: {
-            if (!island.openedByUser && island.goal !== "control" && !island.hovered && !island.activities.keepsTime(island.goal))
+            if (!island.openedByUser && island.goal !== "control" && !island.hovered && !island.bubbleHovered && !island.activities.keepsTime(island.goal))
                 island.goBack();
 
         }
@@ -507,31 +678,26 @@ Item {
 
     // Another activity, or a longer text: the pill moves to its new width.
     function updatePill() {
-        if (mover.lifted || pillKey === wantedKey && pillWidth === wantedWidth)
+        if (mover.lifted || pillKey === wantedKey && pillWidth === wantedWidth && bubbleIsRight)
             return ;
 
         if (front > 0 && view === "pill" && nextFront === 0) {
             // On its way there already.
             takePill();
             pillReturning = false;
+            bubbleReturning = false;
             moveShape();
         } else if (front > 0 || nextFront > 0) {
             // It will when the island closes.
             return ;
-        } else if (blocked || !Theme.animated || presence < 0.5 || pillWidth === wantedWidth) {
+        } else if (blocked || !Theme.animated || presence < 0.5 || pillWidth === wantedWidth && bubble.out === (wantedBubble !== "")) {
             takePill();
+            takeBubble();
             shape.jumpTo(pillRect);
         } else {
             const place = mover.restFor(wantedWidth);
             shape.jumpTo(pillRect);
-            const area = Placement.around(pillRect, Qt.rect(place.x, place.y, wantedWidth, Theme.pillHeight), shape.overshoot + 1);
-            nextFront = 1;
-            nextView = "pill";
-            firstStage.views = [];
-            firstStage.area = Qt.rect(area.x, area.y, area.width, area.height);
-            firstStage.mapped = true;
-            waitTimer.restart();
-            firstStage.frameNeeded();
+            prepareStage(1, "pill", [], Qt.rect(place.x, place.y, wantedWidth, Theme.pillHeight));
         }
     }
 
@@ -541,10 +707,16 @@ Item {
 
         interval: 600
         onTriggered: {
-            if (island.nextFront > 0)
+            if (island.nextFront > 0) {
                 island.stageDrawn(island.stages[island.nextFront - 1]);
-            else
+                return ;
+            }
+            island.bubbleBack = true;
+            if (island.pillReturning)
                 island.pillDrawn();
+            else if (island.bubbleReturning)
+                island.handOver();
+
         }
     }
 }

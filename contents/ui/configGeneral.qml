@@ -25,6 +25,11 @@ KCM.SimpleKCM {
     property alias cfg_jobActivityEnabled: jobActivityEnabled.checked
     property alias cfg_keyboardLayoutActivityEnabled: keyboardLayoutActivityEnabled.checked
     property alias cfg_unreadDotEnabled: unreadDotEnabled.checked
+    property alias cfg_bubbleEnabled: bubbleEnabled.checked
+    property alias cfg_bubbleMedia: bubbleMedia.checked
+    property alias cfg_bubbleJobs: bubbleJobs.checked
+    property alias cfg_bubbleTimer: bubbleTimer.checked
+    property string cfg_bubbleSide
     property alias cfg_notificationShowImages: notificationShowImages.checked
     property alias cfg_notificationBodyCharacterLimit: notificationBodyCharacterLimit.value
     property alias cfg_notificationBodyLineLimit: notificationBodyLineLimit.value
@@ -151,6 +156,57 @@ KCM.SimpleKCM {
 
         Hint {
             text: i18n("For music, downloads and keyboard layouts. It stays open longer while the pointer is on it.")
+        }
+
+        Kirigami.Separator {
+            Kirigami.FormData.isSection: true
+            Kirigami.FormData.label: i18n("Two things at once")
+        }
+
+        PlasmaCheckBox {
+            id: bubbleEnabled
+
+            Kirigami.FormData.label: i18n("Bubble:")
+            text: i18n("Show the second one in a bubble next to the pill")
+        }
+
+        PlasmaCheckBox {
+            id: bubbleMedia
+
+            Kirigami.FormData.label: i18n("It may show:")
+            enabled: bubbleEnabled.checked
+            text: i18n("Music and videos")
+            Accessible.name: Kirigami.FormData.label + " " + text
+        }
+
+        PlasmaCheckBox {
+            id: bubbleJobs
+
+            enabled: bubbleEnabled.checked
+            text: i18n("Downloads and file transfers")
+            Accessible.name: bubbleMedia.Kirigami.FormData.label + " " + text
+        }
+
+        PlasmaCheckBox {
+            id: bubbleTimer
+
+            enabled: bubbleEnabled.checked
+            text: i18n("The focus timer")
+            Accessible.name: bubbleMedia.Kirigami.FormData.label + " " + text
+        }
+
+        PlasmaCheckBox {
+            id: bubbleOnTheLeft
+
+            Kirigami.FormData.label: i18n("Side:")
+            enabled: bubbleEnabled.checked
+            text: i18n("On the left of the pill")
+            checked: configPage.cfg_bubbleSide === "left"
+            onToggled: configPage.cfg_bubbleSide = checked ? "left" : "right"
+        }
+
+        Hint {
+            text: i18n("Where there is no room for it, it is on the other side.")
         }
 
         Kirigami.Separator {

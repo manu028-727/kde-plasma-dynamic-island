@@ -16,6 +16,19 @@ QtObject {
     readonly property bool replaceNotificationPopups: Plasmoid.configuration.replaceNotificationPopups === true && notificationActivityEnabled
     readonly property bool replaceLevelPopups: Plasmoid.configuration.replaceLevelPopups === true && levelActivityEnabled
     readonly property bool unreadDotEnabled: Plasmoid.configuration.unreadDotEnabled !== false
+    // The bubble, for the second of two things that go on.
+    readonly property bool bubbleEnabled: Plasmoid.configuration.bubbleEnabled !== false
+    readonly property string bubbleSide: Plasmoid.configuration.bubbleSide === "left" ? "left" : "right"
+
+    function bubbleAllows(key) {
+        const names = {
+            "media": "bubbleMedia",
+            "job": "bubbleJobs",
+            "timer": "bubbleTimer"
+        };
+        return !names[key] || Plasmoid.configuration[names[key]] !== false;
+    }
+
     readonly property int focusMinutes: within(Plasmoid.configuration.focusMinutes, 1, 180, 25)
     readonly property int breakMinutes: within(Plasmoid.configuration.breakMinutes, 1, 60, 5)
 

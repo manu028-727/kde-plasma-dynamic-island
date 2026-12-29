@@ -39,6 +39,21 @@
         <entry name="microphoneDotEnabled" type="Bool">
             <default>true</default>
         </entry>
+        <entry name="bubbleEnabled" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="bubbleSide" type="String">
+            <default>right</default>
+        </entry>
+        <entry name="bubbleMedia" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="bubbleJobs" type="Bool">
+            <default>true</default>
+        </entry>
+        <entry name="bubbleTimer" type="Bool">
+            <default>true</default>
+        </entry>
         <entry name="focusMinutes" type="Int">
             <default>25</default>
         </entry>

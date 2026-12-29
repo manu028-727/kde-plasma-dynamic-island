@@ -12,6 +12,8 @@ ActivityProvider {
     key: "job"
     active: app.settings.jobActivityEnabled && jobs.active
     priority: 300
+    lasts: true
+    ringFit: 1
     title: jobs.title
     subtitle: jobs.subtitle
     accent: jobs.suspended ? Theme.sand : Theme.sea
@@ -31,6 +33,10 @@ ActivityProvider {
             }
         }
     }
+    function pause() {
+        jobs.toggleSuspended();
+    }
+
     // As wide as "100%", so the pill keeps still while it counts.
     trailingWidth: jobs.percentage >= 0 ? Math.ceil(percentMetrics.advanceWidth) + 1 : 0
     trailingComponent: jobs.percentage >= 0 ? percent : null

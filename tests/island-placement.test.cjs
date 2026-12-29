@@ -162,3 +162,56 @@ test('the window for a movement only leaves room where an edge moves', () => {
     assert.equal(p.holds(open, pill), true);
     assert.equal(p.holds(pill, open), false);
 });
+
+const SIZE = 36;
+const BUBBLE_GAP = 7;
+
+test('the bubble is on the preferred side if there is room', () => {
+    const side = (x, preferred) => p.bubbleSide({ x, y: 6, width: W, height: H }, SIZE, BUBBLE_GAP, left, preferred);
+    assert.equal(side(800, 'right'), 'right');
+    assert.equal(side(800, 'left'), 'left');
+    // At the edges only the other side is left.
+    assert.equal(side(1914 - W, 'right'), 'left');
+    assert.equal(side(1914 - W - 42, 'right'), 'left');
+    assert.equal(side(1914 - W - 43, 'right'), 'right');
+    assert.equal(side(6, 'left'), 'right');
+    assert.equal(p.bubbleSide({ x: 6, y: 6, width: 1908, height: H }, SIZE, BUBBLE_GAP, left, 'right'), '');
+});
+
+test('the bubble sticks to the edge that does not move', () => {
+    const open = { x: 700, y: 100, width: 360, height: 158 };
+    assert.deepEqual(plain(p.bubblePlace(open, SIZE, BUBBLE_GAP, 'right', true, 1)), { x: 1067, y: 100, width: SIZE, height: SIZE });
+    assert.deepEqual(plain(p.bubblePlace(open, SIZE, BUBBLE_GAP, 'left', false, 1)), { x: 657, y: 222, width: SIZE, height: SIZE });
+    // Inside it before it comes out.
+    assert.equal(p.bubblePlace(open, SIZE, BUBBLE_GAP, 'right', true, 0).x, 1024);
+    assert.equal(p.bubblePlace(open, SIZE, BUBBLE_GAP, 'left', true, 0).x, 700);
+});
+
+test('what opens over the pill leaves room for the bubble', () => {
+    const pill = p.place({ x: 1, y: 0 }, left, W, H);
+    const rect = { ...pill, width: W, height: H };
+    assert.equal(p.over(rect, 360, 100, left).x, 1914 - 360);
+    assert.equal(p.over(rect, 360, 100, left, 'right', 43).x, 1914 - 43 - 360);
+    const atLeft = { x: 6, y: 6, width: W, height: H };
+    assert.equal(p.over(atLeft, 360, 100, left, 'left', 43).x, 49);
+    // In the middle it makes no difference.
+    const middle = { x: 900, y: 6, width: W, height: H };
+    assert.equal(p.over(middle, 360, 100, left, 'right', 43).x, p.over(middle, 360, 100, left).x);
+});
+
+const { outline } = load('island/Split.js');
+
+test('the pill and the bubble are one outline until the neck breaks', () => {
+    const parts = (way) => outline(172, 36, way).split('M').length - 1;
+    assert.equal(parts(0), 1);
+    assert.equal(parts(20), 1);
+    assert.equal(parts(39), 1);
+    assert.equal(parts(43), 2);
+    for (let way = 0; way <= 43; way += 0.5) {
+        const path = outline(172, 36, way);
+        assert.ok(!/NaN|Infinity/.test(path), `${way}: ${path}`);
+        const numbers = path.match(/-?\d+\.\d+/g).map(Number);
+        assert.ok(Math.max(...numbers) <= 172 + 43 && Math.min(...numbers) >= 0, `${way}: ${path}`);
+    }
+});
+

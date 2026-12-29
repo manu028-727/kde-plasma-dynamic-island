@@ -56,6 +56,15 @@ Item {
     focus: true
     Accessible.role: Accessible.Grouping
     Accessible.name: spokenName
+    // The bubble has a window of its own, which the Tab key alone doesn't reach.
+    Keys.onPressed: (event) => {
+        if (event.key !== Qt.Key_Tab && event.key !== Qt.Key_Backtab || !(event.modifiers & Qt.ControlModifier) || !island.bubbleShown)
+            return ;
+
+        island.clickBubble();
+        app.say([shown?.title ?? "", shown?.subtitle ?? ""]);
+        event.accepted = true;
+    }
     Keys.onDeletePressed: {
         if (shown?.dismissable)
             shown.dismiss();
@@ -72,17 +81,45 @@ Item {
             island.close();
     }
 
+    SplitShape {
+        visible: outline.splitting
+        x: outline.x
+        y: outline.y
+        width: outline.width
+        height: outline.height
+        way: surface.island.bubble.apart * (surface.island.bubbleSize + Theme.bubbleGap)
+        toTheLeft: surface.island.bubbleSide === "left"
+    }
+
+    // Below the outline, so that it comes out from under it.
+    BubbleView {
+        id: bubble
+
+        readonly property rect place: surface.island.bubbleRectFor(Qt.rect(surface.shape.left, surface.shape.top, surface.shape.width, surface.shape.height), surface.island.bubble.apart)
+
+        visible: surface.stage.bubble && surface.island.bubbleKey !== ""
+        x: place.x - surface.stage.area.x
+        y: place.y - surface.stage.area.y
+        app: surface.app
+        live: visible
+        filled: !outline.splitting
+        contentOpacity: Math.max(0, Math.min(1, (surface.island.bubble.apart - 0.3) / 0.4))
+    }
+
     Rectangle {
         id: outline
+
+        // The pill and the bubble still hold on to each other. An open view has no neck.
+        readonly property bool splitting: surface.stage.bubble && surface.island.bubble.apart > 0 && surface.island.bubble.apart < 1 && Math.abs(height - Theme.pillHeight) < 2
 
         x: surface.shape.left - surface.stage.area.x
         y: surface.shape.top - surface.stage.area.y
         width: surface.shape.width
         height: surface.shape.height
         radius: Math.min(height / 2, surface.island.view === "control" ? Theme.radiusControlCenter : Theme.radiusActivity)
-        color: Theme.island
+        color: splitting ? "transparent" : Theme.island
         border.color: Theme.islandEdge
-        border.width: 1
+        border.width: splitting ? 0 : 1
 
         SwipeArea {
             anchors.fill: parent

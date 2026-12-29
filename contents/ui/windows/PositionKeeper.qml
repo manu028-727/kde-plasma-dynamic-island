@@ -7,6 +7,7 @@ Timer {
     id: keeper
 
     required property PillWindow pill
+    required property BubbleWindow bubble
     required property StageWindow firstStage
     required property StageWindow secondStage
     // Not while the island is open or being moved.
@@ -31,11 +32,13 @@ Timer {
 
         panelsChanged = false;
         pill.reopen();
+        bubble.reopen();
     }
 
     onMayReopenChanged: Qt.callLater(reopenPill)
     onTriggered: {
         pill.holdPosition();
+        bubble.holdPosition();
         firstStage.holdPosition();
         secondStage.holdPosition();
         if (again) {

@@ -91,6 +91,13 @@ PlasmoidItem {
         island.showControlCenter();
     }
 
+    // The copy that followed the pointer goes once all of the island is in its new place.
+    function landWhenDrawn() {
+        if (!pillWindow.drawnRequested && !(bubbleWindow.visible && bubbleWindow.drawnRequested))
+            islandMover.landed();
+
+    }
+
     function openSettings() {
         Plasmoid.internalAction("configure")?.trigger();
     }
@@ -290,7 +297,7 @@ PlasmoidItem {
         usualMs: settings.notificationPopupMs
         receptive: island.receptive
         onScreen: island.goal === "notice" && !island.blocked
-        held: island.hovered || island.typing
+        held: island.hovered || island.bubbleHovered || island.typing
         listOpen: root.controlCenterOpen
         // Also if the island stays there: nothing opens over a full-screen window.
         fullScreen: fullScreenWatch.active
@@ -396,6 +403,9 @@ PlasmoidItem {
     Activities.ActivityController {
         id: activities
 
+        sharing: settings.bubbleEnabled
+        allowed: (key) => settings.bubbleAllows(key)
+
         providers: [
             Activities.LevelActivity {
                 app: root
@@ -429,6 +439,8 @@ PlasmoidItem {
 
         activities: root.activities
         mover: islandMover
+        preferredSide: settings.bubbleSide
+        onBubbleFrameNeeded: bubbleWindow.requestDrawn()
         blocked: root.removed || root.outOfSight || !islandMover.placed || islandMover.lifted
         hidesWhenIdle: settings.hideWhenIdle
         hasMore: root.microphoneShown || root.unreadShown
@@ -467,10 +479,16 @@ PlasmoidItem {
         savedText: Plasmoid.configuration.islandPosition
         pillWidth: island.pillWidth
         pillHeight: Theme.pillHeight
+        bubbleRoom: island.bubbleKey !== "" ? island.bubbleSize + Theme.bubbleGap : 0
+        preferredSide: settings.bubbleSide
         copyReady: dragWindow.onScreen
         onPhaseChanged: {
-            if (phase === "landing")
-                pillWindow.requestDrawn();
+            if (phase !== "landing")
+                return ;
+
+            pillWindow.requestDrawn();
+            if (bubbleWindow.shown)
+                bubbleWindow.requestDrawn();
 
         }
         onPositionChosen: (text) => Plasmoid.configuration.islandPosition = text
@@ -499,6 +517,7 @@ PlasmoidItem {
         id: positionKeeper
 
         pill: pillWindow
+        bubble: bubbleWindow
         firstStage: firstStageWindow
         secondStage: secondStageWindow
         mayReopen: island.front === 0 && island.nextFront === 0 && !islandMover.lifted
@@ -522,8 +541,21 @@ PlasmoidItem {
         listens: !island.open
         replaced: dragWindow.onScreen && islandMover.phase !== "landing"
         onDrawn: {
-            islandMover.landed();
+            root.landWhenDrawn();
             island.pillDrawn();
+        }
+    }
+
+    BubbleWindow {
+        id: bubbleWindow
+
+        app: root
+        mover: islandMover
+        wanted: island.bubbleKey !== "" && pillWindow.wanted
+        replaced: dragWindow.onScreen && islandMover.phase !== "landing"
+        onDrawn: {
+            root.landWhenDrawn();
+            island.bubbleDrawn();
         }
     }
 

@@ -10,6 +10,10 @@ QtObject {
     property string key: ""
     property bool active: false
     property int priority: 0
+    // It goes on for a while, so it can share the island with something else. Then one of them is
+    // in the bubble. That is the one with the higher ringFit: how well a ring alone can show it.
+    property bool lasts: false
+    property int ringFit: 0
     // For the tooltip and screen readers.
     property string title: ""
     property string subtitle: ""
@@ -44,6 +48,14 @@ QtObject {
         const trailing = trailingComponent ? Theme.pillGap + trailingWidth : 0;
         // Even, so that it can be exactly in the middle of the screen.
         return 2 * Math.ceil((leading + text + trailing + Theme.pillPadding) / 2);
+    }
+
+    // ---- In the bubble. Round, and as high as the pill. ----
+
+    property Component bubbleComponent: visualComponent
+
+    // A middle click on it.
+    function pause() {
     }
 
     // ---- Open ----

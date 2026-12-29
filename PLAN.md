@@ -1,11 +1,11 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 and updated with 0.7.0 (29 December 2026). There are no dates: a version is released when its "Done when" list is true.
+Written after 0.6.0 and updated with 0.7.1 (29 December 2026). There are no dates: a version is released when its "Done when" list is true.
 
 | Version | What it is about |
 | --- | --- |
 | 0.7.0 | Notifications that work without Plasma's own widget. Done, see the [changelog](CHANGELOG.md). |
-| [0.7.1](#071-two-things-at-once) | A second bubble, so two things show at once |
+| 0.7.1 | A second bubble, so two things show at once. Done. |
 | [0.7.2](#072-more-to-show) | A plain timer, all downloads, and signs for the camera and a shared screen |
 | [0.8](#08-the-phone) | Phone battery, and dropping a file on the island to send it |
 | [0.9](#09-looks-and-languages) | Colours, what the pill shows when idle, more languages |
@@ -24,56 +24,7 @@ Written after 0.6.0 and updated with 0.7.0 (29 December 2026). There are no date
 
 ## 0.7
 
-Three releases, each useful on its own. The first one, 0.7.0 with the notifications, is done.
-
-## 0.7.1: Two things at once
-
-Today the pill shows one thing, the most important one. If music plays during a focus timer, the music is out of sight.
-
-### How it behaves
-
-- The pill splits in two, as in the logo: a small round bubble comes out of it, as high as the pill. When one of the two ends, the bubble slides back in.
-- What has a text goes into the pill, and what a ring can show goes into the bubble:
-
-  | Going on | Pill | Bubble |
-  | --- | --- | --- |
-  | Music and a timer | Song title | Ring with the minutes left |
-  | Music and a download | Song title | Ring with its progress |
-  | Download and a timer | File name | Ring with the minutes left |
-  | Critical message and music | The message | Album cover |
-
-- Only things that last get a bubble. Volume, brightness, alerts, the keyboard layout and normal notifications use the pill for a moment, and the bubble stays as it is meanwhile.
-- Never more than two. A third thing waits.
-- A click on the bubble opens what it shows. It grows out of the bubble and goes back into it.
-- While one of the two is open, the other stays next to it as a bubble. A click switches between them.
-- A middle click on the bubble pauses the music or the timer. A swipe hides the bubble until something new happens. "Swap" is in the right-click menu.
-- The pill stays exactly where it was put. The bubble is on its right, or on its left if there is no room.
-- Holding and dragging either of them moves both.
-- Settings: the bubble on or off, what may appear in it, and its side.
-
-### Steps
-
-1. **Choosing.** `ActivityController` finds both activities. `ActivityProvider` says whether it lasts and whether a ring is enough. This is plain logic, so its tests come first.
-2. **The window.** The bubble gets a window of its own, exactly as large as the bubble, so that clicks in the gap reach the window below. It uses `FloatingWindow`, like the pill.
-3. **Place.** `IslandPlacement.js` works out the side and keeps both on the screen, also with fractional scaling and next to panels.
-4. **Splitting.** The movement is drawn in one of the stage windows, like the pill when it changes its width. The two small windows take over once it is done.
-5. **Opening and switching.** `IslandState` lets a view start from the bubble instead of the pill.
-6. **Moving.** `DragWindow` carries both.
-7. **Everything around it:** full screen, "hide when idle", island size, no animations, its name for screen readers, the settings, translations.
-
-### What could go wrong
-
-- Two windows may not move in the same frame on Wayland. If that is visible while the pill changes its width, the bubble waits until the pill has settled.
-- Things that swap places too often are worse than one pill. The two only swap when something new starts or when the user asks for it.
-
-### Done when
-
-- Every row of the table shows both, and both can be opened.
-- A click between the two reaches the window below.
-- Starting and ending things quickly leaves no empty bubble behind.
-- With only one thing going on, the island looks and costs the same as before.
-
-The new logo goes to the KDE Store with this release, because it shows the pill splitting.
+Three releases, each useful on its own. 0.7.0 with the notifications and 0.7.1 with the bubble are done.
 
 ## 0.7.2: More to show
 

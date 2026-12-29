@@ -11,6 +11,7 @@ ActivityProvider {
     key: "media"
     active: app.settings.mediaActivityEnabled && media.active
     priority: 100
+    lasts: true
     title: media.title
     subtitle: media.subtitle
     accent: media.accent
@@ -41,6 +42,10 @@ ActivityProvider {
             }
         }
     }
+    function pause() {
+        media.playPause();
+    }
+
     expandedSize: Qt.size(Theme.px(360), Theme.px(media.length > 0 ? 158 : 146))
     expandedComponent: Component {
         MusicExpanded {

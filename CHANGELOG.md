@@ -2,6 +2,21 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.7.1
+
+Two things at once.
+
+### New
+
+- When two things go on, the pill splits in two: a small bubble next to it shows the second one. With music and a focus timer, the song stays in the pill and the minutes that are left are in the bubble. The same goes for downloads, and for a critical notification.
+- Click the bubble to open what is in it. What was open before moves into the bubble, so one click switches between the two. With the keyboard, that is Ctrl+Tab.
+- Middle-click the bubble to pause the music, the timer or the download. Swipe it sideways to put it away until it has something new. "Swap pill and bubble" is in the right-click menu.
+- The bubble is on the right of the pill, or on the left if there is no room or if you prefer that. Settings turn it off, or choose what it may show.
+
+### Changed
+
+- With music and a timer, or music and a download, the pill now shows the music and the bubble the other one. Before, the music was out of sight. With the bubble turned off, it is as it was.
+
 ## 0.7.0
 
 Notifications you can rely on, also without Plasma's own notification widget.

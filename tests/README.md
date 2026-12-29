@@ -1,10 +1,10 @@
-Run the JavaScript tests with Node.js 18 or later. They cover the output parsers, notification text, what happens with a notification, which player is shown, the position of a song, island placement and the control center's layout:
+Run the JavaScript tests with Node.js 18 or later. They cover the output parsers, notification text, what happens with a notification, what goes into the pill and what into the bubble, which player is shown, the position of a song, island placement and the control center's layout:
 
 ```bash
 for test in tests/*.test.cjs; do node "$test"; done
 ```
 
-Run the QML tests with Qt 6, Qt Quick Test and the Plasma QML modules installed. They cover opening and closing the island, the focus timer, the network tile's sizing, live binding and mouse interaction, the media tile, the turns that notifications take, and their list:
+Run the QML tests with Qt 6, Qt Quick Test and the Plasma QML modules installed. They cover opening and closing the island, with and without the bubble, the focus timer, the network tile's sizing, live binding and mouse interaction, the media tile, the turns that notifications take, and their list:
 
 ```bash
 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software /usr/lib/qt6/bin/qmltestrunner -input tests

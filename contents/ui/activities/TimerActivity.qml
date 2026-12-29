@@ -13,6 +13,9 @@ ActivityProvider {
     active: timer.active
     // Once it is over it wants to be seen.
     priority: timer.over ? 420 : 320
+    lasts: true
+    // Then it has something to say.
+    ringFit: timer.over ? 0 : 2
     title: timer.over ? timer.title : timer.title + ", " + timer.leftText
     subtitle: timer.detail
     compactText: timer.over ? timer.title : timer.leftText
@@ -34,12 +37,48 @@ ActivityProvider {
             }
         }
     }
+    // The minutes that are left, or the seconds at the end.
+    bubbleComponent: Component {
+        Ring {
+            value: provider.timer.over ? 1 : provider.timer.progress
+            color: provider.accent
+
+            PlasmaLabel {
+                readonly property string number: provider.timer.lastMinute ? Math.ceil(provider.timer.remaining / 1000) : Math.ceil(provider.timer.remaining / 60000)
+
+                anchors.centerIn: parent
+                visible: !symbol.visible
+                text: number
+                color: Theme.text
+                font.pixelSize: number.length > 2 ? Theme.fontSmall * 0.82 : Theme.fontSmall
+                font.weight: Font.Bold
+                font.features: ({
+                    "tnum": 1
+                })
+            }
+
+            Glyph {
+                id: symbol
+
+                anchors.centerIn: parent
+                visible: provider.timer.paused || provider.timer.over
+                name: provider.timer.paused ? "pause" : "hands"
+                size: Theme.px(14)
+                weight: 2.4
+                color: provider.accent
+            }
+        }
+    }
     expandedSize: Qt.size(Theme.px(360), timer.over ? Math.max(Theme.px(118), Theme.line(35) + Theme.px(86)) : Theme.px(92))
     expandedComponent: Component {
         TimerExpanded {
             timer: provider.timer
             accent: provider.accent
         }
+    }
+
+    function pause() {
+        timer.togglePause();
     }
 
     function dismiss() {

@@ -24,7 +24,7 @@ A KDE Plasma 6 widget inspired by the iOS/macOS Dynamic Island. You add it to th
 
 | What the pill shows | The control center |
 | --- | --- |
-| ![Seven states of the pill: music, a file transfer, the volume, a Bluetooth device, the focus timer, a notification, and the time with the battery](assets/screenshots/pill.webp) | ![The control center with tiles for the user, media, volume, brightness, Wi-Fi, Bluetooth, the focus timer, do not disturb and the appearance](assets/screenshots/control-center.webp) |
+| ![Seven states of the pill: music with the focus timer in a bubble next to it, a file transfer, the volume, a Bluetooth device, music, a critical notification, and the time with the battery](assets/screenshots/pill.webp) | ![The control center with tiles for the user, media, volume, brightness, Wi-Fi, Bluetooth, the focus timer, do not disturb and the appearance](assets/screenshots/control-center.webp) |
 
 ## Beta
 
@@ -41,6 +41,7 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 - Short alerts: charger connected or removed, low battery, Bluetooth device connected, power mode changed.
 - A focus timer with breaks and a ring that counts down.
 - Keyboard layout changes, and a small dot while the microphone is in use, or a crossed out microphone if it is muted meanwhile.
+- Two things at once: the pill splits, and a small bubble next to it shows the second one, such as the minutes left on the timer while the song stays in the pill.
 - When nothing is going on: the time, and the battery or the date.
 
 **Around it**
@@ -100,17 +101,20 @@ kpackagetool6 --type Plasma/LayoutTemplate --remove com.manu028.dynamicisland.pa
 | Middle-click | Plays or pauses |
 | Scroll on the pill or the open music | Changes the volume |
 | Swipe sideways | Dismisses a notification |
+| Click the bubble | Opens what is in it. What was open before goes into the bubble |
+| Middle-click the bubble | Pauses the music, the timer or the download |
+| Swipe the bubble | Puts it away until it has something new |
 | Hold and drag | Moves the island |
-| Right-click | Control center, focus timer, settings, lock position, reset position |
+| Right-click | Control center, swap pill and bubble, focus timer, settings, lock position, reset position |
 | Esc, or click elsewhere | Closes it |
 
 To arrange the tiles, open the control center and click the pencil. Drag a tile onto another one to swap them, use its corner to resize it, and drag it to the tray at the bottom to hide it.
 
-The settings cover the island's size, text size and transparency, hiding it while nothing is going on, what it shows and for how long, and the lengths of the focus timer. A shortcut on the **Keyboard Shortcuts** page opens the control center.
+The settings cover the island's size, text size and transparency, hiding it while nothing is going on, what it shows and for how long, the bubble, and the lengths of the focus timer. A shortcut on the **Keyboard Shortcuts** page opens the control center.
 
 ### With the keyboard or a screen reader
 
-Set a shortcut on the **Keyboard Shortcuts** page of the settings to open the control center. In it, Tab goes from tile to tile, Enter or Space uses one, the arrow keys change a slider, and Esc closes it. Delete dismisses a notification.
+Set a shortcut on the **Keyboard Shortcuts** page of the settings to open the control center. In it, Tab goes from tile to tile, Enter or Space uses one, the arrow keys change a slider, and Esc closes it. Delete dismisses a notification. While something is open next to the bubble, Ctrl+Tab switches between the two.
 
 While the tiles are edited, the arrow keys move the selected one, Shift and the arrow keys resize it, and Delete hides it. Enter on a hidden one brings it back.
 
@@ -165,7 +169,7 @@ These are optional. Without one, only what needs it is unavailable:
 | `theme/` | Every colour, font size, corner, distance and duration. |
 | `island/` | What the island shows, how it moves there, and the settings. |
 | `placement/` | Where the island is, and moving it. |
-| `pill/`, `windows/` | The closed island, its gestures and menu, and the three windows it is drawn in. |
+| `pill/`, `windows/` | The closed island, the bubble, their gestures and menu, and the windows they are drawn in. |
 
 The parsers, the placement and the layout maths are plain JavaScript with Node tests that do not need a running Plasma session:
 
@@ -220,7 +224,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Planned next. Items are not guaranteed and may change; [PLAN.md](PLAN.md) has the details.
 
-- **0.7** — a second bubble, so that two things show at once, and a plain timer. The first part, notifications that work without Plasma's own widget, is there with 0.7.0.
+- **0.7** — a plain timer, all downloads instead of the newest one, and signs for the camera and a shared screen. Notifications that work without Plasma's own widget (0.7.0) and the bubble (0.7.1) are there already.
 - **0.8** — the battery of your phone, and dropping a file on the island to send it.
 - **0.9** — colours, what the pill shows when nothing is going on, and more languages. See [Translations](#translations) to add yours.
 - **1.0** — the first release that isn't a beta. Until then, reports from other setups help most: X11, several monitors, touch, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.

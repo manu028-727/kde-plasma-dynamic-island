@@ -229,15 +229,56 @@ function settle(x, y, width, height, screens) {
 
 // Where something larger opens over the pill: centred on it, moved sideways only as far as
 // needed to stay on the screen, down from the top half and up from the bottom half.
-function over(pill, width, height, screen) {
+//
+// With side, "left" or "right", it leaves that much room for the bubble there.
+function over(pill, width, height, screen, side, room) {
     const a = area(screen);
-    const down = pill.y + pill.height / 2 <= screen.y + screen.height / 2;
+    const down = isInTopHalf(pill, screen);
+    const left = a.left + (side === "left" ? room : 0);
+    const right = a.right - (side === "right" ? room : 0);
     return {
-        "x": Math.round(clamp(pill.x + (pill.width - width) / 2, a.left, a.right - width)),
+        "x": Math.round(clamp(pill.x + (pill.width - width) / 2, left, right - width)),
         "y": Math.round(clamp(down ? pill.y : pill.y + pill.height - height, a.top, a.bottom - height)),
         "width": width,
         "height": height
     };
+}
+
+function isInTopHalf(pill, screen) {
+    return pill.y + pill.height / 2 <= screen.y + screen.height / 2;
+}
+
+// --- The bubble next to it
+
+// The side of the pill it is on: the preferred one if there is room for it, else the other one,
+// or "" if it fits nowhere.
+function bubbleSide(pill, size, gap, screen, preferred) {
+    const a = area(screen);
+    const fits = {
+        "right": pill.x + pill.width + gap + size <= a.right,
+        "left": pill.x - gap - size >= a.left
+    };
+    const first = preferred === "left" ? "left" : "right";
+    const second = first === "left" ? "right" : "left";
+    return fits[first] ? first : fits[second] ? second : "";
+}
+
+// Next to the pill, or to what has opened over it: at the edge that doesn't move, the upper one
+// in the top half of the screen. apart is how far it has come out, from 0, inside, to 1.
+function bubblePlace(shape, size, gap, side, inTopHalf, apart) {
+    const way = (gap + size) * apart;
+    return {
+        "x": side === "left" ? shape.x - way : shape.x + shape.width - size + way,
+        "y": inTopHalf ? shape.y : shape.y + shape.height - size,
+        "width": size,
+        "height": size
+    };
+}
+
+function union(a, b) {
+    const x = Math.min(a.x, b.x);
+    const y = Math.min(a.y, b.y);
+    return { "x": x, "y": y, "width": Math.max(a.x + a.width, b.x + b.width) - x, "height": Math.max(a.y + a.height, b.y + b.height) - y };
 }
 
 // The window for a movement between two shapes, with room for the shape to swing past the

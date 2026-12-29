@@ -207,6 +207,38 @@ msgid "For music, downloads and keyboard layouts. It stays open longer while the
 msgstr "Per musica, scaricamenti e mappature della tastiera. Resta aperta finché tieni il puntatore su di essa."
 
 #: contents/ui/configGeneral.qml
+msgid "Two things at once"
+msgstr "Due cose insieme"
+
+#: contents/ui/configGeneral.qml
+msgid "Bubble:"
+msgstr "Bolla:"
+
+#: contents/ui/configGeneral.qml
+msgid "Show the second one in a bubble next to the pill"
+msgstr "Mostra la seconda in una bolla accanto alla pillola"
+
+#: contents/ui/configGeneral.qml
+msgid "It may show:"
+msgstr "Può mostrare:"
+
+#: contents/ui/configGeneral.qml
+msgid "The focus timer"
+msgstr "Il timer di concentrazione"
+
+#: contents/ui/configGeneral.qml
+msgid "Side:"
+msgstr "Lato:"
+
+#: contents/ui/configGeneral.qml
+msgid "On the left of the pill"
+msgstr "A sinistra della pillola"
+
+#: contents/ui/configGeneral.qml
+msgid "Where there is no room for it, it is on the other side."
+msgstr "Dove non c'è spazio, sta dall'altro lato."
+
+#: contents/ui/configGeneral.qml
 msgid "Text, at most:"
 msgstr "Testo, al massimo:"
 
@@ -819,6 +851,10 @@ msgstr "Apri il centro di controllo"
 #: contents/ui/main.qml
 msgid "Reset Island Position"
 msgstr "Ripristina la posizione dell'isola"
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Swap pill and bubble"
+msgstr "Scambia pillola e bolla"
 
 #: contents/ui/pill/PillMenu.qml
 msgid "Focus for %1 minute"

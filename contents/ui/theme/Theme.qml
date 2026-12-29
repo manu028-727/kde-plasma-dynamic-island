@@ -86,6 +86,8 @@ QtObject {
 
     readonly property int pillHeight: px(36)
     // From the pill's edge to the round picture, and to a text.
+    // Between the pill and the bubble.
+    readonly property int bubbleGap: px(7)
     readonly property int pillInset: px(6)
     readonly property int pillPadding: px(15)
     readonly property int pillGap: px(9)
@@ -107,5 +109,7 @@ QtObject {
     readonly property int fadeOutDuration: Math.round(90 * speed)
     readonly property int fadeInDuration: Math.round(200 * speed)
     readonly property int quickDuration: Math.round(120 * speed)
+    // The bubble coming out of the pill.
+    readonly property int splitDuration: Math.round(340 * speed)
     readonly property int progressDuration: Math.round(260 * speed)
 }

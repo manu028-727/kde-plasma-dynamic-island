@@ -211,6 +211,38 @@ msgid "For music, downloads and keyboard layouts. It stays open longer while the
 msgstr ""
 
 #: contents/ui/configGeneral.qml
+msgid "Two things at once"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Bubble:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Show the second one in a bubble next to the pill"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "It may show:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "The focus timer"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Side:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "On the left of the pill"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Where there is no room for it, it is on the other side."
+msgstr ""
+
+#: contents/ui/configGeneral.qml
 msgid "Text, at most:"
 msgstr ""
 
@@ -822,6 +854,10 @@ msgstr ""
 
 #: contents/ui/main.qml
 msgid "Reset Island Position"
+msgstr ""
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Swap pill and bubble"
 msgstr ""
 
 #: contents/ui/pill/PillMenu.qml
