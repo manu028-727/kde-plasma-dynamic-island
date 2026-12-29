@@ -36,6 +36,74 @@ msgstr ""
 msgid "Open %1"
 msgstr ""
 
+#: contents/ui/activities/DeviceExpanded.qml contents/ui/system/KdeConnect.qml
+msgctxt "a phone"
+msgid "Not in reach"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Send files"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Clipboard"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Send the clipboard"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "The clipboard was sent"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Ring"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Ring device"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "It was asked to ring"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Its files"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Open its files"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Ping"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Ping device"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "A ping was sent"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "It isn't in reach. Open KDE Connect on it, and it shows up here by itself."
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "It isn't in reach. It may be switched off, or in another network."
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "%1 was started"
+msgstr ""
+
 #: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
 #: contents/ui/activities/TimerExpanded.qml
 msgid "Resume"
@@ -641,18 +709,6 @@ msgstr ""
 msgid "Open KDE Connect"
 msgstr ""
 
-#: contents/ui/controlcenter/KdeConnectTile.qml
-msgid "Ping device"
-msgstr ""
-
-#: contents/ui/controlcenter/KdeConnectTile.qml
-msgid "Ring device"
-msgstr ""
-
-#: contents/ui/controlcenter/KdeConnectTile.qml
-msgid "Open its files"
-msgstr ""
-
 #: contents/ui/controlcenter/ListTile.qml
 msgid "Back to the first"
 msgstr ""
@@ -920,6 +976,24 @@ msgstr ""
 msgid "Reset Island Position"
 msgstr ""
 
+#: contents/ui/main.qml
+msgid "%1 file for %2"
+msgid_plural "%1 files for %2"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/main.qml
+msgid "Handed over to KDE Connect"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Not sent"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "%1 isn't in reach"
+msgstr ""
+
 #: contents/ui/pill/PillMenu.qml
 msgid "Swap pill and bubble"
 msgstr ""
@@ -1112,17 +1186,36 @@ msgstr[1] ""
 
 #: contents/ui/system/KdeConnect.qml
 msgctxt "a phone"
-msgid "not paired"
+msgid "Not paired"
+msgstr ""
+
+#: contents/ui/system/KdeConnect.qml
+#, javascript-format
+msgid "%1%, charging"
+msgstr ""
+
+#: contents/ui/system/KdeConnect.qml
+#, javascript-format
+msgid "%1%"
 msgstr ""
 
 #: contents/ui/system/KdeConnect.qml
 msgctxt "a phone"
-msgid "paired, reachable"
+msgid "Connected"
 msgstr ""
 
 #: contents/ui/system/KdeConnect.qml
-msgctxt "a phone"
-msgid "paired"
+msgctxt "battery, time"
+msgid "%1% at %2"
+msgstr ""
+
+#: contents/ui/system/KdeConnect.qml
+msgctxt "battery, date"
+msgid "%1% on %2"
+msgstr ""
+
+#: contents/ui/system/KdeConnect.qml
+msgid "Send to %1"
 msgstr ""
 
 #: contents/ui/system/Levels.qml

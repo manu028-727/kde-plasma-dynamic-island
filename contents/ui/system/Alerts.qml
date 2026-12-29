@@ -22,9 +22,13 @@ Item {
     signal raised()
 
     function raise(alert, seconds) {
-        if (!watching || !settled)
-            return ;
+        if (watching && settled)
+            tell(alert, seconds);
 
+    }
+
+    // The answer to something the user has just done, so it doesn't depend on the settings.
+    function tell(alert, seconds) {
         mood = alert.mood ?? "good";
         glyph = alert.glyph;
         title = alert.title;

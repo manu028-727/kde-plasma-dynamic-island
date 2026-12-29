@@ -2,6 +2,21 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.8.0
+
+Your phone and your other computers at a glance.
+
+### New
+
+- The KDE Connect tile shows the battery of each device, and whether it is charging. While a device isn't there, it shows the last known state, such as "62% at 14:05". With an iPhone that is the normal case, because KDE Connect only runs there while its app is open.
+- A click on a device opens it: send files, send the clipboard, ring it, open its files, ping it, or run a command that was set up on another computer. Only what the device supports is shown.
+- The island says so when a file can't be sent because the device has gone away.
+
+### Changed
+
+- Devices come, go and change at once. Before, the island asked every 30 seconds while the control center was open.
+- "Ping" has moved from the tile into the opened device. Sending files has taken its place.
+
 ## 0.7.2
 
 More to show, and a crash fixed.

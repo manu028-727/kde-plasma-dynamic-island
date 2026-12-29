@@ -57,12 +57,14 @@ PlasmoidItem {
     readonly property bool cameraShown: settings.cameraSignEnabled && camera.inUse
     // The island asks how long the plain timer shall run.
     property bool settingTimer: false
+    // The device of KDE Connect that is open, by its id.
+    property string shownDevice: ""
     readonly property string unreadText: unreadShown ? i18np("%1 new notification", "%1 new notifications", turns.unread) : ""
     readonly property bool unreadShown: settings.unreadDotEnabled && turns.unread > 0 && island.pillKey !== "notice"
     readonly property bool controlCenterOpen: island.goal === "control"
     readonly property bool outOfSight: fullScreenWatch.active && settings.hideInFullScreen
-    // The control center opens with the notifications in view.
-    property bool wantsNotifications: false
+    // The control center opens with this tile in view, "" for the top.
+    property string wantedTile: ""
 
     // For a screen reader: what only the island shows. PillGestures.qml passes it on.
     signal said(string text)
@@ -88,15 +90,34 @@ PlasmoidItem {
         turns.look(key);
         island.look("notice");
         // When it comes back.
-        wantsNotifications = true;
+        wantedTile = "notifications";
+    }
+
+    // What has become of something that the user has just done. It opens by itself.
+    function tell(alert, seconds) {
+        alerts.tell(alert, seconds);
+        if (!fullScreenWatch.active)
+            island.announce("alert");
+
+    }
+
+    // From the KDE Connect tile: one device with all that can be done with it.
+    function showDevice(id) {
+        const device = kdeConnect.deviceById(id);
+        say([device?.name ?? "", device ? kdeConnect.stateOf(device) : ""]);
+        shownDevice = id;
+        island.look("device");
+        wantedTile = "kdeConnect";
     }
 
     function setTimer() {
         settingTimer = true;
-        if (island.goal === "control")
+        if (island.goal === "control") {
             island.look("setup");
-        else
+            wantedTile = "plainTimer";
+        } else {
             island.show("setup", true);
+        }
     }
 
     function startTimer(minutes) {
@@ -128,7 +149,7 @@ PlasmoidItem {
     }
 
     function showNotifications() {
-        wantsNotifications = true;
+        wantedTile = "notifications";
         island.showControlCenter();
     }
 
@@ -384,6 +405,9 @@ PlasmoidItem {
             if (island.goal !== "setup" && !island.interrupted.includes("setup"))
                 root.settingTimer = false;
 
+            if (island.goal !== "device" && !island.interrupted.includes("device"))
+                root.shownDevice = "";
+
         }
 
         target: island
@@ -415,6 +439,20 @@ PlasmoidItem {
         id: kdeConnect
 
         commands: commandRunner
+        savedText: Plasmoid.configuration.deviceStates
+        // KDE Connect tells Plasma about the transfer itself.
+        onSent: (name, count) => root.tell({
+                "glyph": "file",
+                "title": i18np("%1 file for %2", "%1 files for %2", count, name),
+                "subtitle": i18n("Handed over to KDE Connect")
+            }, 3)
+        onNotSent: (name) => root.tell({
+                "mood": "trouble",
+                "glyph": "phone",
+                "title": i18n("Not sent"),
+                "subtitle": i18n("%1 isn't in reach", name)
+            }, 7)
+        onSaveRequested: (text) => Plasmoid.configuration.deviceStates = text
     }
 
     KeyboardLayouts {
@@ -484,6 +522,9 @@ PlasmoidItem {
             Activities.TimerSetupActivity {
                 app: root
             },
+            Activities.DeviceActivity {
+                app: root
+            },
             Activities.KeyboardActivity {
                 app: root
             },
@@ -519,7 +560,7 @@ PlasmoidItem {
         }
         onClosed: {
             keyboardLayouts.stop();
-            root.wantsNotifications = false;
+            root.wantedTile = "";
         }
     }
 

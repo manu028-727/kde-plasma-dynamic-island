@@ -32,6 +32,74 @@ msgstr "Lettore multimediale"
 msgid "Open %1"
 msgstr "Apri %1"
 
+#: contents/ui/activities/DeviceExpanded.qml contents/ui/system/KdeConnect.qml
+msgctxt "a phone"
+msgid "Not in reach"
+msgstr "Non raggiungibile"
+
+#: contents/ui/activities/DeviceExpanded.qml
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Send files"
+msgstr "Invia file"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Clipboard"
+msgstr "Appunti"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Send the clipboard"
+msgstr "Invia gli appunti"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "The clipboard was sent"
+msgstr "Gli appunti sono stati inviati"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Ring"
+msgstr "Fai squillare"
+
+#: contents/ui/activities/DeviceExpanded.qml
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Ring device"
+msgstr "Fai squillare il dispositivo"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "It was asked to ring"
+msgstr "Gli è stato chiesto di squillare"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Its files"
+msgstr "I suoi file"
+
+#: contents/ui/activities/DeviceExpanded.qml
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Open its files"
+msgstr "Apri i suoi file"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Ping"
+msgstr "Ping"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Ping device"
+msgstr "Invia un ping al dispositivo"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "A ping was sent"
+msgstr "È stato inviato un ping"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "It isn't in reach. Open KDE Connect on it, and it shows up here by itself."
+msgstr "Non è raggiungibile. Apri KDE Connect sul dispositivo e comparirà qui da solo."
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "It isn't in reach. It may be switched off, or in another network."
+msgstr "Non è raggiungibile. Potrebbe essere spento o in un'altra rete."
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "%1 was started"
+msgstr "%1 è stato avviato"
+
 #: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
 #: contents/ui/activities/TimerExpanded.qml
 msgid "Resume"
@@ -637,18 +705,6 @@ msgstr "Aggiorna i dispositivi"
 msgid "Open KDE Connect"
 msgstr "Apri KDE Connect"
 
-#: contents/ui/controlcenter/KdeConnectTile.qml
-msgid "Ping device"
-msgstr "Invia un ping al dispositivo"
-
-#: contents/ui/controlcenter/KdeConnectTile.qml
-msgid "Ring device"
-msgstr "Fai squillare il dispositivo"
-
-#: contents/ui/controlcenter/KdeConnectTile.qml
-msgid "Open its files"
-msgstr "Apri i suoi file"
-
 #: contents/ui/controlcenter/ListTile.qml
 msgid "Back to the first"
 msgstr "Torna ai primi"
@@ -916,6 +972,24 @@ msgstr "Apri il centro di controllo"
 msgid "Reset Island Position"
 msgstr "Ripristina la posizione dell'isola"
 
+#: contents/ui/main.qml
+msgid "%1 file for %2"
+msgid_plural "%1 files for %2"
+msgstr[0] "%1 file per %2"
+msgstr[1] "%1 file per %2"
+
+#: contents/ui/main.qml
+msgid "Handed over to KDE Connect"
+msgstr "Affidato a KDE Connect"
+
+#: contents/ui/main.qml
+msgid "Not sent"
+msgstr "Non inviato"
+
+#: contents/ui/main.qml
+msgid "%1 isn't in reach"
+msgstr "%1 non è raggiungibile"
+
 #: contents/ui/pill/PillMenu.qml
 msgid "Swap pill and bubble"
 msgstr "Scambia pillola e bolla"
@@ -1108,18 +1182,37 @@ msgstr[1] "%1 dispositivi associati"
 
 #: contents/ui/system/KdeConnect.qml
 msgctxt "a phone"
-msgid "not paired"
-msgstr "non associato"
+msgid "Not paired"
+msgstr "Non associato"
+
+#: contents/ui/system/KdeConnect.qml
+#, javascript-format
+msgid "%1%, charging"
+msgstr "%1%, in carica"
+
+#: contents/ui/system/KdeConnect.qml
+#, javascript-format
+msgid "%1%"
+msgstr "%1%"
 
 #: contents/ui/system/KdeConnect.qml
 msgctxt "a phone"
-msgid "paired, reachable"
-msgstr "associato, raggiungibile"
+msgid "Connected"
+msgstr "Connesso"
 
 #: contents/ui/system/KdeConnect.qml
-msgctxt "a phone"
-msgid "paired"
-msgstr "associato"
+msgctxt "battery, time"
+msgid "%1% at %2"
+msgstr "%1% alle %2"
+
+#: contents/ui/system/KdeConnect.qml
+msgctxt "battery, date"
+msgid "%1% on %2"
+msgstr "%1% il %2"
+
+#: contents/ui/system/KdeConnect.qml
+msgid "Send to %1"
+msgstr "Invia a %1"
 
 #: contents/ui/system/Levels.qml
 msgid "Keyboard brightness"

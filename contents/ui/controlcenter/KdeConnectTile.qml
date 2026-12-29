@@ -1,9 +1,10 @@
 import QtQuick
 import ".."
-import "../system"
+import "../system/DeviceKind.js" as DeviceKind
 import "../theme"
 
-// Phones and what can be done with them.
+// Phones, tablets and other computers, with their battery. A click opens one with everything
+// that can be done with it.
 ListTile {
     id: tile
 
@@ -16,7 +17,7 @@ ListTile {
     active: kdeConnect.reachableCount > 0
     count: kdeConnect.devices.length
     emptyText: i18n("No devices found")
-    rowHeight: Math.max(Theme.px(40), Theme.line(31) + Theme.px(6))
+    rowHeight: Math.max(Theme.px(44), Theme.line(31) + Theme.px(8))
     actions: [
         {
             "glyph": "refresh",
@@ -34,49 +35,84 @@ ListTile {
     Accessible.description: status
 
     Repeater {
-        model: tile.pageOf(tile.kdeConnect.devices)
+        id: rows
 
-        Rectangle {
+        readonly property var page: tile.pageOf(tile.kdeConnect.devices)
+
+        // The rows stay while a device comes or goes.
+        model: page.length
+
+        MouseArea {
             id: row
 
-            required property var modelData
-            readonly property Optional files: Optional {
-                id: files
+            required property int index
+            readonly property var device: rows.page[index] ?? null
+            readonly property bool there: device?.reachable ?? false
+            readonly property int charge: device ? tile.kdeConnect.chargeOf(device) : -1
+            readonly property string stateText: device ? tile.kdeConnect.stateOf(device) : ""
 
-                backend: "DeviceFiles"
-                initially: ({
-                    "deviceId": row.modelData.id
-                })
+            function open() {
+                tile.app.showDevice(device.deviceId);
             }
 
             width: parent.width
             height: tile.rowHeight
-            radius: Theme.radiusRow
-            color: Theme.tileHover
+            hoverEnabled: true
+            enabled: !tile.app.layout.editing
+            activeFocusOnTab: enabled
+            Accessible.role: Accessible.Button
+            Accessible.name: device?.name ?? ""
+            Accessible.description: stateText
+            Accessible.onPressAction: open()
+            Keys.onSpacePressed: open()
+            Keys.onReturnPressed: open()
+            Keys.onEnterPressed: open()
+            onClicked: open()
 
             Rectangle {
-                id: dot
+                anchors.fill: parent
+                radius: Theme.radiusRow
+                color: Theme.tileHover
+            }
 
-                x: Theme.px(12)
+            TileHighlight {
+                area: row
+                radius: Theme.radiusRow
+                color: row.pressed ? Theme.raised : Theme.tilePressed
+            }
+
+            // How full its battery is, or was.
+            Ring {
+                id: ring
+
+                x: Theme.px(8)
                 anchors.verticalCenter: parent.verticalCenter
-                width: Theme.px(8)
-                height: Theme.px(8)
-                radius: width / 2
-                color: row.modelData.reachable ? Theme.mint : Theme.textFaint
+                width: Theme.px(30)
+                height: width
+                thickness: Theme.px(2.5)
+                value: Math.max(0, row.charge) / 100
+                color: !row.there ? Theme.textFaint : row.charge <= 15 && !row.device.charging ? Theme.coral : row.device.charging ? Theme.mint : Theme.sea
+
+                Glyph {
+                    anchors.centerIn: parent
+                    name: DeviceKind.glyph(row.device?.type ?? "")
+                    size: Theme.px(15)
+                    color: row.there ? Theme.text : Theme.textMuted
+                }
             }
 
             Column {
-                anchors.left: dot.right
+                anchors.left: ring.right
                 anchors.leftMargin: Theme.px(10)
-                anchors.right: buttons.left
+                anchors.right: buttons.visible ? buttons.left : parent.right
                 anchors.rightMargin: Theme.px(6)
                 anchors.verticalCenter: parent.verticalCenter
 
                 PlasmaLabel {
                     width: parent.width
-                    text: row.modelData.name
+                    text: row.device?.name ?? ""
                     textFormat: Text.PlainText
-                    color: Theme.text
+                    color: row.there ? Theme.text : Theme.textSoft
                     font.pixelSize: Theme.fontBody
                     font.weight: Font.DemiBold
                     elide: Text.ElideRight
@@ -85,7 +121,7 @@ ListTile {
 
                 PlasmaLabel {
                     width: parent.width
-                    text: tile.kdeConnect.stateOf(row.modelData)
+                    text: row.stateText
                     textFormat: Text.PlainText
                     color: Theme.textMuted
                     font.pixelSize: Theme.fontSmall
@@ -94,46 +130,47 @@ ListTile {
                 }
             }
 
+            // The quickest way to what is wanted most.
             Row {
                 id: buttons
 
                 anchors.right: parent.right
                 anchors.rightMargin: Theme.px(6)
                 anchors.verticalCenter: parent.verticalCenter
-                visible: row.modelData.id.length > 0 && row.modelData.reachable && tile.width >= Theme.px(220)
+                visible: row.there && tile.width >= Theme.px(220)
                 spacing: Theme.px(2)
 
-                Repeater {
-                    model: [
-                        {
-                            "glyph": "message",
-                            "text": i18n("Ping device"),
-                            "action": "ping"
-                        },
-                        {
-                            "glyph": "bell",
-                            "text": i18n("Ring device"),
-                            "action": "ring"
-                        },
-                        {
-                            "glyph": "folder",
-                            "text": i18n("Open its files"),
-                            "action": "files"
-                        }
-                    ]
+                IslandButton {
+                    visible: (row.device?.canSend ?? false) && tile.kdeConnect.canChoose
+                    bare: true
+                    size: Theme.px(30)
+                    glyph: "file"
+                    tooltipText: i18n("Send files")
+                    enabled: row.enabled
+                    Accessible.description: row.device?.name ?? ""
+                    onClicked: tile.kdeConnect.chooseFiles(row.device.deviceId)
+                }
 
-                    IslandButton {
-                        required property var modelData
+                IslandButton {
+                    visible: row.device?.canRing ?? false
+                    bare: true
+                    size: Theme.px(30)
+                    glyph: "bell"
+                    tooltipText: i18n("Ring device")
+                    enabled: row.enabled
+                    Accessible.description: row.device?.name ?? ""
+                    onClicked: row.device.ring()
+                }
 
-                        visible: modelData.action !== "files" || (files.item?.available ?? false)
-                        bare: true
-                        size: Theme.px(30)
-                        enabled: !tile.app.layout.editing
-                        glyph: modelData.glyph
-                        tooltipText: modelData.text
-                        Accessible.description: row.modelData.name
-                        onClicked: modelData.action === "files" ? files.item.open() : tile.kdeConnect.send(row.modelData.id, modelData.action)
-                    }
+                IslandButton {
+                    visible: row.device?.hasFiles ?? false
+                    bare: true
+                    size: Theme.px(30)
+                    glyph: "folder"
+                    tooltipText: i18n("Open its files")
+                    enabled: row.enabled
+                    Accessible.description: row.device?.name ?? ""
+                    onClicked: row.device.openFiles()
                 }
             }
         }

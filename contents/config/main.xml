@@ -66,6 +66,9 @@
         <entry name="plainTimer" type="String">
             <default></default>
         </entry>
+        <entry name="deviceStates" type="String">
+            <default></default>
+        </entry>
         <entry name="focusMinutes" type="Int">
             <default>25</default>
         </entry>

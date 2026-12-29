@@ -11,7 +11,7 @@ ActivityProvider {
     readonly property var alerts: app.alerts
 
     key: "alert"
-    active: app.settings.alertActivityEnabled && alerts.showing
+    active: alerts.showing
     priority: 450
     title: alerts.title
     subtitle: alerts.subtitle

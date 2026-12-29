@@ -14,10 +14,10 @@ Item {
 
     Component.onCompleted: {
         drag.page = page;
-        if (app.wantsNotifications)
-            Qt.callLater(showTile, "notifications");
+        if (app.wantedTile !== "")
+            Qt.callLater(showTile, app.wantedTile);
 
-        app.wantsNotifications = false;
+        app.wantedTile = "";
     }
     Component.onDestruction: {
         if (drag.page === page)

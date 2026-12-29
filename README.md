@@ -54,6 +54,7 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 **Control center**
 
 - A grid of tiles that you can move, resize and hide: user and power, media, volume, sound output, app volumes, microphone, brightness, network, Bluetooth devices, do not disturb, notifications, KDE Connect, battery, power mode, light and dark, theme, focus timer, plain timer and settings.
+- Phones, tablets and other computers through KDE Connect: their battery, also when they were last there, and a view for each with what it supports, such as sending files or the clipboard, ringing it, or opening its files.
 - The network tiles show the active connection and its address, and the signal strength for Wi-Fi. They show that there is a network, not whether the Internet can be reached.
 
 ## Install
@@ -134,6 +135,7 @@ Both are put back when you untick them or remove the widget.
 ## Good to know
 
 - With Plasma 6.2 and 6.3, the buttons of a notification only work until Plasma's own pop-up is gone, which is after about five seconds. Without Plasma's notification widget, they work for as long as the notification is there.
+- On an iPhone, KDE Connect only works while its app is open on the screen. The island shows its last known battery until then.
 - Downloads appear when the application reports them to Plasma, as file copies and Plasma's browser integration do.
 - It is developed on Wayland. X11 has not been tested.
 
@@ -157,7 +159,8 @@ These are optional. Without one, only what needs it is unavailable:
 | `org.kde.pipewire.monitor` | The sign for the camera |
 | `pw-play` or `paplay`, and a sound theme with `alarm-clock-elapsed` | The sound of the timers |
 | `org.kde.plasma.clock` | The time in the pill, without a timer of its own |
-| `kdeconnect-cli`, `org.kde.kdeconnect` | KDE Connect, and opening the files of a device that shares them |
+| `org.kde.kdeconnect` | KDE Connect. Without it, only `kdeconnect-cli` is used, which knows less about the devices |
+| `QtQuick.Dialogs` | Choosing files to send |
 
 ## Development and testing
 
@@ -226,7 +229,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Planned next. Items are not guaranteed and may change; [PLAN.md](PLAN.md) has the details.
 
-- **0.8** — your phone and other computers through KDE Connect: their battery, and dropping a file on the island to send it.
+- **0.8** — dropping a file on the island to send it to your phone or another computer. The battery and a view for each device are there with 0.8.0.
 - **0.9** — colours, what the pill shows when nothing is going on, and more languages. See [Translations](#translations) to add yours.
 - **1.0** — the first release that isn't a beta. Until then, reports from other setups help most: X11, several monitors, touch, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.
 
