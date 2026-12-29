@@ -4,7 +4,7 @@
 
 <p align="center">
   <img src="https://img.shields.io/badge/KDE%20Plasma-6-1d99f3?style=for-the-badge&logo=kde&logoColor=white" alt="KDE Plasma 6">
-  <img src="https://img.shields.io/badge/Status-Alpha-f59e0b?style=for-the-badge" alt="Alpha status">
+  <img src="https://img.shields.io/badge/Status-Beta-0ea5e9?style=for-the-badge" alt="Beta status">
   <img src="https://img.shields.io/badge/License-GPL--3.0--or--later-22c55e?style=for-the-badge" alt="GPL-3.0-or-later license">
 </p>
 
@@ -26,9 +26,9 @@ A KDE Plasma 6 widget inspired by the iOS/macOS Dynamic Island. You add it to th
 | --- | --- |
 | ![Seven states of the pill: music, a file transfer, the volume, a Bluetooth device, the focus timer, a notification, and the time with the battery](assets/screenshots/pill.webp) | ![The control center with tiles for the user, media, volume, brightness, Wi-Fi, Bluetooth, the focus timer and the appearance](assets/screenshots/control-center.webp) |
 
-## Alpha
+## Beta
 
-This is alpha software. It is usable, but expect bugs and visual glitches, and differences between Plasma versions.
+This is beta software. It has been tested on a desktop computer with Plasma 6.8 on Wayland and on a laptop, but not much is known about other setups yet. Please [report](https://github.com/manu028-727/kde-plasma-dynamic-island/issues) what doesn't work on yours.
 
 ## Features
 
@@ -48,6 +48,7 @@ This is alpha software. It is usable, but expect bugs and visual glitches, and d
 - Hold and drag it anywhere. Its position is saved per screen and survives restarts and changes of resolution or scale.
 - It hides while a window is full screen on its monitor, and only takes the keyboard when you click into it.
 - It follows Plasma's animation speed, including no animations.
+- It speaks English and Italian, following Plasma's language.
 
 **Control center**
 
@@ -181,13 +182,25 @@ Build the installable archive with the same script used by CI:
 scripts/package.sh
 ```
 
+### Translations
+
+The translations are in `po/`, one file per language. After changing a text in a QML file, or a translation, run this and commit what it writes:
+
+```bash
+scripts/translations.sh
+```
+
+It needs gettext. To add a language, copy `po/template.pot` to `po/<language>.po` first, for example `po/de.po`, and translate it with an editor such as Lokalize. JavaScript files have no access to the translations, so texts belong in QML files.
+
+### Tests and releases
+
 The QML tests can be run on a Plasma 6 system with `qmltestrunner`:
 
 ```bash
 qmltestrunner -input tests
 ```
 
-CI runs the Node tests, linting, and package validation on pushes and pull requests. Releases are built from `v*` tags; the numeric part of the tag must match `KPlugin.Version` in `metadata.json` (for example, `v0.4.0-alpha` matches version `0.4.0`). Tags containing a suffix such as `-alpha` are published as prereleases.
+CI runs the Node tests, linting, and package validation on pushes and pull requests. Releases are built from `v*` tags; the numeric part of the tag must match `KPlugin.Version` in `metadata.json` (for example, `v0.5.0-beta` matches version `0.5.0`). Tags containing a suffix such as `-beta` are published as prereleases.
 
 ## Releases
 
@@ -197,7 +210,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Planned and possible directions for the project. Items are not guaranteed and may change.
 
-- **Localization (i18n)** — user-facing QML strings now call `i18n`; translated catalogs and the remaining JavaScript-provided labels (network states and module names) still need work.
+- **More languages** — English and Italian are there. See [Translations](#translations) to add yours.
 - **Accessibility** — core controls now expose accessible names, roles, keyboard activation, and focus indicators; broader screen-reader QA is still planned.
 - **Theming options** — the size, text size and transparency can be set; corners and accent colours may follow.
 

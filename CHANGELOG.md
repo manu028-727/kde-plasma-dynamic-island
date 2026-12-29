@@ -2,6 +2,13 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.5.0
+
+The first beta.
+
+- Added Italian. The island follows Plasma's language. The README says how to add another one.
+- Fixed KDE Connect devices that are connected being shown as unreachable, without their buttons, and with their address in the name. This happened with recent versions of KDE Connect, and when Plasma runs in another language than English.
+
 ## 0.4.5
 
 - Scrolling with a touchpad changes the volume by how far the fingers move, one percent at a time. Before, every tiny movement counted as a whole step, so the volume jumped by large amounts. Mouse wheels work as before.

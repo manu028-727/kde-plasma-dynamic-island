@@ -20,13 +20,21 @@ Item {
     }
 
     function refresh() {
-        commands.run("kdeconnect-cli --list-devices", (text) => {
+        // It answers in the user's language otherwise.
+        commands.run("env LANGUAGE=en LC_ALL=C.UTF-8 kdeconnect-cli --list-devices", (text) => {
             const found = KdeConnectCli.parseDevices(text);
             // The rows on screen are only rebuilt if something has changed.
             if (JSON.stringify(found) !== JSON.stringify(devices))
                 devices = found;
 
         });
+    }
+
+    function stateOf(device) {
+        if (!device.paired)
+            return i18nc("a phone", "not paired");
+
+        return device.reachable ? i18nc("a phone", "paired, reachable") : i18nc("a phone", "paired");
     }
 
     // Also looks for devices that have just joined the network.

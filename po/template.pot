@@ -1,0 +1,883 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the Dynamic Island package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: Dynamic Island\n"
+"Report-Msgid-Bugs-To: https://github.com/manu028-727/kde-plasma-dynamic-island/issues\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=INTEGER; plural=EXPRESSION;\n"
+
+#: contents/config/config.qml
+msgid "General"
+msgstr ""
+
+#: contents/ui/PlasmaSlider.qml
+#, javascript-format
+msgctxt "a percentage"
+msgid "%1%"
+msgstr ""
+
+#: contents/ui/activities/JobExpanded.qml
+#: contents/ui/activities/TimerExpanded.qml
+msgid "Resume"
+msgstr ""
+
+#: contents/ui/activities/JobExpanded.qml
+#: contents/ui/activities/MediaControls.qml
+#: contents/ui/activities/TimerExpanded.qml
+msgid "Pause"
+msgstr ""
+
+#: contents/ui/activities/JobExpanded.qml
+msgid "Cancel"
+msgstr ""
+
+#: contents/ui/activities/KeyboardActivity.qml
+#: contents/ui/activities/KeyboardLayoutExpanded.qml
+msgid "Keyboard layout"
+msgstr ""
+
+#: contents/ui/activities/MediaControls.qml
+msgid "Previous"
+msgstr ""
+
+#: contents/ui/activities/MediaControls.qml
+msgid "Play"
+msgstr ""
+
+#: contents/ui/activities/MediaControls.qml
+msgid "Next"
+msgstr ""
+
+#: contents/ui/activities/TimerExpanded.qml
+msgid "Five more minutes"
+msgstr ""
+
+#: contents/ui/activities/TimerExpanded.qml
+#: contents/ui/controlcenter/FocusTile.qml contents/ui/pill/PillMenu.qml
+msgid "Stop the timer"
+msgstr ""
+
+#: contents/ui/activities/TimerExpanded.qml
+msgid "Break, %1 min"
+msgstr ""
+
+#: contents/ui/activities/TimerExpanded.qml
+msgid "Focus, %1 min"
+msgstr ""
+
+#: contents/ui/activities/TimerExpanded.qml
+msgid "Done"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Island"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Position:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Lock it"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Press and hold the island to move it. To put it back over the widget, right-click it and choose Reset position."
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Full screen:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Hide while a window is full screen on its monitor"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "When idle:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Hide until something happens"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "To open the control center while it is hidden, set a shortcut on the Keyboard Shortcuts page."
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Size:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Text size:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Transparency:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "What it shows"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Show:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Music and videos"
+msgstr ""
+
+#: contents/ui/configGeneral.qml contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/NotificationsTile.qml
+msgid "Notifications"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Downloads and file transfers"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Changes of volume and brightness"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Charger, low battery, Bluetooth devices and power mode"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Keyboard layout changes"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "A dot while the microphone is in use"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Open by itself for:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "For music, downloads and keyboard layouts. It stays open longer while the pointer is on it."
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Text, at most:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "%1 line"
+msgid_plural "%1 lines"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/configGeneral.qml
+msgid "%1 character"
+msgid_plural "%1 characters"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/configGeneral.qml
+msgid "Pictures:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Show them"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Instead of Plasma's own pop-ups"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Switch off:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Plasma's notification pop-ups"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Plasma can only do this with Do not disturb. It stays on while this is ticked, and notifications make no sound. Ending Do not disturb in Plasma unticks this."
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Plasma's pop-ups for volume and brightness"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Plasma has one switch for all its pop-ups of this kind, so some others go as well, for example when the touchpad is switched off."
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Everything is put back when you untick this or remove the widget."
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Focus timer"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Focus:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Break:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Start it from the island's right-click menu, or from its tile in the control center."
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+#: contents/ui/controlcenter/ControlCenterPage.qml
+#: contents/ui/pill/PillMenu.qml
+msgid "Control center"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "Tiles:"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+#: contents/ui/controlcenter/ControlCenterPage.qml
+msgid "Back to the default layout"
+msgstr ""
+
+#: contents/ui/configGeneral.qml
+msgid "To arrange the tiles, double-click the island and then click the pencil."
+msgstr ""
+
+#: contents/ui/configGeneral.qml contents/ui/controlcenter/FocusTile.qml
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/configGeneral.qml
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/controlcenter/BatteryTile.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Power settings"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+msgid "Edit tiles"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+msgid "Not saved"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+msgid "Cancel changes"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+msgid "Exit edit mode"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+msgid "Save layout"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+msgid "No changes"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+msgid "Edit layout"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "User + Power"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Levels.qml
+msgid "Volume"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Levels.qml
+msgid "Brightness"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Network.qml
+msgid "Wi-Fi"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml contents/ui/system/Network.qml
+msgid "Network"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Bluetooth"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Bluetooth Discovery"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Battery Status"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Battery %"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Power Mode"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Light / Dark"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Theme"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml contents/ui/system/Media.qml
+msgid "Media"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Focus Timer"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Settings"
+msgstr ""
+
+#: contents/ui/controlcenter/FocusTile.qml contents/ui/system/FocusTimer.qml
+msgid "Focus"
+msgstr ""
+
+#: contents/ui/controlcenter/FocusTile.qml
+msgid "Click to start"
+msgstr ""
+
+#: contents/ui/controlcenter/FocusTile.qml
+msgid "Start a break"
+msgstr ""
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Let go to hide this tile"
+msgstr ""
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Hidden tiles. Drag one into the grid, or drop one here to hide it."
+msgstr ""
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Drop a tile here to hide it."
+msgstr ""
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "KDE Connect"
+msgstr ""
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "No devices found"
+msgstr ""
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Refresh devices"
+msgstr ""
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Open KDE Connect"
+msgstr ""
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Ping device"
+msgstr ""
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Ring device"
+msgstr ""
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Mount files"
+msgstr ""
+
+#: contents/ui/controlcenter/ListTile.qml
+msgid "+%1 more"
+msgstr ""
+
+#: contents/ui/controlcenter/MediaTile.qml
+msgid "No activity"
+msgstr ""
+
+#: contents/ui/controlcenter/MediaTile.qml
+msgid "Nothing playing"
+msgstr ""
+
+#: contents/ui/controlcenter/MediaTile.qml
+msgid "Media player"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "No output"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Levels.qml
+msgid "Muted"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Unmute"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Mute"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Audio settings"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Not adjustable"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Toggle keyboard brightness"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Display settings"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Bluetooth.qml
+msgid "No adapter"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+#, javascript-format
+msgid "Signal %1%"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/NetworkTile.qml
+msgid "Network settings"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Bluetooth settings"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Alerts.qml
+#: contents/ui/system/Bluetooth.qml
+msgid "Connected"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Add a device"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Power.qml
+msgid "Power"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Alerts.qml
+msgid "Charging"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Battery"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Plugged in"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "No battery"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Remaining"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Alerts.qml
+msgid "Power mode"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Click to change"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Appearance"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Dark"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Light"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Open settings"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Global themes"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "System"
+msgstr ""
+
+#: contents/ui/controlcenter/NetworkTile.qml
+msgid "Refresh network status"
+msgstr ""
+
+#: contents/ui/controlcenter/NotificationsTile.qml
+msgid "No notifications"
+msgstr ""
+
+#: contents/ui/controlcenter/NotificationsTile.qml
+msgid "Clear notifications"
+msgstr ""
+
+#: contents/ui/controlcenter/NotificationsTile.qml
+msgid "Notification settings"
+msgstr ""
+
+#: contents/ui/controlcenter/NotificationsTile.qml
+msgid "Dismiss"
+msgstr ""
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "User"
+msgstr ""
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "KDE Plasma"
+msgstr ""
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Power options"
+msgstr ""
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Lock"
+msgstr ""
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Sleep"
+msgstr ""
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "System Settings"
+msgstr ""
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Logout"
+msgstr ""
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Hibernate"
+msgstr ""
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Reboot"
+msgstr ""
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Shutdown"
+msgstr ""
+
+#: contents/ui/island/IslandSurface.qml contents/ui/main.qml
+#: contents/ui/pill/PillGestures.qml contents/ui/windows/FloatingWindow.qml
+msgid "Dynamic Island"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Open Control Center"
+msgstr ""
+
+#: contents/ui/main.qml
+msgid "Reset Island Position"
+msgstr ""
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Focus for %1 minute"
+msgid_plural "Focus for %1 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Settings…"
+msgstr ""
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Lock position"
+msgstr ""
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Reset position"
+msgstr ""
+
+#: contents/ui/system/Alerts.qml
+msgid "Battery low"
+msgstr ""
+
+#: contents/ui/system/Alerts.qml
+#, javascript-format
+msgid "%1% left. Plug in soon."
+msgstr ""
+
+#: contents/ui/system/Alerts.qml
+#, javascript-format
+msgid "Battery at %1%"
+msgstr ""
+
+#: contents/ui/system/Alerts.qml
+msgid "On battery"
+msgstr ""
+
+#: contents/ui/system/Alerts.qml
+#, javascript-format
+msgid "%1% left"
+msgstr ""
+
+#: contents/ui/system/Bluetooth.qml
+msgid "Off"
+msgstr ""
+
+#: contents/ui/system/Bluetooth.qml
+msgid "On"
+msgstr ""
+
+#: contents/ui/system/Bluetooth.qml
+msgid "%1 device"
+msgid_plural "%1 devices"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/system/Bluetooth.qml
+msgid "Bluetooth adapter unavailable"
+msgstr ""
+
+#: contents/ui/system/Bluetooth.qml
+msgid "Radio disabled"
+msgstr ""
+
+#: contents/ui/system/Bluetooth.qml contents/ui/system/Power.qml
+#, javascript-format
+msgid "Battery %1%"
+msgstr ""
+
+#: contents/ui/system/Bluetooth.qml
+msgid "No connected devices"
+msgstr ""
+
+#: contents/ui/system/Clock.qml
+msgctxt "a short date, as in Mon 28 Dec"
+msgid "ddd d MMM"
+msgstr ""
+
+#: contents/ui/system/FocusTimer.qml
+msgid "Time is up"
+msgstr ""
+
+#: contents/ui/system/FocusTimer.qml
+msgid "%1 min"
+msgid_plural "%1 min"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/system/FocusTimer.qml
+msgid "Break is over"
+msgstr ""
+
+#: contents/ui/system/FocusTimer.qml
+msgid "Break"
+msgstr ""
+
+#: contents/ui/system/FocusTimer.qml
+msgid "Ready for the next round?"
+msgstr ""
+
+#: contents/ui/system/FocusTimer.qml
+msgid "Take a break?"
+msgstr ""
+
+#: contents/ui/system/FocusTimer.qml contents/ui/system/Jobs.qml
+msgid "Paused"
+msgstr ""
+
+#: contents/ui/system/FocusTimer.qml
+msgid "Ends at %1"
+msgstr ""
+
+#: contents/ui/system/Jobs.qml
+msgid "Working"
+msgstr ""
+
+#: contents/ui/system/Jobs.qml
+msgid "%1 of %2"
+msgstr ""
+
+#: contents/ui/system/KdeConnect.qml
+msgid "No devices"
+msgstr ""
+
+#: contents/ui/system/KdeConnect.qml
+msgid "%1 reachable device"
+msgid_plural "%1 reachable devices"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/system/KdeConnect.qml
+msgid "%1 paired device"
+msgid_plural "%1 paired devices"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/system/KdeConnect.qml
+msgctxt "a phone"
+msgid "not paired"
+msgstr ""
+
+#: contents/ui/system/KdeConnect.qml
+msgctxt "a phone"
+msgid "paired, reachable"
+msgstr ""
+
+#: contents/ui/system/KdeConnect.qml
+msgctxt "a phone"
+msgid "paired"
+msgstr ""
+
+#: contents/ui/system/Levels.qml
+msgid "Microphone"
+msgstr ""
+
+#: contents/ui/system/Levels.qml
+msgid "Keyboard brightness"
+msgstr ""
+
+#: contents/ui/system/Microphone.qml
+msgid "Microphone in use by %1"
+msgstr ""
+
+#: contents/ui/system/Microphone.qml
+msgid "Microphone in use"
+msgstr ""
+
+#: contents/ui/system/Network.qml
+msgid "Wired"
+msgstr ""
+
+#: contents/ui/system/Network.qml
+msgctxt "a connection over the mobile network"
+msgid "Mobile"
+msgstr ""
+
+#: contents/ui/system/Network.qml
+msgid "Hidden network"
+msgstr ""
+
+#: contents/ui/system/Network.qml
+msgctxt "a network"
+msgid "Connected"
+msgstr ""
+
+#: contents/ui/system/Network.qml
+msgctxt "Wi-Fi"
+msgid "Not connected"
+msgstr ""
+
+#: contents/ui/system/Network.qml
+msgctxt "the network"
+msgid "Disconnected"
+msgstr ""
+
+#: contents/ui/system/Network.qml
+msgctxt "Wi-Fi"
+msgid "Disabled"
+msgstr ""
+
+#: contents/ui/system/Network.qml
+msgid "Offline"
+msgstr ""
+
+#: contents/ui/system/Network.qml
+msgid "No active connection"
+msgstr ""
+
+#: contents/ui/system/Network.qml
+msgid "Wi-Fi disabled"
+msgstr ""
+
+#: contents/ui/system/Network.qml
+msgid "Networking disabled"
+msgstr ""
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "Quiet"
+msgstr ""
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "%1 notification"
+msgid_plural "%1 notifications"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "Notification"
+msgstr ""
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "Open"
+msgstr ""
+
+#: contents/ui/system/Power.qml
+msgid "AC"
+msgstr ""
+
+#: contents/ui/system/Power.qml
+#, javascript-format
+msgid "Battery %1%, charging"
+msgstr ""
+
+#: contents/ui/system/Power.qml
+msgid "Performance"
+msgstr ""
+
+#: contents/ui/system/Power.qml
+msgid "Saver"
+msgstr ""
+
+#: contents/ui/system/Power.qml
+msgid "Balanced"
+msgstr ""

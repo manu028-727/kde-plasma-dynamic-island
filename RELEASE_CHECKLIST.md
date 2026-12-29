@@ -4,6 +4,7 @@ Use this before publishing a new GitHub release or KDE Store update.
 
 1. Bump `KPlugin.Version` in `metadata.json`.
 2. Add the matching section to `CHANGELOG.md`.
+   If a text has changed, also run `scripts/translations.sh` and translate what is new in `po/`.
 3. Run the automated checks:
 
    ```bash
@@ -78,8 +79,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.4.5-alpha
-    git push origin v0.4.5-alpha
+    git tag v0.5.0-beta
+    git push origin v0.5.0-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

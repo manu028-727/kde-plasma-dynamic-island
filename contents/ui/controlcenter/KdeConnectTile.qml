@@ -76,7 +76,7 @@ ListTile {
 
                 PlasmaLabel {
                     width: parent.width
-                    text: row.modelData.status
+                    text: tile.kdeConnect.stateOf(row.modelData)
                     textFormat: Text.PlainText
                     color: Theme.textMuted
                     font.pixelSize: Theme.fontSmall

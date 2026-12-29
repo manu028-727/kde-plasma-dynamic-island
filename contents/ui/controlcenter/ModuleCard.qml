@@ -116,7 +116,7 @@ Rectangle {
 
                     width: parent.width
                     visible: card.width >= Theme.px(80)
-                    text: ModuleRegistry.info(card.moduleId).name
+                    text: card.app.layout.names[card.moduleId]
                     color: Theme.text
                     font.pixelSize: Theme.fontBody
                     horizontalAlignment: Text.AlignHCenter

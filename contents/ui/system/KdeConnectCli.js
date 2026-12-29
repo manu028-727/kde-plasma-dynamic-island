@@ -1,7 +1,9 @@
 .pragma library
 
-// Reads the output of "kdeconnect-cli --list-devices":
+// Reads the output of "kdeconnect-cli --list-devices", in English:
 //   - Phone: 0123abcd (paired and reachable)
+// Newer versions also say where a reachable one is:
+//   - Phone: 0123abcd on 192.0.2.7 via LAN (paired and reachable)
 
 function tidy(text) {
     return String(text || "").replace(/\s+/g, " ").trim();
@@ -9,7 +11,7 @@ function tidy(text) {
 
 function parseLine(line) {
     let text = tidy(line);
-    // The last line only says how many there are, in the user's language.
+    // The last line only says how many there are.
     if (text.indexOf("- ") !== 0 && !/\(id:/i.test(text))
         return null;
 
@@ -18,7 +20,7 @@ function parseLine(line) {
     let name = text;
     let id = "";
     let status = "";
-    const current = text.match(/^(.*?):\s*([^()\s]+)\s*(?:\((.*)\))?$/);
+    const current = text.match(/^(.*?):\s*([^()\s]+)(?:\s+on\s.*?)?\s*(?:\(([^()]*)\))?$/);
     if (current) {
         name = tidy(current[1]);
         id = tidy(current[2]);
@@ -39,11 +41,9 @@ function parseLine(line) {
     if (name.length === 0)
         return null;
 
-    status = status.replace(/\band\b/gi, ",").replace(/\s*,\s*/g, ", ");
     return {
         "name": name,
         "id": id,
-        "status": status || "available",
         "reachable": /\b(reachable|available)\b/i.test(status),
         "paired": /\b(paired|trusted)\b/i.test(status)
     };

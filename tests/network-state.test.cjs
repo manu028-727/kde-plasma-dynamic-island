@@ -3,8 +3,10 @@ const { test } = require('node:test');
 const { load } = require('./load-qml-js.cjs');
 
 const network = load('system/NetworkState.js');
+const words = { wired: 'Wired', wifi: 'Wi-Fi', mobile: 'Mobile', network: 'Network', hiddenNetwork: 'Hidden network', connected: 'Connected', notConnected: 'Not connected',
+    disconnected: 'Disconnected', disabled: 'Disabled', offline: 'Offline', noConnection: 'No active connection', wifiDisabled: 'Wi-Fi disabled', networkingDisabled: 'Networking disabled' };
 const state = (devices = '', addresses = '', wifi = '', enabled = true, wireless = true) => network.summarize(
-    network.parseDevices(devices), network.parseAddresses(addresses), network.parseWifi(wifi), enabled, wireless);
+    network.parseDevices(devices), network.parseAddresses(addresses), network.parseWifi(wifi), enabled, wireless, words);
 
 const wifiDevice = 'wifi:wlan0:connected:Home';
 const wiredDevice = 'ethernet:eth0:connected:Office';
@@ -83,9 +85,9 @@ test('escaped names, CRLF, and names resembling connection types are preserved',
 });
 
 test('mobile and virtual connections are not labeled as wireless', () => {
-    assert.equal(state('gsm:wwan0:connected:Carrier').footer, 'Mobile');
+    assert.equal(state('gsm:wwan0:connected:Carrier').title, 'Mobile');
     const result = state('tun:tun0:connected (externally):Wired VPN');
-    assert.equal(result.footer, 'Connected');
+    assert.equal(result.detailLine, 'Connected');
     assert.equal(result.title, 'Network');
 });
 

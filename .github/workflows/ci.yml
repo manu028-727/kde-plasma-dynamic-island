@@ -68,7 +68,7 @@ jobs:
         id: version
         run: |
           tag_version="${GITHUB_REF_NAME#v}"
-          base_version="${tag_version%-alpha}"
+          base_version="${tag_version%%-*}"
           metadata_version="$(python3 -c 'import json; print(json.load(open("metadata.json"))["KPlugin"]["Version"])')"
           if [ "$base_version" != "$metadata_version" ]; then
               echo "Tag version $base_version does not match metadata.json version $metadata_version" >&2

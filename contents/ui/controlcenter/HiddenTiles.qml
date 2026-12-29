@@ -91,7 +91,7 @@ Rectangle {
 
             x: Theme.px(33)
             height: parent.height
-            text: entry.modelData.name
+            text: tray.app.layout.names[entry.moduleId]
             color: Theme.text
             font.pixelSize: Theme.fontBody
             verticalAlignment: Text.AlignVCenter
@@ -109,7 +109,7 @@ Rectangle {
             preventStealing: true
             cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
             Accessible.role: Accessible.Button
-            Accessible.name: entry.modelData.name
+            Accessible.name: tray.app.layout.names[entry.moduleId]
             Accessible.onPressAction: entry.add()
             Keys.onSpacePressed: entry.add()
             Keys.onReturnPressed: entry.add()

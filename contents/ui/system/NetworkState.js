@@ -33,7 +33,7 @@ function parseWifi(text) {
         const signal = Number(fields[2]);
         networks.push({
             "active": fields[0] === "*",
-            "ssid": fields[1] || "Hidden network",
+            "ssid": fields[1],
             "signal": fields[2].trim().length > 0 && isFinite(signal) ? Math.round(Math.max(0, Math.min(100, signal))) : -1,
             "device": fields[3]
         });
@@ -90,17 +90,18 @@ function addressFor(addresses, device) {
     return ipv4 ? ipv4.address : matches.length > 0 ? matches[0].address : "";
 }
 
-function connectionTitle(connection) {
+function connectionTitle(connection, words) {
     if (connection.type === "ethernet")
-        return "Wired";
+        return words.wired;
     if (connection.type === "wifi")
-        return "Wi-Fi";
+        return words.wifi;
     if (connection.type === "gsm" || connection.type === "cdma")
-        return "Mobile";
-    return "Network";
+        return words.mobile;
+    return words.network;
 }
 
-function summarize(devices, addresses, wifi, networkingEnabled, wirelessEnabled) {
+// words: the texts to use, see Network.qml. This file has no access to the translations.
+function summarize(devices, addresses, wifi, networkingEnabled, wirelessEnabled, words) {
     const connections = networkingEnabled ? devices.filter(function(device) {
         return device.type !== "wifi" || wirelessEnabled;
     }) : [];
@@ -108,22 +109,22 @@ function summarize(devices, addresses, wifi, networkingEnabled, wirelessEnabled)
     const wireless = connections.find(function(device) { return device.type === "wifi"; });
     const accessPoint = wireless ? wifi.find(function(network) { return network.active && network.device === wireless.device; }) : null;
     const address = primary ? addressFor(addresses, primary.device) : "";
-    const title = primary ? connectionTitle(primary) : !networkingEnabled ? "Offline" : wirelessEnabled ? "Wi-Fi" : "Network";
+    const title = primary ? connectionTitle(primary, words) : !networkingEnabled ? words.offline : wirelessEnabled ? words.wifi : words.network;
     const details = connections.map(function(connection) {
         const ip = addressFor(addresses, connection.device);
-        return connectionTitle(connection) + " " + connection.name + (ip ? "\n" + connection.device + " " + ip : "");
+        return connectionTitle(connection, words) + " " + connection.name + (ip ? "\n" + connection.device + " " + ip : "");
     });
+    const nothing = !networkingEnabled ? words.networkingDisabled : wirelessEnabled ? words.noConnection : words.wifiDisabled;
     return {
         "connected": primary !== null,
         "title": title,
-        "summary": primary ? primary.name : networkingEnabled ? "Disconnected" : "Offline",
+        "summary": primary ? primary.name : networkingEnabled ? words.disconnected : words.offline,
         "address": address,
-        "detailLine": primary ? address || "Connected" : networkingEnabled ? wirelessEnabled ? "No active connection" : "Wi-Fi disabled" : "Networking disabled",
-        "footer": primary ? primary.type === "ethernet" ? "Ethernet" : primary.type === "wifi" ? "Wireless" : title === "Mobile" ? "Mobile" : "Connected" : "No connection",
+        "detailLine": primary ? address || words.connected : nothing,
         "glyph": primary ? primary.type === "ethernet" ? "ethernet" : primary.type === "wifi" ? "wifi" : "network" : networkingEnabled && wirelessEnabled ? "wifi" : "wifi-off",
         "signal": primary && primary.type === "wifi" && accessPoint ? accessPoint.signal : -1,
         "wifiSignal": accessPoint ? accessPoint.signal : -1,
-        "wifiSummary": wireless ? accessPoint ? accessPoint.ssid : wireless.name : networkingEnabled && wirelessEnabled ? "Not connected" : "Disabled",
-        "detail": details.length > 0 ? details.join("\n") : networkingEnabled ? "No active connections" : "Networking disabled"
+        "wifiSummary": wireless ? accessPoint ? accessPoint.ssid || words.hiddenNetwork : wireless.name : networkingEnabled && wirelessEnabled ? words.notConnected : words.disabled,
+        "detail": details.length > 0 ? details.join("\n") : networkingEnabled ? words.noConnection : words.networkingDisabled
     };
 }

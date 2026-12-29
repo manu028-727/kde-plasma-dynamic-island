@@ -1,23 +1,23 @@
 .pragma library
 
 const modules = [
-    { "id": "userPower", "name": "User + Power", "glyph": "user", "defaultW": 6, "defaultH": 2, "maxH": 3 },
-    { "id": "volume", "name": "Volume", "glyph": "speaker", "defaultW": 1, "defaultH": 4 },
-    { "id": "brightness", "name": "Brightness", "glyph": "brightness", "defaultW": 1, "defaultH": 4 },
-    { "id": "wifi", "name": "Wi-Fi", "glyph": "wifi", "defaultW": 2, "defaultH": 2 },
-    { "id": "wifiDevices", "name": "Network", "glyph": "network", "defaultW": 4, "defaultH": 3 },
-    { "id": "bluetooth", "name": "Bluetooth", "glyph": "bluetooth", "defaultW": 2, "defaultH": 2 },
-    { "id": "bluetoothDiscovery", "name": "Bluetooth Discovery", "glyph": "bluetooth", "defaultW": 4, "defaultH": 3 },
-    { "id": "notifications", "name": "Notifications", "glyph": "bell", "defaultW": 8, "defaultH": 6, "minW": 2, "minH": 2 },
-    { "id": "batteryStatus", "name": "Battery Status", "glyph": "battery", "defaultW": 2, "defaultH": 2 },
-    { "id": "batteryPercent", "name": "Battery %", "glyph": "battery", "defaultW": 2, "defaultH": 2 },
-    { "id": "powerMode", "name": "Power Mode", "glyph": "gauge", "defaultW": 2, "defaultH": 2 },
-    { "id": "appearanceMode", "name": "Light / Dark", "glyph": "contrast", "defaultW": 2, "defaultH": 2 },
-    { "id": "theme", "name": "Theme", "glyph": "palette", "defaultW": 2, "defaultH": 2 },
-    { "id": "media", "name": "Media", "glyph": "music", "defaultW": 6, "defaultH": 3, "minW": 2, "minH": 2 },
-    { "id": "kdeConnect", "name": "KDE Connect", "glyph": "phone", "defaultW": 8, "defaultH": 4 },
-    { "id": "focusTimer", "name": "Focus Timer", "glyph": "timer", "defaultW": 4, "defaultH": 2 },
-    { "id": "settings", "name": "Settings", "glyph": "settings", "defaultW": 2, "defaultH": 1 }
+    { "id": "userPower", "glyph": "user", "defaultW": 6, "defaultH": 2, "maxH": 3 },
+    { "id": "volume", "glyph": "speaker", "defaultW": 1, "defaultH": 4 },
+    { "id": "brightness", "glyph": "brightness", "defaultW": 1, "defaultH": 4 },
+    { "id": "wifi", "glyph": "wifi", "defaultW": 2, "defaultH": 2 },
+    { "id": "wifiDevices", "glyph": "network", "defaultW": 4, "defaultH": 3 },
+    { "id": "bluetooth", "glyph": "bluetooth", "defaultW": 2, "defaultH": 2 },
+    { "id": "bluetoothDiscovery", "glyph": "bluetooth", "defaultW": 4, "defaultH": 3 },
+    { "id": "notifications", "glyph": "bell", "defaultW": 8, "defaultH": 6, "minW": 2, "minH": 2 },
+    { "id": "batteryStatus", "glyph": "battery", "defaultW": 2, "defaultH": 2 },
+    { "id": "batteryPercent", "glyph": "battery", "defaultW": 2, "defaultH": 2 },
+    { "id": "powerMode", "glyph": "gauge", "defaultW": 2, "defaultH": 2 },
+    { "id": "appearanceMode", "glyph": "contrast", "defaultW": 2, "defaultH": 2 },
+    { "id": "theme", "glyph": "palette", "defaultW": 2, "defaultH": 2 },
+    { "id": "media", "glyph": "music", "defaultW": 6, "defaultH": 3, "minW": 2, "minH": 2 },
+    { "id": "kdeConnect", "glyph": "phone", "defaultW": 8, "defaultH": 4 },
+    { "id": "focusTimer", "glyph": "timer", "defaultW": 4, "defaultH": 2 },
+    { "id": "settings", "glyph": "settings", "defaultW": 2, "defaultH": 1 }
 ];
 
 const defaultLayoutItems = [
@@ -51,7 +51,7 @@ function info(id) {
         if (modules[i].id === id)
             return Object.assign({}, modules[i]);
     }
-    return { "id": id, "name": id, "glyph": "settings", "defaultW": 2, "defaultH": 2 };
+    return { "id": id, "glyph": "settings", "defaultW": 2, "defaultH": 2 };
 }
 
 function defaultLayout() {

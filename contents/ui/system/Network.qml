@@ -12,7 +12,22 @@ Item {
     readonly property bool networkingEnabled: radios?.networkingEnabled ?? true
     readonly property bool wifiAvailable: radios?.wirelessHwEnabled ?? false
     readonly property bool wifiEnabled: radios?.wirelessEnabled ?? false
-    readonly property var overview: NetworkState.summarize(devices, addresses, wifiNetworks, networkingEnabled, wifiEnabled && wifiAvailable)
+    readonly property var overview: NetworkState.summarize(devices, addresses, wifiNetworks, networkingEnabled, wifiEnabled && wifiAvailable, words)
+    readonly property var words: ({
+        "wired": i18n("Wired"),
+        "wifi": i18n("Wi-Fi"),
+        "mobile": i18nc("a connection over the mobile network", "Mobile"),
+        "network": i18n("Network"),
+        "hiddenNetwork": i18n("Hidden network"),
+        "connected": i18nc("a network", "Connected"),
+        "notConnected": i18nc("Wi-Fi", "Not connected"),
+        "disconnected": i18nc("the network", "Disconnected"),
+        "disabled": i18nc("Wi-Fi", "Disabled"),
+        "offline": i18n("Offline"),
+        "noConnection": i18n("No active connection"),
+        "wifiDisabled": i18n("Wi-Fi disabled"),
+        "networkingDisabled": i18n("Networking disabled")
+    })
 
     property var devices: []
     property var addresses: []
