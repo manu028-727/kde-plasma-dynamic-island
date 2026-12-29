@@ -127,7 +127,7 @@ Both are put back when you untick them or remove the widget.
 
 ## Good to know
 
-- The buttons of a notification work until Plasma files the notification away, which is after about five seconds while its own pop-ups are on.
+- With Plasma 6.2 and 6.3, the buttons of a notification only work until Plasma's own pop-up is gone, which is after about five seconds.
 - Downloads appear when the application reports them to Plasma, as file copies and Plasma's browser integration do.
 - It is developed on Wayland. X11 has not been tested.
 
@@ -216,11 +216,12 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 ## Roadmap
 
-Planned and possible directions for the project. Items are not guaranteed and may change.
+Planned next. Items are not guaranteed and may change; [PLAN.md](PLAN.md) has the details.
 
-- **More languages** — English and Italian are there. See [Translations](#translations) to add yours.
-- **Accessibility** — the island has been tried out with the Orca screen reader, but not by somebody who depends on one. Reports are very welcome.
-- **Theming options** — the size, text size and transparency can be set; corners and accent colours may follow.
+- **0.7** — a second bubble, so that two things show at once, such as music and a timer.
+- **0.8** — the battery of your phone, and dropping a file on the island to send it.
+- **0.9** — colours, what the pill shows when nothing is going on, and more languages. See [Translations](#translations) to add yours.
+- **1.0** — the first release that isn't a beta. Until then, reports from other setups help most: X11, several monitors, touch, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.
 
 ## Credits
 

@@ -89,4 +89,4 @@ Use this before publishing a new GitHub release or KDE Store update.
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.
 
-11. Copy the GitHub release notes/changelog into KDE Store. Replace its screenshots when the look has changed.
+11. Copy the GitHub release notes/changelog into KDE Store. Replace its screenshots when the look has changed; it takes five at most.
