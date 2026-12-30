@@ -14,8 +14,8 @@ Rectangle {
     readonly property var hidden: app.layout.modules.filter((module) => !app.layout.tiles.some((tile) => tile.id === module.id))
 
     radius: Theme.radiusTile
-    color: drag.overPalette ? Qt.alpha(Theme.sea, 0.14) : Theme.tile
-    border.color: Theme.sea
+    color: drag.overPalette ? Qt.alpha(Theme.accent, 0.14) : Theme.tile
+    border.color: Theme.accent
     border.width: drag.overPalette ? 1.5 : 0
 
     PlasmaLabel {
@@ -74,7 +74,7 @@ Rectangle {
         height: Math.max(Theme.px(32), Theme.line(17) + Theme.px(10))
         radius: height / 2
         color: dragArea.pressed ? Theme.raisedPressed : dragArea.containsMouse ? Theme.raisedHover : Theme.raised
-        border.color: Theme.sea
+        border.color: Theme.accent
         border.width: dragArea.activeFocus ? 2 : 0
         opacity: tray.drag.active && tray.drag.source === entry ? 0.4 : 1
 

@@ -18,7 +18,7 @@ Rectangle {
     implicitHeight: Math.max(Theme.px(30), Theme.line(17) + Theme.px(10))
     radius: height / 2
     color: emphasized ? mouse.pressed ? Theme.textMuted : mouse.containsMouse ? Theme.textSoft : Theme.text : mouse.pressed ? Theme.raisedPressed : mouse.containsMouse ? Theme.raisedHover : Theme.raised
-    border.color: Theme.sea
+    border.color: Theme.accent
     border.width: focusedByKeyboard ? 2 : 0
     activeFocusOnTab: enabled
     Accessible.role: Accessible.Button

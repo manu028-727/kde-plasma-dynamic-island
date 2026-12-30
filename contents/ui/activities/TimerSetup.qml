@@ -81,7 +81,7 @@ Item {
         y: Theme.px(14) + (Theme.px(40) - height) / 2
         name: "timer"
         size: Theme.px(26)
-        color: Theme.sea
+        color: Theme.accent
     }
 
     Column {

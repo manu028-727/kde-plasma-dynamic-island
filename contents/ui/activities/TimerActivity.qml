@@ -22,7 +22,7 @@ ActivityProvider {
     subtitle: timer.detail
     compactText: timer.over ? timer.title : timer.leftText
     measuredText: shownText.replace(/\d/g, "0")
-    accent: timer.over || timer.paused ? Theme.sand : timer.kind === "break" ? Theme.mint : Theme.sea
+    accent: timer.over || timer.paused ? Theme.sand : timer.kind === "break" ? Theme.mint : Theme.progress
     autoCloseMs: 20000
     dismissable: timer.over
     visualComponent: Component {

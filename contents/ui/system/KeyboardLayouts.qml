@@ -10,6 +10,7 @@ Item {
     property bool announcing: false
 
     readonly property var current: layout.layoutsList[layout.layout] ?? null
+    readonly property int count: layout.layoutsList.length
     readonly property string shortName: current?.shortName ?? ""
     readonly property string displayName: current?.displayName || shortName
     readonly property string longName: current?.longName || displayName

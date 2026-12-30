@@ -16,7 +16,7 @@ Item {
     // Something it switches on and off.
     property bool checkable: false
     property bool checked: false
-    property color checkedColor: Theme.sea
+    property color checkedColor: Theme.accent
     property color glyphColor: Theme.text
     // Reached with the Tab key, not with a click.
     readonly property bool focusedByKeyboard: activeFocus && mouse.byKeyboard
@@ -48,7 +48,7 @@ Item {
                 return Theme.raisedHover;
             return button.bare ? "transparent" : Theme.raised;
         }
-        border.color: Theme.sea
+        border.color: Theme.accent
         border.width: button.focusedByKeyboard ? 2 : 0
 
         Behavior on color {

@@ -20,7 +20,7 @@ Rectangle {
     implicitHeight: Math.max(Theme.px(30), Theme.line(17) + Theme.px(10))
     radius: height / 2
     color: Theme.raised
-    border.color: Theme.sea
+    border.color: Theme.accent
     border.width: input.activeFocus ? 1 : 0
 
     MouseArea {
@@ -41,7 +41,7 @@ Rectangle {
         activeFocusOnTab: true
         selectByMouse: true
         color: Theme.text
-        selectionColor: Theme.sea
+        selectionColor: Theme.accent
         selectedTextColor: Theme.ink
         font.family: Kirigami.Theme.defaultFont.family
         font.pixelSize: Theme.fontBody

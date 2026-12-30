@@ -100,7 +100,7 @@ ListTile {
                 height: width
                 thickness: Theme.px(2.5)
                 value: Math.max(0, row.charge) / 100
-                color: !row.there ? Theme.textFaint : row.charge <= 15 && !row.device.charging ? Theme.coral : row.device.charging ? Theme.mint : Theme.sea
+                color: !row.there ? Theme.textFaint : row.charge <= 15 && !row.device.charging ? Theme.coral : row.device.charging ? Theme.mint : Theme.progress
 
                 Glyph {
                     anchors.centerIn: parent

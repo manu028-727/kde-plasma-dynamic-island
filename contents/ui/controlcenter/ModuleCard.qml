@@ -193,7 +193,7 @@ Rectangle {
                 anchors.fill: parent
                 radius: card.radius
                 color: dragArea.containsMouse || resizeHandle.containsMouse ? Qt.alpha(Theme.text, 0.05) : "transparent"
-                border.color: card.activeFocus || dragArea.containsMouse || resizeHandle.containsMouse ? Theme.sea : Theme.raisedHover
+                border.color: card.activeFocus || dragArea.containsMouse || resizeHandle.containsMouse ? Theme.accent : Theme.raisedHover
                 border.width: card.activeFocus ? 2 : 1
             }
 
@@ -277,7 +277,7 @@ Rectangle {
                     anchors.verticalCenterOffset: Theme.px(2)
                     name: "corner"
                     size: Theme.px(18)
-                    color: parent.containsMouse || parent.pressed ? Theme.sea : Theme.textMuted
+                    color: parent.containsMouse || parent.pressed ? Theme.accent : Theme.textMuted
                 }
             }
         }

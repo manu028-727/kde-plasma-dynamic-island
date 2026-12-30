@@ -38,7 +38,7 @@ Artwork {
             anchors.fill: parent
             radius: cover.radius
             color: area.pressed ? Qt.alpha(Theme.ink, 0.45) : area.containsMouse ? Qt.alpha(Theme.ink, 0.25) : "transparent"
-            border.color: Theme.sea
+            border.color: Theme.accent
             border.width: area.activeFocus && !area.containsMouse ? 2 : 0
         }
     }

@@ -60,6 +60,11 @@ Use this before publishing a new GitHub release or KDE Store update.
    - without `org.kde.layershell`, and on a Plasma before 6.6: it still opens, moves and closes
    - Wayland and X11
 
+   - the accent colours: its own, the desktop's (also when only the accent changes there, and with a Plasma theme that has colours of its own), a very dark one, a yellow and a red one, and the one of the music over several songs
+   - what the pill does while nothing is going on: all four ways, the pointer passing over it and resting on it, a click on it, and things that aren't there
+   - every page of the settings: change something on each, apply it, and look at it again
+   - an upgrade with settings of the last release: all of them are kept
+
 8. Test what it shows:
 
    - media playback start, pause, previous, next, and the progress bar when the next song starts by itself, with more than one player, and closing the player, also while `playerctld` runs
@@ -101,8 +106,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.8.7-beta
-    git push origin v0.8.7-beta
+    git tag v0.9.0-beta
+    git push origin v0.9.0-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

@@ -1,6 +1,6 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 and updated with 0.8.7 (30 December 2026). There are no dates: a version is released when its "Done when" list is true.
+Written after 0.6.0 and updated with 0.9.0 (30 December 2026). There are no dates: a version is released when its "Done when" list is true.
 
 | Version | What it is about |
 | --- | --- |
@@ -9,8 +9,10 @@ Written after 0.6.0 and updated with 0.8.7 (30 December 2026). There are no date
 | 0.8.1 | What plays on another device is shown with that device, not in the pill. Done, see the [changelog](CHANGELOG.md). |
 | 0.8.2 | Dropping files, links and text on the island to send them, also to a phone that isn't there yet. Done, see the [changelog](CHANGELOG.md). |
 | 0.8.7 | More in every tile of the control center, and no title above them. Done, see the [changelog](CHANGELOG.md). |
-| [0.9](#09-looks-and-languages) | Colours, what the pill shows when idle, more languages |
-| [0.9.x](#from-09-to-10) | Only fixes and tests |
+| [0.9.0](#090-colours-the-idle-pill-and-settings) | Accent colours, what the pill shows when idle, and settings in several pages. Done, see the [changelog](CHANGELOG.md). |
+| [0.9.1](#091-the-control-center) | A taller control center |
+| [0.9.2](#092-languages) | More languages |
+| [after that](#from-09-to-10) | Only fixes and tests |
 | [1.0](#from-09-to-10) | The first real release |
 
 ## Rules for every version
@@ -25,29 +27,37 @@ Written after 0.6.0 and updated with 0.8.7 (30 December 2026). There are no date
 
 ## 0.9: Looks and languages
 
-### Looks
+Three releases. Somebody who updates and changes nothing sees two differences: the pill is black while nothing is going on, and with 0.9.1 the control center gets taller.
 
-- **Accent colour:** the island's own blue as today, Plasma's accent colour, or one that you choose.
-- **Colour of the island:** black as today, or following Plasma's light and dark. Every text has to stay readable on it, which is checked by a test, not by eye.
-- **What the pill shows when nothing is going on:** time, date, battery, or any two of them.
-- **The settings page** gets groups, because it has grown with every version.
-- **Its own symbol in Plasma:** the widget list shows a play symbol instead of the island's logo. Check whether a widget can bring its own icon; if not, pick a better one from the system.
+### 0.9.0: Colours, the idle pill and settings
 
-### Languages
+- **Accent colour:** the island's own blue as today, Plasma's accent colour, or one that you choose. One that is too dark to read on black is made lighter.
+- **Accent from the music:** optionally, the whole island takes the colour of the cover while the pill has a song.
+- Yellow and red keep their meaning, attention and trouble, also with a red or yellow accent.
+- **What the pill does when nothing is going on:** it is black and shows one or two things that you choose, such as the time, the date or a battery, while the pointer is on it. That is the default. It can also always show them, always be black, or be out of sight.
+- **The settings** get several pages: Island, Looks, Pill and bubble, Notifications, Control center. All of them keep what was set.
+- **Its symbol in the widget list:** Plasma only takes symbols from the icon theme there, so a better one from the system replaces the play symbol.
+
+### 0.9.1: The control center
+
+- **A control center as high as its tiles**, up to a share of the screen that can be set. This is on by default.
+- Rows of a list, such as dismissed notifications, slide away instead of vanishing at once.
+
+### 0.9.2: Languages
 
 - The README's [guide for translators](README.md#translations) also explains how to see a translation on screen, and how to send it in.
-- More languages as people offer them. A language is only added once somebody who speaks it has read it on screen.
-- Try a long language and a right-to-left one, so that nothing is cut off or on the wrong side.
+- Drafts for German, Spanish and French, for somebody to proofread. They are not part of the widget until somebody who speaks the language has read them on screen.
+- Try a long language, so that nothing is cut off.
 
 ### Done when
 
-- Every combination of the new colours is readable, with album covers of any colour as well.
-- Somebody who updates and changes nothing sees no difference.
+- Every accent colour is readable, with album covers of any colour as well. A test checks that, not the eye.
+- Settings, positions and layouts of 0.8 are kept.
 - The guide was enough for one person to add a language without asking.
 
 ## From 0.9 to 1.0
 
-After 0.9 there are no new features until 1.0. Each 0.9.x release only fixes something.
+After 0.9.2 there are no new features until 1.0. Each further 0.9 release only fixes something.
 
 ### Still unknown today
 
@@ -80,6 +90,8 @@ Then the "beta" label goes, in the README, the release tag and the KDE Store.
 
 ## Not planned
 
+- A light island that follows Plasma's light mode. The black pill is what makes it recognisable, and its colours are hard to read on white.
+- Right-to-left languages, until somebody asks. Every view would have to be mirrored.
 - A sign while the screen is shared or recorded. KWin doesn't mark its recordings in a way that Plasma's own monitor finds (tried with 6.8), and they look the same as the previews in the task bar.
 - Incoming calls in the pill, and the mobile signal. KDE Connect only has them with Android, and nobody has offered to test that yet.
 - Writing text messages. KDE Connect has its own application for that, and messages can be answered already.

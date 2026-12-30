@@ -52,7 +52,8 @@ QtObject {
         swapped = swapped === pair ? "" : pair;
     }
 
-    readonly property bool busy: currentKey !== "idle"
+    // Something is going on, and not only the pointer on an idle pill.
+    readonly property bool busy: currentKey !== "idle" && currentKey !== "glance"
     readonly property string title: currentProvider?.title ?? ""
     readonly property string subtitle: currentProvider?.subtitle ?? ""
 

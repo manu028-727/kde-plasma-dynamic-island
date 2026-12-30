@@ -34,7 +34,7 @@ FloatingWindow {
         anchors.fill: parent
         radius: height / 2
         color: "transparent"
-        border.color: Theme.sea
+        border.color: Theme.accent
         border.width: 1.5
         opacity: dragWindow.mover.phase === "dragging" ? 0.9 : 0
 

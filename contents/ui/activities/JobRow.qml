@@ -22,7 +22,7 @@ Item {
         height: width
         thickness: Theme.px(2.5)
         value: Math.max(0, row.job.percentage) / 100
-        color: row.job.suspended ? Theme.sand : Theme.sea
+        color: row.job.suspended ? Theme.sand : Theme.progress
 
         Glyph {
             anchors.centerIn: parent

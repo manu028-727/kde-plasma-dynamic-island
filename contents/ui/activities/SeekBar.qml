@@ -61,7 +61,7 @@ Item {
         height: width
         radius: width / 2
         color: Theme.text
-        border.color: Theme.sea
+        border.color: Theme.accent
         border.width: seekBar.activeFocus && !area.byMouse ? 2 : 0
         visible: scale > 0
         scale: area.containsMouse || seekBar.dragging || seekBar.activeFocus && !area.byMouse ? 1 : 0

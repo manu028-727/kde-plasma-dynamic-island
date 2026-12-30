@@ -17,7 +17,7 @@ QtObject {
     // For the tooltip and screen readers.
     property string title: ""
     property string subtitle: ""
-    property color accent: Theme.sea
+    property color accent: Theme.accent
 
     // ---- In the pill, from left to right: a round picture, a text, and something small ----
 
@@ -47,13 +47,14 @@ QtObject {
 
     property Component trailingComponent: null
     property int trailingWidth: 0
+    property int minimumWidth: 0
     // The pill is as wide as this needs. The text is what gets shortened.
     readonly property int pillWidth: {
         const leading = visualComponent ? Theme.pillHeight - Theme.pillInset + Theme.pillGap : Theme.pillPadding;
         const text = Math.min(Theme.pillTextMaximum, Math.ceil(metrics.advanceWidth) + 1);
         const trailing = trailingComponent ? Theme.pillGap + trailingWidth : 0;
         // Even, so that it can be exactly in the middle of the screen.
-        return 2 * Math.ceil((leading + text + trailing + Theme.pillPadding) / 2);
+        return 2 * Math.ceil(Math.max(minimumWidth, leading + text + trailing + Theme.pillPadding) / 2);
     }
 
     // ---- In the bubble. Round, and as high as the pill. ----

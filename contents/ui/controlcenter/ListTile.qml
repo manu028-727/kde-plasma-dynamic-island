@@ -12,7 +12,7 @@ Item {
     property string title: ""
     property string status: ""
     property bool active: false
-    property color accent: Theme.sea
+    property color accent: Theme.accent
     property int count: 0
     // The number on the symbol, while there is only that.
     property int badge: count
@@ -168,7 +168,7 @@ Item {
             anchors.fill: parent
             radius: height / 2
             color: more.pressed ? Theme.raised : more.containsMouse ? Theme.tilePressed : "transparent"
-            border.color: Theme.sea
+            border.color: Theme.accent
             border.width: more.activeFocus && !more.containsMouse ? 2 : 0
         }
 

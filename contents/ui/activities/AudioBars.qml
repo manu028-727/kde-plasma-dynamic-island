@@ -7,7 +7,7 @@ Item {
     id: bars
 
     property bool playing: false
-    property color color: Theme.sea
+    property color color: Theme.accent
     readonly property real barWidth: Math.max(2, Math.round(width / 7))
 
     // From 0, at rest, to 1.

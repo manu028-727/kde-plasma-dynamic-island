@@ -40,7 +40,7 @@ Item {
         height: Theme.px(52)
         thickness: Theme.px(3)
         value: Math.max(0, page.job.percentage) / 100
-        color: page.job.suspended ? Theme.sand : Theme.sea
+        color: page.job.suspended ? Theme.sand : Theme.progress
 
         Kirigami.Icon {
             anchors.centerIn: parent

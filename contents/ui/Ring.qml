@@ -8,7 +8,7 @@ Item {
 
     // 0 to 1, or less than 0 for no ring at all.
     property real value: 0
-    property color color: Theme.sea
+    property color color: Theme.progress
     property color trackColor: Theme.raised
     property real thickness: Theme.px(2)
     readonly property real radius: Math.min(width, height) / 2 - thickness / 2

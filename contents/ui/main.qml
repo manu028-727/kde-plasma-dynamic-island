@@ -56,6 +56,8 @@ PlasmoidItem {
     property bool removed: false
     readonly property bool microphoneShown: settings.microphoneDotEnabled && microphone.inUse
     readonly property bool cameraShown: settings.cameraSignEnabled && camera.inUse
+    // The pointer is on the closed island.
+    property bool pointedAt: false
     // The island asks how long the plain timer shall run.
     property bool settingTimer: false
     // What has been chosen so far.
@@ -201,9 +203,11 @@ PlasmoidItem {
         plasmaWidget.check();
         keyboardLayouts.stop();
         refreshConnections();
+        desktopAccent.read();
     }
     // So that the control center has something to show the first time it opens.
     Component.onCompleted: {
+        Qt.callLater(() => Theme.settled = true);
         refreshConnections();
         plasmaWidget.check();
     }
@@ -263,6 +267,26 @@ PlasmoidItem {
         target: Theme
         property: "transparency"
         value: settings.transparency
+    }
+
+    DesktopAccent {
+        id: desktopAccent
+
+        commands: commandRunner
+        watched: settings.accentSource === "plasma"
+    }
+
+    AccentChoice {
+        id: accentChoice
+
+        base: settings.accentSource === "plasma" ? desktopAccent.color : settings.accentSource === "custom" ? settings.accentColor : Theme.sea
+        song: settings.accentFromMusic && settings.mediaActivityEnabled && media.active ? media.artworkColor : "transparent"
+    }
+
+    Binding {
+        target: Theme
+        property: "wantedAccent"
+        value: accentChoice.wanted
     }
 
     // ---- What is going on ----
@@ -609,6 +633,9 @@ PlasmoidItem {
                 app: root
             },
             Activities.MediaActivity {
+                app: root
+            },
+            Activities.GlanceActivity {
                 app: root
             },
             Activities.IdleActivity {

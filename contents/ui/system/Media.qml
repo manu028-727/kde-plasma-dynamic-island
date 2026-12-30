@@ -243,7 +243,7 @@ Item {
 
     // Taken from the picture, by ArtColor.qml.
     property color artworkColor: "transparent"
-    property color accent: artworkColor.a > 0 ? artworkColor : Theme.sea
+    property color accent: artworkColor.a > 0 ? artworkColor : Theme.steadyAccent
 
     Behavior on accent {
         ColorAnimation {

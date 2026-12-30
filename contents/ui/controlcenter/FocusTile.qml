@@ -10,7 +10,7 @@ ButtonTile {
     subtitle: timer.over ? timer.detail : timer.active ? timer.leftText : i18np("%1 minute", "%1 minutes", timer.focusMinutes)
     detail: timer.active ? timer.over ? "" : timer.detail : i18n("Click to start")
     progress: timer.active && !timer.over ? timer.progress : -1
-    accent: timer.over || timer.paused ? Theme.sand : timer.kind === "break" ? Theme.mint : Theme.sea
+    accent: timer.over || timer.paused ? Theme.sand : timer.kind === "break" ? Theme.mint : Theme.progress
     active: timer.active
     // Large enough, it has them all as buttons of their own.
     actions: choosing ? [] : timer.active ? [

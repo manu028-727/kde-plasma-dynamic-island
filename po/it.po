@@ -14,8 +14,27 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
 #: contents/config/config.qml
-msgid "General"
-msgstr "Generale"
+msgid "Island"
+msgstr "Isola"
+
+#: contents/config/config.qml
+msgid "Looks"
+msgstr "Aspetto"
+
+#: contents/config/config.qml
+msgid "Pill and bubble"
+msgstr "Pillola e bolla"
+
+#: contents/config/config.qml contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/NotificationsTile.qml
+#: contents/ui/settings/NotificationsPage.qml
+msgid "Notifications"
+msgstr "Notifiche"
+
+#: contents/config/config.qml contents/ui/controlcenter/ControlCenterPage.qml
+#: contents/ui/island/IslandSurface.qml contents/ui/pill/PillMenu.qml
+msgid "Control center"
+msgstr "Centro di controllo"
 
 #: contents/ui/PlasmaSlider.qml
 #, javascript-format
@@ -132,6 +151,7 @@ msgstr "+%1 ancora"
 
 #: contents/ui/activities/KeyboardActivity.qml
 #: contents/ui/activities/KeyboardLayoutExpanded.qml
+#: contents/ui/settings/PillPage.qml
 msgid "Keyboard layout"
 msgstr "Mappatura della tastiera"
 
@@ -231,9 +251,9 @@ msgstr "Pausa, %1 min"
 msgid "Focus, %1 min"
 msgstr "Concentrazione, %1 min"
 
-#: contents/ui/activities/TimerSetup.qml contents/ui/configGeneral.qml
+#: contents/ui/activities/TimerSetup.qml
 #: contents/ui/controlcenter/FocusTile.qml
-#: contents/ui/controlcenter/TimerTile.qml
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/settings/MinutesBox.qml
 msgid "%1 minute"
 msgid_plural "%1 minutes"
 msgstr[0] "%1 minuto"
@@ -295,264 +315,6 @@ msgstr "Apri KDE Connect su %1"
 #: contents/ui/activities/WaitingExpanded.qml
 msgid "Don't send"
 msgstr "Non inviare"
-
-#: contents/ui/configGeneral.qml
-msgid "Island"
-msgstr "Isola"
-
-#: contents/ui/configGeneral.qml
-msgid "Position:"
-msgstr "Posizione:"
-
-#: contents/ui/configGeneral.qml
-msgid "Lock it"
-msgstr "Blocca"
-
-#: contents/ui/configGeneral.qml
-msgid "Press and hold the island to move it. To put it back over the widget, right-click it and choose Reset position."
-msgstr "Tieni premuta l'isola per spostarla. Per riportarla sopra l'oggetto, fai clic destro e scegli Ripristina posizione."
-
-#: contents/ui/configGeneral.qml
-msgid "Full screen:"
-msgstr "Schermo intero:"
-
-#: contents/ui/configGeneral.qml
-msgid "Hide while a window is full screen on its monitor"
-msgstr "Nascondi mentre una finestra è a schermo intero sullo stesso monitor"
-
-#: contents/ui/configGeneral.qml
-msgid "When idle:"
-msgstr "A riposo:"
-
-#: contents/ui/configGeneral.qml
-msgid "Hide until something happens"
-msgstr "Nascondi finché non succede qualcosa"
-
-#: contents/ui/configGeneral.qml
-msgid "To open the control center while it is hidden, set a shortcut on the Keyboard Shortcuts page."
-msgstr "Per aprire il centro di controllo mentre l'isola è nascosta, imposta una scorciatoia nella pagina Scorciatoie da tastiera."
-
-#: contents/ui/configGeneral.qml
-msgid "Size:"
-msgstr "Dimensione:"
-
-#: contents/ui/configGeneral.qml
-msgid "Text size:"
-msgstr "Dimensione del testo:"
-
-#: contents/ui/configGeneral.qml
-msgid "Transparency:"
-msgstr "Trasparenza:"
-
-#: contents/ui/configGeneral.qml
-msgid "What it shows"
-msgstr "Cosa mostra"
-
-#: contents/ui/configGeneral.qml
-msgid "Show:"
-msgstr "Mostra:"
-
-#: contents/ui/configGeneral.qml
-msgid "Music and videos"
-msgstr "Musica e video"
-
-#: contents/ui/configGeneral.qml contents/ui/controlcenter/ControlLayout.qml
-#: contents/ui/controlcenter/NotificationsTile.qml
-msgid "Notifications"
-msgstr "Notifiche"
-
-#: contents/ui/configGeneral.qml
-msgid "Downloads and file transfers"
-msgstr "Scaricamenti e trasferimenti di file"
-
-#: contents/ui/configGeneral.qml
-msgid "Changes of volume and brightness"
-msgstr "Variazioni di volume e luminosità"
-
-#: contents/ui/configGeneral.qml
-msgid "Charger, low battery, Bluetooth devices and power mode"
-msgstr "Alimentatore, batteria scarica, dispositivi Bluetooth e profilo energetico"
-
-#: contents/ui/configGeneral.qml
-msgid "Keyboard layout changes"
-msgstr "Cambi della mappatura della tastiera"
-
-#: contents/ui/configGeneral.qml
-msgid "A dot while the microphone is in use"
-msgstr "Un punto mentre il microfono è in uso"
-
-#: contents/ui/configGeneral.qml
-msgid "A sign while the camera is in use"
-msgstr "Un simbolo mentre la fotocamera è in uso"
-
-#: contents/ui/configGeneral.qml
-msgid "Open by itself for:"
-msgstr "Si apre da sola per:"
-
-#: contents/ui/configGeneral.qml
-msgid "For music, downloads and keyboard layouts. It stays open longer while the pointer is on it."
-msgstr "Per musica, scaricamenti e mappature della tastiera. Resta aperta finché tieni il puntatore su di essa."
-
-#: contents/ui/configGeneral.qml
-msgid "Drag and drop:"
-msgstr "Trascinamento:"
-
-#: contents/ui/configGeneral.qml
-msgid "Send what is dropped on the island"
-msgstr "Invia ciò che viene rilasciato sull'isola"
-
-#: contents/ui/configGeneral.qml
-msgid "Hold files, a link or text over the island, and it asks for the device. That is for phones and computers that are connected through KDE Connect."
-msgstr "Tieni file, un collegamento o del testo sopra l'isola, e ti chiederà a quale dispositivo inviarli. Vale per telefoni e computer collegati tramite KDE Connect."
-
-#: contents/ui/configGeneral.qml
-msgid "Two things at once"
-msgstr "Due cose insieme"
-
-#: contents/ui/configGeneral.qml
-msgid "Bubble:"
-msgstr "Bolla:"
-
-#: contents/ui/configGeneral.qml
-msgid "Show the second one in a bubble next to the pill"
-msgstr "Mostra la seconda in una bolla accanto alla pillola"
-
-#: contents/ui/configGeneral.qml
-msgid "It may show:"
-msgstr "Può mostrare:"
-
-#: contents/ui/configGeneral.qml
-msgid "The focus timer"
-msgstr "Il timer di concentrazione"
-
-#: contents/ui/configGeneral.qml
-msgid "Side:"
-msgstr "Lato:"
-
-#: contents/ui/configGeneral.qml
-msgid "On the left of the pill"
-msgstr "A sinistra della pillola"
-
-#: contents/ui/configGeneral.qml
-msgid "Where there is no room for it, it is on the other side."
-msgstr "Dove non c'è spazio, sta dall'altro lato."
-
-#: contents/ui/configGeneral.qml
-msgid "Text, at most:"
-msgstr "Testo, al massimo:"
-
-#: contents/ui/configGeneral.qml
-msgid "%1 line"
-msgid_plural "%1 lines"
-msgstr[0] "%1 riga"
-msgstr[1] "%1 righe"
-
-#: contents/ui/configGeneral.qml
-msgid "%1 character"
-msgid_plural "%1 characters"
-msgstr[0] "%1 carattere"
-msgstr[1] "%1 caratteri"
-
-#: contents/ui/configGeneral.qml
-msgid "Pictures:"
-msgstr "Immagini:"
-
-#: contents/ui/configGeneral.qml
-msgid "Show them"
-msgstr "Mostrale"
-
-#: contents/ui/configGeneral.qml
-msgid "In the pill:"
-msgstr "Nella pillola:"
-
-#: contents/ui/configGeneral.qml
-msgid "A dot while there are new ones in the control center"
-msgstr "Un punto finché nel centro di controllo ce ne sono di nuove"
-
-#: contents/ui/configGeneral.qml
-msgid "Instead of Plasma's own pop-ups"
-msgstr "Al posto delle finestre a comparsa di Plasma"
-
-#: contents/ui/configGeneral.qml
-msgid "Switch off:"
-msgstr "Disattiva:"
-
-#: contents/ui/configGeneral.qml
-msgid "Plasma's notification pop-ups"
-msgstr "Le notifiche a comparsa di Plasma"
-
-#: contents/ui/configGeneral.qml
-msgid "Plasma can only do this with Do not disturb. It stays on while this is ticked, and notifications make no sound. Ending Do not disturb in Plasma unticks this."
-msgstr "Plasma può farlo solo con Non disturbare, che resta attivo finché questa casella è selezionata: le notifiche non emettono suoni. Se disattivi Non disturbare in Plasma, la casella viene deselezionata."
-
-#: contents/ui/configGeneral.qml
-msgid "Plasma's pop-ups for volume and brightness"
-msgstr "Le finestre a comparsa di Plasma per volume e luminosità"
-
-#: contents/ui/configGeneral.qml
-msgid "Plasma has one switch for all its pop-ups of this kind, so some others go as well, for example when the touchpad is switched off."
-msgstr "Plasma ha un solo interruttore per tutte le finestre di questo tipo, quindi ne spariscono anche altre, per esempio quella del touchpad disattivato."
-
-#: contents/ui/configGeneral.qml
-msgid "Everything is put back when you untick this or remove the widget."
-msgstr "Tutto torna come prima quando deselezioni la casella o rimuovi l'oggetto."
-
-#: contents/ui/configGeneral.qml
-msgid "Timers"
-msgstr "Timer"
-
-#: contents/ui/configGeneral.qml
-msgid "Focus:"
-msgstr "Concentrazione:"
-
-#: contents/ui/configGeneral.qml
-msgid "Break:"
-msgstr "Pausa:"
-
-#: contents/ui/configGeneral.qml
-msgid "Sound:"
-msgstr "Suono:"
-
-#: contents/ui/configGeneral.qml
-msgid "Play one when a timer is over"
-msgstr "Riproducilo quando un timer è finito"
-
-#: contents/ui/configGeneral.qml
-msgid "You hear it during Do not disturb as well. Start a timer from the island's right-click menu, or from its tile in the control center."
-msgstr "Si sente anche durante Non disturbare. Avvia un timer dal menu contestuale dell'isola o dal suo riquadro nel centro di controllo."
-
-#: contents/ui/configGeneral.qml
-#: contents/ui/controlcenter/ControlCenterPage.qml
-#: contents/ui/island/IslandSurface.qml contents/ui/pill/PillMenu.qml
-msgid "Control center"
-msgstr "Centro di controllo"
-
-#: contents/ui/configGeneral.qml
-msgid "Title:"
-msgstr "Titolo:"
-
-#: contents/ui/configGeneral.qml
-msgid "Show it above the tiles"
-msgstr "Mostralo sopra i riquadri"
-
-#: contents/ui/configGeneral.qml
-msgid "Tiles:"
-msgstr "Riquadri:"
-
-#: contents/ui/configGeneral.qml
-#: contents/ui/controlcenter/ControlCenterPage.qml
-msgid "Back to the default layout"
-msgstr "Torna alla disposizione predefinita"
-
-#: contents/ui/configGeneral.qml
-msgid "To arrange the tiles, double-click the island to open the control center, then right-click a tile and choose Edit tiles."
-msgstr "Per disporre i riquadri, fai doppio clic sull'isola per aprire il centro di controllo, poi fai clic con il tasto destro su un riquadro e scegli Modifica i riquadri."
-
-#: contents/ui/configGeneral.qml
-msgid "%1 second"
-msgid_plural "%1 seconds"
-msgstr[0] "%1 secondo"
-msgstr[1] "%1 secondi"
 
 #: contents/ui/controlcenter/AppVolumesTile.qml
 msgid "App volumes"
@@ -635,6 +397,11 @@ msgstr[0] "%1 nuova notifica"
 msgstr[1] "%1 nuove notifiche"
 
 #: contents/ui/controlcenter/ControlCenterPage.qml
+#: contents/ui/settings/TilesPage.qml
+msgid "Back to the default layout"
+msgstr "Torna alla disposizione predefinita"
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
 msgid "Cancel changes"
 msgstr "Annulla le modifiche"
 
@@ -659,7 +426,8 @@ msgid "User + Power"
 msgstr "Utente e spegnimento"
 
 #: contents/ui/controlcenter/ControlLayout.qml
-#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Levels.qml
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/settings/PillPage.qml
+#: contents/ui/system/Levels.qml
 msgid "Volume"
 msgstr "Volume"
 
@@ -877,7 +645,7 @@ msgstr "Energia"
 msgid "Charging"
 msgstr "In carica"
 
-#: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/settings/PillPage.qml
 msgid "Battery"
 msgstr "Batteria"
 
@@ -1178,6 +946,342 @@ msgstr "Blocca posizione"
 msgid "Reset position"
 msgstr "Ripristina posizione"
 
+#: contents/ui/settings/IdlePreview.qml contents/ui/system/Clock.qml
+msgctxt "a short date, as in Mon 28 Dec"
+msgid "ddd d MMM"
+msgstr "ddd d MMM"
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Position:"
+msgstr "Posizione:"
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Lock it"
+msgstr "Blocca"
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Press and hold the island to move it. To put it back over the widget, right-click it and choose Reset position."
+msgstr "Tieni premuta l'isola per spostarla. Per riportarla sopra l'oggetto, fai clic destro e scegli Ripristina posizione."
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Full screen:"
+msgstr "Schermo intero:"
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Hide while a window is full screen on its monitor"
+msgstr "Nascondi mentre una finestra è a schermo intero sullo stesso monitor"
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Drag and drop:"
+msgstr "Trascinamento:"
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Send what is dropped on the island"
+msgstr "Invia ciò che viene rilasciato sull'isola"
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Hold files, a link or text over the island, and it asks for the device. That is for phones and computers that are connected through KDE Connect."
+msgstr "Tieni file, un collegamento o del testo sopra l'isola, e ti chiederà a quale dispositivo inviarli. Vale per telefoni e computer collegati tramite KDE Connect."
+
+#: contents/ui/settings/LooksPage.qml
+msgid "Size:"
+msgstr "Dimensione:"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "Text size:"
+msgstr "Dimensione del testo:"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "Transparency:"
+msgstr "Trasparenza:"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "Accent colour"
+msgstr "Colore principale"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "Accent:"
+msgstr "Colore:"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "The island's own blue"
+msgstr "Il blu dell'isola"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "The accent colour of the desktop"
+msgstr "Il colore principale del desktop"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "This one:"
+msgstr "Questo:"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "A colour that is too dark to be read on black is made lighter. Yellow and red go on meaning attention and trouble, so batteries and progress bars turn white if your colour is one of these."
+msgstr "Un colore troppo scuro per essere leggibile sul nero viene schiarito. Il giallo e il rosso continuano a indicare avvisi e problemi: se il tuo colore è uno di questi, batterie e barre di avanzamento diventano bianche."
+
+#: contents/ui/settings/LooksPage.qml
+msgid "Music:"
+msgstr "Musica:"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "Take the colour of the cover while there is a song"
+msgstr "Usa il colore della copertina quando c'è un brano"
+
+#: contents/ui/settings/NotificationsPage.qml contents/ui/settings/PillPage.qml
+msgid "Show:"
+msgstr "Mostra:"
+
+#: contents/ui/settings/NotificationsPage.qml contents/ui/settings/PillPage.qml
+msgid "Open by itself for:"
+msgstr "Si apre da sola per:"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "Text, at most:"
+msgstr "Testo, al massimo:"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "%1 line"
+msgid_plural "%1 lines"
+msgstr[0] "%1 riga"
+msgstr[1] "%1 righe"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "%1 character"
+msgid_plural "%1 characters"
+msgstr[0] "%1 carattere"
+msgstr[1] "%1 caratteri"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "Pictures:"
+msgstr "Immagini:"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "Show them"
+msgstr "Mostrale"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "In the pill:"
+msgstr "Nella pillola:"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "A dot while there are new ones in the control center"
+msgstr "Un punto finché nel centro di controllo ce ne sono di nuove"
+
+#: contents/ui/settings/NotificationsPage.qml contents/ui/settings/PillPage.qml
+msgid "Instead of Plasma's own pop-ups"
+msgstr "Al posto delle finestre a comparsa di Plasma"
+
+#: contents/ui/settings/NotificationsPage.qml contents/ui/settings/PillPage.qml
+msgid "Switch off:"
+msgstr "Disattiva:"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "Plasma's notification pop-ups"
+msgstr "Le notifiche a comparsa di Plasma"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "Plasma can only do this with Do not disturb. It stays on while this is ticked, and notifications make no sound. Ending Do not disturb in Plasma unticks this."
+msgstr "Plasma può farlo solo con Non disturbare, che resta attivo finché questa casella è selezionata: le notifiche non emettono suoni. Se disattivi Non disturbare in Plasma, la casella viene deselezionata."
+
+#: contents/ui/settings/NotificationsPage.qml contents/ui/settings/PillPage.qml
+msgid "Everything is put back when you untick this or remove the widget."
+msgstr "Tutto torna come prima quando deselezioni la casella o rimuovi l'oggetto."
+
+#: contents/ui/settings/PillPage.qml
+msgctxt "shown in the pill"
+msgid "Nothing"
+msgstr "Niente"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Time"
+msgstr "Ora"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Date"
+msgstr "Data"
+
+#: contents/ui/settings/PillPage.qml
+msgid "The day as a ring, with a clock"
+msgstr "La giornata come anello, con un orologio"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Battery, or the date without one"
+msgstr "Batteria, o la data se non c'è"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Battery of the phone"
+msgstr "Batteria del telefono"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Battery of the headphones"
+msgstr "Batteria delle cuffie"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Your picture"
+msgstr "La tua immagine"
+
+#: contents/ui/settings/PillPage.qml
+msgid "When nothing is going on"
+msgstr "Quando non succede nulla"
+
+#: contents/ui/settings/PillPage.qml
+msgid "The pill:"
+msgstr "La pillola:"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Is black, and shows what you choose below while the pointer is on it"
+msgstr "È nera, e mostra ciò che scegli qui sotto quando ci passi sopra il puntatore"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Always shows it"
+msgstr "Lo mostra sempre"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Is always black"
+msgstr "È sempre nera"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Is out of sight until something happens"
+msgstr "È nascosta finché non succede qualcosa"
+
+#: contents/ui/settings/PillPage.qml
+msgid "To open the control center while it is hidden, set a shortcut on the Keyboard Shortcuts page."
+msgstr "Per aprire il centro di controllo mentre l'isola è nascosta, imposta una scorciatoia nella pagina Scorciatoie da tastiera."
+
+#: contents/ui/settings/PillPage.qml
+msgid "On the left:"
+msgstr "A sinistra:"
+
+#: contents/ui/settings/PillPage.qml
+msgid "On the right:"
+msgstr "A destra:"
+
+#: contents/ui/settings/PillPage.qml
+msgid "What there isn't, such as a phone in KDE Connect, is left out. New notifications, the microphone and the camera still have their signs, also on a black pill."
+msgstr "Ciò che non c'è, come un telefono in KDE Connect, viene tralasciato. Le nuove notifiche, il microfono e la fotocamera hanno comunque il loro segno, anche su una pillola nera."
+
+#: contents/ui/settings/PillPage.qml
+msgid "What it shows"
+msgstr "Cosa mostra"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Music and videos"
+msgstr "Musica e video"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Downloads and file transfers"
+msgstr "Scaricamenti e trasferimenti di file"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Changes of volume and brightness"
+msgstr "Variazioni di volume e luminosità"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Charger, low battery, Bluetooth devices and power mode"
+msgstr "Alimentatore, batteria scarica, dispositivi Bluetooth e profilo energetico"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Keyboard layout changes"
+msgstr "Cambi della mappatura della tastiera"
+
+#: contents/ui/settings/PillPage.qml
+msgid "A dot while the microphone is in use"
+msgstr "Un punto mentre il microfono è in uso"
+
+#: contents/ui/settings/PillPage.qml
+msgid "A sign while the camera is in use"
+msgstr "Un simbolo mentre la fotocamera è in uso"
+
+#: contents/ui/settings/PillPage.qml
+msgid "For music, downloads and keyboard layouts. It stays open longer while the pointer is on it."
+msgstr "Per musica, scaricamenti e mappature della tastiera. Resta aperta finché tieni il puntatore su di essa."
+
+#: contents/ui/settings/PillPage.qml
+msgid "Plasma's pop-ups for volume and brightness"
+msgstr "Le finestre a comparsa di Plasma per volume e luminosità"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Plasma has one switch for all its pop-ups of this kind, so some others go as well, for example when the touchpad is switched off."
+msgstr "Plasma ha un solo interruttore per tutte le finestre di questo tipo, quindi ne spariscono anche altre, per esempio quella del touchpad disattivato."
+
+#: contents/ui/settings/PillPage.qml
+msgid "Two things at once"
+msgstr "Due cose insieme"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Bubble:"
+msgstr "Bolla:"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Show the second one in a bubble next to the pill"
+msgstr "Mostra la seconda in una bolla accanto alla pillola"
+
+#: contents/ui/settings/PillPage.qml
+msgid "It may show:"
+msgstr "Può mostrare:"
+
+#: contents/ui/settings/PillPage.qml
+msgid "The focus timer"
+msgstr "Il timer di concentrazione"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Side:"
+msgstr "Lato:"
+
+#: contents/ui/settings/PillPage.qml
+msgid "On the left of the pill"
+msgstr "A sinistra della pillola"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Where there is no room for it, it is on the other side."
+msgstr "Dove non c'è spazio, sta dall'altro lato."
+
+#: contents/ui/settings/SecondsBox.qml
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "%1 secondo"
+msgstr[1] "%1 secondi"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Title:"
+msgstr "Titolo:"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Show it above the tiles"
+msgstr "Mostralo sopra i riquadri"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Tiles:"
+msgstr "Riquadri:"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "To arrange the tiles, double-click the island to open the control center, then right-click a tile and choose Edit tiles."
+msgstr "Per disporre i riquadri, fai doppio clic sull'isola per aprire il centro di controllo, poi fai clic con il tasto destro su un riquadro e scegli Modifica i riquadri."
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Timers"
+msgstr "Timer"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Focus:"
+msgstr "Concentrazione:"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Break:"
+msgstr "Pausa:"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Sound:"
+msgstr "Suono:"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Play one when a timer is over"
+msgstr "Riproducilo quando un timer è finito"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "You hear it during Do not disturb as well. Start a timer from the island's right-click menu, or from its tile in the control center."
+msgstr "Si sente anche durante Non disturbare. Avvia un timer dal menu contestuale dell'isola o dal suo riquadro nel centro di controllo."
+
 #: contents/ui/system/Alerts.qml
 msgid "Battery low"
 msgstr "Batteria scarica"
@@ -1264,11 +1368,6 @@ msgstr[1] "%1 fotocamere in uso"
 #: contents/ui/system/Camera.qml
 msgid "Camera in use"
 msgstr "Fotocamera in uso"
-
-#: contents/ui/system/Clock.qml
-msgctxt "a short date, as in Mon 28 Dec"
-msgid "ddd d MMM"
-msgstr "ddd d MMM"
 
 #: contents/ui/system/Clock.qml
 msgctxt "days"

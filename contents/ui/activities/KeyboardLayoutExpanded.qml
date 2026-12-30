@@ -16,7 +16,7 @@ Item {
         width: Theme.px(44)
         height: Theme.px(44)
         radius: width / 2
-        color: Theme.sea
+        color: Theme.accent
 
         PlasmaLabel {
             anchors.centerIn: parent

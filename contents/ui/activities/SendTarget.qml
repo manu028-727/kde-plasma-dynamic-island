@@ -22,8 +22,8 @@ Rectangle {
     }
 
     radius: Theme.radiusPicture
-    color: aimed ? Qt.tint(Theme.tileHover, Qt.alpha(Theme.sea, 0.28)) : mouse.pressed ? Theme.raised : mouse.containsMouse ? Theme.tilePressed : Theme.tileHover
-    border.color: lit ? Theme.sea : "transparent"
+    color: aimed ? Qt.tint(Theme.tileHover, Qt.alpha(Theme.accent, 0.28)) : mouse.pressed ? Theme.raised : mouse.containsMouse ? Theme.tilePressed : Theme.tileHover
+    border.color: lit ? Theme.accent : "transparent"
     border.width: 2
     activeFocusOnTab: true
     Accessible.role: Accessible.Button
@@ -51,7 +51,7 @@ Rectangle {
         height: width
         thickness: Theme.px(3)
         value: Math.max(0, field.charge) / 100
-        color: !field.there ? Theme.textFaint : field.charge <= 15 && !field.device.charging ? Theme.coral : field.device.charging ? Theme.mint : Theme.sea
+        color: !field.there ? Theme.textFaint : field.charge <= 15 && !field.device.charging ? Theme.coral : field.device.charging ? Theme.mint : Theme.progress
         scale: field.aimed ? 1.1 : 1
 
         Behavior on scale {

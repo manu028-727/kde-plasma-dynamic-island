@@ -38,6 +38,7 @@ Item {
             "tnum": 1
         })
         elide: Text.ElideRight
+        horizontalAlignment: visual.item || trailing.item ? Text.AlignLeft : Text.AlignHCenter
         maximumLineCount: 1
         verticalAlignment: Text.AlignVCenter
 

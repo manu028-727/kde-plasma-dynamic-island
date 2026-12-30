@@ -2,11 +2,15 @@ pragma Singleton
 
 import QtQuick
 import org.kde.kirigami as Kirigami
+import "../system/AccentColor.js" as AccentColor
 
 // How the island looks: every colour, font size, corner, distance and duration.
 //
-// The colours are those of the project's logo: an island at night, with the sea around it.
+// The colours are those of the project's logo: an island at night, with the sea around it. Only
+// the accent can be another one.
 QtObject {
+    id: theme
+
     // ---- From the settings, set by main.qml ----
 
     // 1 is the normal size of everything, and of the text on top of that.
@@ -14,6 +18,10 @@ QtObject {
     property real textSize: 1
     // Of the island itself, from 0 to 1. What stands on it stays solid.
     property real transparency: 0
+    // Whatever colour that is. What is used of it can be read on black.
+    property color wantedAccent: sea
+    // It starts with its colour. Later on, it fades into another one.
+    property bool settled: false
 
     // Every length goes through one of these: px() for shapes and distances, line() for the
     // height of a line of text and whatever has to grow with it.
@@ -57,7 +65,26 @@ QtObject {
 
     // ---- Accents, and what they stand for ----
 
-    // On, connected, in progress, focused.
+    // On, connected, chosen, focused.
+    property color accent: steadyAccent
+    // The same without the fading, for whatever fades by itself.
+    readonly property color steadyAccent: {
+        const readable = AccentColor.readable(wantedAccent.r, wantedAccent.g, wantedAccent.b);
+        return Qt.rgba(readable.r, readable.g, readable.b, 1);
+    }
+
+    Behavior on accent {
+        enabled: theme.settled
+
+        ColorAnimation {
+            duration: theme.fadeInDuration
+        }
+    }
+
+    // How far along something is, or how full. Yellow and red mean something there, so it isn't
+    // in the accent colour if that is one of these.
+    readonly property color progress: AccentColor.isSignal(steadyAccent.r, steadyAccent.g, steadyAccent.b) ? textSoft : accent
+    // The island's own accent.
     readonly property color sea: "#26b8ff"
     // Good: charged, reachable, done.
     readonly property color mint: "#63e6be"

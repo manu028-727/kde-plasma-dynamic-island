@@ -42,13 +42,14 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 - A focus timer with breaks, and a plain timer for anything else, with a ring that counts down and a sound at the end. Both can run at once.
 - Keyboard layout changes, and small signs while the camera or the microphone is in use, or a crossed out microphone if it is muted meanwhile.
 - Two things at once: the pill splits, and a small bubble next to it shows the second one, such as the minutes left on the timer while the song stays in the pill.
-- When nothing is going on: the time, and the battery or the date.
+- When nothing is going on, the pill is black, and shows the time with the battery or the date while the pointer is on it. You can choose what it shows, for example the battery of your phone or the day as a ring, and whether it always does.
 
 **Around it**
 
 - Hold and drag it anywhere. Its position is saved per screen and survives restarts and changes of resolution or scale.
 - It hides while a window is full screen on its monitor, and only takes the keyboard when you click into it. No notification ever opens over a full-screen window; the island tells you afterwards.
 - It follows Plasma's animation speed, including no animations. With a very quick one it goes only part of the way, so that nothing seems to jump.
+- Its accent colour is its own blue, that of your desktop, one that you pick, or that of the album cover while music plays.
 - It speaks English and Italian, following Plasma's language.
 
 **Control center**
@@ -63,7 +64,7 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 
 1. Install **Dynamic Island** from Plasma's **Get New Widgets**, or [from GitHub](#from-github).
 2. Add it to the desktop: right-click the desktop, open the widget list and drag **Dynamic Island** onto it. Add it only once, also with several monitors: you can drag the island from one to another.
-3. The island appears where you dropped the widget. Press and hold it, then drag it where you want. It snaps to the middle and to the top edge of the screen.
+3. The island appears where you dropped the widget, as a small black pill. Press and hold it, then drag it where you want. It snaps to the middle and to the top edge of the screen.
 
 The widget on the desktop is invisible, because the island floats in its own window. In the desktop's edit mode it shows up as a small outline, so you can select and remove it.
 
@@ -115,7 +116,7 @@ In the control center, right-click a tile for what its small buttons do. Click t
 
 To arrange the tiles, right-click one and choose **Edit tiles**, or click the button below the last one. Drag a tile onto another one to swap them, use its corner to resize it, and drag it to the tray at the bottom to hide it.
 
-The settings cover the island's size, text size and transparency, hiding it while nothing is going on, the title of the control center, what it shows and for how long, the bubble, the lengths of the focus timer, and the sound of the timers. A shortcut on the **Keyboard Shortcuts** page opens the control center.
+The settings cover the island's size, text size, transparency and accent colour, what the pill does while nothing is going on, the title of the control center, what it shows and for how long, the bubble, the lengths of the focus timer, and the sound of the timers. A shortcut on the **Keyboard Shortcuts** page opens the control center.
 
 ### With the keyboard or a screen reader
 
@@ -166,6 +167,8 @@ These are optional. Without one, only what needs it is unavailable:
 | `org.kde.plasma.clock` | The time in the pill, without a timer of its own |
 | `org.kde.kdeconnect` | KDE Connect. Without it, only `kdeconnect-cli` is used, which knows less about the devices |
 | `QtQuick.Dialogs` | Choosing files to send |
+| `org.kde.kquickcontrols` | Picking a colour of your own |
+| `kreadconfig6` | Using the accent colour of the desktop |
 | `org.kde.layershell` | Keeping the island in its place over a panel, from Plasma 6.8 on |
 
 ## Development and testing
@@ -235,7 +238,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Planned next. Items are not guaranteed and may change; [PLAN.md](PLAN.md) has the details.
 
-- **0.9** — colours, what the pill shows when nothing is going on, and more languages. See [Translations](#translations) to add yours.
+- **0.9.1 and 0.9.2** — a control center as high as its tiles, and more languages. See [Translations](#translations) to add yours.
 - **1.0** — the first release that isn't a beta. Until then, reports from other setups help most: X11, several monitors, touch, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.
 
 ## Credits

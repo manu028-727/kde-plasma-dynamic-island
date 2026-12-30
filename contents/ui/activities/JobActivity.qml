@@ -16,7 +16,7 @@ ActivityProvider {
     ringFit: 1
     title: jobs.title
     subtitle: jobs.subtitle
-    accent: jobs.suspended ? Theme.sand : Theme.sea
+    accent: jobs.suspended ? Theme.sand : Theme.progress
     autoCloseMs: app.settings.ongoingPopupMs
     compactText: jobs.fileName || jobs.title
     visualComponent: Component {

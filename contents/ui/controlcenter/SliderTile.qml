@@ -127,7 +127,7 @@ Item {
         anchors.topMargin: tile.large ? Theme.px(44) : Theme.px(4)
         radius: Math.min(Theme.radiusTile - Theme.px(4), Math.min(width, height) / 2)
         color: tile.large ? Theme.raised : "transparent"
-        border.color: Theme.sea
+        border.color: Theme.accent
         border.width: tile.activeFocus && !area.byMouse ? 2 : 0
 
         ValueText {

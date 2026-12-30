@@ -12,7 +12,7 @@ ButtonTile {
     subtitle: timer.over ? timer.title : timer.active ? timer.leftText : i18n("Set one")
     detail: timer.active ? timer.detail : i18n("Click to set it")
     progress: timer.active && !timer.over ? timer.progress : -1
-    accent: timer.over || timer.paused ? Theme.sand : Theme.sea
+    accent: timer.over || timer.paused ? Theme.sand : Theme.progress
     active: timer.active
     actions: choosing ? [] : timer.active ? [
         {

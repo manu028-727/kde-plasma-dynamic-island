@@ -20,7 +20,7 @@ MouseArea {
     property string detail: ""
     property bool active: false
     property bool available: true
-    property color accent: Theme.sea
+    property color accent: Theme.accent
     // A ring around the symbol, from 0 to 1, or -1 for none.
     property real progress: -1
     // Small buttons for the corner: { glyph, text, run }

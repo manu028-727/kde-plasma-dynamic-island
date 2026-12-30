@@ -155,7 +155,7 @@ Item {
         height: width
         thickness: Theme.px(4)
         value: page.charge >= 0 ? page.charge / 100 : 0
-        color: !page.there ? Theme.textFaint : page.charge <= 15 && !page.device.charging ? Theme.coral : page.device.charging ? Theme.mint : Theme.sea
+        color: !page.there ? Theme.textFaint : page.charge <= 15 && !page.device.charging ? Theme.coral : page.device.charging ? Theme.mint : Theme.progress
 
         Glyph {
             anchors.centerIn: parent

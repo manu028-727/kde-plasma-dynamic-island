@@ -89,8 +89,8 @@ Item {
             Rectangle {
                 anchors.fill: parent
                 radius: Math.min(Theme.radiusRow, height / 2)
-                color: cell.checked ? cell.choice.accent ?? Theme.sea : cell.pressed ? Theme.raisedPressed : cell.containsMouse ? Theme.raisedHover : Theme.raised
-                border.color: cell.checked ? Theme.text : Theme.sea
+                color: cell.checked ? cell.choice.accent ?? Theme.accent : cell.pressed ? Theme.raisedPressed : cell.containsMouse ? Theme.raisedHover : Theme.raised
+                border.color: cell.checked ? Theme.text : Theme.accent
                 border.width: cell.activeFocus && cell.byKeyboard ? 2 : 0
 
                 Behavior on color {

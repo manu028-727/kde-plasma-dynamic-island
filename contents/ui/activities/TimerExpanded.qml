@@ -7,7 +7,7 @@ Item {
 
     required property var timer
     required property string symbol
-    property color accent: Theme.sea
+    property color accent: Theme.progress
 
     Component.onCompleted: timer.watchers++
     Component.onDestruction: timer.watchers--

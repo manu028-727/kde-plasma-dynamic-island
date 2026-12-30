@@ -6,7 +6,7 @@ Item {
 
     // 0 to 1
     property real value: 0
-    property color color: Theme.sea
+    property color color: Theme.progress
     // It is being dragged and must not lag behind.
     property bool dragged: false
     // It starts with its value, see Ring.qml.

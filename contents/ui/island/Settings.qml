@@ -8,6 +8,15 @@ QtObject {
     readonly property real transparency: within(Plasmoid.configuration.transparencyPercent, 0, 50, 0) / 100
     readonly property bool hideInFullScreen: Plasmoid.configuration.hideInFullScreen !== false
     readonly property bool hideWhenIdle: Plasmoid.configuration.hideWhenIdle === true
+    // While nothing is going on: "hover", "show" or "black".
+    readonly property string idleMode: ["show", "black"].includes(Plasmoid.configuration.idleMode) ? Plasmoid.configuration.idleMode : "hover"
+    readonly property string idleLeft: Plasmoid.configuration.idleLeft
+    readonly property string idleRight: Plasmoid.configuration.idleRight
+
+    // The accent: "island", "plasma" for the one of the desktop, or "custom".
+    readonly property string accentSource: ["plasma", "custom"].includes(Plasmoid.configuration.accentSource) ? Plasmoid.configuration.accentSource : "island"
+    readonly property color accentColor: Plasmoid.configuration.accentColor
+    readonly property bool accentFromMusic: Plasmoid.configuration.accentFromMusic === true
 
     // The heading of the control center, with the pencil beside it.
     readonly property bool controlCenterTitle: Plasmoid.configuration.controlCenterTitle === true

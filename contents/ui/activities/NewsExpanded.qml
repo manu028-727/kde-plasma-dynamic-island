@@ -9,7 +9,7 @@ Item {
     property string glyph: ""
     property string title: ""
     property string subtitle: ""
-    property color accent: Theme.sea
+    property color accent: Theme.accent
     // The circle has the accent colour, instead of only what is in it.
     property bool filled: false
     // A ring around the symbol, or a bar below the title; -1 for none.

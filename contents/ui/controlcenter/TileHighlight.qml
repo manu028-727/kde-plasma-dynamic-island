@@ -13,7 +13,7 @@ Rectangle {
     radius: Math.min(Theme.radiusTile, height / 2, width / 2)
     color: area.pressed ? Theme.tilePressed : Theme.tileHover
     opacity: area.containsMouse || border.width > 0 ? 1 : 0
-    border.color: Theme.sea
+    border.color: Theme.accent
     border.width: area.activeFocus && byKeyboard ? 2 : 0
 
     Behavior on opacity {

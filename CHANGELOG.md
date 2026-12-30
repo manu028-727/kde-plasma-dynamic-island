@@ -2,6 +2,23 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.9.0
+
+Your colours, and a pill that is quiet when nothing is going on.
+
+### New
+
+- **Accent colour:** the island's own blue, the accent colour of the desktop, or one that you pick. A colour that is too dark to be read on black is made brighter. With a yellow, orange or red one, batteries and progress bars turn white, because these colours mean attention and trouble there.
+- **Accent from the music:** if you like, the whole island takes the colour of the cover while there is a song, and fades into the next one.
+- **When nothing is going on**, you decide what the pill does: it is black and shows something while the pointer is on it, always shows it, is always black, or is out of sight. For the left and the right side there is the time, the date, the day as a ring with the hands of a clock, the battery of the computer, a phone or the headphones, the volume, the keyboard layout, and your picture.
+- The settings show a preview of the colour and of the pill.
+
+### Changed
+
+- The pill is now black while nothing is going on, and shows the time with the battery or the date once the pointer is on it. To always see it as before, choose **Always shows it** in the settings, under **Pill and bubble**. New notifications, the microphone and the camera still have their signs on a black pill.
+- The settings have five pages instead of one long one: Island, Looks, Pill and bubble, Notifications, and Control center. Everything you have set stays as it is.
+- The widget has a new symbol in Plasma's widget list.
+
 ## 0.8.7
 
 More in every tile, and more room for them.

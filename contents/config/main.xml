@@ -21,6 +21,19 @@
         <entry name="hideInFullScreen" type="Bool">
             <default>true</default>
         </entry>
+        <!-- What the pill does while nothing is going on: stay black and show what has been chosen
+             below only on "hover", always "show" it, or stay "black". With hideWhenIdle it is out
+             of sight. -->
+        <entry name="idleMode" type="String">
+            <default>hover</default>
+        </entry>
+        <!-- The names are in activities/IdleThings.qml, "none" for nothing. -->
+        <entry name="idleLeft" type="String">
+            <default>time</default>
+        </entry>
+        <entry name="idleRight" type="String">
+            <default>auto</default>
+        </entry>
         <entry name="hideWhenIdle" type="Bool">
             <default>false</default>
         </entry>
@@ -32,6 +45,16 @@
         </entry>
         <entry name="transparencyPercent" type="Int">
             <default>0</default>
+        </entry>
+        <!-- "island" for its own blue, "plasma" for the desktop's, "custom" for accentColor. -->
+        <entry name="accentSource" type="String">
+            <default>island</default>
+        </entry>
+        <entry name="accentColor" type="Color">
+            <default>#26b8ff</default>
+        </entry>
+        <entry name="accentFromMusic" type="Bool">
+            <default>false</default>
         </entry>
         <entry name="levelActivityEnabled" type="Bool">
             <default>true</default>

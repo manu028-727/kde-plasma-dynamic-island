@@ -47,7 +47,7 @@ Item {
         height: width
         radius: width / 2
         color: slider.dimmed ? Theme.textMuted : Theme.text
-        border.color: Theme.sea
+        border.color: Theme.accent
         border.width: slider.activeFocus && !area.byMouse ? 2 : 0
     }
 

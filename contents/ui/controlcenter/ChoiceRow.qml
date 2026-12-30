@@ -53,7 +53,7 @@ MouseArea {
         width: row.glyph === "" ? Theme.px(8) : Math.min(Theme.px(26), parent.height - Theme.px(8))
         height: width
         radius: width / 2
-        color: row.waiting ? Theme.sand : row.chosen && row.level < 0 ? row.glyph === "" ? Theme.mint : Theme.sea : row.glyph === "" ? Theme.textFaint : row.level >= 0 ? "transparent" : Theme.raised
+        color: row.waiting ? Theme.sand : row.chosen && row.level < 0 ? row.glyph === "" ? Theme.mint : Theme.accent : row.glyph === "" ? Theme.textFaint : row.level >= 0 ? "transparent" : Theme.raised
 
         Behavior on color {
             ColorAnimation {
@@ -66,7 +66,7 @@ MouseArea {
             visible: row.level >= 0 && !row.waiting
             thickness: Theme.px(2.5)
             value: row.level
-            color: row.level <= 0.15 ? Theme.coral : Theme.sea
+            color: row.level <= 0.15 ? Theme.coral : Theme.progress
         }
 
         Glyph {

@@ -8,7 +8,7 @@ Rectangle {
 
     property string glyph: ""
     property bool refused: false
-    readonly property color accent: refused ? Theme.coral : Theme.sea
+    readonly property color accent: refused ? Theme.coral : Theme.accent
 
     radius: Math.min(Theme.radiusTile, width / 2, height / 2)
     color: Qt.alpha(accent, 0.14)

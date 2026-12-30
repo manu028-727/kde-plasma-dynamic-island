@@ -58,6 +58,7 @@ RestingWindow {
             app: pillWindow.app
             mover: pillWindow.mover
             locked: Plasmoid.configuration.positionLocked
+            onContainsMouseChanged: pillWindow.app.pointedAt = containsMouse
             onMenuRequested: {
                 toolTip.hideImmediately();
                 menu.openRelative();

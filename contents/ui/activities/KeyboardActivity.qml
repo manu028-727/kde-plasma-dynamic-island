@@ -17,7 +17,7 @@ ActivityProvider {
     visualComponent: Component {
         Rectangle {
             radius: height / 2
-            color: Theme.sea
+            color: Theme.accent
 
             PlasmaLabel {
                 anchors.centerIn: parent
