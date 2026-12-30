@@ -1,6 +1,6 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 and updated with 0.9.3 (30 December 2026). There are no dates: a version is released when its "Done when" list is true.
+Written after 0.6.0 and updated with 0.9.3 (30 December 2026). There are no dates: a version is released when its list is done.
 
 | Version | What it is about |
 | --- | --- |
@@ -9,11 +9,13 @@ Written after 0.6.0 and updated with 0.9.3 (30 December 2026). There are no date
 | 0.8.1 | What plays on another device is shown with that device, not in the pill. Done, see the [changelog](CHANGELOG.md). |
 | 0.8.2 | Dropping files, links and text on the island to send them, also to a phone that isn't there yet. Done, see the [changelog](CHANGELOG.md). |
 | 0.8.7 | More in every tile of the control center, and no title above them. Done, see the [changelog](CHANGELOG.md). |
-| [0.9.0](#090-colours-the-idle-pill-and-settings) | Accent colours, what the pill shows when idle, and settings in several pages. Done, see the [changelog](CHANGELOG.md). |
-| [0.9.1](#091-the-control-center) | A control center as high as its tiles, a new default and presets. Done, see the [changelog](CHANGELOG.md). |
-| [0.9.2](#092-languages) | A guide for translators, drafts for three languages, and texts that fit. Done, see the [changelog](CHANGELOG.md). |
-| [after that](#from-09-to-10) | Only fixes and tests |
-| [1.0](#from-09-to-10) | The first real release |
+| 0.9.0 | Accent colours, what the pill shows when idle, and settings in several pages. Done, see the [changelog](CHANGELOG.md). |
+| 0.9.1 | A control center as high as its tiles, a new default and presets. Done, see the [changelog](CHANGELOG.md). |
+| 0.9.2 | A guide for translators, drafts for three languages, and texts that fit. Done, see the [changelog](CHANGELOG.md). |
+| 0.9.3 | A round of bug fixes. Done, see the [changelog](CHANGELOG.md). |
+| [0.9.4](#094-every-system-it-says-it-supports) | Tried on every Plasma version it supports, with touch and two monitors, and the last known gaps |
+| [A month of use](#a-month-of-use) | Only fixes for what turns up |
+| [1.0.0](#100) | The same widget without the "beta" |
 
 ## Rules for every version
 
@@ -25,70 +27,74 @@ Written after 0.6.0 and updated with 0.9.3 (30 December 2026). There are no date
 - What the system doesn't offer isn't shown, instead of showing a button that does nothing.
 - Before a release: the [release checklist](RELEASE_CHECKLIST.md), a try on Plasma 6.2 as well as the current version, and the idle load compared with the version before.
 
-## 0.9: Looks and languages
+## The way to 1.0
 
-Three releases. Somebody who updates and changes nothing sees two differences: the pill is black while nothing is going on, and with 0.9.1 the control center gets taller.
+1.0 has no new features. It is a promise: the widget does what the README says, on the systems that the README names, and an update breaks nothing. Everything from 0.4 to 0.9.3 was released within three days, so what is missing most is time in everyday use.
 
-### 0.9.0: Colours, the idle pill and settings
+### 0.9.4: Every system it says it supports
 
-- **Accent colour:** the island's own blue as today, Plasma's accent colour, or one that you choose. One that is too dark to read on black is made lighter.
-- **Accent from the music:** optionally, the whole island takes the colour of the cover while the pill has a song.
-- Yellow and red keep their meaning, attention and trouble, also with a red or yellow accent.
-- **What the pill does when nothing is going on:** it is black and shows one or two things that you choose, such as the time, the date or a battery, while the pointer is on it. That is the default. It can also always show them, always be black, or be out of sight.
-- **The settings** get several pages: Island, Looks, Pill and bubble, Notifications, Control center. All of them keep what was set.
-- **Its symbol in the widget list:** Plasma only takes symbols from the icon theme there, so a better one from the system replaces the play symbol.
+**Plasma versions**
 
-### 0.9.1: The control center
+- [ ] The package asks for Plasma 6.2, as the README does. With 6.0 and 6.1, Plasma then says that the widget needs a newer version, instead of showing one with parts missing.
+- [ ] The same tests with the final code on Plasma 6.2, 6.3, 6.4, 6.5, 6.6, 6.7 and 6.8. So far 6.5 and 6.7 were never tried, and 6.3 and 6.4 not since 0.7 began.
+- [ ] CI also runs the QML tests, on a system with the current Plasma, and once a week without a change here. That way an update of Plasma that breaks something is noticed.
 
-- **A control center as high as its tiles**, up to a share of the screen that can be set. This is on by default.
-- **A new default** that fits on the screen, with small tiles that open their whole list in the island.
-- **Presets:** three layouts that come with the island, and own ones with a name.
-- Rows of a list, such as dismissed notifications, slide away instead of vanishing at once.
+**Setups**
 
-### 0.9.2: Languages
+- [ ] The README says that the island is made for Wayland, and that X11 isn't supported. Plasma itself has no X11 session any more since 6.8.
+- [ ] Touch, with a pretend finger: opening, closing, moving, swiping, sliders, arranging tiles. What needs a right click or a resting pointer today gets another way or is written down.
+- [ ] Two monitors with different scales: dragging the island across, a panel on each, unplugging the one with the island, and plugging it in again.
 
-- The README's [guide for translators](README.md#translations) also explains how to see a translation on screen, and how to send it in.
-- Drafts for German, Spanish and French, for somebody to proofread. They are not part of the widget until somebody who speaks the language has read them on screen.
-- Try a long language, so that nothing is cut off.
+**Updates and removal**
 
-### Done when
+- [ ] Settings, positions and layouts saved by 0.4, 0.5, 0.6, 0.7 and 0.8 are loaded by the new version, tried with the real old packages. All their settings still exist with the same type; this is about what is stored in them.
+- [ ] Removing the widget, undoing that, and uninstalling it from the widget list while it is in use. Nothing of Plasma may stay switched off.
 
-- Every accent colour is readable, with album covers of any colour as well. A test checks that, not the eye.
-- Settings, positions and layouts of 0.8 are kept.
+**Known gaps**
 
-## From 0.9 to 1.0
+- [ ] With Plasma 6.2 and 6.3, the buttons of a notification only work until Plasma's own pop-up is gone. One more look for a way around it. Otherwise it stays in the README.
+- [ ] If the widget is removed by a script, Plasma's volume pop-ups stay switched off. The widget isn't told about that, so the README gets the command that puts them back.
 
-After 0.9.2 there are no new features until 1.0. Each further 0.9 release only fixes something.
+**Reports**
 
-### Still unknown today
+- [ ] A form for new issues that asks for what is always needed: versions of Plasma and the island, monitors and scale, graphics card, what happened, and the lines from the log.
 
-Never tried on real hardware or by somebody who needs it:
+### A month of use
 
-- [ ] X11. If it can't be made to work well, the README says that only Wayland is supported.
-- [ ] A second monitor: moving the island there, unplugging it, different scales
-- [ ] A touch screen
-- [ ] AMD and Intel graphics
-- [ ] Plasma 6.1, 6.5 and 6.7
-- [ ] A screen reader, used by somebody who depends on one
-- [ ] The guide for translators: whether it is enough for one person to add a language without asking
-- [ ] Replying, Bluetooth devices, sound outputs and jumping in a song with many different apps and devices
+It starts with 0.9.4. A serious bug starts it again with the release that fixes it: a crash of Plasma, lost settings, or something in the way of other windows. Small fixes don't.
 
-### Known gaps
+On real devices, by the maintainer:
 
-- [ ] With Plasma 6.2 and 6.3, the buttons of a notification only work until Plasma's own pop-up is gone. The README says so; look once more for a way around it.
-- [ ] If the widget is removed by a script instead of by hand, Plasma's volume pop-ups stay switched off.
-- [ ] The widget can be installed on Plasma 6.0, where the volume, the brightness, the battery and Bluetooth devices are missing. The README asks for 6.2, so the package should ask for it, too.
+- [ ] A second monitor: moving the island there, unplugging it, plugging it in again, restarting
+- [ ] A laptop: closing the lid, its battery, an external monitor. Its graphics card, if it is from AMD or Intel, is one more that is known to work.
+- [ ] Logging out, restarting and shutting down from the control center, once with an unsaved document open
+- [ ] Bluetooth devices and sound outputs that are in the house
 
-### 1.0 is ready when
+In a test environment:
 
-- [ ] Both lists above are done, or written down in the README as limits.
-- [ ] There is no open report of something that crashes Plasma, loses settings or gets in the way of other windows.
-- [ ] The last 0.9.x release has been in everyday use for a month, by more than one person, without a serious bug.
-- [ ] Layouts, positions and settings saved with 0.4 to 0.9 still load.
-- [ ] An idle island costs no more than in 0.6: about 0.02 seconds of processor time in 20 seconds.
-- [ ] The README names the Plasma versions that are supported, and each of them has been tried.
+- [ ] The beta of Plasma 6.9, which is due on 19 January 2027. The island uses parts of Plasma that may change with every version.
+- [ ] The island in use for hours without a restart: memory and idle load stay where they were. Idle, that is about 0.02 seconds of processor time in 20 seconds.
 
-Then the "beta" label goes, in the README, the release tag and the KDE Store.
+What needs other people doesn't hold up 1.0. Until somebody reports it, the README says that it is unknown:
+
+- A real touch screen
+- A screen reader, used by somebody who depends on one
+- German, Spanish and French, until somebody who speaks the language has read them on screen. They can come with any later version.
+
+### 1.0.0
+
+Ready when:
+
+- [ ] The lists above are done, or written down in the README as limits.
+- [ ] The month is over without a serious bug, and no report of one is open.
+
+Then:
+
+- [ ] The README names the Plasma versions that were tried, and has one list of limits instead of the section "Beta". Its pictures show the current look.
+- [ ] "Beta" goes from the README's badge, the release tag and the KDE Store. A tag without a suffix makes it the latest release on GitHub.
+- [ ] The changelog has a short summary for people who come from 0.3, before the island floated.
+
+After that, 1.0.x only fixes something, and 1.1 can bring something new. Settings of 1.0 load in every 1.x, and each new Plasma version is tried while it is a beta.
 
 ## Not planned
 
@@ -101,4 +107,4 @@ Then the "beta" label goes, in the README, the release tag and the KDE Store.
 - Finding downloads that an app doesn't announce. That would need watching folders.
 - A third bubble, and a stopwatch
 - Calendar, weather, lyrics, clipboard history, prayer times, health reminders, GitHub checks, Claude Code integration
-- Plasma 5 and GNOME
+- Plasma 5, X11 and GNOME
