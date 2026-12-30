@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Controls as QQC2
 import org.kde.kirigami as Kirigami
 import ".."
+import "../TextUtils.js" as TextUtils
 import "../theme"
 
 // One preset in the tray of the edit mode. A click shows it in the grid. Those that somebody has
@@ -195,7 +196,7 @@ MouseArea {
     }
 
     QQC2.ToolTip.visible: hover.hovered && !naming && !menu.visible && label.truncated
-    QQC2.ToolTip.text: preset?.name ?? ""
+    QQC2.ToolTip.text: TextUtils.literal(preset?.name)
     QQC2.ToolTip.delay: 500
 
     QQC2.Menu {

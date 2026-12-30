@@ -460,6 +460,32 @@ Item {
             tryCompare(island, "goal", "pill", 3000);
         }
 
+        // Its time was over while the pointer was on the bubble. Nobody else ends it then.
+        function test_closesAfterThePointerWasOnTheBubble() {
+            media.active = true;
+            finishMoving();
+            island.announce("media");
+            draw();
+            island.bubbleHovered = true;
+            wait(1200);
+            compare(island.goal, "media");
+            island.bubbleHovered = false;
+            tryCompare(island, "goal", "pill", 3000);
+        }
+
+        // Nothing opens by itself over a full-screen window, wherever the island is.
+        function test_nothingOpensByItselfOverAFullScreenWindow() {
+            media.active = true;
+            finishMoving();
+            island.calm = true;
+            island.announce("media");
+            wait(50);
+            compare(island.goal, "pill");
+            island.click();
+            draw();
+            compare(island.goal, "media");
+        }
+
         function test_whatTheUserOpenedStays() {
             media.active = true;
             finishMoving();

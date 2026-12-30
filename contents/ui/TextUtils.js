@@ -37,12 +37,15 @@ function decodeEntities(text) {
         .replace(/&amp;/gi, "&");
 }
 
+// Only what is a tag, and not "Error in <stdin>" or "3 < 5".
+const TAGS = /<!--[^]*?-->|<[?!][a-z][^>]*>|<\/?(?:a|b|big|blockquote|body|br|center|code|del|div|em|font|h[1-6]|head|hr|html|i|img|ins|li|meta|ol|p|pre|qt|s|small|span|strike|strong|style|sub|sup|table|tbody|td|th|thead|title|tr|tt|u|ul)(?=[\s\/>])[^>]*>/gi;
+
 function plainText(text) {
     const withoutTags = String(text || "")
         .replace(/<br\s*\/?\s*>/gi, "\n")
         .replace(/<\/(p|div|li)\s*>/gi, "\n")
         .replace(/<li(?:\s[^>]*)?>/gi, "• ")
-        .replace(/<[^>]*>/g, "");
+        .replace(TAGS, "");
 
     return decodeEntities(withoutTags)
         .replace(/\r\n?/g, "\n")
@@ -50,6 +53,12 @@ function plainText(text) {
         .replace(/ *\n */g, "\n")
         .replace(/\n{3,}/g, "\n\n")
         .trim();
+}
+
+// For what shows markup and can't be told not to, such as a tooltip or a menu: with this invisible
+// character after it, no "<" begins a tag.
+function literal(text) {
+    return String(text || "").replace(/</g, "<\u2060");
 }
 
 function cleanText(text) {

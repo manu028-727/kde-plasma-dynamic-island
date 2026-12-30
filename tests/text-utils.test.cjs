@@ -32,3 +32,17 @@ test('truncate is safe for emoji and accented text', () => {
     assert.equal(text.truncate('hello', 1), '…');
     assert.equal(text.truncate('hello', 0), '…');
 });
+
+test('only tags are taken out', () => {
+    assert.equal(text.cleanText('Error in <stdin> while 3 < 5'), 'Error in <stdin> while 3 < 5');
+    assert.equal(text.cleanText('a <b>bold</b> <a href="https://example.org">link</a><br/>end'), 'a bold linkend'.replace('linkend', 'link end'));
+    // Plasma puts this in front of every message.
+    assert.equal(text.plainText('<?xml version="1.0"?><html>Hello <i>you</i></html>'), 'Hello you');
+    assert.equal(text.plainText('one<!-- two\nthree -->four'), 'onefour');
+});
+
+test('what looks like markup is no markup any more', () => {
+    assert.equal(text.literal('<img src="x">'), '<\u2060img src="x">');
+    assert.equal(text.literal('Tom & Jerry'), 'Tom & Jerry');
+    assert.equal(text.literal(undefined), '');
+});

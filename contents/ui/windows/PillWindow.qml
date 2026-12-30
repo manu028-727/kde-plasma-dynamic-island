@@ -3,6 +3,7 @@ import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.plasmoid
 import ".."
+import "../TextUtils.js" as TextUtils
 import "../pill"
 import "../placement"
 
@@ -35,8 +36,8 @@ RestingWindow {
         active: pillWindow.listens && !pillWindow.mover.lifted && menu.status !== PlasmaExtras.Menu.Open
         // Next to the pill. With a screen edge here, Plasma puts the tooltip on top of it.
         location: PlasmaCore.Types.Floating
-        mainText: pillWindow.app.activities.title
-        subText: [pillWindow.app.activities.subtitle, pillWindow.app.unreadText, pillWindow.app.cameraShown ? pillWindow.app.camera.description : "", pillWindow.app.microphoneShown ? pillWindow.app.microphone.description : ""].filter((line) => line.length > 0).join("\n")
+        mainText: TextUtils.literal(pillWindow.app.activities.title)
+        subText: TextUtils.literal([pillWindow.app.activities.subtitle, pillWindow.app.unreadText, pillWindow.app.cameraShown ? pillWindow.app.camera.description : "", pillWindow.app.microphoneShown ? pillWindow.app.microphone.description : ""].filter((line) => line.length > 0).join("\n"))
 
         PillView {
             id: view

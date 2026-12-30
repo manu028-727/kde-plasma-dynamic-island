@@ -47,7 +47,8 @@ function parseVpns(text) {
     const lines = String(text || "").split("\n");
     for (let i = 0; i < lines.length; ++i) {
         const fields = splitFields(lines[i]);
-        if (fields.length < 4 || !fields[1] || fields[2] !== "vpn" && fields[2] !== "wireguard")
+        // The id becomes a part of a command.
+        if (fields.length < 4 || !/^[\w-]+$/.test(fields[1]) || fields[2] !== "vpn" && fields[2] !== "wireguard")
             continue;
         vpns.push({ "name": fields[0] || fields[1], "uuid": fields[1], "active": fields[3] === "yes" });
     }

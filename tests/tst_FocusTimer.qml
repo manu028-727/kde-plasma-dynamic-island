@@ -139,6 +139,21 @@ Item {
             verify(Math.abs(timer.remaining - 300000) < 1000);
         }
 
+        // The clock may have been set back since, and the file may be damaged.
+        function test_neverMoreThanAllOfIt() {
+            const saved = (length, left) => JSON.stringify({ "kind": "focus", "state": "running", "length": length, "endsAt": Date.now() + left, "left": 0 });
+            create({ "savedText": saved(600000, 7200000) });
+            compare(timer.phase, "running");
+            verify(timer.remaining <= 600000);
+            create({ "savedText": saved(1e300, 1e300) });
+            compare(timer.phase, "");
+            create({ "plain": true });
+            timer.startPlain(1440);
+            for (let i = 0; i < 400; ++i)
+                timer.addMinutes(5);
+            verify(timer.length <= timer.longest);
+        }
+
         function test_endedWhileTheComputerWasOff() {
             const ended = (ago) => JSON.stringify({ "kind": "focus", "state": "running", "length": 60000, "endsAt": Date.now() - ago, "left": 0 });
             create({ "savedText": ended(60000) });

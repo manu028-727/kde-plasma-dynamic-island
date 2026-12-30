@@ -154,6 +154,7 @@ Item {
     property var fallback: []
 
     function refresh() {
+        backend.item?.renew();
         if (!backend.ready || backend.item)
             return ;
 

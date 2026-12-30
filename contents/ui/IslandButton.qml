@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls as QQC2
+import "TextUtils.js" as TextUtils
 import "theme"
 
 // A round button with one of the island's symbols.
@@ -94,6 +95,6 @@ Item {
     }
 
     QQC2.ToolTip.visible: button.visible && (mouse.containsMouse || button.focusedByKeyboard) && button.tooltipText.length > 0
-    QQC2.ToolTip.text: button.tooltipText
+    QQC2.ToolTip.text: TextUtils.literal(button.tooltipText)
     QQC2.ToolTip.delay: 500
 }

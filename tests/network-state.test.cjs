@@ -103,6 +103,8 @@ test('VPNs are listed by name, connected or not, and nothing else is', () => {
     const vpns = network.parseVpns('Home:1:802-11-wireless:yes\nWork\\: office:2:vpn:no\nCabin:3:wireguard:yes\nvirbr0:4:bridge:yes\n\nbroken');
     assert.deepEqual(JSON.parse(JSON.stringify(vpns)), [{ name: 'Cabin', uuid: '3', active: true }, { name: 'Work: office', uuid: '2', active: false }]);
     assert.equal(network.parseVpns('').length, 0);
+    // The id is used in a command.
+    assert.equal(network.parseVpns('Bad:1; echo x:vpn:no').length, 0);
 });
 
 test('the list has every real connection, with its address, and no local bridges', () => {

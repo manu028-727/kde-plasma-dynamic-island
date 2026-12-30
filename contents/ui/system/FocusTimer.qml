@@ -89,6 +89,9 @@ Item {
     }
 
     function addMinutes(minutes) {
+        if (length + minutes * 60000 > longest)
+            return ;
+
         length += minutes * 60000;
         if (paused)
             pausedWith += minutes * 60000;
@@ -113,13 +116,16 @@ Item {
         }) : "");
     }
 
+    // A day, and as much again for the minutes that were added.
+    readonly property double longest: 2 * 86400000
+
     Component.onCompleted: {
         let saved = null;
         try {
             saved = JSON.parse(savedText || "null");
         } catch (e) {
         }
-        if (!saved || !["running", "paused", "over"].includes(saved.state) || !(saved.length > 0) || !(saved.endsAt > 0))
+        if (!saved || !["running", "paused", "over"].includes(saved.state) || !(saved.length > 0 && saved.length <= longest) || !(saved.endsAt > 0))
             return ;
 
         // Nobody wants to hear about yesterday's.
@@ -129,7 +135,8 @@ Item {
         }
         kind = plain ? "plain" : saved.kind === "break" ? "break" : "focus";
         length = saved.length;
-        endsAt = saved.endsAt;
+        // Never more than all of it, also if the clock has been set back meanwhile.
+        endsAt = Math.min(saved.endsAt, Date.now() + saved.length);
         pausedWith = Math.max(0, Math.min(saved.length, saved.left || 0));
         phase = saved.state;
     }

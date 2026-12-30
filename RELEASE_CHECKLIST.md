@@ -83,6 +83,11 @@ Use this before publishing a new GitHub release or KDE Store update.
    - the camera sign, together with the dot for the microphone
    - music with a timer, music with a download, and all three: the bubble comes out and goes back in, opens, switches, moves along when the island is dragged, and changes sides at the edge of the screen
    - a click in the gap between the pill and the bubble reaches the window below
+   - the pointer resting on the bubble until the time of what is open is over, and then leaving: it closes
+   - a swipe while its message goes away by itself: the next one is in its place
+   - a swipe while another message waits: that one comes, with its text
+   - a title, an application and a song that are called `<img src="http://…">`: nothing is loaded, and they are shown as they are
+   - the sound server, Bluetooth and KDE Connect's service stopping and starting again
    - both "Instead of Plasma's own pop-ups" settings: on, off, and removing the widget while they are on
 
 9. Test the control center:
@@ -110,8 +115,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.9.2-beta
-    git push origin v0.9.2-beta
+    git tag v0.9.3-beta
+    git push origin v0.9.3-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

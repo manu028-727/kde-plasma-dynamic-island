@@ -21,6 +21,8 @@ Item {
     readonly property real textHeight: height - (buttons.length > 0 ? Theme.px(38) : 0)
     property bool replying: false
 
+    opacity: activity.presence
+
     // The notification is held, and nothing else opens meanwhile.
     function beginReply() {
         field.text = notifications.draftKey === content.key ? notifications.draft : "";

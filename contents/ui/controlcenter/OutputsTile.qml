@@ -11,7 +11,7 @@ ListTile {
     glyph: "headphones"
     title: i18n("Sound output")
     titleShort: i18nc("short for Sound output", "Sound")
-    status: audio.nameOf(audio.output)
+    status: audio.output || full ? audio.nameOf(audio.output) : i18n("No output")
     active: audio.output !== null
     count: audio.outputs.length
     badge: 0

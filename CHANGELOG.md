@@ -2,6 +2,28 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.9.3
+
+A round of bug fixes, after reading the code again and letting a script use the island at random for a long time.
+
+### Fixed
+
+- **A message pushed away while another one waited** was followed by an empty "Notification" instead of that one.
+- **A message could come in pushed aside**, faded or hardly visible, if the one before it was closed in the middle of a swipe.
+- **A song or a message could load a picture from the Internet.** Titles and names that look like HTML were drawn as such, in the island and in its tooltips. A web page that plays something could use that to notice that its title is seen. Now everything that comes from elsewhere is plain text, and a message can't name a picture on the Internet either. Covers are still loaded from where the player says.
+- **An island that had opened by itself could stay open for good**, if the pointer was on the bubble when its time was over.
+- **The devices of KDE Connect come back** after its service has been started anew, for example with an update. Before, they were gone until Plasma was restarted.
+- When one message follows another, the old one fades out and the new one in, instead of changing from one moment to the next.
+- Closing one message while others waited opened the next one in the middle of that. It could also begin to open just when a window went full screen.
+- A button for a page of the system's settings did nothing while that page was still open behind other windows. Now it comes to the front.
+- "Could not connect" stayed with a Bluetooth device or a VPN, even after it had been connected in the meantime. It goes when the island closes.
+- Scrolling in one of the lists changed the volume.
+- "Error in <stdin>" lost its last word: only what is really a tag is taken out of a message.
+- A live stream without an end was shown with a length of thousands of years.
+- The right-click menu of the notifications showed an application like "AT&T" as "ATT".
+- A saved timer never runs longer than it was set, also if the clock of the computer has been set back.
+- The sound tile says "No output" if there is none, instead of nothing.
+
 ## 0.9.2
 
 Texts that fit, and a way in for more languages.

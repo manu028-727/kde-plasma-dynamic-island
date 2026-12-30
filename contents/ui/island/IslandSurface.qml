@@ -58,6 +58,15 @@ Item {
         target: surface.app.turns
     }
 
+    // What a notification says comes a moment after its turn has begun.
+    Connections {
+        function onTurned() {
+            surface.describe();
+        }
+
+        target: surface.app.activities.providerByKey("notice")
+    }
+
     focus: true
     Accessible.role: Accessible.Grouping
     Accessible.name: spokenName
@@ -140,9 +149,9 @@ Item {
                 if (!swiped)
                     surface.island.click();
             }
-            // The control center scrolls itself.
+            // The control center scrolls itself, and in a list nobody means the volume.
             onWheel: (wheel) => {
-                if (surface.island.goal === "control")
+                if (surface.island.inControls)
                     wheel.accepted = false;
                 else
                     volumeWheel.scroll(wheel);
@@ -160,7 +169,17 @@ Item {
             onStep: (up, small) => surface.app.audio.step(up, small)
         }
 
+        // The pointer may have left just when this window took over from another one. Then neither
+        // of them hears of it, and the island would wait for it forever.
+        Timer {
+            interval: 400
+            running: surface.inFront
+            onTriggered: surface.island.hovered = pointer.hovered
+        }
+
         HoverHandler {
+            id: pointer
+
             // Not when the window goes and another one goes on.
             onHoveredChanged: {
                 if (hovered || surface.inFront)

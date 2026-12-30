@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import ".."
+import "../TextUtils.js" as TextUtils
 
 // The menu of a right click on a tile. Small tiles have no room for buttons, so what these would
 // do is here, and with it the way to edit the tiles.
@@ -21,7 +22,8 @@ QQC2.Menu {
             required property int index
             readonly property var entry: menu.actions[index] ?? null
 
-            text: entry?.text ?? ""
+            // An "&" would underline the letter after it.
+            text: TextUtils.literal(entry?.text).replace(/&/g, "&&")
             enabled: entry?.enabled ?? true
             onTriggered: entry.run()
         }

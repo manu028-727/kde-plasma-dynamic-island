@@ -2,6 +2,7 @@ import QtQuick
 import org.kde.plasma.core as PlasmaCore
 import org.kde.plasma.extras as PlasmaExtras
 import org.kde.plasma.plasmoid
+import "../TextUtils.js" as TextUtils
 import "../pill"
 import "../placement"
 
@@ -26,8 +27,8 @@ RestingWindow {
         height: view.height
         active: bubbleWindow.shown && !bubbleWindow.mover.lifted && menu.status !== PlasmaExtras.Menu.Open
         location: PlasmaCore.Types.Floating
-        mainText: bubbleWindow.provider?.title ?? ""
-        subText: bubbleWindow.provider?.subtitle ?? ""
+        mainText: TextUtils.literal(bubbleWindow.provider?.title)
+        subText: TextUtils.literal(bubbleWindow.provider?.subtitle)
 
         BubbleView {
             id: view

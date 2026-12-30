@@ -88,6 +88,9 @@ Item {
 
     function compare() {
         const now = devices.map((device) => device.address);
+        if (now.includes(failedAddress))
+            failedAddress = "";
+
         if (known !== null)
             devices.filter((device) => !known.includes(device.address)).forEach((device) => connected(device.name, device.address));
 

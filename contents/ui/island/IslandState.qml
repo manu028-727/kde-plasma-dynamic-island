@@ -579,6 +579,9 @@ Item {
         menuOpen = false;
         hovered = false;
         bubbleHovered = false;
+        if (swipedKey === "")
+            swipe = 0;
+
         shape.jumpTo(pillRect);
         if (blocked)
             takeBubble();
@@ -684,12 +687,15 @@ Item {
 
     }
 
+    // A window is full screen. Nothing opens by itself then, also if the island stays there.
+    property bool calm: false
+
     // Something has happened: show it for a moment, unless something more important is there.
     function announce(key) {
         if (activities.hiddenKey === key)
             activities.hiddenKey = "";
 
-        if (!activities.isActive(key) || inControls || occupied)
+        if (calm || !activities.isActive(key) || inControls || occupied)
             return ;
 
         if (open && activities.priorityOf(key) < activities.priorityOf(goal))
@@ -800,14 +806,15 @@ Item {
         // Not while the pointer is on it: somebody is reading, or aiming at a button.
         running: false
         onTriggered: {
-            if (!island.openedByUser && island.goal !== "control" && !island.hovered && !island.bubbleHovered && !island.activities.keepsTime(island.goal))
+            if (!island.openedByUser && island.goal !== "control" && !island.touched && !island.activities.keepsTime(island.goal))
                 island.goBack();
 
         }
     }
 
-    onHoveredChanged: {
-        if (!hovered && open && !openedByUser)
+    readonly property bool touched: hovered || bubbleHovered
+    onTouchedChanged: {
+        if (!touched && open && !openedByUser)
             autoCloseTimer.restart();
 
     }

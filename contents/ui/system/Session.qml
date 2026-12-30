@@ -83,8 +83,24 @@ Item {
         leaving();
     }
 
+    // The windows of those that aren't called like their page, "kcm_…".
+    readonly property var settingsWindows: ({
+        "all": "systemsettings",
+        "audio": "org.pulseaudio.pavucontrol",
+        "kdeconnect": "org.kde.kdeconnect.app"
+    })
+    // Finds the windows of applications.
+    property var windows: AppWindows {
+    }
+
+    // One that is still open, maybe behind others, comes to the front. The command goes on by
+    // itself, or it couldn't be run again before its window is closed.
     function openSettings(page) {
-        commands.run(settingsCommands[page]);
+        const command = settingsCommands[page];
+        const names = [settingsWindows[page], /\bkcm_\w+/.exec(command)?.[0]].filter((name) => name);
+        if (!names.some((name) => windows.activate(name)))
+            commands.run("{ " + command + "; } >/dev/null 2>&1 &");
+
     }
 
     Component.onCompleted: commands.run("cat /proc/uptime", (text) => {

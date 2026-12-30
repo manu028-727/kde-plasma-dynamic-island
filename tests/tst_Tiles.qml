@@ -338,6 +338,17 @@ Item {
                 session.leave(how);
             compare(called, ["lock", "requestLogout", "suspend", "requestReboot", "requestShutdown"]);
             compare(fakeApp.done.length, 1);
+            // On its own, or a second click would do nothing while the window is still open.
+            const asked = [];
+            session.windows = { "activate": (name) => asked.push(name) > 3 };
+            session.openSettings("network");
+            verify(/kcm_networkmanagement; .* &$/.test(fakeApp.done[1]));
+            session.openSettings("audio");
+            compare(asked, ["kcm_networkmanagement", "org.pulseaudio.pavucontrol", "kcm_pulseaudio"]);
+            compare(fakeApp.done.length, 3);
+            // It is open.
+            session.openSettings("all");
+            compare(fakeApp.done.length, 3);
         }
     }
 }

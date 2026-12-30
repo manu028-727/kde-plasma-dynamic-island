@@ -107,9 +107,7 @@ PlasmoidItem {
     // What has become of something that the user has just done. It opens by itself.
     function tell(alert, seconds) {
         alerts.tell(alert, seconds);
-        if (!fullScreenWatch.active)
-            island.announce("alert");
-
+        island.announce("alert");
     }
 
     // From the KDE Connect tile: one device with all that can be done with it.
@@ -443,23 +441,31 @@ PlasmoidItem {
     }
 
     // Closed, or something else has been opened. Not if it comes back in a moment.
+    //
+    // Later, when the island knows where it goes: one notification that is put away makes room for
+    // the next, and that would open while this one is still closing.
+    function putAway() {
+        const isOver = (key) => island.goal !== key && !island.interrupted.includes(key);
+        if (isOver("notice"))
+            turns.putAway();
+
+        if (isOver("setup"))
+            settingTimer = false;
+
+        if (isOver("device"))
+            shownDevice = "";
+
+        if (isOver("list"))
+            shownList = "";
+
+        if (island.goal !== "send")
+            outbox.putAway();
+
+    }
+
     Connections {
         function onGoalChanged() {
-            if (island.goal !== "notice" && !island.interrupted.includes("notice"))
-                turns.putAway();
-
-            if (island.goal !== "setup" && !island.interrupted.includes("setup"))
-                root.settingTimer = false;
-
-            if (island.goal !== "device" && !island.interrupted.includes("device"))
-                root.shownDevice = "";
-
-            if (island.goal !== "list" && !island.interrupted.includes("list"))
-                root.shownList = "";
-
-            if (island.goal !== "send")
-                outbox.putAway();
-
+            Qt.callLater(root.putAway);
         }
 
         target: island
@@ -672,6 +678,7 @@ PlasmoidItem {
         onBubbleFrameNeeded: bubbleWindow.requestDrawn()
         receiving: outbox.phase !== ""
         blocked: root.removed || root.outOfSight || !islandMover.placed || islandMover.lifted
+        calm: fullScreenWatch.active
         hidesWhenIdle: settings.hideWhenIdle
         controlCenterHeight: controlLayout.pageHeight
         highestShare: settings.controlCenterShare
@@ -683,6 +690,9 @@ PlasmoidItem {
         }
         onClosed: {
             keyboardLayouts.stop();
+            // Next time, it is no news any more that something couldn't be connected.
+            bluetooth.failedAddress = "";
+            network.failedVpn = "";
             root.wantedTile = "";
             root.controlCenterScroll = 0;
             controlLayout.focusesButton = false;

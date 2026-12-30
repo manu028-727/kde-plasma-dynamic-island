@@ -159,6 +159,13 @@ Item {
         revision++;
     }
 
+    // Later: Plasma's list is still being put in order while it reports that something is gone, and
+    // the others can't be read for a moment. The next notification would come up empty.
+    function tellRemoved() {
+        changed();
+        removed();
+    }
+
     function tell(news) {
         changed();
         news.forEach((one) => arrived(one));
@@ -266,14 +273,15 @@ Item {
         return isEmpty(icon) ? appIcon(row) : icon;
     }
 
-    // The picture that came with it, or the picture file it is about.
+    // The picture that came with it, or the picture file it is about. Nothing is fetched from
+    // the Internet for it.
     function image(row) {
         const image = value(row, NotificationManager.Notifications.ImageRole, null);
         if (!isEmpty(image))
             return image;
 
         const urls = Array.from(value(row, NotificationManager.Notifications.UrlsRole, []));
-        return urls.find((url) => /\.(avif|bmp|gif|heic|heif|jpe?g|png|svgz?|webp)$/i.test(String(url).split(/[?#]/)[0])) ?? null;
+        return urls.find((url) => /^file:/i.test(String(url)) && /\.(avif|bmp|gif|heic|heif|jpe?g|png|svgz?|webp)$/i.test(String(url).split(/[?#]/)[0])) ?? null;
     }
 
     function isCritical(row) {
@@ -533,7 +541,7 @@ Item {
                 return ;
 
             center.changed();
-            center.removed();
+            Qt.callLater(center.tellRemoved);
         }
 
         function onDataChanged(from, to) {

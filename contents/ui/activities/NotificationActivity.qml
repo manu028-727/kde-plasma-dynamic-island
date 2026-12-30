@@ -14,7 +14,6 @@ ActivityProvider {
     readonly property var turns: app.turns
     readonly property NotificationContent content: NotificationContent {
         center: provider.notifications
-        key: provider.turns.key === Rules.SUMMARY ? "" : provider.turns.key
         withPictures: provider.app.settings.notificationImagesEnabled
     }
     // Several in one message. Stays as it was while that fades out.
@@ -22,18 +21,68 @@ ActivityProvider {
     readonly property bool hasButtons: !summing && (content.buttons.length > 0 || content.answer !== null)
     readonly property int urgentCount: turns.pinned.length
 
+    // One after the other: what is open fades out before the next one takes its place.
+    property real presence: 1
     readonly property string currentKey: turns.key
-    onCurrentKeyChanged: {
+
+    // The next one is there.
+    signal turned()
+
+    function takeKey() {
+        content.key = currentKey === Rules.SUMMARY ? "" : currentKey;
         if (currentKey !== "")
             summing = currentKey === Rules.SUMMARY;
 
     }
 
+    onCurrentKeyChanged: {
+        // Also if the island has just begun to close: the next one calls it back.
+        const stays = app.island.view === "notice" && (app.island.goal === "notice" || turns.queue.now !== "");
+        if (stays && currentKey !== "" && Theme.animated) {
+            turning.restart();
+            return ;
+        }
+        turning.stop();
+        takeKey();
+        // While it closes, it stays as it is.
+        if (currentKey !== "")
+            presence = 1;
+
+    }
+
+    readonly property SequentialAnimation turning: SequentialAnimation {
+        NumberAnimation {
+            target: provider
+            property: "presence"
+            to: 0
+            duration: Theme.fadeOutDuration
+            easing.type: Easing.InOutQuad
+        }
+
+        ScriptAction {
+            script: {
+                provider.takeKey();
+                provider.turned();
+            }
+        }
+
+        NumberAnimation {
+            target: provider
+            property: "presence"
+            to: 1
+            duration: Theme.fadeInDuration
+            easing.type: Easing.InOutQuad
+        }
+    }
+
+    // At once, also while the text still follows.
+    readonly property bool critical: currentKey === "" ? !summing && content.critical : turns.isCritical(currentKey)
+
     key: "notice"
     active: app.settings.notificationActivityEnabled && turns.key !== ""
-    priority: !summing && content.critical ? 400 : 200
+    priority: critical ? 400 : 200
     // It stays in the pill until it is dismissed, unlike the others.
-    lasts: !summing && content.critical && turns.queue.now === ""
+    lasts: critical && turns.queue.now === ""
     title: summing ? turns.summaryTitle : content.title
     subtitle: summing ? turns.summaryText : content.body
     accent: summing ? Theme.sand : content.accent

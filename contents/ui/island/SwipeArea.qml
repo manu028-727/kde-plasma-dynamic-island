@@ -18,6 +18,15 @@ MouseArea {
     property bool swiping: false
     // Letting go of a swipe is not a click.
     property bool swiped: false
+    // Until it is back or gone.
+    property bool underway: false
+
+    // Its window has closed in the meantime. The next message would come in pushed aside.
+    Component.onDestruction: {
+        if (underway)
+            island.swipe = 0;
+
+    }
 
     // Returns whether the movement is a swipe, which is then followed.
     function follow(mouse) {
@@ -26,6 +35,7 @@ MouseArea {
         if (!swiping && dismissable && Math.abs(dx) > slop && Math.abs(dx) > 1.5 * Math.abs(dy)) {
             swiping = true;
             swiped = true;
+            underway = true;
             back.stop();
         }
         if (swiping)
@@ -68,6 +78,7 @@ MouseArea {
         to: 0
         duration: Theme.fadeInDuration
         easing.type: Easing.OutCubic
+        onFinished: area.underway = false
     }
 
     NumberAnimation {
@@ -78,6 +89,7 @@ MouseArea {
         duration: Theme.quickDuration
         easing.type: Easing.OutCubic
         onFinished: {
+            area.underway = false;
             area.provider?.dismiss();
             area.island.settleSwipe();
         }

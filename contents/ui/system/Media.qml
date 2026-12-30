@@ -59,7 +59,13 @@ Item {
         "album": current.album ?? "",
         "identity": nameOf(current),
         "artwork": String(current.artUrl ?? ""),
-        "length": current.length ?? 0
+        "length": lengthOf(current)
+    }
+
+    // Some players give a live stream the largest number there is.
+    function lengthOf(player) {
+        const said = Number(player.length ?? 0);
+        return said > 0 && said < 7 * 86400e6 ? said : 0;
     }
 
     onDetailsChanged: {

@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls as QQC2
 import ".."
+import "../TextUtils.js" as TextUtils
 import "../theme"
 
 // The picture of what is playing. A click brings the player to the front.
@@ -31,7 +32,7 @@ Artwork {
         Keys.onEnterPressed: cover.media.raise()
         onClicked: cover.media.raise()
         QQC2.ToolTip.visible: containsMouse || activeFocus
-        QQC2.ToolTip.text: Accessible.name
+        QQC2.ToolTip.text: TextUtils.literal(Accessible.name)
         QQC2.ToolTip.delay: 500
 
         Rectangle {
