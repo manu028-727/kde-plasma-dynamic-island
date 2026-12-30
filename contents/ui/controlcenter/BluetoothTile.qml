@@ -13,8 +13,11 @@ ListTile {
     status: bluetooth.summary
     active: bluetooth.powered && bluetooth.available
     count: bluetooth.powered ? bluetooth.paired.length : 0
+    onSmallClicked: openList()
+    repeater: rows
+    ids: bluetooth.powered ? bluetooth.paired.map((device) => device.address) : []
     badge: bluetooth.devices.length
-    rowHeight: Theme.px(35)
+    rowHeight: Theme.rowHeight
     emptyText: !bluetooth.available ? i18n("No adapter") : !bluetooth.powered ? i18n("Bluetooth is off") : i18n("No paired devices")
     actions: [
         {
@@ -30,24 +33,29 @@ ListTile {
             "run": () => app.session.openSettings("bluetooth")
         }
     ]
-    onSymbolClicked: app.session.openSettings("bluetooth")
 
     Repeater {
-        model: tile.pageOf(tile.bluetooth.paired)
+        id: rows
+
+        readonly property var page: tile.bluetooth.powered ? tile.pageOf(tile.bluetooth.paired) : []
+
+        // The rows stay when a device comes or goes, and with them the keyboard.
+        model: tile.motion.places
 
         ChoiceRow {
-            required property var modelData
+            required property int index
+            readonly property var device: rows.page[index] ?? null
 
             width: parent.width
             height: tile.rowHeight
             enabled: !tile.app.layout.editing
-            chosen: modelData.connected
-            waiting: modelData.address === tile.bluetooth.busyAddress
-            glyph: modelData.glyph
-            level: modelData.battery >= 0 ? modelData.battery / 100 : -1
-            title: modelData.name
-            detail: tile.bluetooth.stateOf(modelData)
-            onClicked: tile.bluetooth.toggleDevice(modelData.address)
+            chosen: device?.connected ?? false
+            waiting: device !== null && device.address === tile.bluetooth.busyAddress
+            glyph: device?.glyph ?? "bluetooth"
+            level: (device?.battery ?? -1) >= 0 ? device.battery / 100 : -1
+            title: device?.name ?? ""
+            detail: device ? tile.bluetooth.stateOf(device) : ""
+            onClicked: tile.bluetooth.toggleDevice(device.address)
         }
     }
 }

@@ -14,18 +14,27 @@ ListTile {
     status: count === 0 ? "" : i18np("%1 app plays", "%1 apps play", count)
     active: count > 0
     count: audio.streams.length
-    rowHeight: Theme.px(35)
+    onSmallClicked: openList()
+    repeater: rows
+    ids: audio.streams.map((stream) => String(stream.index))
+    rowHeight: Theme.rowHeight
     emptyText: i18n("Nothing playing")
-    onSymbolClicked: app.session.openSettings("audio")
 
     Repeater {
-        model: tile.pageOf(tile.audio.streams)
+        id: rows
+
+        readonly property var page: tile.pageOf(tile.audio.streams)
+
+        // The rows stay when an application starts or stops to play, or the slider would be lost
+        // while it is dragged.
+        model: tile.motion.places
 
         Rectangle {
             id: row
 
-            required property var modelData
-            readonly property bool muted: modelData?.muted ?? false
+            required property int index
+            readonly property var stream: rows.page[index] ?? null
+            readonly property bool muted: stream?.muted ?? false
 
             width: parent.width
             height: tile.rowHeight
@@ -39,7 +48,7 @@ ListTile {
                 anchors.verticalCenter: parent.verticalCenter
                 width: Theme.px(22)
                 height: width
-                source: tile.audio.iconOf(row.modelData)
+                source: tile.audio.iconOf(row.stream)
                 fallback: "audio-volume-high"
                 color: Theme.text
                 roundToIconSize: false
@@ -50,7 +59,7 @@ ListTile {
                 anchors.left: slider.left
                 anchors.right: slider.right
                 anchors.bottom: slider.top
-                text: tile.audio.appOf(row.modelData)
+                text: tile.audio.appOf(row.stream)
                 textFormat: Text.PlainText
                 Accessible.ignored: true
                 color: Theme.text
@@ -71,10 +80,10 @@ ListTile {
                 anchors.bottomMargin: Theme.px(2)
                 height: Theme.px(14)
                 enabled: !tile.app.layout.editing
-                name: tile.audio.appOf(row.modelData)
-                value: tile.audio.percentOf(row.modelData)
+                name: tile.audio.appOf(row.stream)
+                value: tile.audio.percentOf(row.stream)
                 dimmed: row.muted
-                onMoved: (value) => tile.audio.setPercentOf(row.modelData, value)
+                onMoved: (value) => tile.audio.setPercentOf(row.stream, value)
             }
 
             IslandButton {
@@ -89,7 +98,7 @@ ListTile {
                 glyph: row.muted ? "speaker-off" : "speaker"
                 tooltipText: row.muted ? i18n("Unmute") : i18n("Mute")
                 Accessible.description: slider.name
-                onClicked: row.modelData.muted = !row.muted
+                onClicked: row.stream.muted = !row.muted
             }
         }
     }

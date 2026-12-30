@@ -146,10 +146,27 @@ Item {
         onTriggered: page.done = ""
     }
 
+    // To the list, or the control center.
+    IslandButton {
+        id: back
+
+        // It stays while the view fades out.
+        property bool wanted: false
+
+        Component.onCompleted: wanted = (page.app.island?.interrupted ?? []).length > 0
+        visible: wanted
+        x: Theme.px(10)
+        anchors.verticalCenter: ring.verticalCenter
+        glyph: "back"
+        bare: true
+        tooltipText: i18n("Back")
+        onClicked: page.app.island.goBack()
+    }
+
     Ring {
         id: ring
 
-        x: Theme.padding
+        x: Theme.padding + (back.wanted ? Theme.px(32) : 0)
         y: Theme.padding
         width: Theme.px(60)
         height: width

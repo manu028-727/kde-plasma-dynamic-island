@@ -198,7 +198,7 @@ Item {
 
         function test_userSizes(data) {
             const tile = createTemporaryObject(userTile, testRoot, { "width": data.w, "height": data.h });
-            wait(0);
+            waitForPolish(testRoot.Window.window, 500);
             verifyPlaces(tile, partsOf(tile));
             // There is always a way to leave.
             if (data.h >= 96 || data.w >= 96)
@@ -219,7 +219,7 @@ Item {
             }));
             for (const some of [[], choices]) {
                 const tile = createTemporaryObject(buttonTile, testRoot, { "width": data.w, "height": data.h, "choices": some });
-                wait(0);
+                waitForPolish(testRoot.Window.window, 500);
                 verifyPlaces(tile, partsOf(tile));
                 compare(all(tile, (item) => item.choice !== undefined).length, some.length > 0 && data.w >= 140 && data.h >= 90 ? 3 : 0);
                 // A wide tile says what it is, however low.

@@ -93,6 +93,10 @@ Use this before publishing a new GitHub release or KDE Store update.
    - with and without the title: editing from the button at the end, the right-click menu and the menu key, and the button for new notifications
    - every tile at every size, with a long name, small and large text, and in Italian
    - scrolling through the page with the pointer over the sliders: nothing changes but the page
+   - its height: many tiles, two tiles, the limit at 40 and 100 %, an island at the bottom of the screen, and saving a layout that is higher or lower
+   - presets: choosing each, saving one, typing its name, renaming, replacing and removing it, cancelling, and nothing in the list that nobody has saved
+   - a small tile for each list: opening it, going on to a device or a message, and back step by step
+   - dismissing one message, all of them, and one right before the control center is closed
    - edit mode save/cancel/reset
    - drag, drop-to-hide, adding from the tray, resize
    - tooltips next to their buttons, also after opening a device or the timer from its tile and going back
@@ -106,8 +110,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.9.0-beta
-    git push origin v0.9.0-beta
+    git tag v0.9.1-beta
+    git push origin v0.9.1-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

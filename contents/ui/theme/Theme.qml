@@ -123,6 +123,12 @@ QtObject {
     readonly property int tilePadding: px(12)
     // Between the tiles of the control center.
     readonly property int gap: px(8)
+    // Of the rows in a list: one with a name, a device, and a message.
+    readonly property int rowHeight: px(35)
+    readonly property int deviceRowHeight: Math.max(px(42), line(31) + px(8))
+    readonly property int messageRowHeight: Math.max(px(44), line(31) + px(8))
+    // Of a button with a word on it.
+    readonly property int buttonHeight: Math.max(px(30), line(17) + px(10))
 
     // ---- Motion. All of it follows the animation speed set in Plasma. ----
 

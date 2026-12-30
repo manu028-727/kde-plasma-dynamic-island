@@ -26,7 +26,10 @@ Item {
     required property IslandMover mover
     // Nothing opens now: the island is being moved, hidden, or not placed yet.
     property bool blocked: false
-    readonly property size controlCenterSize: Qt.size(Theme.px(440), Theme.px(560))
+    // As high as its tiles, up to a share of the screen.
+    property real controlCenterHeight: Theme.px(560)
+    property real highestShare: 1
+    readonly property size controlCenterSize: Qt.size(Theme.px(440), Math.round(Math.min(controlCenterHeight, mover.screen ? mover.screen.height * highestShare : Infinity)))
 
     // ---- What it shows ----
 
@@ -41,6 +44,8 @@ Item {
     // It has changed its size while it is open. What is in it moves along with the edges.
     property bool resizing: false
     readonly property bool open: goal !== "pill"
+    // The control center, or one of its lists: these say themselves what changes.
+    readonly property bool inControls: goal === "control" || goal === "list"
     // Opened by a click, so it stays until it is closed. Otherwise it closes by itself.
     property bool openedByUser: false
     property bool hovered: false
@@ -588,12 +593,14 @@ Item {
         Qt.callLater(updatePill);
     }
 
-    function show(name, byUser) {
+    // before: what comes back after it, the last one at the end.
+    function show(name, byUser, before = []) {
         if (blocked)
             return ;
 
         if (byUser) {
-            interrupted = [];
+            // Before it goes there, or what it comes from would be taken for closed.
+            interrupted = before;
             takesFocus = true;
             openedByUser = true;
         } else if (!open) {
@@ -682,7 +689,7 @@ Item {
         if (activities.hiddenKey === key)
             activities.hiddenKey = "";
 
-        if (!activities.isActive(key) || goal === "control" || occupied)
+        if (!activities.isActive(key) || inControls || occupied)
             return ;
 
         if (open && activities.priorityOf(key) < activities.priorityOf(goal))
@@ -716,7 +723,7 @@ Item {
     // Something small has happened. The pill shows it by itself, so this only matters while
     // something else is open. Afterwards that comes back.
     function hint(key) {
-        if (!open || goal === "control" || occupied || !activities.isActive(key))
+        if (!open || inControls || occupied || !activities.isActive(key))
             return ;
 
         if (activities.priorityOf(goal) < activities.priorityOf(key))
@@ -727,7 +734,7 @@ Item {
 
     // For what keeps its own time: it opens on top of whatever is there, and calls leave() when
     // it is over. Not before the island is receptive.
-    readonly property bool receptive: !blocked && !occupied && goal !== "control" && !(open && goal !== "notice" && activities.priorityOf(goal) >= 400)
+    readonly property bool receptive: !blocked && !occupied && !inControls && !(open && goal !== "notice" && activities.priorityOf(goal) >= 400)
 
     function present(key) {
         interrupt(key);
@@ -742,9 +749,8 @@ Item {
 
     // Opens something from the control center, which comes back afterwards.
     function look(key) {
-        const before = open ? [goal] : [];
-        show(key, true);
-        interrupted = before;
+        // One after the other: from the control center to a list, and from there to a device.
+        show(key, true, open ? interrupted.filter((name) => name !== goal && name !== key).concat(goal) : []);
     }
 
     // To what was there before. Returns whether there was something.

@@ -9,12 +9,12 @@ ListTile {
     readonly property var audio: app.audio
 
     glyph: "headphones"
-    title: i18n("Sound output")
+    title: width < Theme.px(140) ? i18nc("short for Sound output", "Sound") : i18n("Sound output")
     status: audio.nameOf(audio.output)
     active: audio.output !== null
     count: audio.outputs.length
     badge: 0
-    rowHeight: Theme.px(35)
+    rowHeight: Theme.rowHeight
     emptyText: i18n("No output")
     actions: [
         {
@@ -24,7 +24,8 @@ ListTile {
             "run": () => app.session.openSettings("audio")
         }
     ]
-    onSymbolClicked: audio.nextOutput()
+    // Between two, a click goes from one to the other.
+    onSmallClicked: count === 2 ? audio.nextOutput() : openList()
 
     Repeater {
         model: tile.pageOf(tile.audio.outputs)

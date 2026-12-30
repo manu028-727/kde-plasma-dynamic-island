@@ -7,6 +7,8 @@ Loader {
 
     required property var app
     required property string moduleId
+    // Not in the grid, but a view of its own.
+    property bool opened: false
     readonly property var components: ({
         "userPower": userPower,
         "volume": volume,
@@ -48,6 +50,11 @@ Loader {
     onLoaded: {
         if (item.kind !== undefined)
             item.kind = Qt.binding(() => tile.app.layout.names[tile.moduleId]);
+
+        if (item.openList !== undefined) {
+            item.moduleId = moduleId;
+            item.opened = opened;
+        }
 
     }
 

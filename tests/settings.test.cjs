@@ -9,7 +9,7 @@ const keys = [...read('config/main.xml').matchAll(/<entry name="(\w+)"/g)].map((
 const pages = [...read('config/config.qml').matchAll(/source: "([^"]+)"/g)].map((match) => match[1]);
 
 // Written by the island itself, not by somebody in the settings.
-const internal = ['islandPosition', 'timerMinutes', 'plainTimer', 'deviceStates', 'focusTimer', 'songPosition', 'previousDoNotDisturb', 'previousOsdEnabled'];
+const internal = ['islandPosition', 'layoutPresets', 'timerMinutes', 'plainTimer', 'deviceStates', 'focusTimer', 'songPosition', 'previousDoNotDisturb', 'previousOsdEnabled'];
 
 test('every setting has its place on exactly one page', () => {
     assert.ok(keys.length > 30 && pages.length > 1);

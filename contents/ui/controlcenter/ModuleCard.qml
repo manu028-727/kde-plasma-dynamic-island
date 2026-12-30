@@ -32,13 +32,13 @@ Rectangle {
             settled = false;
     }
 
-    // What is in it. The tiles are often made anew when the edit mode ends.
-    property bool waking: !editing && Date.now() - app.layout.editedUntil < 200
-    property real contentPresence: editing || waking ? 0 : 1
+    // What is in it goes before its name comes, and the other way round.
+    readonly property real contentPresence: 1 - smooth(app.layout.editPresence / 0.6)
+    readonly property real namePresence: smooth((app.layout.editPresence - 0.4) / 0.6)
 
-    Behavior on contentPresence {
-        Glide {
-        }
+    function smooth(part) {
+        const at = Math.max(0, Math.min(1, part));
+        return at * at * (3 - 2 * at);
     }
 
     readonly property alias tile: tile
@@ -80,7 +80,6 @@ Rectangle {
         }
     }
     Component.onCompleted: {
-        waking = false;
         settle();
         if (editing && app.layout.focusedId === moduleId) {
             app.layout.focusedId = "";
@@ -155,7 +154,7 @@ Rectangle {
     Loader {
         anchors.fill: parent
         // They fade out when what is in the tile comes back.
-        active: card.editing || card.contentPresence < 0.5
+        active: card.editing || card.namePresence > 0
         enabled: card.editing
         sourceComponent: editHandles
     }
@@ -166,28 +165,7 @@ Rectangle {
         Item {
             id: handles
 
-            // Once what was in the tile has mostly gone. Later on, the tiles are often made anew,
-            // and then nothing has to fade.
-            readonly property bool arriving: Date.now() - card.app.layout.editingSince < 200
-
-            property real arrived: arriving ? 0 : 1
-
-            opacity: card.editing ? arrived : Math.max(0, 1 - 2 * card.contentPresence)
-
-            SequentialAnimation {
-                running: handles.arriving
-
-                PauseAnimation {
-                    duration: Theme.fadeOutDuration
-                }
-
-                NumberAnimation {
-                    target: handles
-                    property: "arrived"
-                    to: 1
-                    duration: Theme.fadeInDuration
-                }
-            }
+            opacity: card.namePresence
 
             Rectangle {
                 anchors.fill: parent

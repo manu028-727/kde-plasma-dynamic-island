@@ -8,8 +8,16 @@
         <entry name="controlCenterLayoutJson" type="String">
             <default></default>
         </entry>
+        <!-- Layouts that somebody has saved with a name. Written by controlcenter/Presets.js. -->
+        <entry name="layoutPresets" type="String">
+            <default></default>
+        </entry>
         <entry name="controlCenterTitle" type="Bool">
             <default>false</default>
+        </entry>
+        <!-- The control center is as high as its tiles, up to this share of the screen. -->
+        <entry name="controlCenterMaxPercent" type="Int">
+            <default>80</default>
         </entry>
         <!-- Where the island floats, per screen. Written by placement/IslandPlacement.js. -->
         <entry name="islandPosition" type="String">

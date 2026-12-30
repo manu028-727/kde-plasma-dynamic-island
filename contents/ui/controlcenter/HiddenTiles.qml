@@ -18,26 +18,81 @@ Rectangle {
     border.color: Theme.accent
     border.width: drag.overPalette ? 1.5 : 0
 
+    // A tile that is dragged can be dropped here, whatever is shown.
+    readonly property string tab: drag.active ? "tiles" : app.layout.tray
+
+    // To be shown in the grid.
+    signal presetWanted(int index)
+
+    Row {
+        id: tabs
+
+        x: Theme.px(10)
+        y: Theme.px(9)
+        spacing: Theme.px(4)
+
+        TrayTab {
+            text: i18n("Hidden tiles")
+            chosen: tray.tab === "tiles"
+            onClicked: tray.app.layout.tray = "tiles"
+        }
+
+        TrayTab {
+            text: i18n("Presets")
+            chosen: tray.tab === "presets"
+            onClicked: tray.app.layout.tray = "presets"
+        }
+    }
+
     PlasmaLabel {
         id: hint
 
-        anchors.left: parent.left
+        anchors.left: tabs.right
+        anchors.leftMargin: Theme.px(10)
         anchors.right: parent.right
-        anchors.top: parent.top
-        anchors.margins: Theme.tilePadding
-        text: tray.drag.overPalette ? i18n("Let go to hide this tile") : tray.hidden.length > 0 ? i18n("Hidden tiles. Drag one into the grid, or drop one here to hide it.") : i18n("Drop a tile here to hide it.")
+        anchors.rightMargin: Theme.tilePadding
+        anchors.verticalCenter: tabs.verticalCenter
+        text: tray.drag.overPalette ? i18n("Let go to hide this tile") : tray.tab === "presets" ? i18n("One click shows it, saving keeps it.") : tray.hidden.length > 0 ? i18n("Drag tiles in or out.") : i18n("Drop a tile here to hide it.")
+        horizontalAlignment: Text.AlignRight
         color: tray.drag.overPalette ? Theme.text : Theme.textMuted
         font.pixelSize: Theme.fontSmall
         elide: Text.ElideRight
     }
 
+    PresetList {
+        anchors.fill: hiddenOnes
+        app: tray.app
+        opacity: tray.tab === "presets" ? 1 : 0
+        visible: opacity > 0
+        enabled: tray.tab === "presets"
+        onWanted: (index) => tray.presetWanted(index)
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Theme.quickDuration
+            }
+        }
+    }
+
     Flickable {
+        id: hiddenOnes
+
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.top: hint.bottom
+        anchors.top: tabs.bottom
         anchors.bottom: parent.bottom
-        anchors.margins: Theme.tilePadding
+        anchors.margins: Theme.px(10)
         anchors.topMargin: Theme.px(8)
+        opacity: tray.tab === "tiles" ? 1 : 0
+        visible: opacity > 0
+        enabled: tray.tab === "tiles"
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Theme.quickDuration
+            }
+        }
+
         clip: true
         boundsBehavior: Flickable.StopAtBounds
         interactive: !tray.pressed && !tray.drag.busy

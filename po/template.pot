@@ -112,6 +112,11 @@ msgid "A ping was sent"
 msgstr ""
 
 #: contents/ui/activities/DeviceExpanded.qml
+#: contents/ui/controlcenter/ListTile.qml
+msgid "Back"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml
 msgid "It isn't in reach. Open KDE Connect on it, and it shows up here by itself."
 msgstr ""
 
@@ -506,6 +511,30 @@ msgid "Settings"
 msgstr ""
 
 #: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a layout of the control center"
+msgid "Essentials"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a layout of the control center"
+msgid "Quick buttons"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a layout of the control center"
+msgid "Devices"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "My layout"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a preset"
+msgid "%1 is removed"
+msgstr ""
+
+#: contents/ui/controlcenter/ControlLayout.qml
 msgid "Column %1, row %2"
 msgstr ""
 
@@ -552,11 +581,23 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Hidden tiles"
+msgstr ""
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Presets"
+msgstr ""
+
+#: contents/ui/controlcenter/HiddenTiles.qml
 msgid "Let go to hide this tile"
 msgstr ""
 
 #: contents/ui/controlcenter/HiddenTiles.qml
-msgid "Hidden tiles. Drag one into the grid, or drop one here to hide it."
+msgid "One click shows it, saving keeps it."
+msgstr ""
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Drag tiles in or out."
 msgstr ""
 
 #: contents/ui/controlcenter/HiddenTiles.qml
@@ -763,7 +804,48 @@ msgid "All notifications"
 msgstr ""
 
 #: contents/ui/controlcenter/OutputsTile.qml
+msgctxt "short for Sound output"
+msgid "Sound"
+msgstr ""
+
+#: contents/ui/controlcenter/OutputsTile.qml
 msgid "Sound output"
+msgstr ""
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Preset. F2 renames it, Delete removes it."
+msgstr ""
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Preset"
+msgstr ""
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Name of the preset"
+msgstr ""
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Rename, replace or remove it"
+msgstr ""
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Rename"
+msgstr ""
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Replace with the tiles above"
+msgstr ""
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Remove"
+msgstr ""
+
+#: contents/ui/controlcenter/PresetList.qml
+msgid "Save as a preset"
+msgstr ""
+
+#: contents/ui/controlcenter/PresetList.qml
+msgid "These tiles are a preset already."
 msgstr ""
 
 #: contents/ui/controlcenter/QuietTile.qml
@@ -1247,6 +1329,14 @@ msgstr[0] ""
 msgstr[1] ""
 
 #: contents/ui/settings/TilesPage.qml
+msgid "Height, at most:"
+msgstr ""
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Of the screen. The control center is as high as its tiles, and scrolls if that is more."
+msgstr ""
+
+#: contents/ui/settings/TilesPage.qml
 msgid "Title:"
 msgstr ""
 
@@ -1259,7 +1349,7 @@ msgid "Tiles:"
 msgstr ""
 
 #: contents/ui/settings/TilesPage.qml
-msgid "To arrange the tiles, double-click the island to open the control center, then right-click a tile and choose Edit tiles."
+msgid "To arrange the tiles or choose a preset, double-click the island to open the control center, then right-click a tile and choose Edit tiles."
 msgstr ""
 
 #: contents/ui/settings/TilesPage.qml

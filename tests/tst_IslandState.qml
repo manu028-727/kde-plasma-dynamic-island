@@ -499,6 +499,64 @@ Item {
             tryCompare(island, "goal", "pill", 1000);
         }
 
+        // From the control center to one, from there to another, and back again step by step. What
+        // is on the way back is never left out, not even for a moment.
+        function test_backStepByStep() {
+            media.active = true;
+            notice.active = true;
+            finishMoving();
+            island.showControlCenter();
+            draw();
+            finishMoving();
+            island.look("notice");
+            compare(island.interrupted, ["control"]);
+            draw();
+            finishMoving();
+            let left = false;
+            const watch = () => {
+                if (island.goal !== "notice" && !island.interrupted.includes("notice"))
+                    left = true;
+
+            };
+            island.goalChanged.connect(watch);
+            island.look("media");
+            island.goalChanged.disconnect(watch);
+            verify(!left);
+            compare(island.interrupted, ["control", "notice"]);
+            draw();
+            finishMoving();
+            island.goBack();
+            draw();
+            finishMoving();
+            compare([island.view, island.interrupted], ["notice", ["control"]]);
+            island.goBack();
+            draw();
+            finishMoving();
+            compare([island.view, island.interrupted.length], ["control", 0]);
+        }
+
+        // As high as its tiles, but not higher than its share of the screen.
+        function test_theControlCenterFollowsItsTiles() {
+            island.controlCenterHeight = 300;
+            island.click();
+            draw();
+            finishMoving();
+            compare([island.view, island.shape.height], ["control", 300]);
+            // Changed while it is open: it moves there.
+            island.controlCenterHeight = 420;
+            wait(0);
+            draw();
+            finishMoving();
+            compare([island.view, island.shape.height], ["control", 420]);
+            island.highestShare = 0.25;
+            wait(0);
+            draw();
+            finishMoving();
+            compare(island.shape.height, Math.round(testMover.screen.height * 0.25));
+            island.highestShare = 1;
+            island.controlCenterHeight = 560;
+        }
+
         function test_thePillFollowsItsContent() {
             const idle = island.pillWidth;
             const middle = island.pillRect.x + idle / 2;

@@ -77,6 +77,42 @@ Item {
         return true;
     }
 
+    // Another preset takes the place of the tiles: they fade out and the new ones in.
+    SequentialAnimation {
+        id: presetSwap
+
+        property int index: -1
+
+        function begin(wanted) {
+            if (page.layout.chosenPreset === wanted)
+                return ;
+
+            index = wanted;
+            restart();
+        }
+
+        NumberAnimation {
+            target: grid
+            property: "opacity"
+            to: 0
+            duration: Theme.fadeOutDuration
+        }
+
+        ScriptAction {
+            script: {
+                gridView.contentY = 0;
+                page.layout.usePreset(presetSwap.index);
+            }
+        }
+
+        NumberAnimation {
+            target: grid
+            property: "opacity"
+            to: 1
+            duration: Theme.fadeInDuration
+        }
+    }
+
     NumberAnimation {
         id: scroll
 
@@ -88,9 +124,8 @@ Item {
 
     // The buttons for editing go away, so the focus needs a new place.
     function leave(byKeyboard, how) {
+        layout.focusesButton = byKeyboard;
         how();
-        buttons.focusPencil = byKeyboard;
-
     }
 
     // Brings what the keyboard has reached into view. Never pulls anything away from under the
@@ -149,18 +184,11 @@ Item {
         anchors.margins: -Theme.px(6)
     }
 
-    // From 0 to 1 while it changes to the edit mode.
-    property real editPresence: layout.editing ? 1 : 0
-
-    Behavior on editPresence {
-        NumberAnimation {
-            duration: Theme.fadeInDuration
-        }
-    }
+    readonly property real editPresence: layout.editPresence
 
     // The heading is there if it is wanted, and always while the tiles are edited. Without it,
     // the tiles start right at the top.
-    readonly property bool titled: app.settings.controlCenterTitle
+    readonly property bool titled: layout.titled
     readonly property real headed: titled ? 1 : editPresence
 
     // The menu of a right click: what the small buttons of the tile do, and editing.
@@ -220,15 +248,34 @@ Item {
 
         }
 
-        // As soon as it is there.
-        property bool focusPencil: false
+        // As soon as it is there, and again when the page goes on in another window.
+        function takeFocus() {
+            if (!editing && !page.layout.editing && page.layout.focusesButton && page.leading)
+                (page.titled ? pencil : editButton).forceActiveFocus();
+
+        }
+
+        function lostFocus() {
+            if (page.leading && page.Window.active)
+                page.layout.focusesButton = false;
+
+        }
+
+        Connections {
+            function onLeadingChanged() {
+                Qt.callLater(buttons.takeFocus);
+            }
+
+            target: page
+        }
 
         onEditingChanged: {
             changed = changedNow;
-            if (!editing && focusPencil)
-                (page.titled ? pencil : editButton).forceActiveFocus();
-
-            focusPencil = false;
+            Qt.callLater(takeFocus);
+        }
+        Component.onCompleted: {
+            changed = changedNow;
+            Qt.callLater(takeFocus);
         }
 
         opacity: page.titled ? Math.abs(2 * page.editPresence - 1) : Math.max(0, 2 * page.editPresence - 1)
@@ -300,11 +347,16 @@ Item {
             bare: true
             tooltipText: i18n("Edit layout")
             onClicked: page.edit(focusedByKeyboard)
+            onActiveFocusChanged: {
+                if (!activeFocus)
+                    buttons.lostFocus();
+
+            }
         }
     }
 
     function edit(byKeyboard) {
-        layout.beginEdit();
+        layout.beginEdit(byKeyboard ? cards.itemAt(0)?.moduleId ?? "" : "");
         if (byKeyboard)
             cards.itemAt(0)?.forceActiveFocus();
 
@@ -323,35 +375,22 @@ Item {
         anchors.right: parent.right
         anchors.top: parent.top
         // Not before the tray covers what is below.
-        anchors.bottom: page.layout.editing && hiddenTiles.opacity === 1 ? hiddenTiles.top : parent.bottom
+        anchors.bottom: page.editPresence === 1 ? hiddenTiles.top : parent.bottom
         anchors.leftMargin: Theme.padding
         anchors.rightMargin: Theme.padding
-        anchors.topMargin: Math.round(Theme.padding + (heading.y + heading.height + Theme.px(8) - Theme.padding) * page.headed)
-        anchors.bottomMargin: page.layout.editing && hiddenTiles.opacity === 1 ? Theme.gap : Theme.padding
+        anchors.topMargin: Math.round(Theme.padding + (page.layout.headHeight - Theme.padding) * page.headed)
+        anchors.bottomMargin: page.editPresence === 1 ? Theme.gap : Theme.padding
         boundsBehavior: Flickable.StopAtBounds
         clip: true
         interactive: !page.drag.busy
         contentWidth: width
         contentHeight: grid.height + (page.titled ? 0 : Theme.gap + editButton.height)
 
-        // Where the last tile ends, so that it is out of the way.
-        TextButton {
-            id: editButton
-
-            visible: !page.titled && opacity > 0
-            enabled: !page.layout.editing
-            opacity: Math.max(0, 1 - 2 * page.editPresence)
-            anchors.horizontalCenter: parent.horizontalCenter
-            y: grid.height + Theme.gap
-            text: i18n("Edit tiles")
-            onClicked: page.edit(focusedByKeyboard)
-        }
-
         Item {
             id: grid
 
             readonly property int gap: Theme.gap
-            readonly property real cell: Math.max(1, Math.floor((width - gap * (LayoutMath.COLUMNS - 1)) / LayoutMath.COLUMNS))
+            readonly property real cell: page.layout.cell
             readonly property real pitch: cell + gap
             readonly property var packed: LayoutMath.pack(page.drag.previewTiles)
 
@@ -396,6 +435,24 @@ Item {
                     width: place.w * grid.pitch - grid.gap
                     height: place.h * grid.pitch - grid.gap
                 }
+            }
+        }
+
+        // Where the last tile ends, so that it is out of the way. The Tab key gets here last, too.
+        TextButton {
+            id: editButton
+
+            visible: !page.titled && opacity > 0
+            enabled: !page.layout.editing
+            opacity: Math.max(0, 1 - 2 * page.editPresence)
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: grid.height + Theme.gap
+            text: i18n("Edit tiles")
+            onClicked: page.edit(focusedByKeyboard)
+            onActiveFocusChanged: {
+                if (!activeFocus)
+                    buttons.lostFocus();
+
             }
         }
     }
@@ -466,18 +523,13 @@ Item {
         id: hiddenTiles
 
         visible: opacity > 0
-        opacity: page.layout.editing ? 1 : 0
+        opacity: page.editPresence
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
         anchors.margins: Theme.padding
-        height: Theme.px(122)
+        height: Theme.px(134)
         app: page.app
-
-        Behavior on opacity {
-            NumberAnimation {
-                duration: Theme.fadeInDuration
-            }
-        }
+        onPresetWanted: (index) => presetSwap.begin(index)
     }
 }

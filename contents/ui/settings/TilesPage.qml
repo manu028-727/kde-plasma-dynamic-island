@@ -8,6 +8,7 @@ import ".."
 KCM.SimpleKCM {
     id: page
 
+    property int cfg_controlCenterMaxPercent
     property alias cfg_controlCenterTitle: controlCenterTitle.checked
     property string cfg_controlCenterLayoutJson: ""
     property alias cfg_focusMinutes: focusMinutes.value
@@ -15,6 +16,19 @@ KCM.SimpleKCM {
     property alias cfg_timerSoundEnabled: timerSoundEnabled.checked
 
     Kirigami.FormLayout {
+        PlasmaSlider {
+            Kirigami.FormData.label: i18n("Height, at most:")
+            from: 40
+            to: 100
+            stepSize: 5
+            value: page.cfg_controlCenterMaxPercent
+            onValueChanged: page.cfg_controlCenterMaxPercent = Math.round(value)
+        }
+
+        Hint {
+            text: i18n("Of the screen. The control center is as high as its tiles, and scrolls if that is more.")
+        }
+
         PlasmaCheckBox {
             id: controlCenterTitle
 
@@ -32,7 +46,7 @@ KCM.SimpleKCM {
         }
 
         Hint {
-            text: i18n("To arrange the tiles, double-click the island to open the control center, then right-click a tile and choose Edit tiles.")
+            text: i18n("To arrange the tiles or choose a preset, double-click the island to open the control center, then right-click a tile and choose Edit tiles.")
         }
 
         Kirigami.Separator {

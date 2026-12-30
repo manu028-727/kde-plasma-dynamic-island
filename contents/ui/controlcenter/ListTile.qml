@@ -36,15 +36,47 @@ Item {
         return all.slice(first, first + capacity);
     }
 
+    // The rows, and what is in the list by names that stay the same, so that they can move.
+    property alias repeater: motion.rows
+    property alias ids: motion.ids
+    readonly property alias motion: motion
+
+    RowMotion {
+        id: motion
+
+        first: tile.first
+        capacity: tile.capacity
+        pitch: tile.rowHeight + tile.rowGap
+    }
+
     onCountChanged: {
         if (first >= count)
             first = 0;
 
+        tellRows();
     }
     onCapacityChanged: first = 0
 
-    // Without room for its rows.
-    signal symbolClicked()
+    // Which one it is, in ModuleRegistry.js.
+    property string moduleId: ""
+    // It is a view of its own, opened from its small tile, and there is a way back.
+    property bool opened: false
+
+    onOpenedChanged: tellRows()
+
+    // The view is as high as its rows.
+    function tellRows() {
+        if (opened)
+            app.listRows = count;
+
+    }
+
+    function openList() {
+        app.showList(moduleId);
+    }
+
+    // Without room for its rows, all of it is a button.
+    signal smallClicked()
 
     Accessible.role: Accessible.Grouping
     Accessible.name: title
@@ -63,15 +95,25 @@ Item {
             accent: tile.accent
             badge: tile.badge
             actions: tile.actions
-            onTriggered: tile.symbolClicked()
+            onTriggered: tile.smallClicked()
         }
+    }
+
+    IslandButton {
+        visible: tile.opened
+        x: Theme.px(8)
+        anchors.verticalCenter: circle.verticalCenter
+        glyph: "back"
+        bare: true
+        tooltipText: i18n("Back")
+        onClicked: tile.app.island.goBack()
     }
 
     Rectangle {
         id: circle
 
         visible: tile.full
-        x: Theme.tilePadding
+        x: Theme.tilePadding + (tile.opened ? Theme.px(38) : 0)
         y: Theme.tilePadding
         width: tile.headerHeight
         height: width
@@ -184,7 +226,8 @@ Item {
     }
 
     PlasmaLabel {
-        visible: tile.full && tile.count === 0
+        visible: tile.full && opacity > 0
+        opacity: tile.count === 0 ? 1 : 0
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: circle.bottom
@@ -192,6 +235,13 @@ Item {
         anchors.margins: Theme.tilePadding
         text: tile.emptyText
         color: Theme.textFaint
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: tile.count === 0 ? Theme.fadeInDuration : 0
+            }
+        }
+
         font.pixelSize: Theme.fontBody
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter

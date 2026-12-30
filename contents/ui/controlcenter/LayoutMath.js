@@ -73,7 +73,11 @@ function parse(text) {
     } catch (e) {
         console.warn("Dynamic Island: ignoring a damaged control center layout:", e);
     }
-    return Array.isArray(layout) && layout.length > 0 ? sanitize(layout) : ModuleRegistry.defaultLayout();
+    if (!Array.isArray(layout) || layout.length === 0)
+        return ModuleRegistry.defaultLayout();
+
+    const tiles = sanitize(layout);
+    return ModuleRegistry.isDefault(tiles) ? ModuleRegistry.defaultLayout() : tiles;
 }
 
 function same(left, right) {

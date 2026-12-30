@@ -95,6 +95,7 @@ QtObject {
     }
 
     function commitDrop() {
+        layout.focusedId = "";
         if (source.fromPalette) {
             if (!LayoutMath.contains(layout.tiles, source.moduleId))
                 layout.setDraft(LayoutMath.insertAt(layout.tiles, draggedSize, dropCol, dropRow));
@@ -124,8 +125,10 @@ QtObject {
     }
 
     function endResize() {
-        if (resizing)
+        if (resizing) {
+            layout.focusedId = "";
             layout.setDraft(previewTiles);
+        }
 
         reset();
     }

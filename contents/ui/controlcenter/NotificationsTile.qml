@@ -45,10 +45,19 @@ ListTile {
             row.forceActiveFocus();
     }
 
-    // Not in the row, which is gone once they are closed.
+    // Not in the row, which is gone once they are closed. It leaves first.
     function dismiss(keys, index, byKeyboard) {
         awaited = byKeyboard ? { "index": index, "keys": keys } : null;
-        notifications.closeAll(keys);
+        // The tile may be gone by then.
+        const center = notifications;
+        motion.leave(index, () => center.closeAll(keys));
+    }
+
+    function dismissAll(keys) {
+        const center = notifications;
+        for (let i = 1; i < list.count; ++i)
+            motion.leave(i, null);
+        motion.leave(0, () => center.closeAll(keys));
     }
 
     // What the keyboard has dismissed, until it is gone. Plasma takes a moment for that.
@@ -76,22 +85,23 @@ ListTile {
     active: notifications.count > 0
     accent: Theme.sand
     count: entries.length
+    onSmallClicked: openList()
+    repeater: list
+    ids: entries.map((entry) => openGroup + " " + (entry.id || entry.keys[0]))
     badge: notifications.count
     emptyText: i18n("No notifications")
     // With room to spare, there is more of the text.
-    readonly property int lowRow: Math.max(Theme.px(48), Theme.line(31) + Theme.px(8))
+    readonly property int lowRow: Theme.messageRowHeight
     readonly property int highRow: lowRow + Theme.line(15)
-    readonly property bool spacious: count * (highRow + rowGap) <= height - headerHeight - 2 * Theme.tilePadding + Theme.px(4)
+    readonly property bool spacious: opened || count * (highRow + rowGap) <= height - headerHeight - 2 * Theme.tilePadding + Theme.px(4)
 
     rowHeight: spacious ? highRow : lowRow
-    // Too small for the list: the newest one, or where they are set up.
-    onSymbolClicked: notifications.count > 0 ? app.lookAt(notifications.kept[0].key) : app.session.openSettings("notifications")
     actions: [
         {
             "glyph": "trash",
             "text": inside ? i18nc("%1 is an application", "Clear notifications of %1", inside.name) : i18n("Clear notifications"),
             "enabled": notifications.count > 0,
-            "run": () => notifications.closeAll(inside ? inside.keys : notifications.kept.map((one) => one.key))
+            "run": () => dismissAll(inside ? inside.keys : notifications.kept.map((one) => one.key))
         },
         inside ? {
             "glyph": "back",
@@ -111,7 +121,7 @@ ListTile {
 
         readonly property var page: tile.pageOf(tile.entries)
 
-        model: page.length
+        model: tile.motion.places
 
         NotificationRow {
             required property int index

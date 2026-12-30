@@ -29,8 +29,11 @@ ListTile {
     status: full ? overview.summary : overview.signal >= 0 ? overview.title + " " + overview.signal + "%" : overview.title
     active: overview.connected
     count: entries.length
+    onSmallClicked: openList()
+    repeater: rows
+    ids: entries.map((entry) => entry.vpn?.uuid ?? entry.title)
     badge: 0
-    rowHeight: Theme.px(35)
+    rowHeight: Theme.rowHeight
     emptyText: overview.detailLine
     actions: [
         {
@@ -46,7 +49,6 @@ ListTile {
             "run": () => app.session.openSettings("network")
         }
     ].slice(network.wifiAvailable ? 0 : 1)
-    onSymbolClicked: app.session.openSettings("network")
 
     Repeater {
         id: rows
@@ -54,7 +56,7 @@ ListTile {
         readonly property var page: tile.pageOf(tile.entries)
 
         // The rows stay when something about them changes, and with them the keyboard.
-        model: page.length
+        model: tile.motion.places
 
         ChoiceRow {
             required property int index

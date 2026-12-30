@@ -20,6 +20,8 @@ QtObject {
 
     // The heading of the control center, with the pencil beside it.
     readonly property bool controlCenterTitle: Plasmoid.configuration.controlCenterTitle === true
+    // The most of the screen's height that it may take.
+    readonly property real controlCenterShare: within(Plasmoid.configuration.controlCenterMaxPercent, 40, 100, 80) / 100
 
     readonly property bool levelActivityEnabled: Plasmoid.configuration.levelActivityEnabled !== false
     readonly property bool alertActivityEnabled: Plasmoid.configuration.alertActivityEnabled !== false

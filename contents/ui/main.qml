@@ -64,6 +64,9 @@ PlasmoidItem {
     property int setupMinutes: 10
     // The device of KDE Connect that is open, by its id.
     property string shownDevice: ""
+    // The list that is open, by the name of its tile, and how many rows it has.
+    property string shownList: ""
+    property int listRows: 0
     readonly property string unreadText: unreadShown ? i18np("%1 new notification", "%1 new notifications", turns.unread) : ""
     readonly property bool unreadShown: settings.unreadDotEnabled && turns.unread > 0 && island.pillKey !== "notice"
     readonly property bool controlCenterOpen: island.goal === "control"
@@ -115,6 +118,14 @@ PlasmoidItem {
         say([device?.name ?? "", device ? kdeConnect.stateOf(device) : ""]);
         shownDevice = id;
         island.look("device");
+    }
+
+    // From a tile that is too small for it: the list with everything in it.
+    function showList(id) {
+        shownList = id;
+        listRows = listActivity.countOf(id);
+        say([controlLayout.names[id]]);
+        island.look("list");
     }
 
     // Before the answer opens. What was open before comes back by itself.
@@ -413,7 +424,7 @@ PlasmoidItem {
         receptive: island.receptive
         onScreen: island.goal === "notice" && !island.blocked
         held: island.hovered || island.bubbleHovered || island.typing
-        listOpen: root.controlCenterOpen
+        listOpen: root.controlCenterOpen || root.shownList === "notifications"
         // Also if the island stays there: nothing opens over a full-screen window.
         fullScreen: fullScreenWatch.active
         quiet: popups.silent
@@ -442,6 +453,9 @@ PlasmoidItem {
 
             if (island.goal !== "device" && !island.interrupted.includes("device"))
                 root.shownDevice = "";
+
+            if (island.goal !== "list" && !island.interrupted.includes("list"))
+                root.shownList = "";
 
             if (island.goal !== "send")
                 outbox.putAway();
@@ -586,7 +600,7 @@ PlasmoidItem {
     Timer {
         interval: 30000
         repeat: true
-        running: root.controlCenterOpen
+        running: island.inControls
         onTriggered: root.refreshConnections()
     }
 
@@ -615,6 +629,11 @@ PlasmoidItem {
                 app: root
             },
             Activities.DeviceActivity {
+                app: root
+            },
+            Activities.ListActivity {
+                id: listActivity
+
                 app: root
             },
             Activities.SendActivity {
@@ -654,6 +673,8 @@ PlasmoidItem {
         receiving: outbox.phase !== ""
         blocked: root.removed || root.outOfSight || !islandMover.placed || islandMover.lifted
         hidesWhenIdle: settings.hideWhenIdle
+        controlCenterHeight: controlLayout.pageHeight
+        highestShare: settings.controlCenterShare
         hasMore: root.microphoneShown || root.cameraShown || root.unreadShown
         onPillFrameNeeded: pillWindow.requestDrawn()
         onClosing: {
@@ -664,6 +685,7 @@ PlasmoidItem {
             keyboardLayouts.stop();
             root.wantedTile = "";
             root.controlCenterScroll = 0;
+            controlLayout.focusesButton = false;
         }
     }
 
@@ -671,7 +693,10 @@ PlasmoidItem {
         id: controlLayout
 
         savedText: Plasmoid.configuration.controlCenterLayoutJson
+        titled: settings.controlCenterTitle
         onSaveRequested: (text) => Plasmoid.configuration.controlCenterLayoutJson = text
+        presetsText: Plasmoid.configuration.layoutPresets
+        onPresetsSaveRequested: (text) => Plasmoid.configuration.layoutPresets = text
         onSaid: (text) => root.said(text)
     }
 

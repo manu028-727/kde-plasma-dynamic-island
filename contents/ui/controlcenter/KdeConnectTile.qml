@@ -16,8 +16,10 @@ ListTile {
     status: kdeConnect.summary
     active: kdeConnect.reachableCount > 0
     count: kdeConnect.devices.length
+    repeater: rows
+    ids: kdeConnect.devices.map((device) => device.deviceId)
     emptyText: i18n("No devices found")
-    rowHeight: Math.max(Theme.px(44), Theme.line(31) + Theme.px(8))
+    rowHeight: Theme.deviceRowHeight
     actions: [
         {
             "glyph": "refresh",
@@ -31,7 +33,8 @@ ListTile {
         }
     ]
 
-    onSymbolClicked: count === 1 ? app.showDevice(kdeConnect.devices[0].deviceId) : app.session.openSettings("kdeconnect")
+    // With only one there is nothing to choose.
+    onSmallClicked: count === 1 ? app.showDevice(kdeConnect.devices[0].deviceId) : openList()
 
     Repeater {
         id: rows
@@ -39,7 +42,7 @@ ListTile {
         readonly property var page: tile.pageOf(tile.kdeConnect.devices)
 
         // The rows stay while a device comes or goes.
-        model: page.length
+        model: tile.motion.places
 
         MouseArea {
             id: row

@@ -24,7 +24,7 @@ A KDE Plasma 6 widget inspired by the iOS/macOS Dynamic Island. You add it to th
 
 | What the pill shows | The control center |
 | --- | --- |
-| ![Seven states of the pill: music with the focus timer in a bubble next to it, a file transfer, the volume, a Bluetooth device, music, a critical notification, and the time with the battery](assets/screenshots/pill.webp) | ![The control center with tiles for the user, media, volume, brightness, Wi-Fi, Bluetooth, two timers, do not disturb and the appearance](assets/screenshots/control-center.webp) |
+| ![Seven states of the pill: music with the focus timer in a bubble next to it, a file transfer, the volume, a Bluetooth device, music, a critical notification, and the time with the battery](assets/screenshots/pill.webp) | ![The control center with tiles for the user, media, volume, brightness, the network, Bluetooth, the sound, do not disturb, notifications, KDE Connect, the focus timer and the settings](assets/screenshots/control-center.webp) |
 
 ## Beta
 
@@ -54,6 +54,9 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 
 **Control center**
 
+- As high as its tiles, up to a share of the screen that you set.
+- Presets for the tiles: three come with it, and you can save your own with a name.
+- Small tiles for the network, Bluetooth, the sound, notifications and KDE Connect open their whole list with a click.
 - A grid of tiles that you can move, resize and hide: user and power, media, volume, sound output, app volumes, microphone, brightness, network, Bluetooth devices, do not disturb, notifications, KDE Connect, battery, power mode, light and dark, theme, focus timer, plain timer and settings.
 - Phones, tablets and other computers through KDE Connect: their battery, also when they were last there, and a view for each with what it supports, such as sending files or the clipboard, ringing it, or opening its files. Music and videos that play on them are there too, and not in the pill.
 - Hold files, a link or text over the island to send them: it opens with a field for each device, and you drop them on the right one. For a phone that isn't there, they wait for up to ten minutes.
@@ -114,15 +117,15 @@ kpackagetool6 --type Plasma/LayoutTemplate --remove com.manu028.dynamicisland.pa
 
 In the control center, right-click a tile for what its small buttons do. Click the symbol of the volume to mute it.
 
-To arrange the tiles, right-click one and choose **Edit tiles**, or click the button below the last one. Drag a tile onto another one to swap them, use its corner to resize it, and drag it to the tray at the bottom to hide it.
+To arrange the tiles, right-click one and choose **Edit tiles**, or click the button below the last one. Drag a tile onto another one to swap them, use its corner to resize it, and drag it to the tray at the bottom to hide it. The tray also has the **Presets**: click one to see it, or save the tiles as they are with a name of your own. Nothing changes until you save.
 
-The settings cover the island's size, text size, transparency and accent colour, what the pill does while nothing is going on, the title of the control center, what it shows and for how long, the bubble, the lengths of the focus timer, and the sound of the timers. A shortcut on the **Keyboard Shortcuts** page opens the control center.
+The settings cover the island's size, text size, transparency and accent colour, what the pill does while nothing is going on, the height and the title of the control center, what it shows and for how long, the bubble, the lengths of the focus timer, and the sound of the timers. A shortcut on the **Keyboard Shortcuts** page opens the control center.
 
 ### With the keyboard or a screen reader
 
 Set a shortcut on the **Keyboard Shortcuts** page of the settings to open the control center. In it, Tab goes from tile to tile, Enter or Space uses one, the arrow keys change a slider, the menu key opens the menu of a tile, and Esc closes it. Delete dismisses a notification. While something is open next to the bubble, Ctrl+Tab switches between the two.
 
-While the tiles are edited, the arrow keys move the selected one, Shift and the arrow keys resize it, and Delete hides it. Enter on a hidden one brings it back.
+While the tiles are edited, the arrow keys move the selected one, Shift and the arrow keys resize it, and Delete hides it. Enter on a hidden one brings it back. On a preset, Enter shows it, F2 renames it and Delete removes it.
 
 Everything has a name for screen readers. With Qt 6.8 or later, alerts and the end of the focus timer are also spoken, and so are notifications and the volume if the island shows them instead of Plasma.
 
@@ -238,7 +241,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Planned next. Items are not guaranteed and may change; [PLAN.md](PLAN.md) has the details.
 
-- **0.9.1 and 0.9.2** — a control center as high as its tiles, and more languages. See [Translations](#translations) to add yours.
+- **0.9.2** — more languages. See [Translations](#translations) to add yours.
 - **1.0** — the first release that isn't a beta. Until then, reports from other setups help most: X11, several monitors, touch, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.
 
 ## Credits

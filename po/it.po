@@ -108,6 +108,11 @@ msgid "A ping was sent"
 msgstr "È stato inviato un ping"
 
 #: contents/ui/activities/DeviceExpanded.qml
+#: contents/ui/controlcenter/ListTile.qml
+msgid "Back"
+msgstr "Indietro"
+
+#: contents/ui/activities/DeviceExpanded.qml
 msgid "It isn't in reach. Open KDE Connect on it, and it shows up here by itself."
 msgstr "Non è raggiungibile. Apri KDE Connect sul dispositivo e comparirà qui da solo."
 
@@ -502,6 +507,30 @@ msgid "Settings"
 msgstr "Impostazioni"
 
 #: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a layout of the control center"
+msgid "Essentials"
+msgstr "Essenziale"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a layout of the control center"
+msgid "Quick buttons"
+msgstr "Pulsanti rapidi"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a layout of the control center"
+msgid "Devices"
+msgstr "Dispositivi"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "My layout"
+msgstr "La mia disposizione"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a preset"
+msgid "%1 is removed"
+msgstr "%1 è stata rimossa"
+
+#: contents/ui/controlcenter/ControlLayout.qml
 msgid "Column %1, row %2"
 msgstr "Colonna %1, riga %2"
 
@@ -548,12 +577,24 @@ msgstr[0] "Concentrazione per %1 minuto"
 msgstr[1] "Concentrazione per %1 minuti"
 
 #: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Hidden tiles"
+msgstr "Riquadri nascosti"
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Presets"
+msgstr "Preimpostazioni"
+
+#: contents/ui/controlcenter/HiddenTiles.qml
 msgid "Let go to hide this tile"
 msgstr "Rilascia per nascondere questo riquadro"
 
 #: contents/ui/controlcenter/HiddenTiles.qml
-msgid "Hidden tiles. Drag one into the grid, or drop one here to hide it."
-msgstr "Riquadri nascosti. Trascinali nella griglia, o qui per nasconderli."
+msgid "One click shows it, saving keeps it."
+msgstr "Un clic la mostra, salvando resta."
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Drag tiles in or out."
+msgstr "Trascina i riquadri dentro o fuori."
 
 #: contents/ui/controlcenter/HiddenTiles.qml
 msgid "Drop a tile here to hide it."
@@ -759,8 +800,49 @@ msgid "All notifications"
 msgstr "Tutte le notifiche"
 
 #: contents/ui/controlcenter/OutputsTile.qml
+msgctxt "short for Sound output"
+msgid "Sound"
+msgstr "Audio"
+
+#: contents/ui/controlcenter/OutputsTile.qml
 msgid "Sound output"
 msgstr "Uscita audio"
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Preset. F2 renames it, Delete removes it."
+msgstr "Preimpostazione. F2 la rinomina, Canc la rimuove."
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Preset"
+msgstr "Preimpostazione"
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Name of the preset"
+msgstr "Nome della preimpostazione"
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Rename, replace or remove it"
+msgstr "Rinominala, sostituiscila o rimuovila"
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Rename"
+msgstr "Rinomina"
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Replace with the tiles above"
+msgstr "Sostituisci con i riquadri qui sopra"
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Remove"
+msgstr "Rimuovi"
+
+#: contents/ui/controlcenter/PresetList.qml
+msgid "Save as a preset"
+msgstr "Salva come preimpostazione"
+
+#: contents/ui/controlcenter/PresetList.qml
+msgid "These tiles are a preset already."
+msgstr "Questi riquadri sono già una preimpostazione."
 
 #: contents/ui/controlcenter/QuietTile.qml
 msgid "Until %1"
@@ -1243,6 +1325,14 @@ msgstr[0] "%1 secondo"
 msgstr[1] "%1 secondi"
 
 #: contents/ui/settings/TilesPage.qml
+msgid "Height, at most:"
+msgstr "Altezza massima:"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Of the screen. The control center is as high as its tiles, and scrolls if that is more."
+msgstr "Rispetto allo schermo. Il centro di controllo è alto quanto i suoi riquadri, e scorre se serve più spazio."
+
+#: contents/ui/settings/TilesPage.qml
 msgid "Title:"
 msgstr "Titolo:"
 
@@ -1255,8 +1345,8 @@ msgid "Tiles:"
 msgstr "Riquadri:"
 
 #: contents/ui/settings/TilesPage.qml
-msgid "To arrange the tiles, double-click the island to open the control center, then right-click a tile and choose Edit tiles."
-msgstr "Per disporre i riquadri, fai doppio clic sull'isola per aprire il centro di controllo, poi fai clic con il tasto destro su un riquadro e scegli Modifica i riquadri."
+msgid "To arrange the tiles or choose a preset, double-click the island to open the control center, then right-click a tile and choose Edit tiles."
+msgstr "Per disporre i riquadri o scegliere una preimpostazione, fai doppio clic sull'isola per aprire il centro di controllo, poi fai clic con il tasto destro su un riquadro e scegli Modifica i riquadri."
 
 #: contents/ui/settings/TilesPage.qml
 msgid "Timers"

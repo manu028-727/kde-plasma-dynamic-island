@@ -24,6 +24,12 @@ Item {
 
         property bool networkingEnabled: true
         property int settingsOpened: 0
+        property var listsOpened: []
+
+        function showList(id) {
+            listsOpened = listsOpened.concat(id);
+        }
+
         property int wifiSwitched: 0
         property var vpns: []
         property var vpnsClicked: []
@@ -163,12 +169,14 @@ Item {
             const tile = createTemporaryObject(tileComponent, testRoot, { "width": 96, "height": 96 });
             compare([tile.title, tile.status], ["<b>A very long network name</b>", "Wi-Fi 100%"]);
             wait(30);
+            tile.moduleId = "wifiDevices";
+            testApp.listsOpened = [];
             mouseClick(tile);
-            compare(testApp.settingsOpened, 1);
             const button = find(tile, (item) => item !== tile && item.symbolOnly !== undefined);
             button.forceActiveFocus();
             keyClick(Qt.Key_Space);
-            compare(testApp.settingsOpened, 2);
+            // The whole list, in a view of its own.
+            compare(testApp.listsOpened, ["wifiDevices", "wifiDevices"]);
             compare(button.Accessible.name, "<b>A very long network name</b>");
         }
 

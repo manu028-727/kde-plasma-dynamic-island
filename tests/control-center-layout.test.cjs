@@ -31,7 +31,7 @@ test('the oldest layouts, with cells twice as large and no positions, are conver
 
 test('unusable layouts fall back to the default one', () => {
     const standard = plain(layout.parse(''));
-    assert.equal(standard.length, 15);
+    assert.equal(standard.length, 12);
     assertNoOverlap(plain(layout.pack(standard).tiles));
     for (const text of ['[]', '{}', '7', 'null', '[{"id":"gone"}]', '[null]'])
         assert.deepEqual(plain(layout.parse(text)), standard, text);
@@ -99,4 +99,29 @@ test('with the keyboard a tile moves one cell at a time, past the others', () =>
     for (let i = 0; i < 9; ++i)
         move(1, 0);
     assert.deepEqual(move(1, 0), [6, 1], 'and at the other one');
+});
+
+test('the default layout fits on a screen without scrolling, and leaves no holes', () => {
+    const tiles = plain(layout.parse(''));
+    const packed = plain(layout.pack(tiles));
+    // Eleven rows are 634 pixels: 80 % of a screen with 800, or 59 % of one with 1080.
+    assert.equal(packed.rows, 11);
+    assert.equal(tiles.reduce((cells, tile) => cells + tile.w * tile.h, 0), 8 * packed.rows);
+    for (const tile of tiles)
+        assert.deepEqual([packed.tiles[tile.id].col, packed.tiles[tile.id].row], [tile.col, tile.row], tile.id);
+    // Without Plasma's own widget, these are nowhere else.
+    for (const id of ['notifications', 'volume', 'media', 'wifiDevices', 'userPower'])
+        assert.ok(tiles.some((tile) => tile.id === id), id);
+});
+
+test('a saved default of an earlier version is the default, and nothing else is', () => {
+    const standard = plain(layout.parse(''));
+    const cells = 'appVolumes:4,3,4,10 appearanceMode:2,2,6,8 bluetoothDiscovery:4,3,4,5 brightness:1,4,7,0 doNotDisturb:2,2,4,8 focusTimer:2,2,0,8 kdeConnect:8,4,0,13 media:6,3,0,2 notifications:8,6,0,17 plainTimer:2,2,2,8 settings:2,1,6,4 soundOutput:4,3,0,10 userPower:6,2,0,0 volume:1,4,6,0 wifiDevices:4,3,0,5';
+    // As 0.7.2 to 0.9.0 saved it, in any order.
+    const former = cells.split(' ').reverse().map((one) => { const [id, size] = one.split(':'); const [w, h, col, row] = size.split(',').map(Number); return tile(id, w, h, col, row); });
+    assert.deepEqual(plain(layout.parse(JSON.stringify(former))), standard);
+    // One that somebody has changed, however little, is theirs.
+    const own = former.map((one) => one.id === 'settings' ? { ...one, h: 2 } : one);
+    assert.equal(plain(layout.parse(JSON.stringify(own))).length, 15);
+    assert.equal(plain(layout.parse(JSON.stringify(former.slice(1)))).length, 14);
 });

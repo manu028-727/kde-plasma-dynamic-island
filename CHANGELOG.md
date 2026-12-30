@@ -2,6 +2,29 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.9.1
+
+A control center that fits, and presets for its tiles.
+
+### New
+
+- **Presets:** in the edit mode, the tray has a second tab with layouts to choose from, each with a small map. Three come with the island: Essentials, Quick buttons and Devices. Save your own with a name, and rename, replace or remove them with a right click, or with F2 and Delete. A click on one shows it, and it only counts once you save.
+- **Small tiles open their list** in the island: network, Bluetooth, app volumes, notifications and KDE Connect, and the sound outputs if there are more than two. An arrow leads back. Before, most of them opened System Settings or another application.
+- The view of a device has an arrow that leads back as well.
+
+### Changed
+
+- **The control center is as high as its tiles**, up to 80 % of the screen. A setting changes that. With few tiles it gets small, and with many there is less to scroll. While you edit the tiles, it keeps its size.
+- **A new default layout** that needs less than half the room of the old one, and has what is wanted every day. Whoever has not arranged the tiles gets it with this update; layouts of your own stay as they are.
+- Dismissed notifications slide out and the others move up, instead of vanishing at once. New ones fade in. The lists for Bluetooth, KDE Connect, the network and app volumes move in the same way.
+- Connecting a Bluetooth device from its list no longer covers the list with a message.
+
+### Fixed
+
+- Going back to the default layout and saving it stored the default of that day. It is the default again, also for whoever did that earlier.
+- With the keyboard: "Edit tiles" was the first stop of the Tab key instead of the last, the focus was lost after Esc in the edit mode, and lists lost it when a row came or went.
+- A slider of the app volumes was interrupted when another application started or stopped to play.
+
 ## 0.9.0
 
 Your colours, and a pill that is quiet when nothing is going on.

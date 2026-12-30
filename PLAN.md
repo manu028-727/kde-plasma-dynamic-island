@@ -1,6 +1,6 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 and updated with 0.9.0 (30 December 2026). There are no dates: a version is released when its "Done when" list is true.
+Written after 0.6.0 and updated with 0.9.1 (30 December 2026). There are no dates: a version is released when its "Done when" list is true.
 
 | Version | What it is about |
 | --- | --- |
@@ -10,7 +10,7 @@ Written after 0.6.0 and updated with 0.9.0 (30 December 2026). There are no date
 | 0.8.2 | Dropping files, links and text on the island to send them, also to a phone that isn't there yet. Done, see the [changelog](CHANGELOG.md). |
 | 0.8.7 | More in every tile of the control center, and no title above them. Done, see the [changelog](CHANGELOG.md). |
 | [0.9.0](#090-colours-the-idle-pill-and-settings) | Accent colours, what the pill shows when idle, and settings in several pages. Done, see the [changelog](CHANGELOG.md). |
-| [0.9.1](#091-the-control-center) | A taller control center |
+| [0.9.1](#091-the-control-center) | A control center as high as its tiles, a new default and presets. Done, see the [changelog](CHANGELOG.md). |
 | [0.9.2](#092-languages) | More languages |
 | [after that](#from-09-to-10) | Only fixes and tests |
 | [1.0](#from-09-to-10) | The first real release |
@@ -41,6 +41,8 @@ Three releases. Somebody who updates and changes nothing sees two differences: t
 ### 0.9.1: The control center
 
 - **A control center as high as its tiles**, up to a share of the screen that can be set. This is on by default.
+- **A new default** that fits on the screen, with small tiles that open their whole list in the island.
+- **Presets:** three layouts that come with the island, and own ones with a name.
 - Rows of a list, such as dismissed notifications, slide away instead of vanishing at once.
 
 ### 0.9.2: Languages

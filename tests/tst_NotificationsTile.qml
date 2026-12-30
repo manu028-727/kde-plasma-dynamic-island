@@ -202,16 +202,16 @@ Item {
 
         function test_dismissingAGroup() {
             rows()[0].dismissed(false);
-            compare(fake.all.map((one) => one.key), ["m1", "s1"]);
+            tryVerify(() => fake.all.map((one) => one.key).join() === "m1,s1", 1000);
             tile.actions[0].run();
-            compare(fake.count, 0);
+            tryCompare(fake, "count", 0, 1000);
             compare(rows().length, 0);
         }
 
         function test_dismissingInsideAGroup() {
             tile.enter("chat", false);
             tile.actions[0].run();
-            compare(fake.all.map((one) => one.key), ["m1", "s1"]);
+            tryVerify(() => fake.all.map((one) => one.key).join() === "m1,s1", 1000);
             // It is empty, so all the others are back.
             compare([tile.title, rows().length], ["Notifications", 2]);
             tryCompare(tile, "openGroup", "");
@@ -228,9 +228,47 @@ Item {
             compare(rows()[0].key, "c2");
             // The last one in the group goes, and the focus stays in the list.
             keyClick(Qt.Key_Delete);
-            tryVerify(() => rows()[0].activeFocus);
+            tryVerify(() => fake.count === 3 && rows()[0].activeFocus);
             keyClick(Qt.Key_Delete);
             tryVerify(() => tile.openGroup === "" && rows()[0].activeFocus);
+        }
+
+        // Closing the control center right after a click doesn't bring it back.
+        function test_dismissedWhileClosing() {
+            rows()[1].dismissed(false);
+            compare(fake.count, 5);
+            tile.destroy();
+            tryVerify(() => fake.count === 4 && !fake.all.some((one) => one.key === "m1"), 1000);
+        }
+
+        function offsets() {
+            return rows().map((row) => row.transform.length > 0 ? Math.round(row.transform[0].y) : 0);
+        }
+
+        // The rows stay, and slide from where their content was.
+        function test_sliding() {
+            wait(20);
+            const kept = rows();
+            fake.all = fake.all.filter((one) => one.key !== "m1");
+            // The last one was in the third place and is in the second now.
+            const pitch = tile.rowHeight + tile.rowGap;
+            compare(rows().map((row) => row.key), ["c1", "s1"]);
+            verify(rows()[1] === kept[1]);
+            verify(offsets()[0] === 0 && offsets()[1] > 0 && offsets()[1] <= pitch, offsets());
+            tryVerify(() => offsets()[1] === 0, 1000);
+            // A new one on top pushes the others down, and fades in.
+            fake.all = [one("n1", "news", { "fresh": true })].concat(fake.all);
+            compare(rows().map((row) => row.key), ["n1", "c1", "s1"]);
+            verify(rows()[0].opacity < 0.1 && offsets()[1] < 0 && offsets()[2] < 0, rows().map((row) => row.opacity) + " " + offsets());
+            tryVerify(() => rows()[0].opacity === 1 && offsets().every((offset) => offset === 0), 1500);
+        }
+
+        // Turning the page isn't a movement.
+        function test_turningThePage() {
+            fake.all = Array.from({ "length": 12 }, (none, i) => one("x" + i, "app" + i));
+            wait(700);
+            tile.first = rows().length;
+            verify(rows().every((row) => row.opacity === 1) && offsets().every((offset) => offset === 0));
         }
 
         function test_moreThanFit() {

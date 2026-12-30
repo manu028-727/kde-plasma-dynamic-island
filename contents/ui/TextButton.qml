@@ -15,7 +15,7 @@ Rectangle {
     signal clicked()
 
     implicitWidth: label.implicitWidth + Theme.px(28) + (glyph.length > 0 ? Theme.px(20) : 0)
-    implicitHeight: Math.max(Theme.px(30), Theme.line(17) + Theme.px(10))
+    implicitHeight: Theme.buttonHeight
     radius: height / 2
     color: emphasized ? mouse.pressed ? Theme.textMuted : mouse.containsMouse ? Theme.textSoft : Theme.text : mouse.pressed ? Theme.raisedPressed : mouse.containsMouse ? Theme.raisedHover : Theme.raised
     border.color: Theme.accent
