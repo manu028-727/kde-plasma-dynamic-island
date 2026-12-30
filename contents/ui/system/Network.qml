@@ -32,12 +32,42 @@ Item {
     property var devices: []
     property var addresses: []
     property var wifiNetworks: []
+    // Those that are set up: { name, uuid, active }
+    property var vpns: []
+    // The one that is being connected or disconnected, and the one where that went wrong.
+    property string busyVpn: ""
+    property string failedVpn: ""
+
+    function toggleVpn(vpn) {
+        if (busyVpn.length > 0)
+            return ;
+
+        failedVpn = "";
+        busyVpn = vpn.uuid;
+        const how = vpn.active ? "down" : "up";
+        commands.run("env LC_ALL=C nmcli --wait 30 connection " + how + " uuid " + vpn.uuid + " >/dev/null 2>&1 && echo done", (text) => {
+            busyVpn = "";
+            if (!text.includes("done"))
+                failedVpn = vpn.uuid;
+
+            refresh();
+        });
+    }
+
+    function stateOfVpn(vpn) {
+        if (vpn.uuid === busyVpn)
+            return vpn.active ? i18n("Disconnecting…") : i18n("Connecting…");
+        if (vpn.uuid === failedVpn && !vpn.active)
+            return i18n("Could not connect");
+        return vpn.active ? i18nc("a VPN", "VPN, connected") : i18nc("a VPN", "VPN, not connected");
+    }
 
     function refresh() {
         const nmcli = "env LC_ALL=C nmcli --colors no -t -f ";
         commands.run(nmcli + "IN-USE,SSID,SIGNAL,DEVICE device wifi list --rescan no", (text) => wifiNetworks = NetworkState.parseWifi(text));
         commands.run(nmcli + "TYPE,DEVICE,STATE,CONNECTION device status", (text) => devices = NetworkState.parseDevices(text));
         commands.run(nmcli + "GENERAL.DEVICE,IP4.ADDRESS,IP6.ADDRESS device show", (text) => addresses = NetworkState.parseAddresses(text));
+        commands.run(nmcli + "NAME,UUID,TYPE,ACTIVE connection show", (text) => vpns = NetworkState.parseVpns(text));
     }
 
     function toggleWifi() {

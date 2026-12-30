@@ -6,7 +6,6 @@ import "../theme"
 ListTile {
     id: tile
 
-    required property var app
     readonly property var audio: app.audio
 
     glyph: "headphones"
@@ -26,9 +25,6 @@ ListTile {
         }
     ]
     onSymbolClicked: audio.nextOutput()
-    Accessible.role: Accessible.Grouping
-    Accessible.name: title
-    Accessible.description: status
 
     Repeater {
         model: tile.pageOf(tile.audio.outputs)
@@ -41,6 +37,7 @@ ListTile {
             enabled: !tile.app.layout.editing
             exclusive: true
             chosen: modelData?.default ?? false
+            glyph: tile.audio.glyphOf(modelData)
             title: tile.audio.nameOf(modelData)
             onClicked: tile.audio.useOutput(modelData)
         }

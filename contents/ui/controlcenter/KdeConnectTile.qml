@@ -9,7 +9,6 @@ import "../theme"
 ListTile {
     id: tile
 
-    required property var app
     readonly property var kdeConnect: app.kdeConnect
 
     glyph: "phone"
@@ -31,9 +30,8 @@ ListTile {
             "run": () => app.session.openSettings("kdeconnect")
         }
     ]
-    Accessible.role: Accessible.Grouping
-    Accessible.name: title
-    Accessible.description: status
+
+    onSymbolClicked: count === 1 ? app.showDevice(kdeConnect.devices[0].deviceId) : app.session.openSettings("kdeconnect")
 
     Repeater {
         id: rows
@@ -151,6 +149,18 @@ ListTile {
                 anchors.verticalCenter: parent.verticalCenter
                 visible: row.there && tile.width >= Theme.px(220)
                 spacing: Theme.px(2)
+
+                // What plays there.
+                IslandButton {
+                    visible: media.active && media.canPlayPause
+                    bare: true
+                    size: Theme.px(30)
+                    glyph: media.playing ? "pause" : "play"
+                    tooltipText: media.playing ? i18n("Pause") : i18n("Play")
+                    enabled: row.enabled
+                    Accessible.description: row.device?.name ?? ""
+                    onClicked: media.playPause()
+                }
 
                 IslandButton {
                     visible: (row.device?.canSend ?? false) && tile.kdeConnect.canChoose

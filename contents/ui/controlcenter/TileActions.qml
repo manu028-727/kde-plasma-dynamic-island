@@ -12,16 +12,18 @@ Row {
     spacing: Theme.px(4)
 
     Repeater {
-        model: row.actions
+        // The buttons stay when something about them changes, and with them the keyboard.
+        model: row.actions.length
 
         IslandButton {
-            required property var modelData
+            required property int index
+            readonly property var action: row.actions[index] ?? null
 
             size: Theme.px(28)
-            glyph: modelData.glyph
-            tooltipText: modelData.text
-            enabled: modelData.enabled ?? true
-            onClicked: modelData.run()
+            glyph: action?.glyph ?? ""
+            tooltipText: action?.text ?? ""
+            enabled: action?.enabled ?? true
+            onClicked: action.run()
         }
     }
 }

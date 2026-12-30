@@ -73,6 +73,10 @@ Item {
             return "#f8d66d";
         }
 
+        function ageOf(row, now) {
+            return row >= 0 ? "5 min" : "";
+        }
+
         function isCritical(row) {
             return false;
         }
@@ -107,6 +111,7 @@ Item {
         id: fakeApp
 
         readonly property var notifications: fake
+        readonly property var clock: ({ "now": new Date() })
         readonly property var settings: ({ "notificationImagesEnabled": true })
         readonly property var layout: ({ "editing": false })
         property var looked: []

@@ -12,7 +12,8 @@ ButtonTile {
     progress: timer.active && !timer.over ? timer.progress : -1
     accent: timer.over || timer.paused ? Theme.sand : timer.kind === "break" ? Theme.mint : Theme.sea
     active: timer.active
-    actions: timer.active ? [
+    // Large enough, it has them all as buttons of their own.
+    actions: choosing ? [] : timer.active ? [
         {
             "glyph": "close",
             "text": i18n("Stop the timer"),
@@ -24,6 +25,49 @@ ButtonTile {
             "glyph": "cup",
             "text": i18n("Start a break"),
             "enabled": enabled,
+            "run": () => timer.start("break")
+        }
+    ]
+    choices: timer.over ? [
+        {
+            "glyph": timer.kind === "break" ? "focus" : "cup",
+            "text": timer.kind === "break" ? i18n("Focus") : i18n("Break"),
+            "run": () => timer.start(timer.kind === "break" ? "focus" : "break")
+        },
+        {
+            "glyph": "close",
+            "text": i18n("Done"),
+            "run": () => timer.stop()
+        }
+    ] : timer.active ? [
+        {
+            "glyph": timer.paused ? "play" : "pause",
+            "text": timer.paused ? i18n("Resume") : i18n("Pause"),
+            "run": () => timer.togglePause()
+        },
+        {
+            "glyph": "plus",
+            "text": i18n("Five more minutes"),
+            "label": i18nc("minutes", "%1 min", 5),
+            "run": () => timer.addMinutes(5)
+        },
+        {
+            "glyph": "close",
+            "text": i18n("Stop the timer"),
+            "label": i18n("Stop"),
+            "run": () => timer.stop()
+        }
+    ] : [
+        {
+            "glyph": "focus",
+            "text": i18np("Focus for %1 minute", "Focus for %1 minutes", timer.focusMinutes),
+            "label": i18nc("minutes", "%1 min", timer.focusMinutes),
+            "run": () => timer.start("focus")
+        },
+        {
+            "glyph": "cup",
+            "text": i18n("Start a break"),
+            "label": i18nc("minutes", "%1 min", timer.breakMinutes),
             "run": () => timer.start("break")
         }
     ]

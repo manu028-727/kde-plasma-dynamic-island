@@ -9,6 +9,9 @@ QtObject {
     readonly property bool hideInFullScreen: Plasmoid.configuration.hideInFullScreen !== false
     readonly property bool hideWhenIdle: Plasmoid.configuration.hideWhenIdle === true
 
+    // The heading of the control center, with the pencil beside it.
+    readonly property bool controlCenterTitle: Plasmoid.configuration.controlCenterTitle === true
+
     readonly property bool levelActivityEnabled: Plasmoid.configuration.levelActivityEnabled !== false
     readonly property bool alertActivityEnabled: Plasmoid.configuration.alertActivityEnabled !== false
     readonly property bool microphoneDotEnabled: Plasmoid.configuration.microphoneDotEnabled !== false

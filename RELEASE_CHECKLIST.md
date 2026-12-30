@@ -83,12 +83,16 @@ Use this before publishing a new GitHub release or KDE Store update.
 9. Test the control center:
 
    - open and close, click-to-focus, and outside-click dismissal
-   - power menu opens without closing the control center
+   - power menu opens without closing the control center, and lists only what the computer can do
+   - log out, restart and shut down bring up Plasma's own question (try it with pretend receivers, see `system/Session.qml`)
+   - with and without the title: editing from the button at the end, the right-click menu and the menu key, and the button for new notifications
+   - every tile at every size, with a long name, small and large text, and in Italian
+   - scrolling through the page with the pointer over the sliders: nothing changes but the page
    - edit mode save/cancel/reset
    - drag, drop-to-hide, adding from the tray, resize
    - tooltips next to their buttons, also after opening a device or the timer from its tile and going back
    - brightness and volume sliders, including a missing audio sink/backlight
-   - network tile: connected/disconnected Ethernet and Wi-Fi, networking disabled, multiple adapters, IPv6, refresh/settings buttons, and compact sizes
+   - network tile: connected/disconnected Ethernet and Wi-Fi, networking disabled, multiple adapters, IPv6, VPNs, the Wi-Fi switch, and compact sizes
    - Bluetooth and KDE Connect lists with more than three devices
    - KDE Connect with a phone, an iPhone and another computer: battery, going away and coming back, sending a file with progress, the clipboard, ringing, and a file for a device that has just gone away
    - connecting and disconnecting a Bluetooth device, and one that is out of reach
@@ -97,8 +101,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.8.6-beta
-    git push origin v0.8.6-beta
+    git tag v0.8.7-beta
+    git push origin v0.8.7-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

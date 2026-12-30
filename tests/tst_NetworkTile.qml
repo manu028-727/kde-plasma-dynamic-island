@@ -9,9 +9,13 @@ Item {
     width: 500
     height: 400
 
-    // Plasma normally provides this to every applet component.
-    function i18n(text) {
-        return text;
+    // Plasma normally provides these to every applet component.
+    function i18n(text, ...values) {
+        return values.reduce((result, value, i) => result.replace("%" + (i + 1), value), text);
+    }
+
+    function i18nc(context, text, ...values) {
+        return i18n(text, ...values);
     }
 
     // Stands in for main.qml.
@@ -20,7 +24,9 @@ Item {
 
         property bool networkingEnabled: true
         property int settingsOpened: 0
-        property int refreshes: 0
+        property int wifiSwitched: 0
+        property var vpns: []
+        property var vpnsClicked: []
         readonly property QtObject layout: QtObject {
             property bool editing: false
         }
@@ -31,8 +37,21 @@ Item {
                 "networkingDisabled": "Networking disabled"
             })
 
-            function refresh() {
-                testApp.refreshes++;
+            readonly property bool wifiEnabled: true
+            readonly property bool wifiAvailable: true
+            readonly property var vpns: testApp.vpns
+            readonly property string busyVpn: ""
+
+            function toggleWifi() {
+                testApp.wifiSwitched++;
+            }
+
+            function toggleVpn(vpn) {
+                testApp.vpnsClicked = testApp.vpnsClicked.concat(vpn.uuid);
+            }
+
+            function stateOfVpn(vpn) {
+                return vpn.active ? "Connected" : "Not connected";
             }
         }
         readonly property QtObject session: QtObject {
@@ -66,7 +85,17 @@ Item {
             testApp.layout.editing = false;
             testApp.networkingEnabled = true;
             testApp.settingsOpened = 0;
-            testApp.refreshes = 0;
+            testApp.wifiSwitched = 0;
+            testApp.vpnsClicked = [];
+            testApp.vpns = [{
+                "name": "Office",
+                "uuid": "one",
+                "active": false
+            }, {
+                "name": "Home",
+                "uuid": "two",
+                "active": true
+            }];
         }
 
         function find(item, matches) {
@@ -81,7 +110,7 @@ Item {
         }
 
         function button(tile, glyph) {
-            return find(tile, (item) => item.glyph === glyph && item !== tile);
+            return find(tile, (item) => item !== tile && item.glyph === glyph && item.tooltipText !== undefined);
         }
 
         function verifyBounds(item, tile) {
@@ -117,38 +146,61 @@ Item {
                 verifyBounds(tile.children[i], tile);
         }
 
+        function row(tile, title) {
+            return find(tile, (item) => item !== tile && item.chosen !== undefined && item.title === title);
+        }
+
         function test_connectionChange() {
             const tile = createTemporaryObject(tileComponent, testRoot);
-            compare([tile.active, tile.title, tile.detail], [true, "<b>A very long network name</b>", "192.0.2.1"]);
+            compare([tile.active, tile.title, tile.status, tile.count], [true, "Network", "<b>A very long network name</b>", 3]);
+            compare(row(tile, "<b>A very long network name</b>").detail, "Wi-Fi 100%  192.0.2.1");
             testApp.networkingEnabled = false;
-            compare([tile.active, tile.title, tile.glyph], [false, "Offline", "wifi-off"]);
+            compare([tile.active, tile.status, tile.glyph, tile.count], [false, "Offline", "wifi-off", 2]);
+        }
+
+        // Without room for rows, it says what is connected.
+        function test_small() {
+            const tile = createTemporaryObject(tileComponent, testRoot, { "width": 96, "height": 96 });
+            compare([tile.title, tile.status], ["<b>A very long network name</b>", "Wi-Fi 100%"]);
+            wait(30);
+            mouseClick(tile);
+            compare(testApp.settingsOpened, 1);
+            const button = find(tile, (item) => item !== tile && item.symbolOnly !== undefined);
+            button.forceActiveFocus();
+            keyClick(Qt.Key_Space);
+            compare(testApp.settingsOpened, 2);
+            compare(button.Accessible.name, "<b>A very long network name</b>");
+        }
+
+        function test_vpns() {
+            const tile = createTemporaryObject(tileComponent, testRoot, { "height": 200 });
+            wait(30);
+            verify(!row(tile, "Office").chosen);
+            verify(row(tile, "Home").chosen);
+            mouseClick(row(tile, "Office"));
+            const home = row(tile, "Home");
+            home.forceActiveFocus();
+            keyClick(Qt.Key_Space);
+            compare(testApp.vpnsClicked, ["one", "two"]);
+            // The row stays when something in it changes, and the keyboard with it.
+            testApp.vpns = [testApp.vpns[0], Object.assign({}, testApp.vpns[1], { "active": false })];
+            verify(home.activeFocus);
+            verify(!home.chosen);
         }
 
         function test_clicksAndEditMode() {
             const tile = createTemporaryObject(tileComponent, testRoot);
             wait(30);
-            mouseClick(tile, 30, tile.height - 20);
+            mouseClick(row(tile, "<b>A very long network name</b>"));
             compare(testApp.settingsOpened, 1);
-            const refresh = button(tile, "refresh");
-            const settings = button(tile, "settings");
-            verify(refresh && settings);
-            mouseClick(refresh);
-            compare([testApp.refreshes, testApp.settingsOpened], [1, 1]);
-            mouseClick(settings);
+            mouseClick(button(tile, "wifi"));
+            compare([testApp.wifiSwitched, testApp.settingsOpened], [1, 1]);
+            mouseClick(button(tile, "settings"));
             compare(testApp.settingsOpened, 2);
             testApp.layout.editing = true;
-            mouseClick(tile, 30, tile.height - 20);
-            // The buttons were made anew, switched off.
-            mouseClick(button(tile, "refresh"));
-            compare([testApp.refreshes, testApp.settingsOpened], [1, 2]);
-        }
-
-        function test_keyboard() {
-            const tile = createTemporaryObject(tileComponent, testRoot);
-            tile.forceActiveFocus();
-            keyClick(Qt.Key_Space);
-            compare(testApp.settingsOpened, 1);
-            compare(tile.Accessible.name, "<b>A very long network name</b>");
+            mouseClick(row(tile, "<b>A very long network name</b>"));
+            mouseClick(button(tile, "wifi"));
+            compare([testApp.wifiSwitched, testApp.settingsOpened], [1, 2]);
         }
     }
 }

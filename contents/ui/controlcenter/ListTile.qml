@@ -2,11 +2,12 @@ import QtQuick
 import ".."
 import "../theme"
 
-// A tile with a heading and rows below it. Small, it is only the symbol, with a number if
-// there is something to count.
+// A tile with a heading and rows below it. Without room for a row, it is a button like the other
+// tiles, with a number on its symbol if there is something to count.
 Item {
     id: tile
 
+    required property var app
     property string glyph: ""
     property string title: ""
     property string status: ""
@@ -24,7 +25,7 @@ Item {
     // How many rows fit, leaving a line for "more" if they don't all.
     readonly property int capacity: Math.max(1, Math.floor((height - headerHeight - 2 * Theme.tilePadding + Theme.px(4) - (count > fitting ? Theme.px(14) : 0)) / (rowHeight + rowGap)))
     readonly property int fitting: Math.max(1, Math.floor((height - headerHeight - 2 * Theme.tilePadding + Theme.px(4)) / (rowHeight + rowGap)))
-    readonly property bool symbolOnly: width < Theme.px(140) || height < Theme.px(100)
+    readonly property bool full: width >= Theme.px(140) && height >= Theme.px(100)
     default property alias rows: list.data
     // Which of them is the first one shown, when there are more than fit.
     property int first: 0
@@ -42,20 +43,37 @@ Item {
     }
     onCapacityChanged: first = 0
 
+    // Without room for its rows.
     signal symbolClicked()
 
-    MouseArea {
+    Accessible.role: Accessible.Grouping
+    Accessible.name: title
+    Accessible.description: status
+    Accessible.ignored: !full
+
+    Loader {
         anchors.fill: parent
-        enabled: tile.symbolOnly
-        onClicked: tile.symbolClicked()
+        active: !tile.full
+        sourceComponent: ButtonTile {
+            app: tile.app
+            glyph: tile.glyph
+            title: tile.title
+            subtitle: tile.status
+            active: tile.active
+            accent: tile.accent
+            badge: tile.badge
+            actions: tile.actions
+            onTriggered: tile.symbolClicked()
+        }
     }
 
     Rectangle {
         id: circle
 
-        x: tile.symbolOnly ? (tile.width - width) / 2 : Theme.tilePadding
-        y: tile.symbolOnly ? (tile.height - height) / 2 : Theme.tilePadding
-        width: tile.symbolOnly ? Math.max(Theme.px(24), Math.min(Theme.px(40), tile.width - Theme.px(10), tile.height - Theme.px(10))) : tile.headerHeight
+        visible: tile.full
+        x: Theme.tilePadding
+        y: Theme.tilePadding
+        width: tile.headerHeight
         height: width
         radius: width / 2
         color: tile.active ? tile.accent : Theme.raised
@@ -68,28 +86,8 @@ Item {
         }
     }
 
-    Rectangle {
-        visible: tile.symbolOnly && tile.badge > 0
-        x: circle.x + circle.width - width * 0.6
-        y: circle.y - Theme.px(3)
-        width: Math.max(Theme.px(17), number.implicitWidth + Theme.px(9))
-        height: Theme.px(17)
-        radius: height / 2
-        color: Theme.text
-
-        PlasmaLabel {
-            id: number
-
-            anchors.centerIn: parent
-            text: tile.badge
-            color: Theme.ink
-            font.pixelSize: Theme.fontSmall
-            font.weight: Font.Bold
-        }
-    }
-
     Column {
-        visible: !tile.symbolOnly
+        visible: tile.full
         anchors.left: circle.right
         anchors.leftMargin: Theme.px(10)
         anchors.right: corner.left
@@ -99,6 +97,7 @@ Item {
         PlasmaLabel {
             width: parent.width
             text: tile.title
+            textFormat: Text.PlainText
             color: Theme.text
             font.pixelSize: Theme.fontPill
             font.weight: Font.DemiBold
@@ -110,6 +109,7 @@ Item {
             width: parent.width
             visible: text.length > 0
             text: tile.status
+            textFormat: Text.PlainText
             color: Theme.textMuted
             font.pixelSize: Theme.fontSmall
             elide: Text.ElideRight
@@ -123,14 +123,14 @@ Item {
         anchors.right: parent.right
         anchors.rightMargin: Theme.px(8)
         anchors.verticalCenter: circle.verticalCenter
-        visible: !tile.symbolOnly
+        visible: tile.full
         actions: tile.width >= Theme.px(190) ? tile.actions : tile.actions.slice(0, 1)
     }
 
     Column {
         id: list
 
-        visible: !tile.symbolOnly && tile.count > 0
+        visible: tile.full && tile.count > 0
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: circle.bottom
@@ -143,7 +143,7 @@ Item {
     MouseArea {
         id: more
 
-        visible: !tile.symbolOnly && tile.count > tile.capacity
+        visible: tile.full && tile.count > tile.capacity
         anchors.right: parent.right
         anchors.rightMargin: Theme.px(6)
         anchors.bottom: parent.bottom
@@ -184,7 +184,7 @@ Item {
     }
 
     PlasmaLabel {
-        visible: !tile.symbolOnly && tile.count === 0
+        visible: tile.full && tile.count === 0
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: circle.bottom

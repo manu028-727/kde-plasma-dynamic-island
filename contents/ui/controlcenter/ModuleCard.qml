@@ -41,6 +41,11 @@ Rectangle {
         }
     }
 
+    readonly property alias tile: tile
+
+    // A right click, or the menu key while something in the tile has the focus.
+    signal menuWanted()
+
     // Already heard, when it gets the focus back after a step.
     property bool explained: false
 
@@ -66,8 +71,14 @@ Rectangle {
     Accessible.ignored: !editing
     Accessible.name: app.layout.names[moduleId]
     Accessible.description: explained ? "" : i18n("Arrow keys move it, Shift and arrow keys resize it, Delete hides it.")
-    Keys.enabled: editing
-    Keys.onPressed: (event) => press(event)
+    Keys.onPressed: (event) => {
+        if (editing) {
+            press(event);
+        } else if (event.key === Qt.Key_Menu) {
+            menuWanted();
+            event.accepted = true;
+        }
+    }
     Component.onCompleted: {
         waking = false;
         settle();
@@ -123,9 +134,17 @@ Rectangle {
     // A click beside a button, or on one that is switched off, must not close the island.
     MouseArea {
         anchors.fill: parent
+        acceptedButtons: Qt.LeftButton | Qt.RightButton
+        onClicked: (mouse) => {
+            if (mouse.button === Qt.RightButton)
+                card.menuWanted();
+
+        }
     }
 
     ModuleTile {
+        id: tile
+
         anchors.fill: parent
         app: card.app
         moduleId: card.moduleId

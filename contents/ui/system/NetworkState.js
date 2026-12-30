@@ -41,6 +41,19 @@ function parseWifi(text) {
     return networks;
 }
 
+// The VPNs that are set up, connected or not.
+function parseVpns(text) {
+    const vpns = [];
+    const lines = String(text || "").split("\n");
+    for (let i = 0; i < lines.length; ++i) {
+        const fields = splitFields(lines[i]);
+        if (fields.length < 4 || !fields[1] || fields[2] !== "vpn" && fields[2] !== "wireguard")
+            continue;
+        vpns.push({ "name": fields[0] || fields[1], "uuid": fields[1], "active": fields[3] === "yes" });
+    }
+    return vpns.sort(function(left, right) { return left.name.localeCompare(right.name); });
+}
+
 function connectionRank(connection) {
     if (connection.type === "ethernet")
         return 0;
@@ -114,9 +127,22 @@ function summarize(devices, addresses, wifi, networkingEnabled, wirelessEnabled,
         const ip = addressFor(addresses, connection.device);
         return connectionTitle(connection, words) + " " + connection.name + (ip ? "\n" + connection.device + " " + ip : "");
     });
+    // For a list. VPNs have one of their own, and local bridges are nobody's business.
+    const listed = connections.filter(function(connection) {
+        return connectionRank(connection) < 3;
+    }).map(function(connection) {
+        const point = connection.type !== "wifi" ? null : wifi.find(function(network) { return network.active && network.device === connection.device; });
+        return {
+            "glyph": connection.type === "ethernet" ? "ethernet" : connection.type === "wifi" ? "wifi" : "network",
+            "name": connection.name,
+            "kind": connectionTitle(connection, words) + (point && point.signal >= 0 ? " " + point.signal + "%" : ""),
+            "address": addressFor(addresses, connection.device)
+        };
+    });
     const nothing = !networkingEnabled ? words.networkingDisabled : wirelessEnabled ? words.noConnection : words.wifiDisabled;
     return {
         "connected": primary !== null,
+        "connections": listed,
         "title": title,
         "summary": primary ? primary.name : networkingEnabled ? words.disconnected : words.offline,
         "address": address,

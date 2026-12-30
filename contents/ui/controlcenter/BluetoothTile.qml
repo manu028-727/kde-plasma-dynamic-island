@@ -6,7 +6,6 @@ import "../theme"
 ListTile {
     id: tile
 
-    required property var app
     readonly property var bluetooth: app.bluetooth
 
     glyph: "bluetooth"
@@ -32,9 +31,6 @@ ListTile {
         }
     ]
     onSymbolClicked: app.session.openSettings("bluetooth")
-    Accessible.role: Accessible.Grouping
-    Accessible.name: title
-    Accessible.description: status
 
     Repeater {
         model: tile.pageOf(tile.bluetooth.paired)
@@ -47,6 +43,8 @@ ListTile {
             enabled: !tile.app.layout.editing
             chosen: modelData.connected
             waiting: modelData.address === tile.bluetooth.busyAddress
+            glyph: modelData.glyph
+            level: modelData.battery >= 0 ? modelData.battery / 100 : -1
             title: modelData.name
             detail: tile.bluetooth.stateOf(modelData)
             onClicked: tile.bluetooth.toggleDevice(modelData.address)

@@ -70,6 +70,9 @@ PlasmoidItem {
     property string wantedTile: ""
     // How far down it is. It comes back like that from something that was opened in it.
     property real controlCenterScroll: 0
+    // When it last moved, or was told to: the wheel belongs to it until it has come to rest, and
+    // not to a slider that gets under the pointer on the way.
+    property double scrolledAt: 0
 
     // For a screen reader: what only the island shows. PillGestures.qml passes it on.
     signal said(string text)
@@ -543,12 +546,15 @@ PlasmoidItem {
 
     Power {
         id: power
+
+        clock: root.clock
     }
 
     Session {
         id: session
 
         commands: commandRunner
+        clock: root.clock
         onLeaving: island.vanish()
     }
 

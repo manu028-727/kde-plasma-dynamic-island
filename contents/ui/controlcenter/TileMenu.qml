@@ -1,0 +1,43 @@
+import QtQuick
+import QtQuick.Controls as QQC2
+import ".."
+
+// The menu of a right click on a tile. Small tiles have no room for buttons, so what these would
+// do is here, and with it the way to edit the tiles.
+QQC2.Menu {
+    id: menu
+
+    required property var app
+    // Those of the tile: { glyph, text, run }
+    property var actions: []
+
+    onAboutToShow: app.island.menuOpen = true
+    onAboutToHide: app.island.menuOpen = false
+
+    Instantiator {
+        model: menu.actions.length
+
+        delegate: PlasmaMenuItem {
+            required property int index
+            readonly property var entry: menu.actions[index] ?? null
+
+            text: entry?.text ?? ""
+            enabled: entry?.enabled ?? true
+            onTriggered: entry.run()
+        }
+
+        onObjectAdded: (index, object) => menu.insertItem(index, object)
+        onObjectRemoved: (index, object) => menu.removeItem(object)
+    }
+
+    QQC2.MenuSeparator {
+        visible: menu.actions.length > 0
+        height: visible ? implicitHeight : 0
+    }
+
+    PlasmaMenuItem {
+        text: i18n("Edit tiles")
+        icon.name: "document-edit"
+        onTriggered: menu.app.layout.beginEdit()
+    }
+}

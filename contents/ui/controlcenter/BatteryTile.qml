@@ -9,6 +9,7 @@ ButtonTile {
     progress: power.hasBattery ? power.percent / 100 : -1
     accent: power.low ? Theme.coral : Theme.mint
     active: !power.hasBattery
+    detail: power.remainingText
     actions: [
         {
             "glyph": "settings",

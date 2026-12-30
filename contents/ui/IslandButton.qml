@@ -17,6 +17,7 @@ Item {
     property bool checkable: false
     property bool checked: false
     property color checkedColor: Theme.sea
+    property color glyphColor: Theme.text
     // Reached with the Tab key, not with a click.
     readonly property bool focusedByKeyboard: activeFocus && mouse.byKeyboard
 
@@ -61,7 +62,7 @@ Item {
         anchors.centerIn: parent
         name: button.glyph
         size: Math.round(button.height * 0.54)
-        color: button.emphasized ? Theme.ink : !button.checkable ? Theme.text : button.checked ? button.checkedColor : Theme.textMuted
+        color: button.emphasized ? Theme.ink : !button.checkable ? button.glyphColor : button.checked ? button.checkedColor : Theme.textMuted
     }
 
     MouseArea {
@@ -78,6 +79,12 @@ Item {
             button.forceActiveFocus();
         }
         onClicked: button.clicked()
+    }
+
+    Behavior on opacity {
+        NumberAnimation {
+            duration: Theme.quickDuration
+        }
     }
 
     onFocusChanged: {

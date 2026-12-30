@@ -39,6 +39,7 @@ KCM.SimpleKCM {
     property alias cfg_notificationPopupDurationSeconds: notificationPopupDurationSeconds.value
     property alias cfg_ongoingPopupDurationSeconds: ongoingPopupDurationSeconds.value
     property string cfg_controlCenterLayoutJson: ""
+    property alias cfg_controlCenterTitle: controlCenterTitle.checked
 
     Kirigami.FormLayout {
         Kirigami.Separator {
@@ -355,6 +356,13 @@ KCM.SimpleKCM {
             Kirigami.FormData.label: i18n("Control center")
         }
 
+        PlasmaCheckBox {
+            id: controlCenterTitle
+
+            Kirigami.FormData.label: i18n("Title:")
+            text: i18n("Show it above the tiles")
+        }
+
         QQC2.Button {
             Kirigami.FormData.label: i18n("Tiles:")
             text: i18n("Back to the default layout")
@@ -365,7 +373,7 @@ KCM.SimpleKCM {
         }
 
         Hint {
-            text: i18n("To arrange the tiles, double-click the island and then click the pencil.")
+            text: i18n("To arrange the tiles, double-click the island to open the control center, then right-click a tile and choose Edit tiles.")
         }
     }
 

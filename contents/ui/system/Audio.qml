@@ -1,4 +1,5 @@
 import QtQuick
+import "DeviceKind.js" as DeviceKind
 
 // The volume of the default output.
 Item {
@@ -41,6 +42,10 @@ Item {
         return device?.description || device?.name || "";
     }
 
+    function glyphOf(device) {
+        return DeviceKind.outputGlyph(device);
+    }
+
     function useOutput(device) {
         device.default = true;
     }
@@ -58,6 +63,12 @@ Item {
 
     function appOf(stream) {
         return stream?.client?.name || stream?.name || "";
+    }
+
+    // The name of an icon. Many applications don't tell theirs, but it is often called like them.
+    function iconOf(stream) {
+        const about = stream?.client?.properties ?? {};
+        return stream?.iconName || about["application.icon_name"] || about["application.process.binary"] || "audio-volume-high";
     }
 
     function percentOf(stream) {

@@ -98,3 +98,17 @@ test('stale access points alone and addresses from disconnected interfaces are h
     assert.equal(result.wifiSignal, -1);
     assert.equal(result.wifiSummary, 'Not connected');
 });
+
+test('VPNs are listed by name, connected or not, and nothing else is', () => {
+    const vpns = network.parseVpns('Home:1:802-11-wireless:yes\nWork\\: office:2:vpn:no\nCabin:3:wireguard:yes\nvirbr0:4:bridge:yes\n\nbroken');
+    assert.deepEqual(JSON.parse(JSON.stringify(vpns)), [{ name: 'Cabin', uuid: '3', active: true }, { name: 'Work: office', uuid: '2', active: false }]);
+    assert.equal(network.parseVpns('').length, 0);
+});
+
+test('the list has every real connection, with its address, and no local bridges', () => {
+    const { connections } = state(`${wifiDevice}\n${wiredDevice}\nbridge:virbr0:connected (externally):virbr0`, 'GENERAL.DEVICE:eth0\nIP4.ADDRESS[1]:192.0.2.7/24', '*:Home:80:wlan0');
+    assert.deepEqual(JSON.parse(JSON.stringify(connections)), [
+        { glyph: 'ethernet', name: 'Office', kind: 'Wired', address: '192.0.2.7' },
+        { glyph: 'wifi', name: 'Home', kind: 'Wi-Fi 80%', address: '' }
+    ]);
+});

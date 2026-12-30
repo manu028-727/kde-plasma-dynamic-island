@@ -2,6 +2,39 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.8.7
+
+More in every tile, and more room for them.
+
+### New
+
+- **User and power:** lock and sleep have buttons of their own, and log out, restart and shut down too when the tile is three rows high. It shows the full name, if there is one, and how long the computer has been on. The menu can also switch the user and open the user settings.
+- **Right-click a tile** for what its small buttons do, and to edit the tiles. That also works for small tiles, which have no room for buttons, and with the menu key.
+- **Network:** a list of the connections, with the VPNs that are set up. A click connects or disconnects one. Wi-Fi can be switched on and off from here.
+- **Settings:** a larger tile has shortcuts to the display, sound, network, Bluetooth, appearance, power and notification settings, and to those of the island.
+- **Timers and power mode:** larger tiles have buttons for the usual times and for each mode.
+- **Media:** the progress bar is also there when the tile is two rows high, and the tile has a little of the cover's colour.
+- **Notifications:** each one says when it came. With room to spare, there are two lines of its text.
+- **KDE Connect:** play and pause what is playing on a device, right in the list.
+- **Battery:** how long it lasts, or takes to be full.
+- Bluetooth devices and sound outputs have a symbol for what they are, and a ring for the battery. App volumes have the icon of the app.
+- The volume and brightness sliders show their value, also when they are small. A click on the symbol mutes.
+
+### Changed
+
+- The control center has no title any more, so there is more room for the tiles. A setting brings it back, and the pencil with it. Without it, **Edit tiles** is below the last tile and in the right-click menu, and a button says when there are new notifications further down.
+- Restart, shut down and log out go through Plasma: it asks first, unless that is switched off in its settings, and applications can save. Before, restart and shut down happened at once.
+- What the computer can't do, such as hibernating, is no longer in the menu.
+- Wide tiles that are only one or two rows high say what they are, instead of showing only a symbol.
+- The network tile keeps itself up to date and has no refresh button any more.
+
+### Fixed
+
+- Scrolling through the control center changed the volume, the brightness or the microphone when their slider came under the pointer. On a touchpad, scrolling on a slider went much too far.
+- Pressing a small button in the corner of a tile with the keyboard could lose the focus.
+- Tiles for notifications and KDE Connect did nothing on a click when they were too small for their list.
+- The audio settings opened nothing without PulseAudio Volume Control. They open Plasma's own page then.
+
 ## 0.8.6
 
 ### Fixed

@@ -10,16 +10,39 @@ Item {
     required property var media
     readonly property bool pictureOnly: width < Theme.px(140) || height < Theme.px(62)
     readonly property bool large: !pictureOnly && height >= Theme.px(130) && width >= Theme.px(190)
+    // The song's position fits below the picture.
+    readonly property bool timed: !pictureOnly && media.active && media.length > 0 && (large || height >= Theme.px(90) && width >= Theme.px(190))
     readonly property int pictureSize: pictureOnly ? Math.min(width, height) - Theme.px(16) : large ? Theme.px(56) : Math.min(Theme.px(56), height - 2 * Theme.tilePadding)
 
     Accessible.role: Accessible.Grouping
     Accessible.name: media.active ? media.title + ". " + media.subtitle : i18n("No activity")
 
+    // A little of the picture's colour.
+    Rectangle {
+        anchors.fill: parent
+        radius: Math.min(Theme.radiusTile, width / 2, height / 2)
+        opacity: tile.media.active && !tile.pictureOnly ? 1 : 0
+
+        gradient: Gradient {
+            orientation: Gradient.Horizontal
+
+            GradientStop {
+                position: 0
+                color: Qt.alpha(tile.media.accent, 0.2)
+            }
+
+            GradientStop {
+                position: 0.8
+                color: Qt.alpha(tile.media.accent, 0.03)
+            }
+        }
+    }
+
     Artwork {
         id: picture
 
         x: tile.pictureOnly ? (tile.width - width) / 2 : Theme.tilePadding
-        y: tile.large && tile.media.active ? Theme.tilePadding : (tile.height - height) / 2
+        y: tile.timed || tile.large && tile.media.active ? Theme.tilePadding : (tile.height - height) / 2
         width: tile.pictureSize
         height: width
         radius: Theme.radiusPicture
@@ -74,7 +97,7 @@ Item {
         visible: !tile.pictureOnly && !tile.large && tile.media.active && tile.width >= Theme.px(250)
         anchors.right: parent.right
         anchors.rightMargin: Theme.px(8)
-        anchors.verticalCenter: parent.verticalCenter
+        anchors.verticalCenter: picture.verticalCenter
         small: true
         media: tile.media
     }
@@ -82,7 +105,7 @@ Item {
     SeekBar {
         id: progress
 
-        visible: tile.large && tile.media.active && tile.media.length > 0
+        visible: tile.timed
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: picture.bottom

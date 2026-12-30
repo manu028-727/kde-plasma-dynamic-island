@@ -1,4 +1,5 @@
 import QtQuick
+import "DeviceKind.js" as DeviceKind
 
 // The Bluetooth adapter and what is connected to it.
 Item {
@@ -14,12 +15,13 @@ Item {
     }))
     readonly property var names: devices.map((device) => device.name)
 
-    // All that are paired, the connected ones first: { name, address, battery, connected }
+    // All that are paired, the connected ones first: { name, address, battery, connected, glyph }
     readonly property var paired: Array.from(backend.item?.paired ?? []).map((device) => ({
         "name": device.name,
         "address": device.address,
         "battery": device.connected ? device.battery?.percentage ?? -1 : -1,
-        "connected": device.connected
+        "connected": device.connected,
+        "glyph": DeviceKind.glyphFor(device.icon)
     })).sort((left, right) => right.connected - left.connected || left.name.localeCompare(right.name))
     // The one that is being connected or disconnected, and the one where that went wrong.
     property string busyAddress: ""

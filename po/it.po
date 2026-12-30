@@ -107,12 +107,17 @@ msgstr "Mostra %1"
 
 #: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
 #: contents/ui/activities/TimerExpanded.qml
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml
 msgid "Resume"
 msgstr "Riprendi"
 
 #: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
 #: contents/ui/activities/MediaControls.qml
 #: contents/ui/activities/TimerExpanded.qml
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/KdeConnectTile.qml
+#: contents/ui/controlcenter/TimerTile.qml
 msgid "Pause"
 msgstr "Pausa"
 
@@ -139,6 +144,7 @@ msgid "Previous"
 msgstr "Precedente"
 
 #: contents/ui/activities/MediaControls.qml
+#: contents/ui/controlcenter/KdeConnectTile.qml
 msgid "Play"
 msgstr "Riproduci"
 
@@ -192,6 +198,8 @@ msgid "Sent later"
 msgstr "Invio più tardi"
 
 #: contents/ui/activities/TimerExpanded.qml
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml
 msgid "Five more minutes"
 msgstr "Altri cinque minuti"
 
@@ -202,6 +210,8 @@ msgid "Stop the timer"
 msgstr "Ferma il timer"
 
 #: contents/ui/activities/TimerExpanded.qml
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml
 msgid "Done"
 msgstr "Fatto"
 
@@ -223,6 +233,7 @@ msgstr "Concentrazione, %1 min"
 
 #: contents/ui/activities/TimerSetup.qml contents/ui/configGeneral.qml
 #: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml
 msgid "%1 minute"
 msgid_plural "%1 minutes"
 msgstr[0] "%1 minuto"
@@ -517,6 +528,14 @@ msgid "Control center"
 msgstr "Centro di controllo"
 
 #: contents/ui/configGeneral.qml
+msgid "Title:"
+msgstr "Titolo:"
+
+#: contents/ui/configGeneral.qml
+msgid "Show it above the tiles"
+msgstr "Mostralo sopra i riquadri"
+
+#: contents/ui/configGeneral.qml
 msgid "Tiles:"
 msgstr "Riquadri:"
 
@@ -526,8 +545,8 @@ msgid "Back to the default layout"
 msgstr "Torna alla disposizione predefinita"
 
 #: contents/ui/configGeneral.qml
-msgid "To arrange the tiles, double-click the island and then click the pencil."
-msgstr "Per disporre i riquadri, fai doppio clic sull'isola e poi clic sulla matita."
+msgid "To arrange the tiles, double-click the island to open the control center, then right-click a tile and choose Edit tiles."
+msgstr "Per disporre i riquadri, fai doppio clic sull'isola per aprire il centro di controllo, poi fai clic con il tasto destro su un riquadro e scegli Modifica i riquadri."
 
 #: contents/ui/configGeneral.qml
 msgid "%1 second"
@@ -598,6 +617,8 @@ msgid "Bluetooth settings"
 msgstr "Impostazioni Bluetooth"
 
 #: contents/ui/controlcenter/ControlCenterPage.qml
+#: contents/ui/controlcenter/TileMenu.qml
+#: contents/ui/controlcenter/UserPowerTile.qml
 #: contents/ui/island/IslandSurface.qml
 msgid "Edit tiles"
 msgstr "Modifica i riquadri"
@@ -652,7 +673,8 @@ msgstr "Luminosità"
 msgid "Wi-Fi"
 msgstr "Wi-Fi"
 
-#: contents/ui/controlcenter/ControlLayout.qml contents/ui/system/Network.qml
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/NetworkTile.qml contents/ui/system/Network.qml
 msgid "Network"
 msgstr "Rete"
 
@@ -734,6 +756,28 @@ msgstr "Fai clic per iniziare"
 #: contents/ui/controlcenter/FocusTile.qml
 msgid "Start a break"
 msgstr "Inizia una pausa"
+
+#: contents/ui/controlcenter/FocusTile.qml contents/ui/system/FocusTimer.qml
+msgid "Break"
+msgstr "Pausa"
+
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/system/Clock.qml
+#: contents/ui/system/NotificationCenter.qml
+msgctxt "minutes"
+msgid "%1 min"
+msgstr "%1 min"
+
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Stop"
+msgstr "Ferma"
+
+#: contents/ui/controlcenter/FocusTile.qml contents/ui/pill/PillMenu.qml
+msgid "Focus for %1 minute"
+msgid_plural "Focus for %1 minutes"
+msgstr[0] "Concentrazione per %1 minuto"
+msgstr[1] "Concentrazione per %1 minuti"
 
 #: contents/ui/controlcenter/HiddenTiles.qml
 msgid "Let go to hide this tile"
@@ -882,9 +926,22 @@ msgstr "Temi globali"
 msgid "System"
 msgstr "Sistema"
 
+#: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/NotificationsTile.qml
+msgid "Notification settings"
+msgstr "Impostazioni delle notifiche"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Settings of the island"
+msgstr "Impostazioni dell'isola"
+
 #: contents/ui/controlcenter/NetworkTile.qml
-msgid "Refresh network status"
-msgstr "Aggiorna lo stato della rete"
+msgid "Switch Wi-Fi off"
+msgstr "Disattiva il Wi-Fi"
+
+#: contents/ui/controlcenter/NetworkTile.qml
+msgid "Switch Wi-Fi on"
+msgstr "Attiva il Wi-Fi"
 
 #: contents/ui/controlcenter/NotificationRow.qml
 #: contents/ui/controlcenter/NotificationsTile.qml
@@ -932,10 +989,6 @@ msgstr "Elimina le notifiche"
 #: contents/ui/controlcenter/NotificationsTile.qml
 msgid "All notifications"
 msgstr "Tutte le notifiche"
-
-#: contents/ui/controlcenter/NotificationsTile.qml
-msgid "Notification settings"
-msgstr "Impostazioni delle notifiche"
 
 #: contents/ui/controlcenter/OutputsTile.qml
 msgid "Sound output"
@@ -986,6 +1039,15 @@ msgstr "Impostane uno"
 msgid "Click to set it"
 msgstr "Fai clic per impostarlo"
 
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Set another one"
+msgstr "Imposta un altro tempo"
+
+#: contents/ui/controlcenter/TimerTile.qml
+msgctxt "another number of minutes"
+msgid "Other"
+msgstr "Altro"
+
 #: contents/ui/controlcenter/UserPowerTile.qml
 msgid "User"
 msgstr "Utente"
@@ -993,10 +1055,6 @@ msgstr "Utente"
 #: contents/ui/controlcenter/UserPowerTile.qml
 msgid "KDE Plasma"
 msgstr "KDE Plasma"
-
-#: contents/ui/controlcenter/UserPowerTile.qml
-msgid "Power options"
-msgstr "Opzioni di spegnimento"
 
 #: contents/ui/controlcenter/UserPowerTile.qml
 msgid "Lock"
@@ -1007,24 +1065,36 @@ msgid "Sleep"
 msgstr "Sospendi"
 
 #: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Log out"
+msgstr "Esci"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Restart"
+msgstr "Riavvia"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Shut down"
+msgstr "Spegni"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Power options"
+msgstr "Opzioni di spegnimento"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
 msgid "System Settings"
 msgstr "Impostazioni di sistema"
 
 #: contents/ui/controlcenter/UserPowerTile.qml
-msgid "Logout"
-msgstr "Chiudi sessione"
+msgid "Switch user"
+msgstr "Cambia utente"
 
 #: contents/ui/controlcenter/UserPowerTile.qml
 msgid "Hibernate"
 msgstr "Iberna"
 
 #: contents/ui/controlcenter/UserPowerTile.qml
-msgid "Reboot"
-msgstr "Riavvia"
-
-#: contents/ui/controlcenter/UserPowerTile.qml
-msgid "Shutdown"
-msgstr "Spegni"
+msgid "User settings"
+msgstr "Impostazioni utente"
 
 #: contents/ui/island/IslandSurface.qml contents/ui/main.qml
 #: contents/ui/pill/PillGestures.qml contents/ui/windows/FloatingWindow.qml
@@ -1081,12 +1151,6 @@ msgid "Swap pill and bubble"
 msgstr "Scambia pillola e bolla"
 
 #: contents/ui/pill/PillMenu.qml
-msgid "Focus for %1 minute"
-msgid_plural "Focus for %1 minutes"
-msgstr[0] "Concentrazione per %1 minuto"
-msgstr[1] "Concentrazione per %1 minuti"
-
-#: contents/ui/pill/PillMenu.qml
 msgid "Stop the plain timer"
 msgstr "Ferma il timer semplice"
 
@@ -1141,15 +1205,15 @@ msgstr "%1% rimanente"
 msgid "Connected"
 msgstr "Connesso"
 
-#: contents/ui/system/Bluetooth.qml
+#: contents/ui/system/Bluetooth.qml contents/ui/system/Network.qml
 msgid "Disconnecting…"
 msgstr "Disconnessione…"
 
-#: contents/ui/system/Bluetooth.qml
+#: contents/ui/system/Bluetooth.qml contents/ui/system/Network.qml
 msgid "Connecting…"
 msgstr "Connessione…"
 
-#: contents/ui/system/Bluetooth.qml
+#: contents/ui/system/Bluetooth.qml contents/ui/system/Network.qml
 msgid "Could not connect"
 msgstr "Connessione non riuscita"
 
@@ -1206,6 +1270,26 @@ msgctxt "a short date, as in Mon 28 Dec"
 msgid "ddd d MMM"
 msgstr "ddd d MMM"
 
+#: contents/ui/system/Clock.qml
+msgctxt "days"
+msgid "%1 d"
+msgstr "%1 g"
+
+#: contents/ui/system/Clock.qml
+msgctxt "hours"
+msgid "%1 h"
+msgstr "%1 h"
+
+#: contents/ui/system/Clock.qml
+msgctxt "days and hours"
+msgid "%1 d %2 h"
+msgstr "%1 g %2 h"
+
+#: contents/ui/system/Clock.qml
+msgctxt "hours and minutes"
+msgid "%1 h %2 min"
+msgstr "%1 h %2 min"
+
 #: contents/ui/system/FocusTimer.qml
 msgid "Time is up"
 msgstr "Tempo scaduto"
@@ -1213,10 +1297,6 @@ msgstr "Tempo scaduto"
 #: contents/ui/system/FocusTimer.qml
 msgid "Break is over"
 msgstr "Pausa finita"
-
-#: contents/ui/system/FocusTimer.qml
-msgid "Break"
-msgstr "Pausa"
 
 #: contents/ui/system/FocusTimer.qml
 msgid "%1 minute is over"
@@ -1357,6 +1437,16 @@ msgstr "Wi-Fi disattivato"
 msgid "Networking disabled"
 msgstr "Rete disattivata"
 
+#: contents/ui/system/Network.qml
+msgctxt "a VPN"
+msgid "VPN, connected"
+msgstr "VPN, connessa"
+
+#: contents/ui/system/Network.qml
+msgctxt "a VPN"
+msgid "VPN, not connected"
+msgstr "VPN, non connessa"
+
 #: contents/ui/system/NotificationCenter.qml
 msgid "Quiet"
 msgstr "Tutto tranquillo"
@@ -1365,6 +1455,11 @@ msgstr "Tutto tranquillo"
 msgctxt "%1 is \"12 notifications\""
 msgid "%1, %2 new"
 msgstr "%1, %2 nuove"
+
+#: contents/ui/system/NotificationCenter.qml
+msgctxt "a notification that has just come"
+msgid "now"
+msgstr "ora"
 
 #: contents/ui/system/NotificationCenter.qml
 msgid "Notification"
@@ -1437,6 +1532,16 @@ msgid "AC"
 msgstr "Rete elettrica"
 
 #: contents/ui/system/Power.qml
+msgctxt "the battery, %1 is a time like 3 h 20 min"
+msgid "Full in %1"
+msgstr "Carica tra %1"
+
+#: contents/ui/system/Power.qml
+msgctxt "the battery, %1 is a time like 3 h 20 min"
+msgid "%1 left"
+msgstr "%1 rimanenti"
+
+#: contents/ui/system/Power.qml
 #, javascript-format
 msgid "Battery %1%, charging"
 msgstr "Batteria %1%, in carica"
@@ -1452,3 +1557,8 @@ msgstr "Risparmio"
 #: contents/ui/system/Power.qml
 msgid "Balanced"
 msgstr "Bilanciato"
+
+#: contents/ui/system/Session.qml
+msgctxt "the computer, %1 is a time like 3 h 20 min"
+msgid "On for %1"
+msgstr "Acceso da %1"

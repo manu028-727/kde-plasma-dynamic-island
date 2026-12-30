@@ -8,7 +8,6 @@ import "../theme"
 ListTile {
     id: tile
 
-    required property var app
     readonly property var notifications: app.notifications
     readonly property var groups: Rules.groups(notifications.kept, notifications.isNew)
     // The application whose notifications are shown, "" for all.
@@ -79,7 +78,14 @@ ListTile {
     count: entries.length
     badge: notifications.count
     emptyText: i18n("No notifications")
-    rowHeight: Math.max(Theme.px(48), Theme.line(31) + Theme.px(8))
+    // With room to spare, there is more of the text.
+    readonly property int lowRow: Math.max(Theme.px(48), Theme.line(31) + Theme.px(8))
+    readonly property int highRow: lowRow + Theme.line(15)
+    readonly property bool spacious: count * (highRow + rowGap) <= height - headerHeight - 2 * Theme.tilePadding + Theme.px(4)
+
+    rowHeight: spacious ? highRow : lowRow
+    // Too small for the list: the newest one, or where they are set up.
+    onSymbolClicked: notifications.count > 0 ? app.lookAt(notifications.kept[0].key) : app.session.openSettings("notifications")
     actions: [
         {
             "glyph": "trash",
@@ -99,9 +105,6 @@ ListTile {
     ]
     // Its last one is gone. A new one shall not open it again.
     onInsideChanged: Qt.callLater(forgetGroup)
-    Accessible.role: Accessible.Grouping
-    Accessible.name: title
-    Accessible.description: status
 
     Repeater {
         id: list
@@ -116,6 +119,7 @@ ListTile {
             entry: list.page[index] ?? nothing
             width: parent.width
             height: tile.rowHeight
+            lines: tile.spacious ? 2 : 1
             app: tile.app
             enabled: !tile.app.layout.editing
             onUnfolded: (byKeyboard) => tile.enter(entry.id, byKeyboard)

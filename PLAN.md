@@ -1,6 +1,6 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 and updated with 0.8.6 (30 December 2026). There are no dates: a version is released when its "Done when" list is true.
+Written after 0.6.0 and updated with 0.8.7 (30 December 2026). There are no dates: a version is released when its "Done when" list is true.
 
 | Version | What it is about |
 | --- | --- |
@@ -8,6 +8,7 @@ Written after 0.6.0 and updated with 0.8.6 (30 December 2026). There are no date
 | 0.8.0 | Phones and computers from KDE Connect: battery, and a view for each. Done, see the [changelog](CHANGELOG.md). |
 | 0.8.1 | What plays on another device is shown with that device, not in the pill. Done, see the [changelog](CHANGELOG.md). |
 | 0.8.2 | Dropping files, links and text on the island to send them, also to a phone that isn't there yet. Done, see the [changelog](CHANGELOG.md). |
+| 0.8.7 | More in every tile of the control center, and no title above them. Done, see the [changelog](CHANGELOG.md). |
 | [0.9](#09-looks-and-languages) | Colours, what the pill shows when idle, more languages |
 | [0.9.x](#from-09-to-10) | Only fixes and tests |
 | [1.0](#from-09-to-10) | The first real release |

@@ -18,6 +18,10 @@ MouseArea {
     readonly property string title: notifications.title(line)
     readonly property string body: notifications.body(line)
     readonly property bool hasReply: notifications.replyOf(line) !== null
+    // How long ago it came, as in a conversation: "now", "5 min", or the time.
+    readonly property string age: notifications.ageOf(line, app.clock.now)
+    // How much of the text is shown.
+    property int lines: 1
     // Something that a click on the row doesn't do.
     readonly property bool hasMore: hasReply || notifications.actions(line).some((action) => action.name.length > 0)
 
@@ -43,7 +47,7 @@ MouseArea {
     activeFocusOnTab: enabled
     Accessible.role: Accessible.Button
     Accessible.name: title
-    Accessible.description: [entry.name, body, count > 1 ? i18np("%1 notification", "%1 notifications", count) : "", entry.fresh > 0 ? i18nc("a notification", "New") : ""].filter((text) => text.length > 0).map((text) => /[.!?…]$/.test(text) ? text : text + ".").join(" ")
+    Accessible.description: [entry.name, body, count > 1 ? i18np("%1 notification", "%1 notifications", count) : "", age, entry.fresh > 0 ? i18nc("a notification", "New") : ""].filter((text) => text.length > 0).map((text) => /[.!?…]$/.test(text) ? text : text + ".").join(" ")
     Accessible.onPressAction: open(true)
     Keys.onSpacePressed: open(true)
     Keys.onReturnPressed: open(true)
@@ -97,15 +101,34 @@ MouseArea {
         anchors.rightMargin: Theme.px(4)
         anchors.verticalCenter: parent.verticalCenter
 
-        PlasmaLabel {
+        Row {
             width: parent.width
-            text: row.title
-            textFormat: Text.PlainText
-            color: row.notifications.isCritical(row.line) ? Theme.coral : Theme.text
-            font.pixelSize: Theme.fontBody
-            font.weight: Font.DemiBold
-            elide: Text.ElideRight
-            maximumLineCount: 1
+            spacing: Theme.px(6)
+
+            PlasmaLabel {
+                id: heading
+
+                width: Math.min(implicitWidth, parent.width - (when.visible ? when.width + parent.spacing : 0))
+                text: row.title
+                textFormat: Text.PlainText
+                color: row.notifications.isCritical(row.line) ? Theme.coral : Theme.text
+                font.pixelSize: Theme.fontBody
+                font.weight: Font.DemiBold
+                elide: Text.ElideRight
+                maximumLineCount: 1
+            }
+
+            PlasmaLabel {
+                id: when
+
+                visible: text.length > 0
+                anchors.baseline: heading.baseline
+                text: row.age
+                textFormat: Text.PlainText
+                Accessible.ignored: true
+                color: Theme.textFaint
+                font.pixelSize: Theme.fontSmall
+            }
         }
 
         PlasmaLabel {
@@ -115,7 +138,8 @@ MouseArea {
             color: Theme.textMuted
             font.pixelSize: Theme.fontSmall
             elide: Text.ElideRight
-            maximumLineCount: 1
+            wrapMode: row.lines > 1 ? Text.Wrap : Text.NoWrap
+            maximumLineCount: row.lines
         }
     }
 

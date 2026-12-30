@@ -9,6 +9,12 @@ MouseArea {
     property bool chosen: false
     // Only one of them can be.
     property bool exclusive: false
+    // Nothing to choose, a click only opens something.
+    property bool plain: false
+    // What kind of thing it is. Without a symbol, there is only a dot.
+    property string glyph: ""
+    // The charge of its battery, from 0 to 1, or -1 for none.
+    property real level: -1
     // Something is happening with it already.
     property bool waiting: false
     property string title: ""
@@ -16,11 +22,11 @@ MouseArea {
 
     hoverEnabled: true
     activeFocusOnTab: enabled
-    Accessible.role: exclusive ? Accessible.RadioButton : Accessible.CheckBox
+    Accessible.role: plain ? Accessible.Button : exclusive ? Accessible.RadioButton : Accessible.CheckBox
     Accessible.name: title
     Accessible.description: detail
-    Accessible.checkable: true
-    Accessible.checked: chosen
+    Accessible.checkable: !plain
+    Accessible.checked: chosen && !plain
     Accessible.onPressAction: clicked(null)
     Accessible.onToggleAction: clicked(null)
     Keys.onSpacePressed: clicked(null)
@@ -42,12 +48,34 @@ MouseArea {
     Rectangle {
         id: dot
 
-        x: Theme.px(12)
+        x: row.glyph === "" ? Theme.px(12) : Theme.px(6)
         anchors.verticalCenter: parent.verticalCenter
-        width: Theme.px(8)
+        width: row.glyph === "" ? Theme.px(8) : Math.min(Theme.px(26), parent.height - Theme.px(8))
         height: width
         radius: width / 2
-        color: row.waiting ? Theme.sand : row.chosen ? Theme.mint : Theme.textFaint
+        color: row.waiting ? Theme.sand : row.chosen && row.level < 0 ? row.glyph === "" ? Theme.mint : Theme.sea : row.glyph === "" ? Theme.textFaint : row.level >= 0 ? "transparent" : Theme.raised
+
+        Behavior on color {
+            ColorAnimation {
+                duration: Theme.quickDuration
+            }
+        }
+
+        Ring {
+            anchors.fill: parent
+            visible: row.level >= 0 && !row.waiting
+            thickness: Theme.px(2.5)
+            value: row.level
+            color: row.level <= 0.15 ? Theme.coral : Theme.sea
+        }
+
+        Glyph {
+            anchors.centerIn: parent
+            visible: row.glyph !== ""
+            name: row.glyph
+            size: Math.round(parent.width * 0.56)
+            color: row.waiting || row.chosen && row.level < 0 ? Theme.ink : row.chosen ? Theme.text : Theme.textMuted
+        }
     }
 
     Column {
@@ -62,7 +90,7 @@ MouseArea {
             text: row.title
             textFormat: Text.PlainText
             Accessible.ignored: true
-            color: Theme.text
+            color: row.chosen || row.waiting ? Theme.text : Theme.textSoft
             font.pixelSize: Theme.fontBody
             font.weight: Font.DemiBold
             elide: Text.ElideRight

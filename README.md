@@ -56,7 +56,8 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 - A grid of tiles that you can move, resize and hide: user and power, media, volume, sound output, app volumes, microphone, brightness, network, Bluetooth devices, do not disturb, notifications, KDE Connect, battery, power mode, light and dark, theme, focus timer, plain timer and settings.
 - Phones, tablets and other computers through KDE Connect: their battery, also when they were last there, and a view for each with what it supports, such as sending files or the clipboard, ringing it, or opening its files. Music and videos that play on them are there too, and not in the pill.
 - Hold files, a link or text over the island to send them: it opens with a field for each device, and you drop them on the right one. For a phone that isn't there, they wait for up to ten minutes.
-- The network tiles show the active connection and its address, and the signal strength for Wi-Fi. They show that there is a network, not whether the Internet can be reached.
+- The larger a tile, the more it has: buttons for the usual timers, shortcuts to the pages of System Settings, or all ways to lock, leave and shut down. Restarting and shutting down go through Plasma, which asks first and lets applications save.
+- The network tile lists the active connections with their address and signal strength, and connects and disconnects the VPNs that are set up. It shows that there is a network, not whether the Internet can be reached.
 
 ## Install
 
@@ -110,13 +111,15 @@ kpackagetool6 --type Plasma/LayoutTemplate --remove com.manu028.dynamicisland.pa
 | Right-click | Control center, swap pill and bubble, focus timer, plain timer, settings, lock position, reset position |
 | Esc, or click elsewhere | Closes it |
 
-To arrange the tiles, open the control center and click the pencil. Drag a tile onto another one to swap them, use its corner to resize it, and drag it to the tray at the bottom to hide it.
+In the control center, right-click a tile for what its small buttons do. Click the symbol of the volume to mute it.
 
-The settings cover the island's size, text size and transparency, hiding it while nothing is going on, what it shows and for how long, the bubble, the lengths of the focus timer, and the sound of the timers. A shortcut on the **Keyboard Shortcuts** page opens the control center.
+To arrange the tiles, right-click one and choose **Edit tiles**, or click the button below the last one. Drag a tile onto another one to swap them, use its corner to resize it, and drag it to the tray at the bottom to hide it.
+
+The settings cover the island's size, text size and transparency, hiding it while nothing is going on, the title of the control center, what it shows and for how long, the bubble, the lengths of the focus timer, and the sound of the timers. A shortcut on the **Keyboard Shortcuts** page opens the control center.
 
 ### With the keyboard or a screen reader
 
-Set a shortcut on the **Keyboard Shortcuts** page of the settings to open the control center. In it, Tab goes from tile to tile, Enter or Space uses one, the arrow keys change a slider, and Esc closes it. Delete dismisses a notification. While something is open next to the bubble, Ctrl+Tab switches between the two.
+Set a shortcut on the **Keyboard Shortcuts** page of the settings to open the control center. In it, Tab goes from tile to tile, Enter or Space uses one, the arrow keys change a slider, the menu key opens the menu of a tile, and Esc closes it. Delete dismisses a notification. While something is open next to the bubble, Ctrl+Tab switches between the two.
 
 While the tiles are edited, the arrow keys move the selected one, Shift and the arrow keys resize it, and Delete hides it. Enter on a hidden one brings it back.
 
@@ -157,6 +160,7 @@ These are optional. Without one, only what needs it is unavailable:
 | `org.kde.plasma.private.battery`, `org.kde.plasma.private.batterymonitor` | Battery, power mode |
 | `org.kde.plasma.networkmanagement` and `nmcli` | Network |
 | `org.kde.bluezqt` | Bluetooth |
+| `org.kde.plasma.private.sessions` | Which ways to leave the computer offers. Without it, they are all shown and use commands |
 | `org.kde.pipewire.monitor` | The sign for the camera |
 | `pw-play` or `paplay`, and a sound theme with `alarm-clock-elapsed` | The sound of the timers |
 | `org.kde.plasma.clock` | The time in the pill, without a timer of its own |

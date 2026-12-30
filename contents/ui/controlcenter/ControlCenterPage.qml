@@ -139,6 +139,12 @@ Item {
     }
 
     MouseArea {
+        anchors.fill: parent
+        acceptedButtons: Qt.RightButton
+        onClicked: page.openMenu(null)
+    }
+
+    MouseArea {
         anchors.fill: buttons
         anchors.margins: -Theme.px(6)
     }
@@ -150,6 +156,30 @@ Item {
         NumberAnimation {
             duration: Theme.fadeInDuration
         }
+    }
+
+    // The heading is there if it is wanted, and always while the tiles are edited. Without it,
+    // the tiles start right at the top.
+    readonly property bool titled: app.settings.controlCenterTitle
+    readonly property real headed: titled ? 1 : editPresence
+
+    // The menu of a right click: what the small buttons of the tile do, and editing.
+    function openMenu(card) {
+        if (layout.editing)
+            return ;
+
+        if (card?.tile.item?.openMenu) {
+            card.tile.item.openMenu();
+            return ;
+        }
+        tileMenu.actions = card?.tile.actions ?? [];
+        tileMenu.popup();
+    }
+
+    TileMenu {
+        id: tileMenu
+
+        app: page.app
     }
 
     component Heading: PlasmaLabel {
@@ -167,7 +197,7 @@ Item {
         id: heading
 
         text: i18n("Control center")
-        opacity: Math.max(0, 1 - 2 * page.editPresence)
+        opacity: page.titled ? Math.max(0, 1 - 2 * page.editPresence) : 0
     }
 
     Heading {
@@ -196,12 +226,13 @@ Item {
         onEditingChanged: {
             changed = changedNow;
             if (!editing && focusPencil)
-                pencil.forceActiveFocus();
+                (page.titled ? pencil : editButton).forceActiveFocus();
 
             focusPencil = false;
         }
 
-        opacity: Math.abs(2 * page.editPresence - 1)
+        opacity: page.titled ? Math.abs(2 * page.editPresence - 1) : Math.max(0, 2 * page.editPresence - 1)
+        visible: opacity > 0
         anchors.right: parent.right
         anchors.rightMargin: Theme.padding
         anchors.verticalCenter: heading.verticalCenter
@@ -268,38 +299,53 @@ Item {
             glyph: "pencil"
             bare: true
             tooltipText: i18n("Edit layout")
-            onClicked: {
-                const byKeyboard = focusedByKeyboard;
-                page.layout.beginEdit();
-                if (byKeyboard)
-                    cards.itemAt(0)?.forceActiveFocus();
-
-            }
+            onClicked: page.edit(focusedByKeyboard)
         }
+    }
+
+    function edit(byKeyboard) {
+        layout.beginEdit();
+        if (byKeyboard)
+            cards.itemAt(0)?.forceActiveFocus();
+
     }
 
     Flickable {
         id: gridView
 
         onContentYChanged: {
-            if (page.leading && page.settled)
+            if (page.leading && page.settled) {
                 page.app.controlCenterScroll = contentY;
-
+                page.app.scrolledAt = Date.now();
+            }
         }
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.top: heading.bottom
+        anchors.top: parent.top
         // Not before the tray covers what is below.
         anchors.bottom: page.layout.editing && hiddenTiles.opacity === 1 ? hiddenTiles.top : parent.bottom
         anchors.leftMargin: Theme.padding
         anchors.rightMargin: Theme.padding
-        anchors.topMargin: Theme.px(8)
+        anchors.topMargin: Math.round(Theme.padding + (heading.y + heading.height + Theme.px(8) - Theme.padding) * page.headed)
         anchors.bottomMargin: page.layout.editing && hiddenTiles.opacity === 1 ? Theme.gap : Theme.padding
         boundsBehavior: Flickable.StopAtBounds
         clip: true
         interactive: !page.drag.busy
         contentWidth: width
-        contentHeight: grid.height
+        contentHeight: grid.height + (page.titled ? 0 : Theme.gap + editButton.height)
+
+        // Where the last tile ends, so that it is out of the way.
+        TextButton {
+            id: editButton
+
+            visible: !page.titled && opacity > 0
+            enabled: !page.layout.editing
+            opacity: Math.max(0, 1 - 2 * page.editPresence)
+            anchors.horizontalCenter: parent.horizontalCenter
+            y: grid.height + Theme.gap
+            text: i18n("Edit tiles")
+            onClicked: page.edit(focusedByKeyboard)
+        }
 
         Item {
             id: grid
@@ -338,6 +384,7 @@ Item {
 
                     placed: grid.packed.tiles[modelData.id] !== undefined
 
+                    onMenuWanted: page.openMenu(this)
                     app: page.app
                     moduleId: modelData.id
                     moduleIndex: modelData.index
@@ -353,13 +400,22 @@ Item {
         }
     }
 
-    // There is more below.
-    Rectangle {
+    // There is more above, or below.
+    Shade {
+        anchors.top: gridView.top
+        rotation: 180
+        opacity: gridView.contentY > 0.5 ? 1 : 0
+    }
+
+    Shade {
+        anchors.bottom: gridView.bottom
+        opacity: gridView.atYEnd ? 0 : 1
+    }
+
+    component Shade: Rectangle {
         anchors.left: gridView.left
         anchors.right: gridView.right
-        anchors.bottom: gridView.bottom
         height: Theme.px(28)
-        opacity: gridView.atYEnd ? 0 : 1
         visible: opacity > 0
 
         gradient: Gradient {
@@ -373,6 +429,31 @@ Item {
                 color: Theme.island
             }
         }
+
+        Behavior on opacity {
+            NumberAnimation {
+                duration: Theme.quickDuration
+            }
+        }
+    }
+
+    // New notifications, further down than one can see. With a heading, the bell in it says so.
+    TextButton {
+        id: newsBelow
+
+        readonly property int unread: page.app.turns.unread + page.app.turns.pinned.length
+        readonly property var place: grid.packed.tiles["notifications"]
+        readonly property bool wanted: !page.titled && !page.layout.editing && unread > 0 && place !== undefined && place.row * grid.pitch > gridView.contentY + gridView.height - Theme.px(60)
+
+        glyph: "down"
+        text: i18np("%1 new notification", "%1 new notifications", unread)
+        opacity: wanted ? 1 : 0
+        visible: opacity > 0
+        enabled: wanted
+        anchors.horizontalCenter: parent.horizontalCenter
+        anchors.bottom: gridView.bottom
+        anchors.bottomMargin: Theme.px(4)
+        onClicked: page.showTile("notifications")
 
         Behavior on opacity {
             NumberAnimation {

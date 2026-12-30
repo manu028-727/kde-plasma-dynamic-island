@@ -41,6 +41,9 @@ Loader {
         }];
     }
 
+    // For the menu of a right click. The tile for the user has one of its own.
+    readonly property var actions: item?.actions ?? []
+
     sourceComponent: components[moduleId] ?? null
     onLoaded: {
         if (item.kind !== undefined)
@@ -63,6 +66,8 @@ Loader {
             readonly property var audio: app.audio
 
             app: tile.app
+            mark: 100
+            symbolAction: actions[0]
             title: i18n("Volume")
             glyph: audio.muted || audio.percent <= 0 ? "speaker-off" : audio.percent < 45 ? "speaker-low" : "speaker"
             valueText: !audio.available ? i18n("No output") : audio.muted ? i18n("Muted") : audio.percent + "%"
@@ -203,6 +208,7 @@ Loader {
             readonly property var microphone: app.microphone
 
             app: tile.app
+            symbolAction: actions[0]
             title: i18n("Microphone")
             glyph: microphone.muted ? "mic-off" : "mic"
             valueText: !microphone.available ? i18n("No microphone") : microphone.muted ? i18n("Muted") : microphone.percent + "%"
@@ -251,7 +257,8 @@ Loader {
         BatteryTile {
             app: tile.app
             title: power.text
-            subtitle: !power.hasBattery ? i18n("No battery") : power.pluggedIn ? i18n("Charging") : i18n("Remaining")
+            subtitle: !power.hasBattery ? i18n("No battery") : power.remainingText || (power.pluggedIn ? i18n("Charging") : i18n("Remaining"))
+            detail: power.hasBattery && power.remainingText && power.pluggedIn ? i18n("Charging") : ""
         }
     }
 
@@ -268,6 +275,13 @@ Loader {
             active: power.profile.length > 0 && power.profile !== "balanced"
             accent: power.profile === "performance" ? Theme.sand : Theme.mint
             detail: power.profiles.length > 1 ? i18n("Click to change") : ""
+            choices: power.profiles.length < 2 ? [] : power.profiles.map((name) => ({
+                "glyph": power.glyphOf(name),
+                "text": power.titleOf(name),
+                "checked": name === power.profile,
+                "accent": accent,
+                "run": () => power.useProfile(name)
+            }))
             actions: tile.settingsAction("power", i18n("Power settings"))
             onTriggered: power.cycleProfile()
         }
@@ -280,7 +294,7 @@ Loader {
             readonly property var control: app.brightness
 
             app: tile.app
-            glyph: "contrast"
+            glyph: !control.darkModeAvailable ? "contrast" : control.dark ? "moon" : "brightness"
             title: !control.darkModeAvailable ? i18n("Appearance") : control.dark ? i18n("Dark") : i18n("Light")
             subtitle: control.darkModeAvailable ? i18n("Appearance") : i18n("Open settings")
             active: control.dark
@@ -337,10 +351,33 @@ Loader {
         id: settings
 
         ButtonTile {
+            function page(name, glyph, text) {
+                return {
+                    "glyph": glyph,
+                    "text": text,
+                    "run": () => app.session.openSettings(name)
+                };
+            }
+
             app: tile.app
             glyph: "settings"
             title: i18n("Settings")
             subtitle: i18n("System")
+            // The pages that are wanted most, and the island's own.
+            choices: [
+                page("display", "display", i18n("Display settings")),
+                page("audio", "speaker", i18n("Audio settings")),
+                page("network", "network", i18n("Network settings")),
+                page("bluetooth", "bluetooth", i18n("Bluetooth settings")),
+                page("appearance", "palette", i18n("Appearance")),
+                page("power", "gauge", i18n("Power settings")),
+                page("notifications", "bell", i18n("Notification settings")),
+                {
+                    "glyph": "island",
+                    "text": i18n("Settings of the island"),
+                    "run": () => app.openSettings()
+                }
+            ]
             onTriggered: app.session.openSettings("all")
         }
     }

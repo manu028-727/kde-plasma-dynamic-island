@@ -184,6 +184,25 @@ Item {
         return updated || (value(row, NotificationManager.Notifications.CreatedRole, null)?.getTime() ?? 0);
     }
 
+    // How long ago it came: "now", "5 min", then the time, the day, and in the end the date.
+    function ageOf(row, now) {
+        const at = timeOf(row);
+        if (at <= 0)
+            return "";
+
+        const minutes = Math.floor((now.getTime() - at) / 60000);
+        if (minutes < 1)
+            return i18nc("a notification that has just come", "now");
+        if (minutes < 60)
+            return i18nc("minutes", "%1 min", minutes);
+
+        const date = new Date(at);
+        if (date.toDateString() === now.toDateString())
+            return Qt.locale().toString(date, Qt.locale().timeFormat(Locale.ShortFormat));
+
+        return minutes < 6 * 1440 ? Qt.locale().toString(date, "dddd") : date.toLocaleDateString(Qt.locale(), Locale.ShortFormat);
+    }
+
     function timeoutOf(key) {
         return value(rowOf(key), NotificationManager.Notifications.TimeoutRole, -1);
     }

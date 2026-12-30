@@ -1,4 +1,5 @@
 import QtQuick
+import org.kde.kirigami as Kirigami
 import ".."
 import "../theme"
 
@@ -6,7 +7,6 @@ import "../theme"
 ListTile {
     id: tile
 
-    required property var app
     readonly property var audio: app.audio
 
     glyph: "mixer"
@@ -17,9 +17,6 @@ ListTile {
     rowHeight: Theme.px(35)
     emptyText: i18n("Nothing playing")
     onSymbolClicked: app.session.openSettings("audio")
-    Accessible.role: Accessible.Grouping
-    Accessible.name: title
-    Accessible.description: status
 
     Repeater {
         model: tile.pageOf(tile.audio.streams)
@@ -34,6 +31,20 @@ ListTile {
             height: tile.rowHeight
             radius: Theme.radiusRow
             color: Theme.tileHover
+
+            Kirigami.Icon {
+                id: icon
+
+                x: Theme.px(8)
+                anchors.verticalCenter: parent.verticalCenter
+                width: Theme.px(22)
+                height: width
+                source: tile.audio.iconOf(row.modelData)
+                fallback: "audio-volume-high"
+                color: Theme.text
+                roundToIconSize: false
+                opacity: row.muted ? 0.4 : 1
+            }
 
             PlasmaLabel {
                 anchors.left: slider.left
@@ -52,8 +63,8 @@ ListTile {
             RowSlider {
                 id: slider
 
-                anchors.left: parent.left
-                anchors.leftMargin: Theme.px(12)
+                anchors.left: icon.right
+                anchors.leftMargin: Theme.px(9)
                 anchors.right: mute.left
                 anchors.rightMargin: Theme.px(8)
                 anchors.bottom: parent.bottom
