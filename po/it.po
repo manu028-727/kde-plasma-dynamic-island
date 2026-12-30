@@ -36,8 +36,15 @@ msgstr "Notifiche"
 msgid "Control center"
 msgstr "Centro di controllo"
 
-#: contents/ui/PlasmaSlider.qml
-#, javascript-format
+#: contents/ui/PlasmaSlider.qml contents/ui/activities/IdleThings.qml
+#: contents/ui/activities/JobActivity.qml
+#: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/NetworkTile.qml
+#: contents/ui/controlcenter/SliderTile.qml contents/ui/system/Alerts.qml
+#: contents/ui/system/Bluetooth.qml contents/ui/system/KdeConnect.qml
+#: contents/ui/system/Levels.qml contents/ui/system/Network.qml
+#: contents/ui/system/Power.qml
 msgctxt "a percentage"
 msgid "%1%"
 msgstr "%1%"
@@ -51,19 +58,26 @@ msgstr "Lettore multimediale"
 msgid "Open %1"
 msgstr "Apri %1"
 
-#: contents/ui/activities/DeviceExpanded.qml contents/ui/system/KdeConnect.qml
-msgctxt "a phone"
-msgid "Not in reach"
-msgstr "Non raggiungibile"
-
+#: contents/ui/activities/DeviceActivity.qml
 #: contents/ui/activities/DeviceExpanded.qml
 #: contents/ui/controlcenter/KdeConnectTile.qml
 msgid "Send files"
 msgstr "Invia file"
 
+#: contents/ui/activities/DeviceActivity.qml
 #: contents/ui/activities/DeviceExpanded.qml
 msgid "Clipboard"
 msgstr "Appunti"
+
+#: contents/ui/activities/DeviceActivity.qml
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Its files"
+msgstr "I suoi file"
+
+#: contents/ui/activities/DeviceExpanded.qml contents/ui/system/KdeConnect.qml
+msgctxt "a phone"
+msgid "Not in reach"
+msgstr "Non raggiungibile"
 
 #: contents/ui/activities/DeviceExpanded.qml
 msgid "Send the clipboard"
@@ -85,10 +99,6 @@ msgstr "Fai squillare il dispositivo"
 #: contents/ui/activities/DeviceExpanded.qml
 msgid "It was asked to ring"
 msgstr "Gli è stato chiesto di squillare"
-
-#: contents/ui/activities/DeviceExpanded.qml
-msgid "Its files"
-msgstr "I suoi file"
 
 #: contents/ui/activities/DeviceExpanded.qml
 #: contents/ui/controlcenter/KdeConnectTile.qml
@@ -326,10 +336,15 @@ msgid "App volumes"
 msgstr "Volume delle applicazioni"
 
 #: contents/ui/controlcenter/AppVolumesTile.qml
+msgctxt "short for App volumes"
+msgid "Apps"
+msgstr "App"
+
+#: contents/ui/controlcenter/AppVolumesTile.qml
 msgid "%1 app plays"
 msgid_plural "%1 apps play"
-msgstr[0] "%1 applicazione in riproduzione"
-msgstr[1] "%1 applicazioni in riproduzione"
+msgstr[0] "%1 app attiva"
+msgstr[1] "%1 app attive"
 
 #: contents/ui/controlcenter/AppVolumesTile.qml
 #: contents/ui/controlcenter/MediaTile.qml
@@ -499,7 +514,7 @@ msgstr "Multimedia"
 
 #: contents/ui/controlcenter/ControlLayout.qml
 msgid "Focus Timer"
-msgstr "Timer di concentrazione"
+msgstr "Concentrazione"
 
 #: contents/ui/controlcenter/ControlLayout.qml
 #: contents/ui/controlcenter/ModuleTile.qml
@@ -609,6 +624,11 @@ msgid "KDE Connect"
 msgstr "KDE Connect"
 
 #: contents/ui/controlcenter/KdeConnectTile.qml
+msgctxt "short for KDE Connect"
+msgid "Devices"
+msgstr "Dispositivi"
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
 msgid "No devices found"
 msgstr "Nessun dispositivo trovato"
 
@@ -665,7 +685,6 @@ msgid "Display settings"
 msgstr "Impostazioni dello schermo"
 
 #: contents/ui/controlcenter/ModuleTile.qml
-#, javascript-format
 msgid "Signal %1%"
 msgstr "Segnale %1%"
 
@@ -783,6 +802,11 @@ msgid "Dismiss"
 msgstr "Rimuovi"
 
 #: contents/ui/controlcenter/NotificationsTile.qml
+msgctxt "short for Notifications"
+msgid "Messages"
+msgstr "Notifiche"
+
+#: contents/ui/controlcenter/NotificationsTile.qml
 msgid "No notifications"
 msgstr "Nessuna notifica"
 
@@ -800,13 +824,13 @@ msgid "All notifications"
 msgstr "Tutte le notifiche"
 
 #: contents/ui/controlcenter/OutputsTile.qml
+msgid "Sound output"
+msgstr "Uscita audio"
+
+#: contents/ui/controlcenter/OutputsTile.qml
 msgctxt "short for Sound output"
 msgid "Sound"
 msgstr "Audio"
-
-#: contents/ui/controlcenter/OutputsTile.qml
-msgid "Sound output"
-msgstr "Uscita audio"
 
 #: contents/ui/controlcenter/PresetCard.qml
 msgid "Preset. F2 renames it, Delete removes it."
@@ -838,7 +862,7 @@ msgstr "Rimuovi"
 
 #: contents/ui/controlcenter/PresetList.qml
 msgid "Save as a preset"
-msgstr "Salva come preimpostazione"
+msgstr "Salva attuale"
 
 #: contents/ui/controlcenter/PresetList.qml
 msgid "These tiles are a preset already."
@@ -853,13 +877,13 @@ msgid "Until tomorrow, %1"
 msgstr "Fino a domani, %1"
 
 #: contents/ui/controlcenter/QuietTile.qml
+msgid "Do not disturb"
+msgstr "Non disturbare"
+
+#: contents/ui/controlcenter/QuietTile.qml
 msgctxt "short for Do not disturb"
 msgid "Quiet"
 msgstr "Silenzio"
-
-#: contents/ui/controlcenter/QuietTile.qml
-msgid "Do not disturb"
-msgstr "Non disturbare"
 
 #: contents/ui/controlcenter/QuietTile.qml contents/ui/system/Bluetooth.qml
 msgid "On"
@@ -1377,12 +1401,10 @@ msgid "Battery low"
 msgstr "Batteria scarica"
 
 #: contents/ui/system/Alerts.qml
-#, javascript-format
 msgid "%1% left. Plug in soon."
 msgstr "%1% rimanente. Collega presto l'alimentatore."
 
 #: contents/ui/system/Alerts.qml
-#, javascript-format
 msgid "Battery at %1%"
 msgstr "Batteria al %1%"
 
@@ -1391,7 +1413,6 @@ msgid "On battery"
 msgstr "A batteria"
 
 #: contents/ui/system/Alerts.qml
-#, javascript-format
 msgid "%1% left"
 msgstr "%1% rimanente"
 
@@ -1417,7 +1438,6 @@ msgid "Not connected"
 msgstr "Non connesso"
 
 #: contents/ui/system/Bluetooth.qml
-#, javascript-format
 msgid "Connected, %1%"
 msgstr "Connesso, %1%"
 
@@ -1426,7 +1446,7 @@ msgctxt "a Bluetooth device"
 msgid "Connected"
 msgstr "Connesso"
 
-#: contents/ui/system/Bluetooth.qml
+#: contents/ui/system/Bluetooth.qml contents/ui/system/KdeConnect.qml
 msgid "%1 device"
 msgid_plural "%1 devices"
 msgstr[0] "%1 dispositivo"
@@ -1441,7 +1461,6 @@ msgid "Radio disabled"
 msgstr "Radio disattivata"
 
 #: contents/ui/system/Bluetooth.qml contents/ui/system/Power.qml
-#, javascript-format
 msgid "Battery %1%"
 msgstr "Batteria %1%"
 
@@ -1541,14 +1560,8 @@ msgid "Not paired"
 msgstr "Non associato"
 
 #: contents/ui/system/KdeConnect.qml
-#, javascript-format
 msgid "%1%, charging"
 msgstr "%1%, in carica"
-
-#: contents/ui/system/KdeConnect.qml
-#, javascript-format
-msgid "%1%"
-msgstr "%1%"
 
 #: contents/ui/system/KdeConnect.qml
 msgctxt "a phone"
@@ -1637,13 +1650,20 @@ msgid "VPN, not connected"
 msgstr "VPN, non connessa"
 
 #: contents/ui/system/NotificationCenter.qml
+msgctxt "notifications"
+msgid "%1 new"
+msgid_plural "%1 new"
+msgstr[0] "%1 nuova"
+msgstr[1] "%1 nuove"
+
+#: contents/ui/system/NotificationCenter.qml
 msgid "Quiet"
 msgstr "Tutto tranquillo"
 
 #: contents/ui/system/NotificationCenter.qml
-msgctxt "%1 is \"12 notifications\""
-msgid "%1, %2 new"
-msgstr "%1, %2 nuove"
+msgctxt "%1 is \"12 notifications\", %2 is \"3 new\""
+msgid "%1, %2"
+msgstr "%1, %2"
 
 #: contents/ui/system/NotificationCenter.qml
 msgctxt "a notification that has just come"
@@ -1731,7 +1751,6 @@ msgid "%1 left"
 msgstr "%1 rimanenti"
 
 #: contents/ui/system/Power.qml
-#, javascript-format
 msgid "Battery %1%, charging"
 msgstr "Batteria %1%, in carica"
 

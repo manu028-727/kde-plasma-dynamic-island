@@ -135,7 +135,7 @@ function summarize(devices, addresses, wifi, networkingEnabled, wirelessEnabled,
         return {
             "glyph": connection.type === "ethernet" ? "ethernet" : connection.type === "wifi" ? "wifi" : "network",
             "name": connection.name,
-            "kind": connectionTitle(connection, words) + (point && point.signal >= 0 ? " " + point.signal + "%" : ""),
+            "kind": connectionTitle(connection, words) + (point && point.signal >= 0 ? " " + words.percent(point.signal) : ""),
             "address": addressFor(addresses, connection.device)
         };
     });

@@ -26,7 +26,8 @@ Item {
         "offline": i18n("Offline"),
         "noConnection": i18n("No active connection"),
         "wifiDisabled": i18n("Wi-Fi disabled"),
-        "networkingDisabled": i18n("Networking disabled")
+        "networkingDisabled": i18n("Networking disabled"),
+        "percent": (value) => i18nc("a percentage", "%1%", value)
     })
 
     property var devices: []
@@ -54,11 +55,14 @@ Item {
         });
     }
 
-    function stateOfVpn(vpn) {
+    // Briefly: for a list that shows that it is a VPN.
+    function stateOfVpn(vpn, briefly) {
         if (vpn.uuid === busyVpn)
             return vpn.active ? i18n("Disconnecting…") : i18n("Connecting…");
         if (vpn.uuid === failedVpn && !vpn.active)
             return i18n("Could not connect");
+        if (briefly)
+            return vpn.active ? words.connected : words.notConnected;
         return vpn.active ? i18nc("a VPN", "VPN, connected") : i18nc("a VPN", "VPN, not connected");
     }
 

@@ -11,6 +11,9 @@ Item {
     property string glyph: ""
     property string title: ""
     property string status: ""
+    // For a tile that has no room for all of it.
+    property string titleShort: ""
+    property string statusShort: ""
     property bool active: false
     property color accent: Theme.accent
     property int count: 0
@@ -26,6 +29,8 @@ Item {
     readonly property int capacity: Math.max(1, Math.floor((height - headerHeight - 2 * Theme.tilePadding + Theme.px(4) - (count > fitting ? Theme.px(14) : 0)) / (rowHeight + rowGap)))
     readonly property int fitting: Math.max(1, Math.floor((height - headerHeight - 2 * Theme.tilePadding + Theme.px(4)) / (rowHeight + rowGap)))
     readonly property bool full: width >= Theme.px(140) && height >= Theme.px(100)
+    // The heading has little room, so everything around it takes less.
+    readonly property bool tight: width < Theme.px(190)
     default property alias rows: list.data
     // Which of them is the first one shown, when there are more than fit.
     property int first: 0
@@ -90,7 +95,9 @@ Item {
             app: tile.app
             glyph: tile.glyph
             title: tile.title
+            titleShort: tile.titleShort
             subtitle: tile.status
+            subtitleShort: tile.statusShort
             active: tile.active
             accent: tile.accent
             badge: tile.badge
@@ -113,9 +120,9 @@ Item {
         id: circle
 
         visible: tile.full
-        x: Theme.tilePadding + (tile.opened ? Theme.px(38) : 0)
-        y: Theme.tilePadding
-        width: tile.headerHeight
+        x: tile.tight ? Theme.px(8) : Theme.tilePadding + (tile.opened ? Theme.px(38) : 0)
+        y: Theme.tilePadding + (tile.headerHeight - height) / 2
+        width: tile.tight ? Theme.px(28) : tile.headerHeight
         height: width
         radius: width / 2
         color: tile.active ? tile.accent : Theme.raised
@@ -131,31 +138,29 @@ Item {
     Column {
         visible: tile.full
         anchors.left: circle.right
-        anchors.leftMargin: Theme.px(10)
+        anchors.leftMargin: Theme.px(tile.tight ? 8 : 10)
         anchors.right: corner.left
-        anchors.rightMargin: Theme.px(8)
+        anchors.rightMargin: Theme.px(tile.tight ? 4 : 8)
         anchors.verticalCenter: circle.verticalCenter
 
-        PlasmaLabel {
+        Caption {
             width: parent.width
-            text: tile.title
-            textFormat: Text.PlainText
+            words: tile.title
+            shortWords: tile.titleShort
+            Accessible.ignored: false
             color: Theme.text
             font.pixelSize: Theme.fontPill
             font.weight: Font.DemiBold
-            elide: Text.ElideRight
-            maximumLineCount: 1
         }
 
-        PlasmaLabel {
+        Caption {
             width: parent.width
             visible: text.length > 0
-            text: tile.status
-            textFormat: Text.PlainText
+            words: tile.status
+            shortWords: tile.statusShort
+            Accessible.ignored: false
             color: Theme.textMuted
             font.pixelSize: Theme.fontSmall
-            elide: Text.ElideRight
-            maximumLineCount: 1
         }
     }
 
@@ -163,10 +168,10 @@ Item {
         id: corner
 
         anchors.right: parent.right
-        anchors.rightMargin: Theme.px(8)
+        anchors.rightMargin: Theme.px(tile.tight ? 6 : 8)
         anchors.verticalCenter: circle.verticalCenter
         visible: tile.full
-        actions: tile.width >= Theme.px(190) ? tile.actions : tile.actions.slice(0, 1)
+        actions: tile.tight ? tile.actions.slice(0, 1) : tile.actions
     }
 
     Column {
@@ -175,10 +180,10 @@ Item {
         visible: tile.full && tile.count > 0
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.top: circle.bottom
+        anchors.top: parent.top
         anchors.leftMargin: Theme.px(6)
         anchors.rightMargin: Theme.px(6)
-        anchors.topMargin: Theme.px(8)
+        anchors.topMargin: Theme.tilePadding + tile.headerHeight + Theme.px(8)
         spacing: tile.rowGap
     }
 

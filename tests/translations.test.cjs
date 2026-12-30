@@ -66,3 +66,34 @@ for (const language of languages) {
         }
     });
 }
+
+// po/drafts has translations that nobody who speaks the language has read yet.
+const drafts = fs.existsSync(path.join(root, 'po/drafts')) ? fs.readdirSync(path.join(root, 'po/drafts')).filter((file) => file.endsWith('.po')).map((file) => file.slice(0, -3)) : [];
+
+// The entries of a file for translators, named as above.
+function entries(file) {
+    const found = new Map();
+    for (const block of fs.readFileSync(path.join(root, file), 'utf8').split('\n\n')) {
+        const part = (name) => block.match(new RegExp(`^${name} ((?:"(?:[^"\\\\]|\\\\.)*"\\n?)+)`, 'm'))?.[1].split('\n').filter(Boolean).map((line) => unquote(line.slice(1, -1))).join('');
+        const [context, one, many] = [part('msgctxt'), part('msgid'), part('msgid_plural')];
+        if (one)
+            found.set((context ? context + '\x04' : '') + one + (many ? '\0' + many : ''), many ? [part('msgstr\\[0\\]'), part('msgstr\\[1\\]')] : [part('msgstr')]);
+    }
+    return found;
+}
+
+for (const language of drafts) {
+    test(`${language}, a draft: it has the texts of the widget, and is not a part of it`, () => {
+        assert.deepEqual([...entries(`po/drafts/${language}.po`).keys()].sort(), [...used().keys()].sort(), 'run scripts/translations.sh');
+        assert.ok(!fs.existsSync(path.join(root, 'contents/locale', language)));
+        assert.ok(!languages.includes(language));
+    });
+
+    test(`${language}, a draft: numbers and names are filled in where they belong`, () => {
+        for (const [key, forms] of entries(`po/drafts/${language}.po`)) {
+            const original = key.split('\x04').pop().split('\0').pop();
+            for (const form of forms.filter(Boolean))
+                assert.equal(placeholders(form), placeholders(original), `${JSON.stringify(original)}: ${form}`);
+        }
+    });
+}

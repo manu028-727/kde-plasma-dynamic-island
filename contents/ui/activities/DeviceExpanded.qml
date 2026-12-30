@@ -291,17 +291,14 @@ Item {
                     onClicked: page.perform(slot.action)
                 }
 
-                PlasmaLabel {
+                Caption {
                     anchors.top: round.bottom
                     anchors.topMargin: Theme.px(4)
                     width: parent.width
-                    text: slot.action?.text ?? ""
-                    Accessible.ignored: true
+                    words: slot.action?.text ?? ""
                     color: Theme.textMuted
                     font.pixelSize: Theme.fontSmall
                     horizontalAlignment: Text.AlignHCenter
-                    elide: Text.ElideRight
-                    maximumLineCount: 1
                 }
             }
         }

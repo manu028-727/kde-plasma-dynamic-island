@@ -2,6 +2,25 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.9.2
+
+Texts that fit, and a way in for more languages.
+
+### New
+
+- **German, Spanish and French are waiting to be proofread.** They are drafts, made with a language model, and not part of the widget yet: that takes somebody who speaks the language and has read them on screen.
+- **The guide for translators** in the README explains how to correct a translation, see it on screen with one command, and send it in, without knowing how to program.
+
+### Changed
+
+- **Texts on small tiles are no longer cut off.** Where there is no room for a text, a tile uses a shorter one or makes it a little smaller, for example for "Brightness", "Microphone", "Network" and "Notifications". The headings of narrow tiles have more room. Some of these no longer have their button beside the heading; it is in the right-click menu.
+- The view of a phone or computer, the buttons of a timer that is over, and the message about something that can't be sent get wider if their texts need it.
+- In a narrow tile, the name of the sender comes before the time.
+
+### Fixed
+
+- "1 new" and "2 new" are now two texts for languages where they differ. In Italian, it said "1 nuove".
+
 ## 0.9.1
 
 A control center that fits, and presets for its tiles.

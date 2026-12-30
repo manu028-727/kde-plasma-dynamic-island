@@ -19,6 +19,8 @@ MouseArea {
     property bool waiting: false
     property string title: ""
     property string detail: ""
+    // For where there is no room for all of it.
+    property string detailShort: ""
 
     hoverEnabled: true
     activeFocusOnTab: enabled
@@ -85,28 +87,21 @@ MouseArea {
         anchors.rightMargin: Theme.px(8)
         anchors.verticalCenter: parent.verticalCenter
 
-        PlasmaLabel {
+        Caption {
             width: parent.width
-            text: row.title
-            textFormat: Text.PlainText
-            Accessible.ignored: true
+            words: row.title
             color: row.chosen || row.waiting ? Theme.text : Theme.textSoft
             font.pixelSize: Theme.fontBody
             font.weight: Font.DemiBold
-            elide: Text.ElideRight
-            maximumLineCount: 1
         }
 
-        PlasmaLabel {
+        Caption {
             width: parent.width
             visible: text.length > 0
-            text: row.detail
-            textFormat: Text.PlainText
-            Accessible.ignored: true
+            words: row.detail
+            shortWords: row.detailShort
             color: Theme.textMuted
             font.pixelSize: Theme.fontSmall
-            elide: Text.ElideRight
-            maximumLineCount: 1
         }
     }
 }

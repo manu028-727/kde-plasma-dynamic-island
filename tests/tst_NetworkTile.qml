@@ -40,7 +40,8 @@ Item {
             readonly property var overview: NetworkState.summarize(NetworkState.parseDevices("wifi:wlan0:connected:<b>A very long network name</b>"), NetworkState.parseAddresses("GENERAL.DEVICE:wlan0\nIP4.ADDRESS[1]:192.0.2.1/24"), NetworkState.parseWifi("*:Example:100:wlan0"), testApp.networkingEnabled, true, {
                 "wifi": "Wi-Fi",
                 "offline": "Offline",
-                "networkingDisabled": "Networking disabled"
+                "networkingDisabled": "Networking disabled",
+                "percent": (value) => value + "%"
             })
 
             readonly property bool wifiEnabled: true

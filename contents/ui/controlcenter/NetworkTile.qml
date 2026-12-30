@@ -13,12 +13,14 @@ ListTile {
         "glyph": connection.glyph,
         "title": connection.name,
         "detail": [connection.kind, connection.address].filter((text) => text.length > 0).join("  "),
+        "detailShort": "",
         "chosen": true,
         "vpn": null
     })).concat(network.vpns.map((vpn) => ({
         "glyph": "shield",
         "title": vpn.name,
         "detail": network.stateOfVpn(vpn),
+        "detailShort": network.stateOfVpn(vpn, true),
         "chosen": vpn.active,
         "vpn": vpn
     })))
@@ -26,7 +28,7 @@ ListTile {
     glyph: overview.glyph
     // With rows, the connections are in these.
     title: full ? i18n("Network") : overview.summary
-    status: full ? overview.summary : overview.signal >= 0 ? overview.title + " " + overview.signal + "%" : overview.title
+    status: full ? overview.summary : overview.signal >= 0 ? overview.title + " " + i18nc("a percentage", "%1%", overview.signal) : overview.title
     active: overview.connected
     count: entries.length
     onSmallClicked: openList()
@@ -71,6 +73,7 @@ ListTile {
             glyph: entry?.glyph ?? ""
             title: entry?.title ?? ""
             detail: entry?.detail ?? ""
+            detailShort: entry?.detailShort ?? ""
             onClicked: entry.vpn ? tile.network.toggleVpn(entry.vpn) : tile.app.session.openSettings("network")
         }
     }

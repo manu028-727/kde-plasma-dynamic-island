@@ -8,6 +8,7 @@ ButtonTile {
     glyph: timer.paused ? "pause" : timer.kind === "break" && timer.active ? "cup" : timer.active && !timer.over ? "hands" : "focus"
     title: timer.active ? timer.title : i18n("Focus")
     subtitle: timer.over ? timer.detail : timer.active ? timer.leftText : i18np("%1 minute", "%1 minutes", timer.focusMinutes)
+    subtitleShort: timer.over ? i18np("%1 minute", "%1 minutes", timer.lengthMinutes) : ""
     detail: timer.active ? timer.over ? "" : timer.detail : i18n("Click to start")
     progress: timer.active && !timer.over ? timer.progress : -1
     accent: timer.over || timer.paused ? Theme.sand : timer.kind === "break" ? Theme.mint : Theme.progress

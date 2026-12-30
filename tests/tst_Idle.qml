@@ -6,8 +6,8 @@ import "../contents/ui/theme"
 Item {
     id: testRoot
 
-    function i18nc(context, text) {
-        return text;
+    function i18nc(context, text, ...values) {
+        return values.reduce((result, value, i) => result.replace("%" + (i + 1), value), text);
     }
 
     // Stands in for main.qml.

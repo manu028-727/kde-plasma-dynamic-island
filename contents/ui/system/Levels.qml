@@ -29,7 +29,7 @@ Item {
     }
     // Of the bar. It only makes room for more than 100% when there is more.
     readonly property real ratio: muted ? 0 : percent / (percent > 100 ? audio.maximum : 100)
-    readonly property string text: muted ? i18n("Muted") : percent + "%"
+    readonly property string text: muted ? i18n("Muted") : i18nc("a percentage", "%1%", percent)
     readonly property string title: {
         switch (kind) {
         case "microphone":

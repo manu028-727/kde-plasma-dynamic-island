@@ -78,13 +78,16 @@ Item {
         touched = [];
     }
 
+    readonly property int fresh: kept.filter(isNew).length
+    readonly property string freshText: i18ncp("notifications", "%1 new", "%1 new", fresh)
+    // For where there is no room for the whole text.
+    readonly property string statusShort: count === 0 ? "" : fresh > 0 ? freshText : String(count)
     readonly property string statusText: {
         if (count === 0)
             return i18n("Quiet");
 
         const all = i18np("%1 notification", "%1 notifications", count);
-        const fresh = kept.filter(isNew).length;
-        return fresh > 0 && fresh < count ? i18nc("%1 is \"12 notifications\"", "%1, %2 new", all, fresh) : all;
+        return fresh > 0 && fresh < count ? i18nc("%1 is \"12 notifications\", %2 is \"3 new\"", "%1, %2", all, freshText) : all;
     }
 
     function read(row) {

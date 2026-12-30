@@ -1,0 +1,1774 @@
+# French translation of Dynamic Island: a draft.
+# It was made with a language model and nobody who speaks French has read it yet.
+# Please proofread it: the README, under "Translations", says how.
+# This file is distributed under the same license as Dynamic Island.
+msgid ""
+msgstr ""
+"Project-Id-Version: Dynamic Island\n"
+"Report-Msgid-Bugs-To: https://github.com/manu028-727/kde-plasma-dynamic-island/issues\n"
+"PO-Revision-Date: 2026-12-30 12:00+0100\n"
+"Last-Translator: \n"
+"Language-Team: French\n"
+"Language: fr\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: contents/config/config.qml
+msgid "Island"
+msgstr "Île"
+
+#: contents/config/config.qml
+msgid "Looks"
+msgstr "Apparence"
+
+#: contents/config/config.qml
+msgid "Pill and bubble"
+msgstr "Pilule et bulle"
+
+#: contents/config/config.qml contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/NotificationsTile.qml
+#: contents/ui/settings/NotificationsPage.qml
+msgid "Notifications"
+msgstr "Notifications"
+
+#: contents/config/config.qml contents/ui/controlcenter/ControlCenterPage.qml
+#: contents/ui/island/IslandSurface.qml contents/ui/pill/PillMenu.qml
+msgid "Control center"
+msgstr "Centre de contrôle"
+
+#: contents/ui/PlasmaSlider.qml contents/ui/activities/IdleThings.qml
+#: contents/ui/activities/JobActivity.qml
+#: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/NetworkTile.qml
+#: contents/ui/controlcenter/SliderTile.qml contents/ui/system/Alerts.qml
+#: contents/ui/system/Bluetooth.qml contents/ui/system/KdeConnect.qml
+#: contents/ui/system/Levels.qml contents/ui/system/Network.qml
+#: contents/ui/system/Power.qml
+msgctxt "a percentage"
+msgid "%1%"
+msgstr "%1 %"
+
+#: contents/ui/activities/Cover.qml contents/ui/controlcenter/MediaTile.qml
+#: contents/ui/system/Media.qml
+msgid "Media player"
+msgstr "Lecteur multimédia"
+
+#: contents/ui/activities/Cover.qml
+msgid "Open %1"
+msgstr "Ouvrir %1"
+
+#: contents/ui/activities/DeviceActivity.qml
+#: contents/ui/activities/DeviceExpanded.qml
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Send files"
+msgstr "Envoyer"
+
+#: contents/ui/activities/DeviceActivity.qml
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Clipboard"
+msgstr "Presse-papiers"
+
+#: contents/ui/activities/DeviceActivity.qml
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Its files"
+msgstr "Ses fichiers"
+
+#: contents/ui/activities/DeviceExpanded.qml contents/ui/system/KdeConnect.qml
+msgctxt "a phone"
+msgid "Not in reach"
+msgstr "Hors de portée"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Send the clipboard"
+msgstr "Envoyer le presse-papiers"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "The clipboard was sent"
+msgstr "Le presse-papiers a été envoyé"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Ring"
+msgstr "Faire sonner"
+
+#: contents/ui/activities/DeviceExpanded.qml
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Ring device"
+msgstr "Faire sonner l’appareil"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "It was asked to ring"
+msgstr "La demande de sonnerie est envoyée"
+
+#: contents/ui/activities/DeviceExpanded.qml
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Open its files"
+msgstr "Ouvrir ses fichiers"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Ping"
+msgstr "Ping"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Ping device"
+msgstr "Envoyer un ping à l’appareil"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "A ping was sent"
+msgstr "Un ping a été envoyé"
+
+#: contents/ui/activities/DeviceExpanded.qml
+#: contents/ui/controlcenter/ListTile.qml
+msgid "Back"
+msgstr "Retour"
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "It isn't in reach. Open KDE Connect on it, and it shows up here by itself."
+msgstr "Il est hors de portée. Ouvrez KDE Connect dessus et il apparaîtra ici tout seul."
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "It isn't in reach. It may be switched off, or in another network."
+msgstr "Il est hors de portée. Il est peut-être éteint ou sur un autre réseau."
+
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "%1 was started"
+msgstr "%1 a été lancé"
+
+#: contents/ui/activities/DevicePlayer.qml
+#: contents/ui/activities/MusicExpanded.qml
+msgid "Show %1"
+msgstr "Afficher %1"
+
+#: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
+#: contents/ui/activities/TimerExpanded.qml
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Resume"
+msgstr "Reprendre"
+
+#: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
+#: contents/ui/activities/MediaControls.qml
+#: contents/ui/activities/TimerExpanded.qml
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/KdeConnectTile.qml
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Pause"
+msgstr "Pause"
+
+#: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
+msgid "Cancel"
+msgstr "Annuler"
+
+#: contents/ui/activities/JobsExpanded.qml
+#: contents/ui/controlcenter/ListTile.qml
+msgid "+%1 more"
+msgstr "+%1 autres"
+
+#: contents/ui/activities/KeyboardActivity.qml
+#: contents/ui/activities/KeyboardLayoutExpanded.qml
+#: contents/ui/settings/PillPage.qml
+msgid "Keyboard layout"
+msgstr "Disposition du clavier"
+
+#: contents/ui/activities/MediaControls.qml
+msgid "Shuffle"
+msgstr "Lecture aléatoire"
+
+#: contents/ui/activities/MediaControls.qml
+msgid "Previous"
+msgstr "Précédent"
+
+#: contents/ui/activities/MediaControls.qml
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Play"
+msgstr "Lecture"
+
+#: contents/ui/activities/MediaControls.qml
+msgid "Next"
+msgstr "Suivant"
+
+#: contents/ui/activities/MediaControls.qml
+msgid "Repeats this song"
+msgstr "Répète ce morceau"
+
+#: contents/ui/activities/MediaControls.qml
+msgid "Repeats everything"
+msgstr "Répète tout"
+
+#: contents/ui/activities/MediaControls.qml
+msgid "Repeat"
+msgstr "Répéter"
+
+#: contents/ui/activities/ReplyField.qml
+msgid "Send"
+msgstr "Envoyer"
+
+#: contents/ui/activities/SeekBar.qml
+msgid "Position in the song"
+msgstr "Position dans le morceau"
+
+#: contents/ui/activities/SendActivity.qml
+#: contents/ui/activities/SendExpanded.qml contents/ui/main.qml
+msgid "Send to…"
+msgstr "Envoyer à…"
+
+#: contents/ui/activities/SendActivity.qml
+#: contents/ui/activities/SendExpanded.qml
+#: contents/ui/activities/SendTarget.qml contents/ui/system/KdeConnect.qml
+msgid "Send to %1"
+msgstr "Envoyer à %1"
+
+#: contents/ui/activities/SendExpanded.qml
+msgctxt "files, a link or a text"
+msgid "Send %1 to…"
+msgstr "Envoyer %1 à…"
+
+#: contents/ui/activities/SendExpanded.qml
+msgid "Send to %1 once it is there"
+msgstr "Envoyer à %1 dès qu’il sera là"
+
+#: contents/ui/activities/SendTarget.qml
+msgctxt "files, to a phone that isn't there yet"
+msgid "Sent later"
+msgstr "Envoi plus tard"
+
+#: contents/ui/activities/TimerExpanded.qml
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Five more minutes"
+msgstr "Cinq minutes de plus"
+
+#: contents/ui/activities/TimerExpanded.qml
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/pill/PillMenu.qml
+msgid "Stop the timer"
+msgstr "Arrêter le minuteur"
+
+#: contents/ui/activities/TimerExpanded.qml
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Done"
+msgstr "Terminé"
+
+#: contents/ui/activities/TimerExpanded.qml
+msgid "5 more min"
+msgstr "Encore 5 min"
+
+#: contents/ui/activities/TimerExpanded.qml
+msgid "Again, %1 min"
+msgstr "Encore, %1 min"
+
+#: contents/ui/activities/TimerExpanded.qml
+msgid "Break, %1 min"
+msgstr "Pause, %1 min"
+
+#: contents/ui/activities/TimerExpanded.qml
+msgid "Focus, %1 min"
+msgstr "Concentration, %1 min"
+
+#: contents/ui/activities/TimerSetup.qml
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/settings/MinutesBox.qml
+msgid "%1 minute"
+msgid_plural "%1 minutes"
+msgstr[0] "%1 minute"
+msgstr[1] "%1 minutes"
+
+#: contents/ui/activities/TimerSetup.qml
+#: contents/ui/activities/TimerSetupActivity.qml
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/system/FocusTimer.qml
+msgid "Timer"
+msgstr "Minuteur"
+
+#: contents/ui/activities/TimerSetup.qml contents/ui/system/FocusTimer.qml
+msgid "Ends at %1"
+msgstr "Se termine à %1"
+
+#: contents/ui/activities/TimerSetup.qml
+msgid "Less"
+msgstr "Moins"
+
+#: contents/ui/activities/TimerSetup.qml
+msgid "More"
+msgstr "Plus"
+
+#: contents/ui/activities/TimerSetup.qml
+msgid "Start"
+msgstr "Démarrer"
+
+#: contents/ui/activities/TimerSetup.qml contents/ui/system/FocusTimer.qml
+msgid "%1 min"
+msgid_plural "%1 min"
+msgstr[0] "%1 min"
+msgstr[1] "%1 min"
+
+#: contents/ui/activities/TimerSetupActivity.qml
+msgid "How long?"
+msgstr "Combien de temps ?"
+
+#: contents/ui/activities/WaitingActivity.qml
+msgid "Waiting for %1 device"
+msgid_plural "Waiting for %1 devices"
+msgstr[0] "En attente de %1 appareil"
+msgstr[1] "En attente de %1 appareils"
+
+#: contents/ui/activities/WaitingActivity.qml
+#: contents/ui/activities/WaitingExpanded.qml contents/ui/main.qml
+msgid "Waiting for %1"
+msgstr "En attente de %1"
+
+#: contents/ui/activities/WaitingExpanded.qml
+msgctxt "2 files, until 14:15"
+msgid "%1, until %2"
+msgstr "%1, jusqu’à %2"
+
+#: contents/ui/activities/WaitingExpanded.qml
+msgid "Open KDE Connect on %1"
+msgstr "Ouvrez KDE Connect sur %1"
+
+#: contents/ui/activities/WaitingExpanded.qml
+msgid "Don't send"
+msgstr "Ne pas envoyer"
+
+#: contents/ui/controlcenter/AppVolumesTile.qml
+msgid "App volumes"
+msgstr "Volume des applications"
+
+#: contents/ui/controlcenter/AppVolumesTile.qml
+msgctxt "short for App volumes"
+msgid "Apps"
+msgstr "Applis"
+
+#: contents/ui/controlcenter/AppVolumesTile.qml
+msgid "%1 app plays"
+msgid_plural "%1 apps play"
+msgstr[0] "%1 application"
+msgstr[1] "%1 applications"
+
+#: contents/ui/controlcenter/AppVolumesTile.qml
+#: contents/ui/controlcenter/MediaTile.qml
+msgid "Nothing playing"
+msgstr "Aucune lecture"
+
+#: contents/ui/controlcenter/AppVolumesTile.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Unmute"
+msgstr "Rétablir le son"
+
+#: contents/ui/controlcenter/AppVolumesTile.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Mute"
+msgstr "Couper le son"
+
+#: contents/ui/controlcenter/BatteryTile.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Power settings"
+msgstr "Paramètres d’énergie"
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Bluetooth"
+msgstr "Bluetooth"
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Bluetooth.qml
+msgid "No adapter"
+msgstr "Aucun adaptateur"
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+msgid "Bluetooth is off"
+msgstr "Bluetooth est désactivé"
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+msgid "No paired devices"
+msgstr "Aucun appareil associé"
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+msgid "Switch off"
+msgstr "Désactiver"
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+msgid "Switch on"
+msgstr "Activer"
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Bluetooth settings"
+msgstr "Paramètres Bluetooth"
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+#: contents/ui/controlcenter/TileMenu.qml
+#: contents/ui/controlcenter/UserPowerTile.qml
+#: contents/ui/island/IslandSurface.qml
+msgid "Edit tiles"
+msgstr "Modifier les tuiles"
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+msgid "Not saved"
+msgstr "Non enregistré"
+
+#: contents/ui/controlcenter/ControlCenterPage.qml contents/ui/main.qml
+#: contents/ui/system/NotificationTurns.qml
+msgid "%1 new notification"
+msgid_plural "%1 new notifications"
+msgstr[0] "%1 nouvelle notification"
+msgstr[1] "%1 nouvelles notifications"
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+#: contents/ui/settings/TilesPage.qml
+msgid "Back to the default layout"
+msgstr "Revenir à la disposition par défaut"
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+msgid "Cancel changes"
+msgstr "Annuler les modifications"
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+msgid "Exit edit mode"
+msgstr "Quitter le mode de modification"
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+msgid "Save layout"
+msgstr "Enregistrer la disposition"
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+msgid "No changes"
+msgstr "Aucune modification"
+
+#: contents/ui/controlcenter/ControlCenterPage.qml
+msgid "Edit layout"
+msgstr "Modifier la disposition"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "User + Power"
+msgstr "Utilisateur + énergie"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/settings/PillPage.qml
+#: contents/ui/system/Levels.qml
+msgid "Volume"
+msgstr "Volume"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Levels.qml
+msgid "Brightness"
+msgstr "Luminosité"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Network.qml
+msgid "Wi-Fi"
+msgstr "Wi-Fi"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/NetworkTile.qml contents/ui/system/Network.qml
+msgid "Network"
+msgstr "Réseau"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Bluetooth Devices"
+msgstr "Appareils Bluetooth"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Sound Output"
+msgstr "Sortie audio"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "App Volumes"
+msgstr "Volume des applications"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Levels.qml
+msgid "Microphone"
+msgstr "Microphone"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Do Not Disturb"
+msgstr "Ne pas déranger"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Battery Status"
+msgstr "État de la batterie"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Battery %"
+msgstr "% de batterie"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Power Mode"
+msgstr "Profil d’énergie"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Light / Dark"
+msgstr "Clair / sombre"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Theme"
+msgstr "Thème"
+
+#: contents/ui/controlcenter/ControlLayout.qml contents/ui/system/Media.qml
+msgid "Media"
+msgstr "Multimédia"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Focus Timer"
+msgstr "Concentration"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Settings"
+msgstr "Paramètres"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a layout of the control center"
+msgid "Essentials"
+msgstr "L’essentiel"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a layout of the control center"
+msgid "Quick buttons"
+msgstr "Boutons rapides"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a layout of the control center"
+msgid "Devices"
+msgstr "Appareils"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "My layout"
+msgstr "Ma disposition"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a preset"
+msgid "%1 is removed"
+msgstr "%1 a été supprimé"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Column %1, row %2"
+msgstr "Colonne %1, ligne %2"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "%1 wide, %2 high"
+msgstr "Largeur %1, hauteur %2"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "%1 is hidden"
+msgstr "%1 est masqué"
+
+#: contents/ui/controlcenter/FocusTile.qml contents/ui/system/FocusTimer.qml
+msgid "Focus"
+msgstr "Concentration"
+
+#: contents/ui/controlcenter/FocusTile.qml
+msgid "Click to start"
+msgstr "Cliquez pour démarrer"
+
+#: contents/ui/controlcenter/FocusTile.qml
+msgid "Start a break"
+msgstr "Commencer une pause"
+
+#: contents/ui/controlcenter/FocusTile.qml contents/ui/system/FocusTimer.qml
+msgid "Break"
+msgstr "Pause"
+
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/system/Clock.qml
+#: contents/ui/system/NotificationCenter.qml
+msgctxt "minutes"
+msgid "%1 min"
+msgstr "%1 min"
+
+#: contents/ui/controlcenter/FocusTile.qml
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Stop"
+msgstr "Arrêter"
+
+#: contents/ui/controlcenter/FocusTile.qml contents/ui/pill/PillMenu.qml
+msgid "Focus for %1 minute"
+msgid_plural "Focus for %1 minutes"
+msgstr[0] "Se concentrer %1 minute"
+msgstr[1] "Se concentrer %1 minutes"
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Hidden tiles"
+msgstr "Tuiles masquées"
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Presets"
+msgstr "Préréglages"
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Let go to hide this tile"
+msgstr "Relâchez pour masquer cette tuile"
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "One click shows it, saving keeps it."
+msgstr "Un clic l’affiche, enregistrer le garde."
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Drag tiles in or out."
+msgstr "Glissez les tuiles ici ou hors d’ici."
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Drop a tile here to hide it."
+msgstr "Déposez une tuile ici pour la masquer."
+
+#: contents/ui/controlcenter/HiddenTiles.qml
+msgid "Hidden. Press Enter to show it."
+msgstr "Masquée. Appuyez sur Entrée pour l’afficher."
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "KDE Connect"
+msgstr "KDE Connect"
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgctxt "short for KDE Connect"
+msgid "Devices"
+msgstr "Appareils"
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "No devices found"
+msgstr "Aucun appareil trouvé"
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Refresh devices"
+msgstr "Actualiser les appareils"
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgid "Open KDE Connect"
+msgstr "Ouvrir KDE Connect"
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
+msgctxt "music or a video, on a phone"
+msgid "Playing: %1"
+msgstr "Lecture : %1"
+
+#: contents/ui/controlcenter/ListTile.qml
+msgid "Back to the first"
+msgstr "Revenir au début"
+
+#: contents/ui/controlcenter/MediaTile.qml
+msgid "No activity"
+msgstr "Aucune activité"
+
+#: contents/ui/controlcenter/ModuleCard.qml
+msgid "Arrow keys move it, Shift and arrow keys resize it, Delete hides it."
+msgstr "Les flèches la déplacent, Maj et les flèches changent sa taille, Suppr la masque."
+
+#: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/OutputsTile.qml
+msgid "No output"
+msgstr "Aucune sortie"
+
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Levels.qml
+#: contents/ui/system/Microphone.qml
+msgid "Muted"
+msgstr "Muet"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/OutputsTile.qml
+msgid "Audio settings"
+msgstr "Paramètres audio"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Not adjustable"
+msgstr "Non réglable"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Toggle keyboard brightness"
+msgstr "Basculer l’éclairage du clavier"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Display settings"
+msgstr "Paramètres d’affichage"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Signal %1%"
+msgstr "Signal %1 %"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/NetworkTile.qml
+msgid "Network settings"
+msgstr "Paramètres réseau"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "No microphone"
+msgstr "Aucun microphone"
+
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Power.qml
+msgid "Power"
+msgstr "Énergie"
+
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Alerts.qml
+msgid "Charging"
+msgstr "En charge"
+
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/settings/PillPage.qml
+msgid "Battery"
+msgstr "Batterie"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Plugged in"
+msgstr "Sur secteur"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "No battery"
+msgstr "Aucune batterie"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Remaining"
+msgstr "Restant"
+
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Alerts.qml
+msgid "Power mode"
+msgstr "Profil d’énergie"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Click to change"
+msgstr "Cliquez pour changer"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Appearance"
+msgstr "Apparence"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Dark"
+msgstr "Sombre"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Light"
+msgstr "Clair"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Open settings"
+msgstr "Ouvrir les paramètres"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Global themes"
+msgstr "Thèmes globaux"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "System"
+msgstr "Système"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/NotificationsTile.qml
+msgid "Notification settings"
+msgstr "Paramètres des notifications"
+
+#: contents/ui/controlcenter/ModuleTile.qml
+msgid "Settings of the island"
+msgstr "Paramètres de l’île"
+
+#: contents/ui/controlcenter/NetworkTile.qml
+msgid "Switch Wi-Fi off"
+msgstr "Désactiver le Wi-Fi"
+
+#: contents/ui/controlcenter/NetworkTile.qml
+msgid "Switch Wi-Fi on"
+msgstr "Activer le Wi-Fi"
+
+#: contents/ui/controlcenter/NotificationRow.qml
+#: contents/ui/controlcenter/NotificationsTile.qml
+#: contents/ui/system/NotificationCenter.qml
+msgid "%1 notification"
+msgid_plural "%1 notifications"
+msgstr[0] "%1 notification"
+msgstr[1] "%1 notifications"
+
+#: contents/ui/controlcenter/NotificationRow.qml
+msgctxt "a notification"
+msgid "New"
+msgstr "Nouvelle"
+
+#: contents/ui/controlcenter/NotificationRow.qml
+#: contents/ui/system/NotificationCenter.qml
+msgid "Reply"
+msgstr "Répondre"
+
+#: contents/ui/controlcenter/NotificationRow.qml
+msgid "Show everything"
+msgstr "Tout afficher"
+
+#: contents/ui/controlcenter/NotificationRow.qml
+msgid "Dismiss all"
+msgstr "Tout ignorer"
+
+#: contents/ui/controlcenter/NotificationRow.qml
+msgid "Dismiss"
+msgstr "Ignorer"
+
+#: contents/ui/controlcenter/NotificationsTile.qml
+msgctxt "short for Notifications"
+msgid "Messages"
+msgstr "Messages"
+
+#: contents/ui/controlcenter/NotificationsTile.qml
+msgid "No notifications"
+msgstr "Aucune notification"
+
+#: contents/ui/controlcenter/NotificationsTile.qml
+msgctxt "%1 is an application"
+msgid "Clear notifications of %1"
+msgstr "Effacer les notifications de %1"
+
+#: contents/ui/controlcenter/NotificationsTile.qml
+msgid "Clear notifications"
+msgstr "Effacer les notifications"
+
+#: contents/ui/controlcenter/NotificationsTile.qml
+msgid "All notifications"
+msgstr "Toutes les notifications"
+
+#: contents/ui/controlcenter/OutputsTile.qml
+msgid "Sound output"
+msgstr "Sortie audio"
+
+#: contents/ui/controlcenter/OutputsTile.qml
+msgctxt "short for Sound output"
+msgid "Sound"
+msgstr "Son"
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Preset. F2 renames it, Delete removes it."
+msgstr "Préréglage. F2 le renomme, Suppr le supprime."
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Preset"
+msgstr "Préréglage"
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Name of the preset"
+msgstr "Nom du préréglage"
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Rename, replace or remove it"
+msgstr "Le renommer, le remplacer ou le supprimer"
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Rename"
+msgstr "Renommer"
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Replace with the tiles above"
+msgstr "Remplacer par les tuiles ci-dessus"
+
+#: contents/ui/controlcenter/PresetCard.qml
+msgid "Remove"
+msgstr "Supprimer"
+
+#: contents/ui/controlcenter/PresetList.qml
+msgid "Save as a preset"
+msgstr "Nouveau préréglage"
+
+#: contents/ui/controlcenter/PresetList.qml
+msgid "These tiles are a preset already."
+msgstr "Ces tuiles sont déjà un préréglage."
+
+#: contents/ui/controlcenter/QuietTile.qml
+msgid "Until %1"
+msgstr "Jusqu’à %1"
+
+#: contents/ui/controlcenter/QuietTile.qml
+msgid "Until tomorrow, %1"
+msgstr "Jusqu’à demain, %1"
+
+#: contents/ui/controlcenter/QuietTile.qml
+msgid "Do not disturb"
+msgstr "Ne pas déranger"
+
+#: contents/ui/controlcenter/QuietTile.qml
+msgctxt "short for Do not disturb"
+msgid "Quiet"
+msgstr "Silence"
+
+#: contents/ui/controlcenter/QuietTile.qml contents/ui/system/Bluetooth.qml
+msgid "On"
+msgstr "Activé"
+
+#: contents/ui/controlcenter/QuietTile.qml contents/ui/system/Bluetooth.qml
+msgid "Off"
+msgstr "Désactivé"
+
+#: contents/ui/controlcenter/QuietTile.qml
+msgid "For one hour"
+msgstr "Pendant une heure"
+
+#: contents/ui/controlcenter/QuietTile.qml
+msgid "Until tomorrow morning"
+msgstr "Jusqu’à demain matin"
+
+#: contents/ui/controlcenter/QuietTile.qml
+msgid "Until I switch it off"
+msgstr "Jusqu’à ce que je le désactive"
+
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Set one"
+msgstr "En régler un"
+
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Click to set it"
+msgstr "Cliquez pour le régler"
+
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Set another one"
+msgstr "Régler une autre durée"
+
+#: contents/ui/controlcenter/TimerTile.qml
+msgctxt "another number of minutes"
+msgid "Other"
+msgstr "Autre"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "User"
+msgstr "Utilisateur"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "KDE Plasma"
+msgstr "KDE Plasma"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Lock"
+msgstr "Verrouiller"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Sleep"
+msgstr "Veille"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Log out"
+msgstr "Déconnexion"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Restart"
+msgstr "Redémarrer"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Shut down"
+msgstr "Éteindre"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Power options"
+msgstr "Options d’alimentation"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "System Settings"
+msgstr "Configuration du système"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Switch user"
+msgstr "Changer d’utilisateur"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Hibernate"
+msgstr "Hiberner"
+
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "User settings"
+msgstr "Paramètres de l’utilisateur"
+
+#: contents/ui/island/IslandSurface.qml contents/ui/main.qml
+#: contents/ui/pill/PillGestures.qml contents/ui/windows/FloatingWindow.qml
+msgid "Dynamic Island"
+msgstr "Dynamic Island"
+
+#: contents/ui/main.qml
+msgid "Open Control Center"
+msgstr "Ouvrir le centre de contrôle"
+
+#: contents/ui/main.qml
+msgid "Reset Island Position"
+msgstr "Réinitialiser la position de l’île"
+
+#: contents/ui/main.qml
+msgid "%1 file for %2"
+msgid_plural "%1 files for %2"
+msgstr[0] "%1 fichier pour %2"
+msgstr[1] "%1 fichiers pour %2"
+
+#: contents/ui/main.qml
+msgid "Handed over to KDE Connect"
+msgstr "Transmis à KDE Connect"
+
+#: contents/ui/main.qml
+msgid "Not sent"
+msgstr "Non envoyé"
+
+#: contents/ui/main.qml
+msgid "%1 isn't in reach"
+msgstr "%1 est hors de portée"
+
+#: contents/ui/main.qml
+msgctxt "2 files for My phone"
+msgid "%1 for %2"
+msgstr "%1 pour %2"
+
+#: contents/ui/main.qml
+msgid "%1 other can't be sent"
+msgid_plural "%1 others can't be sent"
+msgstr[0] "%1 autre ne peut pas être envoyé"
+msgstr[1] "%1 autres ne peuvent pas être envoyés"
+
+#: contents/ui/main.qml
+msgid "%1 didn't come"
+msgstr "%1 n’est pas apparu"
+
+#: contents/ui/main.qml
+msgid "Only files, links and text can be sent"
+msgstr "Seuls les fichiers, les liens et le texte peuvent être envoyés"
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Swap pill and bubble"
+msgstr "Échanger la pilule et la bulle"
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Stop the plain timer"
+msgstr "Arrêter le minuteur simple"
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Set a timer…"
+msgstr "Régler un minuteur…"
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Unmute the microphone"
+msgstr "Réactiver le microphone"
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Mute the microphone"
+msgstr "Couper le microphone"
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Settings…"
+msgstr "Paramètres…"
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Lock position"
+msgstr "Verrouiller la position"
+
+#: contents/ui/pill/PillMenu.qml
+msgid "Reset position"
+msgstr "Réinitialiser la position"
+
+#: contents/ui/settings/IdlePreview.qml contents/ui/system/Clock.qml
+msgctxt "a short date, as in Mon 28 Dec"
+msgid "ddd d MMM"
+msgstr "ddd d MMM"
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Position:"
+msgstr "Position :"
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Lock it"
+msgstr "La verrouiller"
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Press and hold the island to move it. To put it back over the widget, right-click it and choose Reset position."
+msgstr "Maintenez l’île enfoncée pour la déplacer. Pour la remettre sur le composant graphique, faites un clic droit dessus et choisissez Réinitialiser la position."
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Full screen:"
+msgstr "Plein écran :"
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Hide while a window is full screen on its monitor"
+msgstr "Masquer tant qu’une fenêtre est en plein écran sur son écran"
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Drag and drop:"
+msgstr "Glisser-déposer :"
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Send what is dropped on the island"
+msgstr "Envoyer ce qui est déposé sur l’île"
+
+#: contents/ui/settings/IslandPage.qml
+msgid "Hold files, a link or text over the island, and it asks for the device. That is for phones and computers that are connected through KDE Connect."
+msgstr "Maintenez des fichiers, un lien ou du texte au-dessus de l’île et elle demandera l’appareil. Cela concerne les téléphones et ordinateurs connectés avec KDE Connect."
+
+#: contents/ui/settings/LooksPage.qml
+msgid "Size:"
+msgstr "Taille :"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "Text size:"
+msgstr "Taille du texte :"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "Transparency:"
+msgstr "Transparence :"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "Accent colour"
+msgstr "Couleur d’accentuation"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "Accent:"
+msgstr "Accentuation :"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "The island's own blue"
+msgstr "Le bleu de l’île"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "The accent colour of the desktop"
+msgstr "La couleur d’accentuation du bureau"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "This one:"
+msgstr "Celle-ci :"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "A colour that is too dark to be read on black is made lighter. Yellow and red go on meaning attention and trouble, so batteries and progress bars turn white if your colour is one of these."
+msgstr "Une couleur trop sombre pour être lisible sur du noir est éclaircie. Le jaune et le rouge signalent toujours une alerte ou un problème : les batteries et les barres de progression deviennent donc blanches si votre couleur est l’une d’elles."
+
+#: contents/ui/settings/LooksPage.qml
+msgid "Music:"
+msgstr "Musique :"
+
+#: contents/ui/settings/LooksPage.qml
+msgid "Take the colour of the cover while there is a song"
+msgstr "Prendre la couleur de la pochette tant qu’il y a un morceau"
+
+#: contents/ui/settings/NotificationsPage.qml contents/ui/settings/PillPage.qml
+msgid "Show:"
+msgstr "Afficher :"
+
+#: contents/ui/settings/NotificationsPage.qml contents/ui/settings/PillPage.qml
+msgid "Open by itself for:"
+msgstr "Ouverte d’elle-même pendant :"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "Text, at most:"
+msgstr "Texte, au maximum :"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "%1 line"
+msgid_plural "%1 lines"
+msgstr[0] "%1 ligne"
+msgstr[1] "%1 lignes"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "%1 character"
+msgid_plural "%1 characters"
+msgstr[0] "%1 caractère"
+msgstr[1] "%1 caractères"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "Pictures:"
+msgstr "Images :"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "Show them"
+msgstr "Les afficher"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "In the pill:"
+msgstr "Dans la pilule :"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "A dot while there are new ones in the control center"
+msgstr "Un point tant qu’il y en a de nouvelles dans le centre de contrôle"
+
+#: contents/ui/settings/NotificationsPage.qml contents/ui/settings/PillPage.qml
+msgid "Instead of Plasma's own pop-ups"
+msgstr "À la place des fenêtres de Plasma"
+
+#: contents/ui/settings/NotificationsPage.qml contents/ui/settings/PillPage.qml
+msgid "Switch off:"
+msgstr "Désactiver :"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "Plasma's notification pop-ups"
+msgstr "Les fenêtres de notification de Plasma"
+
+#: contents/ui/settings/NotificationsPage.qml
+msgid "Plasma can only do this with Do not disturb. It stays on while this is ticked, and notifications make no sound. Ending Do not disturb in Plasma unticks this."
+msgstr "Plasma ne peut le faire qu’avec « Ne pas déranger ». Ce mode reste actif tant que cette case est cochée, et les notifications n’émettent aucun son. Le quitter dans Plasma décoche cette case."
+
+#: contents/ui/settings/NotificationsPage.qml contents/ui/settings/PillPage.qml
+msgid "Everything is put back when you untick this or remove the widget."
+msgstr "Tout est rétabli lorsque vous décochez cette case ou supprimez le composant graphique."
+
+#: contents/ui/settings/PillPage.qml
+msgctxt "shown in the pill"
+msgid "Nothing"
+msgstr "Rien"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Time"
+msgstr "Heure"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Date"
+msgstr "Date"
+
+#: contents/ui/settings/PillPage.qml
+msgid "The day as a ring, with a clock"
+msgstr "La journée en anneau, avec une horloge"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Battery, or the date without one"
+msgstr "Batterie, ou la date s’il n’y en a pas"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Battery of the phone"
+msgstr "Batterie du téléphone"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Battery of the headphones"
+msgstr "Batterie du casque"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Your picture"
+msgstr "Votre image"
+
+#: contents/ui/settings/PillPage.qml
+msgid "When nothing is going on"
+msgstr "Quand il ne se passe rien"
+
+#: contents/ui/settings/PillPage.qml
+msgid "The pill:"
+msgstr "La pilule :"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Is black, and shows what you choose below while the pointer is on it"
+msgstr "Est noire et affiche les choix ci-dessous quand le pointeur est dessus"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Always shows it"
+msgstr "Les affiche toujours"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Is always black"
+msgstr "Est toujours noire"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Is out of sight until something happens"
+msgstr "Est masquée jusqu’à ce qu’il se passe quelque chose"
+
+#: contents/ui/settings/PillPage.qml
+msgid "To open the control center while it is hidden, set a shortcut on the Keyboard Shortcuts page."
+msgstr "Pour ouvrir le centre de contrôle quand elle est masquée, définissez un raccourci sur la page Raccourcis clavier."
+
+#: contents/ui/settings/PillPage.qml
+msgid "On the left:"
+msgstr "À gauche :"
+
+#: contents/ui/settings/PillPage.qml
+msgid "On the right:"
+msgstr "À droite :"
+
+#: contents/ui/settings/PillPage.qml
+msgid "What there isn't, such as a phone in KDE Connect, is left out. New notifications, the microphone and the camera still have their signs, also on a black pill."
+msgstr "Ce qui n’existe pas, par exemple un téléphone dans KDE Connect, est laissé de côté. Les nouvelles notifications, le microphone et la caméra gardent leurs signes, même sur une pilule noire."
+
+#: contents/ui/settings/PillPage.qml
+msgid "What it shows"
+msgstr "Ce qu’elle affiche"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Music and videos"
+msgstr "Musique et vidéos"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Downloads and file transfers"
+msgstr "Téléchargements et transferts de fichiers"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Changes of volume and brightness"
+msgstr "Changements de volume et de luminosité"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Charger, low battery, Bluetooth devices and power mode"
+msgstr "Chargeur, batterie faible, appareils Bluetooth et profil d’énergie"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Keyboard layout changes"
+msgstr "Changements de disposition du clavier"
+
+#: contents/ui/settings/PillPage.qml
+msgid "A dot while the microphone is in use"
+msgstr "Un point quand le microphone est utilisé"
+
+#: contents/ui/settings/PillPage.qml
+msgid "A sign while the camera is in use"
+msgstr "Un signe quand la caméra est utilisée"
+
+#: contents/ui/settings/PillPage.qml
+msgid "For music, downloads and keyboard layouts. It stays open longer while the pointer is on it."
+msgstr "Pour la musique, les téléchargements et les dispositions du clavier. Elle reste ouverte plus longtemps quand le pointeur est dessus."
+
+#: contents/ui/settings/PillPage.qml
+msgid "Plasma's pop-ups for volume and brightness"
+msgstr "Les fenêtres de volume et de luminosité de Plasma"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Plasma has one switch for all its pop-ups of this kind, so some others go as well, for example when the touchpad is switched off."
+msgstr "Plasma n’a qu’un interrupteur pour toutes ses fenêtres de ce genre. Certaines autres disparaissent donc aussi, par exemple quand le pavé tactile est désactivé."
+
+#: contents/ui/settings/PillPage.qml
+msgid "Two things at once"
+msgstr "Deux choses à la fois"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Bubble:"
+msgstr "Bulle :"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Show the second one in a bubble next to the pill"
+msgstr "Afficher la deuxième dans une bulle à côté de la pilule"
+
+#: contents/ui/settings/PillPage.qml
+msgid "It may show:"
+msgstr "Elle peut afficher :"
+
+#: contents/ui/settings/PillPage.qml
+msgid "The focus timer"
+msgstr "Le minuteur de concentration"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Side:"
+msgstr "Côté :"
+
+#: contents/ui/settings/PillPage.qml
+msgid "On the left of the pill"
+msgstr "À gauche de la pilule"
+
+#: contents/ui/settings/PillPage.qml
+msgid "Where there is no room for it, it is on the other side."
+msgstr "S’il n’y a pas la place, elle est de l’autre côté."
+
+#: contents/ui/settings/SecondsBox.qml
+msgid "%1 second"
+msgid_plural "%1 seconds"
+msgstr[0] "%1 seconde"
+msgstr[1] "%1 secondes"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Height, at most:"
+msgstr "Hauteur maximale :"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Of the screen. The control center is as high as its tiles, and scrolls if that is more."
+msgstr "De l’écran. Le centre de contrôle est aussi haut que ses tuiles, et défile si elles prennent plus de place."
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Title:"
+msgstr "Titre :"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Show it above the tiles"
+msgstr "L’afficher au-dessus des tuiles"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Tiles:"
+msgstr "Tuiles :"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "To arrange the tiles or choose a preset, double-click the island to open the control center, then right-click a tile and choose Edit tiles."
+msgstr "Pour arranger les tuiles ou choisir un préréglage, double-cliquez sur l’île pour ouvrir le centre de contrôle, puis faites un clic droit sur une tuile et choisissez Modifier les tuiles."
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Timers"
+msgstr "Minuteurs"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Focus:"
+msgstr "Concentration :"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Break:"
+msgstr "Pause :"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Sound:"
+msgstr "Son :"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Play one when a timer is over"
+msgstr "En jouer un quand un minuteur est terminé"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "You hear it during Do not disturb as well. Start a timer from the island's right-click menu, or from its tile in the control center."
+msgstr "Vous l’entendez aussi avec « Ne pas déranger ». Lancez un minuteur depuis le menu contextuel de l’île, ou depuis sa tuile dans le centre de contrôle."
+
+#: contents/ui/system/Alerts.qml
+msgid "Battery low"
+msgstr "Batterie faible"
+
+#: contents/ui/system/Alerts.qml
+msgid "%1% left. Plug in soon."
+msgstr "Il reste %1 %. Branchez-le bientôt."
+
+#: contents/ui/system/Alerts.qml
+msgid "Battery at %1%"
+msgstr "Batterie à %1 %"
+
+#: contents/ui/system/Alerts.qml
+msgid "On battery"
+msgstr "Sur batterie"
+
+#: contents/ui/system/Alerts.qml
+msgid "%1% left"
+msgstr "%1 % restants"
+
+#: contents/ui/system/Alerts.qml contents/ui/system/Bluetooth.qml
+msgid "Connected"
+msgstr "Connecté"
+
+#: contents/ui/system/Bluetooth.qml contents/ui/system/Network.qml
+msgid "Disconnecting…"
+msgstr "Déconnexion…"
+
+#: contents/ui/system/Bluetooth.qml contents/ui/system/Network.qml
+msgid "Connecting…"
+msgstr "Connexion…"
+
+#: contents/ui/system/Bluetooth.qml contents/ui/system/Network.qml
+msgid "Could not connect"
+msgstr "Connexion impossible"
+
+#: contents/ui/system/Bluetooth.qml
+msgctxt "a Bluetooth device"
+msgid "Not connected"
+msgstr "Non connecté"
+
+#: contents/ui/system/Bluetooth.qml
+msgid "Connected, %1%"
+msgstr "Connecté, %1 %"
+
+#: contents/ui/system/Bluetooth.qml
+msgctxt "a Bluetooth device"
+msgid "Connected"
+msgstr "Connecté"
+
+#: contents/ui/system/Bluetooth.qml contents/ui/system/KdeConnect.qml
+msgid "%1 device"
+msgid_plural "%1 devices"
+msgstr[0] "%1 appareil"
+msgstr[1] "%1 appareils"
+
+#: contents/ui/system/Bluetooth.qml
+msgid "Bluetooth adapter unavailable"
+msgstr "Adaptateur Bluetooth indisponible"
+
+#: contents/ui/system/Bluetooth.qml
+msgid "Radio disabled"
+msgstr "Radio désactivée"
+
+#: contents/ui/system/Bluetooth.qml contents/ui/system/Power.qml
+msgid "Battery %1%"
+msgstr "Batterie à %1 %"
+
+#: contents/ui/system/Bluetooth.qml
+msgid "No connected devices"
+msgstr "Aucun appareil connecté"
+
+#: contents/ui/system/Camera.qml
+msgid "%1 camera in use"
+msgid_plural "%1 cameras in use"
+msgstr[0] "%1 caméra utilisée"
+msgstr[1] "%1 caméras utilisées"
+
+#: contents/ui/system/Camera.qml
+msgid "Camera in use"
+msgstr "Caméra utilisée"
+
+#: contents/ui/system/Clock.qml
+msgctxt "days"
+msgid "%1 d"
+msgstr "%1 j"
+
+#: contents/ui/system/Clock.qml
+msgctxt "hours"
+msgid "%1 h"
+msgstr "%1 h"
+
+#: contents/ui/system/Clock.qml
+msgctxt "days and hours"
+msgid "%1 d %2 h"
+msgstr "%1 j %2 h"
+
+#: contents/ui/system/Clock.qml
+msgctxt "hours and minutes"
+msgid "%1 h %2 min"
+msgstr "%1 h %2 min"
+
+#: contents/ui/system/FocusTimer.qml
+msgid "Time is up"
+msgstr "Temps écoulé"
+
+#: contents/ui/system/FocusTimer.qml
+msgid "Break is over"
+msgstr "Pause finie"
+
+#: contents/ui/system/FocusTimer.qml
+msgid "%1 minute is over"
+msgid_plural "%1 minutes are over"
+msgstr[0] "%1 minute est écoulée"
+msgstr[1] "%1 minutes sont écoulées"
+
+#: contents/ui/system/FocusTimer.qml
+msgid "Ready for the next round?"
+msgstr "On repart pour un tour ?"
+
+#: contents/ui/system/FocusTimer.qml
+msgid "Take a break?"
+msgstr "Une pause ?"
+
+#: contents/ui/system/FocusTimer.qml contents/ui/system/Job.qml
+msgid "Paused"
+msgstr "En pause"
+
+#: contents/ui/system/Job.qml
+msgid "Working"
+msgstr "En cours"
+
+#: contents/ui/system/Job.qml
+msgid "%1 of %2"
+msgstr "%1 sur %2"
+
+#: contents/ui/system/Jobs.qml
+msgid "%1 transfer"
+msgid_plural "%1 transfers"
+msgstr[0] "%1 transfert"
+msgstr[1] "%1 transferts"
+
+#: contents/ui/system/KdeConnect.qml
+msgid "No devices"
+msgstr "Aucun appareil"
+
+#: contents/ui/system/KdeConnect.qml
+msgid "%1 reachable device"
+msgid_plural "%1 reachable devices"
+msgstr[0] "%1 appareil à portée"
+msgstr[1] "%1 appareils à portée"
+
+#: contents/ui/system/KdeConnect.qml
+msgid "%1 paired device"
+msgid_plural "%1 paired devices"
+msgstr[0] "%1 appareil associé"
+msgstr[1] "%1 appareils associés"
+
+#: contents/ui/system/KdeConnect.qml
+msgctxt "a phone"
+msgid "Not paired"
+msgstr "Non associé"
+
+#: contents/ui/system/KdeConnect.qml
+msgid "%1%, charging"
+msgstr "%1 %, en charge"
+
+#: contents/ui/system/KdeConnect.qml
+msgctxt "a phone"
+msgid "Connected"
+msgstr "Connecté"
+
+#: contents/ui/system/KdeConnect.qml
+msgctxt "battery, time"
+msgid "%1% at %2"
+msgstr "%1 % à %2"
+
+#: contents/ui/system/KdeConnect.qml
+msgctxt "battery, date"
+msgid "%1% on %2"
+msgstr "%1 % le %2"
+
+#: contents/ui/system/Levels.qml
+msgid "Keyboard brightness"
+msgstr "Éclairage du clavier"
+
+#: contents/ui/system/Microphone.qml
+msgid "Microphone in use by %1"
+msgstr "Microphone utilisé par %1"
+
+#: contents/ui/system/Microphone.qml
+msgid "Microphone in use"
+msgstr "Microphone utilisé"
+
+#: contents/ui/system/Network.qml
+msgid "Wired"
+msgstr "Filaire"
+
+#: contents/ui/system/Network.qml
+msgctxt "a connection over the mobile network"
+msgid "Mobile"
+msgstr "Mobile"
+
+#: contents/ui/system/Network.qml
+msgid "Hidden network"
+msgstr "Réseau masqué"
+
+#: contents/ui/system/Network.qml
+msgctxt "a network"
+msgid "Connected"
+msgstr "Connecté"
+
+#: contents/ui/system/Network.qml
+msgctxt "Wi-Fi"
+msgid "Not connected"
+msgstr "Non connecté"
+
+#: contents/ui/system/Network.qml
+msgctxt "the network"
+msgid "Disconnected"
+msgstr "Déconnecté"
+
+#: contents/ui/system/Network.qml
+msgctxt "Wi-Fi"
+msgid "Disabled"
+msgstr "Désactivé"
+
+#: contents/ui/system/Network.qml
+msgid "Offline"
+msgstr "Hors ligne"
+
+#: contents/ui/system/Network.qml
+msgid "No active connection"
+msgstr "Aucune connexion active"
+
+#: contents/ui/system/Network.qml
+msgid "Wi-Fi disabled"
+msgstr "Wi-Fi désactivé"
+
+#: contents/ui/system/Network.qml
+msgid "Networking disabled"
+msgstr "Réseau désactivé"
+
+#: contents/ui/system/Network.qml
+msgctxt "a VPN"
+msgid "VPN, connected"
+msgstr "VPN, connecté"
+
+#: contents/ui/system/Network.qml
+msgctxt "a VPN"
+msgid "VPN, not connected"
+msgstr "VPN, non connecté"
+
+#: contents/ui/system/NotificationCenter.qml
+msgctxt "notifications"
+msgid "%1 new"
+msgid_plural "%1 new"
+msgstr[0] "%1 nouvelle"
+msgstr[1] "%1 nouvelles"
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "Quiet"
+msgstr "Au calme"
+
+#: contents/ui/system/NotificationCenter.qml
+msgctxt "%1 is \"12 notifications\", %2 is \"3 new\""
+msgid "%1, %2"
+msgstr "%1, dont %2"
+
+#: contents/ui/system/NotificationCenter.qml
+msgctxt "a notification that has just come"
+msgid "now"
+msgstr "maintenant"
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "Notification"
+msgstr "Notification"
+
+#: contents/ui/system/NotificationCenter.qml
+msgctxt "%1 is for example \"Copying\""
+msgid "%1 (failed)"
+msgstr "%1 (échec)"
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "Failed"
+msgstr "Échec"
+
+#: contents/ui/system/NotificationCenter.qml
+msgctxt "%1 is for example \"Copying\""
+msgid "%1 (finished)"
+msgstr "%1 (terminé)"
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "Finished"
+msgstr "Terminé"
+
+#: contents/ui/system/NotificationCenter.qml
+#: contents/ui/system/NotificationContent.qml
+msgid "Open"
+msgstr "Ouvrir"
+
+#: contents/ui/system/NotificationCenter.qml
+msgid "Your reply"
+msgstr "Votre réponse"
+
+#: contents/ui/system/NotificationTurns.qml
+msgid "%1 and %2 more"
+msgstr "%1 et %2 autres"
+
+#: contents/ui/system/NotificationTurns.qml
+msgid "During Do not disturb"
+msgstr "Pendant « Ne pas déranger »"
+
+#: contents/ui/system/NotificationTurns.qml
+msgid "While a window was full screen"
+msgstr "Pendant qu’une fenêtre était en plein écran"
+
+#: contents/ui/system/Outbox.qml
+msgid "%1 file"
+msgid_plural "%1 files"
+msgstr[0] "%1 fichier"
+msgstr[1] "%1 fichiers"
+
+#: contents/ui/system/Outbox.qml
+msgid "%1 link"
+msgid_plural "%1 links"
+msgstr[0] "%1 lien"
+msgstr[1] "%1 liens"
+
+#: contents/ui/system/Outbox.qml
+msgctxt "something that is sent, like 2 files"
+msgid "text"
+msgstr "du texte"
+
+#: contents/ui/system/Outbox.qml
+msgid "%1 item"
+msgid_plural "%1 items"
+msgstr[0] "%1 élément"
+msgstr[1] "%1 éléments"
+
+#: contents/ui/system/Power.qml
+msgid "AC"
+msgstr "Secteur"
+
+#: contents/ui/system/Power.qml
+msgctxt "the battery, %1 is a time like 3 h 20 min"
+msgid "Full in %1"
+msgstr "Pleine dans %1"
+
+#: contents/ui/system/Power.qml
+msgctxt "the battery, %1 is a time like 3 h 20 min"
+msgid "%1 left"
+msgstr "Encore %1"
+
+#: contents/ui/system/Power.qml
+msgid "Battery %1%, charging"
+msgstr "Batterie à %1 %, en charge"
+
+#: contents/ui/system/Power.qml
+msgid "Performance"
+msgstr "Performances"
+
+#: contents/ui/system/Power.qml
+msgid "Saver"
+msgstr "Économie"
+
+#: contents/ui/system/Power.qml
+msgid "Balanced"
+msgstr "Équilibré"
+
+#: contents/ui/system/Session.qml
+msgctxt "the computer, %1 is a time like 3 h 20 min"
+msgid "On for %1"
+msgstr "Actif : %1"

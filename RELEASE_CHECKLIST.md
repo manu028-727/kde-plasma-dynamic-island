@@ -91,7 +91,7 @@ Use this before publishing a new GitHub release or KDE Store update.
    - power menu opens without closing the control center, and lists only what the computer can do
    - log out, restart and shut down bring up Plasma's own question (try it with pretend receivers, see `system/Session.qml`)
    - with and without the title: editing from the button at the end, the right-click menu and the menu key, and the button for new notifications
-   - every tile at every size, with a long name, small and large text, and in Italian
+   - every tile at every size, with a long name, small and large text, and in every language, drafts as well (`scripts/translations.sh --try de`): nothing of our own texts is cut off
    - scrolling through the page with the pointer over the sliders: nothing changes but the page
    - its height: many tiles, two tiles, the limit at 40 and 100 %, an island at the bottom of the screen, and saving a layout that is higher or lower
    - presets: choosing each, saving one, typing its name, renaming, replacing and removing it, cancelling, and nothing in the list that nobody has saved
@@ -110,8 +110,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.9.1-beta
-    git push origin v0.9.1-beta
+    git tag v0.9.2-beta
+    git push origin v0.9.2-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

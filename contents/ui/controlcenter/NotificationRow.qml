@@ -105,23 +105,22 @@ MouseArea {
             width: parent.width
             spacing: Theme.px(6)
 
-            PlasmaLabel {
+            Caption {
                 id: heading
 
-                width: Math.min(implicitWidth, parent.width - (when.visible ? when.width + parent.spacing : 0))
-                text: row.title
-                textFormat: Text.PlainText
+                width: Math.min(naturalWidth, parent.width - (when.visible ? when.implicitWidth + parent.spacing : 0))
+                words: row.title
+                Accessible.ignored: false
                 color: row.notifications.isCritical(row.line) ? Theme.coral : Theme.text
                 font.pixelSize: Theme.fontBody
                 font.weight: Font.DemiBold
-                elide: Text.ElideRight
-                maximumLineCount: 1
             }
 
             PlasmaLabel {
                 id: when
 
-                visible: text.length > 0
+                // In a narrow tile, who it is from matters more.
+                visible: text.length > 0 && (parent.width >= Theme.px(110) || heading.naturalWidth + parent.spacing + implicitWidth <= parent.width)
                 anchors.baseline: heading.baseline
                 text: row.age
                 textFormat: Text.PlainText

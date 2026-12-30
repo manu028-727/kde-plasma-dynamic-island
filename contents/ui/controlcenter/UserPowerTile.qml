@@ -61,7 +61,7 @@ Item {
     }))
 
     // Beside the button for the menu: those that leave the name as it is, or fit below the face.
-    readonly property int spare: narrow ? height - faceSize - 3 * edge : stacked ? width - faceSize - 2 * edge - Theme.px(8) : width - face.x - faceSize - Theme.px(12) - name.implicitWidth - Theme.px(10) - edge
+    readonly property int spare: narrow ? height - faceSize - 3 * edge : stacked ? width - faceSize - 2 * edge - Theme.px(8) : width - face.x - faceSize - Theme.px(12) - name.naturalWidth - Theme.px(10) - edge
     readonly property var shortcuts: showsButton && !roomy ? ways.slice(0, Math.max(0, Math.min(3, Math.floor((spare - buttonSize) / (buttonSize + buttonGap))))) : []
 
     Accessible.role: Accessible.Grouping
@@ -92,45 +92,34 @@ Item {
         width: (tile.stacked ? tile.width - tile.edge : (tile.roomy ? corner.x : buttons.x) - Theme.px(8)) - x
         spacing: tile.low ? 0 : 1
 
-        PlasmaLabel {
+        Caption {
             id: name
 
             width: parent.width
-            text: tile.userName
-            textFormat: Text.PlainText
+            words: tile.userName
+            Accessible.ignored: false
             color: Theme.text
             font.pixelSize: tile.low || tile.stacked ? Theme.fontBody : Theme.fontLarge
             font.weight: Font.DemiBold
-            elide: Text.ElideRight
-            maximumLineCount: 1
         }
 
         Quiet {
             visible: tile.height >= Theme.line(31) + Theme.px(4)
-            text: tile.hostName
+            words: tile.hostName
         }
 
         Quiet {
             visible: !tile.low && (!tile.stacked || tile.height >= Theme.px(130)) && text.length > 0
-            text: running.advanceWidth <= width ? tile.session.runningText : tile.session.runningTextShort
+            words: tile.session.runningText
+            shortWords: tile.session.runningTextShort
         }
     }
 
-    TextMetrics {
-        id: running
-
-        font.family: name.font.family
-        font.pixelSize: Theme.fontSmall
-        text: tile.session.runningText
-    }
-
-    component Quiet: PlasmaLabel {
+    component Quiet: Caption {
         width: parent.width
-        textFormat: Text.PlainText
+        Accessible.ignored: false
         color: Theme.textMuted
         font.pixelSize: Theme.fontSmall
-        elide: Text.ElideRight
-        maximumLineCount: 1
     }
 
     Grid {

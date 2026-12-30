@@ -50,7 +50,7 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayla
 - It hides while a window is full screen on its monitor, and only takes the keyboard when you click into it. No notification ever opens over a full-screen window; the island tells you afterwards.
 - It follows Plasma's animation speed, including no animations. With a very quick one it goes only part of the way, so that nothing seems to jump.
 - Its accent colour is its own blue, that of your desktop, one that you pick, or that of the album cover while music plays.
-- It speaks English and Italian, following Plasma's language.
+- It speaks English and Italian, following Plasma's language. German, Spanish and French [wait for somebody to read them](#translations).
 
 **Control center**
 
@@ -215,13 +215,38 @@ scripts/package.sh
 
 ### Translations
 
-The translations are in `po/`, one file per language. After changing a text in a QML file, or a translation, run this and commit what it writes:
+The widget speaks English and Italian. German, Spanish and French are waiting in `po/drafts/`: these were written with a language model, and nobody who speaks the language has read them yet. If you do, reading one and correcting what sounds wrong is all it takes to get your language into the next version. You don't need to know how to program.
+
+1. **Get the files**: on this page, choose *Code* and *Download ZIP*, or clone the repository.
+2. **Open the translation**, for example `po/drafts/de.po`, with a translation editor such as Lokalize or Poedit. For a language that isn't there, copy `po/template.pot` to `po/drafts/<language>.po` first, for example `po/drafts/pl.po`.
+3. **See it on screen.** This needs gettext and plasma-sdk, which every distribution with Plasma has. In the folder of the widget, run:
+
+   ```bash
+   scripts/translations.sh --try de
+   ```
+
+   A window called PlasmoidViewer opens, and with it a second island at the edge of the screen. Nothing is installed, and your own island stays as it is. Close the window to end it.
+4. **Send it in**: as a pull request, or attach the file to a [new issue](https://github.com/manu028-727/kde-plasma-dynamic-island/issues/new) (GitHub only takes it as a `.zip`). Please say whether you have seen it on screen.
+
+What to look at on screen:
+
+- The control center (double-click the island), and there *Edit tiles* with both tabs, *Hidden tiles* and *Presets*.
+- The menu of the island (right-click it), a timer, and all pages of the settings.
+- Small tiles have little room. Where a text has a shorter version, that is a text of its own, with a note such as "short for Notifications".
+
+What to know about the texts:
+
+- `%1` and `%2` stand for a number or a name. They have to stay, but may go to another place.
+- Use the words that Plasma itself uses in your language, for example for "Do not disturb".
+- `ddd d MMM` is how a date is written, as in "Mon 28 Dec". Put the parts in the order that is usual in your language.
+
+After changing a text in a QML file, or a translation, run the script without anything else, and commit what it writes:
 
 ```bash
 scripts/translations.sh
 ```
 
-It needs gettext. To add a language, copy `po/template.pot` to `po/<language>.po` first, for example `po/de.po`, and translate it with an editor such as Lokalize. JavaScript files have no access to the translations, so texts belong in QML files.
+It brings all files in `po/` and `po/drafts/` up to date and compiles those in `po/`. Once somebody has read a draft on screen, move it from `po/drafts/` to `po/` and run the script: that makes it a part of the widget. JavaScript files have no access to the translations, so texts belong in QML files.
 
 ### Tests and releases
 
@@ -241,7 +266,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Planned next. Items are not guaranteed and may change; [PLAN.md](PLAN.md) has the details.
 
-- **0.9.2** — more languages. See [Translations](#translations) to add yours.
+- **More 0.9.x** — only fixes, and new languages: German, Spanish and French are drafts that somebody has to read. See [Translations](#translations).
 - **1.0** — the first release that isn't a beta. Until then, reports from other setups help most: X11, several monitors, touch, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.
 
 ## Credits

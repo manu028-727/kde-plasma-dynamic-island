@@ -44,7 +44,8 @@ ActivityProvider {
     }
     trailingWidth: alerts.shortText.length > 0 ? Math.ceil(textMetrics.advanceWidth) + 1 : 0
     trailingComponent: alerts.shortText.length > 0 ? detail : null
-    expandedSize: Qt.size(Theme.px(300), Theme.px(76))
+    // Wider for a long line, which says what is wrong.
+    expandedSize: Qt.size(Math.max(Theme.px(300), Math.min(Theme.px(400), Math.ceil(lineMetrics.advanceWidth) + Theme.px(96))), Theme.px(76))
     expandedComponent: Component {
         NewsExpanded {
             glyph: provider.alerts.glyph
@@ -68,6 +69,10 @@ ActivityProvider {
         font.family: Kirigami.Theme.defaultFont.family
         font.pixelSize: Theme.fontBody
         text: provider.alerts.shortText
+    }
+    readonly property TextMetrics lineMetrics: TextMetrics {
+        font: provider.textMetrics.font
+        text: provider.subtitle
     }
 
     function dismiss() {

@@ -81,7 +81,9 @@ ListTile {
 
     glyph: notifications.count > 0 ? "bell" : "bell-off"
     title: inside ? inside.name : i18n("Notifications")
+    titleShort: inside ? "" : i18nc("short for Notifications", "Messages")
     status: inside ? i18np("%1 notification", "%1 notifications", inside.keys.length) : notifications.statusText
+    statusShort: inside ? "" : notifications.statusShort
     active: notifications.count > 0
     accent: Theme.sand
     count: entries.length

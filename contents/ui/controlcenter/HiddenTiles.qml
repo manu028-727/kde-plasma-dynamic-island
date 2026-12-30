@@ -44,7 +44,7 @@ Rectangle {
         }
     }
 
-    PlasmaLabel {
+    Caption {
         id: hint
 
         anchors.left: tabs.right
@@ -52,11 +52,11 @@ Rectangle {
         anchors.right: parent.right
         anchors.rightMargin: Theme.tilePadding
         anchors.verticalCenter: tabs.verticalCenter
-        text: tray.drag.overPalette ? i18n("Let go to hide this tile") : tray.tab === "presets" ? i18n("One click shows it, saving keeps it.") : tray.hidden.length > 0 ? i18n("Drag tiles in or out.") : i18n("Drop a tile here to hide it.")
+        words: tray.drag.overPalette ? i18n("Let go to hide this tile") : tray.tab === "presets" ? i18n("One click shows it, saving keeps it.") : tray.hidden.length > 0 ? i18n("Drag tiles in or out.") : i18n("Drop a tile here to hide it.")
+        Accessible.ignored: false
         horizontalAlignment: Text.AlignRight
         color: tray.drag.overPalette ? Theme.text : Theme.textMuted
         font.pixelSize: Theme.fontSmall
-        elide: Text.ElideRight
     }
 
     PresetList {

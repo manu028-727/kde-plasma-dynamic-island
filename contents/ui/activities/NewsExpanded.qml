@@ -86,15 +86,13 @@ Item {
             color: page.accent
         }
 
-        PlasmaLabel {
+        Caption {
             width: parent.width
             visible: page.level < 0 && text.length > 0
-            text: page.subtitle
-            textFormat: Text.PlainText
+            words: page.subtitle
+            Accessible.ignored: false
             color: Theme.textMuted
             font.pixelSize: Theme.fontBody
-            elide: Text.ElideRight
-            maximumLineCount: 1
         }
     }
 }

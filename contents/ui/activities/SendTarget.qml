@@ -69,7 +69,7 @@ Rectangle {
         }
     }
 
-    PlasmaLabel {
+    Caption {
         id: label
 
         anchors.top: ring.bottom
@@ -77,33 +77,26 @@ Rectangle {
         x: Theme.px(6)
         width: parent.width - 2 * x
         height: Theme.line(16)
-        text: field.target.name
-        textFormat: Text.PlainText
-        Accessible.ignored: true
+        words: field.target.name
         color: field.there || field.aimed ? Theme.text : Theme.textSoft
         font.pixelSize: Theme.fontBody
         font.weight: Font.DemiBold
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
-        elide: Text.ElideRight
-        maximumLineCount: 1
     }
 
-    PlasmaLabel {
+    Caption {
         id: detail
 
         anchors.top: label.bottom
         x: Theme.px(6)
         width: parent.width - 2 * x
         height: Theme.line(15)
-        text: field.there ? field.app.kdeConnect.stateOf(field.device) : i18nc("files, to a phone that isn't there yet", "Sent later")
-        Accessible.ignored: true
+        words: field.there ? field.app.kdeConnect.stateOf(field.device) : i18nc("files, to a phone that isn't there yet", "Sent later")
         color: Theme.textMuted
         font.pixelSize: Theme.fontSmall
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
-        elide: Text.ElideRight
-        maximumLineCount: 1
     }
 
     MouseArea {

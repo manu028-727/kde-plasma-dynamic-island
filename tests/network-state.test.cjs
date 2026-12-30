@@ -4,7 +4,7 @@ const { load } = require('./load-qml-js.cjs');
 
 const network = load('system/NetworkState.js');
 const words = { wired: 'Wired', wifi: 'Wi-Fi', mobile: 'Mobile', network: 'Network', hiddenNetwork: 'Hidden network', connected: 'Connected', notConnected: 'Not connected',
-    disconnected: 'Disconnected', disabled: 'Disabled', offline: 'Offline', noConnection: 'No active connection', wifiDisabled: 'Wi-Fi disabled', networkingDisabled: 'Networking disabled' };
+    disconnected: 'Disconnected', disabled: 'Disabled', offline: 'Offline', noConnection: 'No active connection', wifiDisabled: 'Wi-Fi disabled', networkingDisabled: 'Networking disabled', percent: (value) => `${value}%` };
 const state = (devices = '', addresses = '', wifi = '', enabled = true, wireless = true) => network.summarize(
     network.parseDevices(devices), network.parseAddresses(addresses), network.parseWifi(wifi), enabled, wireless, words);
 

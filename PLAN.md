@@ -1,6 +1,6 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 and updated with 0.9.1 (30 December 2026). There are no dates: a version is released when its "Done when" list is true.
+Written after 0.6.0 and updated with 0.9.2 (30 December 2026). There are no dates: a version is released when its "Done when" list is true.
 
 | Version | What it is about |
 | --- | --- |
@@ -11,7 +11,7 @@ Written after 0.6.0 and updated with 0.9.1 (30 December 2026). There are no date
 | 0.8.7 | More in every tile of the control center, and no title above them. Done, see the [changelog](CHANGELOG.md). |
 | [0.9.0](#090-colours-the-idle-pill-and-settings) | Accent colours, what the pill shows when idle, and settings in several pages. Done, see the [changelog](CHANGELOG.md). |
 | [0.9.1](#091-the-control-center) | A control center as high as its tiles, a new default and presets. Done, see the [changelog](CHANGELOG.md). |
-| [0.9.2](#092-languages) | More languages |
+| [0.9.2](#092-languages) | A guide for translators, drafts for three languages, and texts that fit. Done, see the [changelog](CHANGELOG.md). |
 | [after that](#from-09-to-10) | Only fixes and tests |
 | [1.0](#from-09-to-10) | The first real release |
 
@@ -55,7 +55,6 @@ Three releases. Somebody who updates and changes nothing sees two differences: t
 
 - Every accent colour is readable, with album covers of any colour as well. A test checks that, not the eye.
 - Settings, positions and layouts of 0.8 are kept.
-- The guide was enough for one person to add a language without asking.
 
 ## From 0.9 to 1.0
 
@@ -71,6 +70,7 @@ Never tried on real hardware or by somebody who needs it:
 - [ ] AMD and Intel graphics
 - [ ] Plasma 6.1, 6.5 and 6.7
 - [ ] A screen reader, used by somebody who depends on one
+- [ ] The guide for translators: whether it is enough for one person to add a language without asking
 - [ ] Replying, Bluetooth devices, sound outputs and jumping in a song with many different apps and devices
 
 ### Known gaps

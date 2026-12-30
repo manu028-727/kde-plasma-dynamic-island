@@ -9,7 +9,8 @@ ListTile {
     readonly property var audio: app.audio
 
     glyph: "headphones"
-    title: width < Theme.px(140) ? i18nc("short for Sound output", "Sound") : i18n("Sound output")
+    title: i18n("Sound output")
+    titleShort: i18nc("short for Sound output", "Sound")
     status: audio.nameOf(audio.output)
     active: audio.output !== null
     count: audio.outputs.length

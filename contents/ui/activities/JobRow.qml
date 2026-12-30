@@ -11,7 +11,7 @@ Item {
 
     Accessible.role: Accessible.Grouping
     Accessible.name: name
-    Accessible.description: [job.percentage >= 0 ? job.percentage + "%" : "", job.statusText].filter((text) => text.length > 0).join(". ")
+    Accessible.description: [job.percentage >= 0 ? i18nc("a percentage", "%1%", job.percentage) : "", job.statusText].filter((text) => text.length > 0).join(". ")
 
     Ring {
         id: ring
@@ -53,7 +53,7 @@ Item {
 
         PlasmaLabel {
             width: parent.width
-            text: [row.job.percentage >= 0 ? row.job.percentage + "%" : "", row.job.statusText].filter((text) => text.length > 0).join(", ")
+            text: [row.job.percentage >= 0 ? i18nc("a percentage", "%1%", row.job.percentage) : "", row.job.statusText].filter((text) => text.length > 0).join(", ")
             textFormat: Text.PlainText
             color: Theme.textMuted
             font.pixelSize: Theme.fontSmall

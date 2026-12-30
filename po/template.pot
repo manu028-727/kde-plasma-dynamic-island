@@ -40,8 +40,15 @@ msgstr ""
 msgid "Control center"
 msgstr ""
 
-#: contents/ui/PlasmaSlider.qml
-#, javascript-format
+#: contents/ui/PlasmaSlider.qml contents/ui/activities/IdleThings.qml
+#: contents/ui/activities/JobActivity.qml
+#: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
+#: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/NetworkTile.qml
+#: contents/ui/controlcenter/SliderTile.qml contents/ui/system/Alerts.qml
+#: contents/ui/system/Bluetooth.qml contents/ui/system/KdeConnect.qml
+#: contents/ui/system/Levels.qml contents/ui/system/Network.qml
+#: contents/ui/system/Power.qml
 msgctxt "a percentage"
 msgid "%1%"
 msgstr ""
@@ -55,18 +62,25 @@ msgstr ""
 msgid "Open %1"
 msgstr ""
 
-#: contents/ui/activities/DeviceExpanded.qml contents/ui/system/KdeConnect.qml
-msgctxt "a phone"
-msgid "Not in reach"
-msgstr ""
-
+#: contents/ui/activities/DeviceActivity.qml
 #: contents/ui/activities/DeviceExpanded.qml
 #: contents/ui/controlcenter/KdeConnectTile.qml
 msgid "Send files"
 msgstr ""
 
+#: contents/ui/activities/DeviceActivity.qml
 #: contents/ui/activities/DeviceExpanded.qml
 msgid "Clipboard"
+msgstr ""
+
+#: contents/ui/activities/DeviceActivity.qml
+#: contents/ui/activities/DeviceExpanded.qml
+msgid "Its files"
+msgstr ""
+
+#: contents/ui/activities/DeviceExpanded.qml contents/ui/system/KdeConnect.qml
+msgctxt "a phone"
+msgid "Not in reach"
 msgstr ""
 
 #: contents/ui/activities/DeviceExpanded.qml
@@ -88,10 +102,6 @@ msgstr ""
 
 #: contents/ui/activities/DeviceExpanded.qml
 msgid "It was asked to ring"
-msgstr ""
-
-#: contents/ui/activities/DeviceExpanded.qml
-msgid "Its files"
 msgstr ""
 
 #: contents/ui/activities/DeviceExpanded.qml
@@ -327,6 +337,11 @@ msgstr ""
 
 #: contents/ui/controlcenter/AppVolumesTile.qml
 msgid "App volumes"
+msgstr ""
+
+#: contents/ui/controlcenter/AppVolumesTile.qml
+msgctxt "short for App volumes"
+msgid "Apps"
 msgstr ""
 
 #: contents/ui/controlcenter/AppVolumesTile.qml
@@ -613,6 +628,11 @@ msgid "KDE Connect"
 msgstr ""
 
 #: contents/ui/controlcenter/KdeConnectTile.qml
+msgctxt "short for KDE Connect"
+msgid "Devices"
+msgstr ""
+
+#: contents/ui/controlcenter/KdeConnectTile.qml
 msgid "No devices found"
 msgstr ""
 
@@ -669,7 +689,6 @@ msgid "Display settings"
 msgstr ""
 
 #: contents/ui/controlcenter/ModuleTile.qml
-#, javascript-format
 msgid "Signal %1%"
 msgstr ""
 
@@ -787,6 +806,11 @@ msgid "Dismiss"
 msgstr ""
 
 #: contents/ui/controlcenter/NotificationsTile.qml
+msgctxt "short for Notifications"
+msgid "Messages"
+msgstr ""
+
+#: contents/ui/controlcenter/NotificationsTile.qml
 msgid "No notifications"
 msgstr ""
 
@@ -804,12 +828,12 @@ msgid "All notifications"
 msgstr ""
 
 #: contents/ui/controlcenter/OutputsTile.qml
-msgctxt "short for Sound output"
-msgid "Sound"
+msgid "Sound output"
 msgstr ""
 
 #: contents/ui/controlcenter/OutputsTile.qml
-msgid "Sound output"
+msgctxt "short for Sound output"
+msgid "Sound"
 msgstr ""
 
 #: contents/ui/controlcenter/PresetCard.qml
@@ -857,12 +881,12 @@ msgid "Until tomorrow, %1"
 msgstr ""
 
 #: contents/ui/controlcenter/QuietTile.qml
-msgctxt "short for Do not disturb"
-msgid "Quiet"
+msgid "Do not disturb"
 msgstr ""
 
 #: contents/ui/controlcenter/QuietTile.qml
-msgid "Do not disturb"
+msgctxt "short for Do not disturb"
+msgid "Quiet"
 msgstr ""
 
 #: contents/ui/controlcenter/QuietTile.qml contents/ui/system/Bluetooth.qml
@@ -1381,12 +1405,10 @@ msgid "Battery low"
 msgstr ""
 
 #: contents/ui/system/Alerts.qml
-#, javascript-format
 msgid "%1% left. Plug in soon."
 msgstr ""
 
 #: contents/ui/system/Alerts.qml
-#, javascript-format
 msgid "Battery at %1%"
 msgstr ""
 
@@ -1395,7 +1417,6 @@ msgid "On battery"
 msgstr ""
 
 #: contents/ui/system/Alerts.qml
-#, javascript-format
 msgid "%1% left"
 msgstr ""
 
@@ -1421,7 +1442,6 @@ msgid "Not connected"
 msgstr ""
 
 #: contents/ui/system/Bluetooth.qml
-#, javascript-format
 msgid "Connected, %1%"
 msgstr ""
 
@@ -1430,7 +1450,7 @@ msgctxt "a Bluetooth device"
 msgid "Connected"
 msgstr ""
 
-#: contents/ui/system/Bluetooth.qml
+#: contents/ui/system/Bluetooth.qml contents/ui/system/KdeConnect.qml
 msgid "%1 device"
 msgid_plural "%1 devices"
 msgstr[0] ""
@@ -1445,7 +1465,6 @@ msgid "Radio disabled"
 msgstr ""
 
 #: contents/ui/system/Bluetooth.qml contents/ui/system/Power.qml
-#, javascript-format
 msgid "Battery %1%"
 msgstr ""
 
@@ -1545,13 +1564,7 @@ msgid "Not paired"
 msgstr ""
 
 #: contents/ui/system/KdeConnect.qml
-#, javascript-format
 msgid "%1%, charging"
-msgstr ""
-
-#: contents/ui/system/KdeConnect.qml
-#, javascript-format
-msgid "%1%"
 msgstr ""
 
 #: contents/ui/system/KdeConnect.qml
@@ -1641,12 +1654,19 @@ msgid "VPN, not connected"
 msgstr ""
 
 #: contents/ui/system/NotificationCenter.qml
+msgctxt "notifications"
+msgid "%1 new"
+msgid_plural "%1 new"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/system/NotificationCenter.qml
 msgid "Quiet"
 msgstr ""
 
 #: contents/ui/system/NotificationCenter.qml
-msgctxt "%1 is \"12 notifications\""
-msgid "%1, %2 new"
+msgctxt "%1 is \"12 notifications\", %2 is \"3 new\""
+msgid "%1, %2"
 msgstr ""
 
 #: contents/ui/system/NotificationCenter.qml
@@ -1735,7 +1755,6 @@ msgid "%1 left"
 msgstr ""
 
 #: contents/ui/system/Power.qml
-#, javascript-format
 msgid "Battery %1%, charging"
 msgstr ""
 

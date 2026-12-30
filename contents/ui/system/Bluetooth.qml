@@ -71,7 +71,7 @@ Item {
         if (devices.length === 1)
             return devices[0].battery >= 0 ? i18n("Battery %1%", devices[0].battery) : i18n("Connected");
         if (devices.length > 0)
-            return devices.map((device) => device.battery >= 0 ? device.name + " " + device.battery + "%" : device.name).join("\n");
+            return devices.map((device) => device.battery >= 0 ? device.name + " " + i18nc("a percentage", "%1%", device.battery) : device.name).join("\n");
         return backend.item.adapterName || i18n("No connected devices");
     }
 

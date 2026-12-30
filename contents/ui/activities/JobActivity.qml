@@ -58,7 +58,7 @@ ActivityProvider {
     }
     readonly property Component percent: Component {
         PlasmaLabel {
-            text: provider.jobs.percentage + "%"
+            text: i18nc("a percentage", "%1%", provider.jobs.percentage)
             color: Theme.textMuted
             font.pixelSize: Theme.fontBody
             horizontalAlignment: Text.AlignRight

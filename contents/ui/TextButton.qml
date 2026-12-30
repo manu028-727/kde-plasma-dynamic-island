@@ -14,7 +14,7 @@ Rectangle {
 
     signal clicked()
 
-    implicitWidth: label.implicitWidth + Theme.px(28) + (glyph.length > 0 ? Theme.px(20) : 0)
+    implicitWidth: label.naturalWidth + Theme.px(28) + (glyph.length > 0 ? Theme.px(20) : 0)
     implicitHeight: Theme.buttonHeight
     radius: height / 2
     color: emphasized ? mouse.pressed ? Theme.textMuted : mouse.containsMouse ? Theme.textSoft : Theme.text : mouse.pressed ? Theme.raisedPressed : mouse.containsMouse ? Theme.raisedHover : Theme.raised
@@ -42,19 +42,16 @@ Rectangle {
         color: button.emphasized ? Theme.ink : Theme.text
     }
 
-    PlasmaLabel {
+    Caption {
         id: label
 
         anchors.fill: parent
         anchors.leftMargin: Theme.px(10) + (button.glyph.length > 0 ? Theme.px(20) : 0)
         anchors.rightMargin: Theme.px(10)
-        Accessible.ignored: true
-        text: button.text
-        textFormat: Text.PlainText
+        words: button.text
         color: button.emphasized ? Theme.ink : Theme.text
         font.pixelSize: Theme.fontBody
         font.weight: Font.DemiBold
-        elide: Text.ElideRight
         horizontalAlignment: Text.AlignHCenter
         verticalAlignment: Text.AlignVCenter
     }

@@ -1,4 +1,4 @@
-Run the JavaScript tests with Node.js 18 or later. They cover the output parsers, notification text, what happens with a notification, what goes into the pill and what into the bubble, the progress of several downloads, what is remembered about devices and which symbol they get, what can be sent of a drop, which player is shown, whether every accent colour can be read, whether every setting has its place, reading saved presets, the position of a song, island placement and the control center's layout:
+Run the JavaScript tests with Node.js 18 or later. They cover the output parsers, notification text, what happens with a notification, what goes into the pill and what into the bubble, the progress of several downloads, what is remembered about devices and which symbol they get, what can be sent of a drop, which player is shown, whether every accent colour can be read, whether every setting has its place, reading saved presets, whether every translation and draft has all texts, the position of a song, island placement and the control center's layout:
 
 ```bash
 for test in tests/*.test.cjs; do node "$test"; done

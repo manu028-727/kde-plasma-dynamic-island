@@ -30,6 +30,8 @@ Item {
             return i18np("%1 reachable device", "%1 reachable devices", reachableCount);
         return i18np("%1 paired device", "%1 paired devices", devices.length);
     }
+    // For where there is no room for that.
+    readonly property string summaryShort: devices.length < 2 ? "" : reachableCount > 0 ? i18np("%1 device", "%1 devices", reachableCount) : i18nc("a phone", "Not in reach")
 
     function deviceById(id) {
         return id === "" ? null : devices.find((device) => device.deviceId === id) ?? null;
@@ -49,7 +51,7 @@ Item {
             return i18nc("a phone", "Not paired");
 
         if (device.reachable && device.charge >= 0)
-            return device.charging ? i18n("%1%, charging", device.charge) : i18n("%1%", device.charge);
+            return device.charging ? i18n("%1%, charging", device.charge) : i18nc("a percentage", "%1%", device.charge);
 
         if (device.reachable)
             return i18nc("a phone", "Connected");

@@ -13,8 +13,12 @@ ButtonTile {
     // The menu gives the focus back, and only the keyboard needs to see that.
     property bool byMouse: false
 
+    function timeOf(date) {
+        return date.toLocaleTimeString(Qt.locale(), Locale.ShortFormat);
+    }
+
     function endOf(date) {
-        const time = date.toLocaleTimeString(Qt.locale(), Locale.ShortFormat);
+        const time = timeOf(date);
         const today = new Date(popups.now).toDateString() === date.toDateString();
         return today ? i18n("Until %1", time) : i18n("Until tomorrow, %1", time);
     }
@@ -24,8 +28,10 @@ ButtonTile {
     }
 
     glyph: popups.quiet ? "bell-off" : "bell"
-    title: width < Theme.px(180) ? i18nc("short for Do not disturb", "Quiet") : i18n("Do not disturb")
+    title: i18n("Do not disturb")
+    titleShort: i18nc("short for Do not disturb", "Quiet")
     subtitle: popups.quietUntil !== null ? forGood ? i18n("On") : endOf(popups.quietUntil) : popups.quietByApplication ? i18n("On") : i18n("Off")
+    subtitleShort: popups.quietUntil !== null && !forGood ? i18n("Until %1", timeOf(popups.quietUntil)) : ""
     active: popups.quiet
     accent: Theme.sand
     toggles: true

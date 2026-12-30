@@ -77,7 +77,7 @@ Loader {
             symbolAction: actions[0]
             title: i18n("Volume")
             glyph: audio.muted || audio.percent <= 0 ? "speaker-off" : audio.percent < 45 ? "speaker-low" : "speaker"
-            valueText: !audio.available ? i18n("No output") : audio.muted ? i18n("Muted") : audio.percent + "%"
+            valueText: !audio.available ? i18n("No output") : audio.muted ? i18n("Muted") : i18nc("a percentage", "%1%", audio.percent)
             value: audio.percent
             maximum: audio.maximum
             dimmed: audio.muted
@@ -109,7 +109,7 @@ Loader {
             app: tile.app
             title: i18n("Brightness")
             glyph: "brightness"
-            valueText: control.available ? control.percent + "%" : i18n("Not adjustable")
+            valueText: control.available ? i18nc("a percentage", "%1%", control.percent) : i18n("Not adjustable")
             value: control.percent
             sliderEnabled: control.available
             actions: [
@@ -218,7 +218,7 @@ Loader {
             symbolAction: actions[0]
             title: i18n("Microphone")
             glyph: microphone.muted ? "mic-off" : "mic"
-            valueText: !microphone.available ? i18n("No microphone") : microphone.muted ? i18n("Muted") : microphone.percent + "%"
+            valueText: !microphone.available ? i18n("No microphone") : microphone.muted ? i18n("Muted") : i18nc("a percentage", "%1%", microphone.percent)
             value: microphone.percent
             dimmed: microphone.muted
             sliderEnabled: microphone.available
@@ -265,6 +265,7 @@ Loader {
             app: tile.app
             title: power.text
             subtitle: !power.hasBattery ? i18n("No battery") : power.remainingText || (power.pluggedIn ? i18n("Charging") : i18n("Remaining"))
+            subtitleShort: power.remainingTime
             detail: power.hasBattery && power.remainingText && power.pluggedIn ? i18n("Charging") : ""
         }
     }
@@ -279,6 +280,7 @@ Loader {
             glyph: power.profileGlyph
             title: power.profileTitle
             subtitle: i18n("Power mode")
+            subtitleShort: i18n("Power")
             active: power.profile.length > 0 && power.profile !== "balanced"
             accent: power.profile === "performance" ? Theme.sand : Theme.mint
             detail: power.profiles.length > 1 ? i18n("Click to change") : ""

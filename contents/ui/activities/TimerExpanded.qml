@@ -99,11 +99,23 @@ Item {
         }
     }
 
-    // When the plain one is over.
-    Row {
-        id: again
+    // Buttons of the same width. If that is too little for one of them, each gets what it needs.
+    component Answers: Row {
+        id: answers
 
-        readonly property real buttonWidth: (width - 2 * spacing) / 3
+        function widthOf(button) {
+            const needs = answers.children.map((one) => one.implicitWidth);
+            const room = width - (needs.length - 1) * spacing;
+            if (Math.max(...needs) - Theme.px(8) <= room / needs.length)
+                return room / needs.length;
+
+            return button.implicitWidth + (room - needs.reduce((sum, need) => sum + need, 0)) / needs.length;
+        }
+    }
+
+    // When the plain one is over.
+    Answers {
+        id: again
 
         visible: page.timer.over && page.timer.plain
         anchors.fill: next
@@ -111,30 +123,28 @@ Item {
         spacing: next.spacing
 
         TextButton {
-            width: again.buttonWidth
+            width: again.widthOf(this)
             emphasized: true
             text: i18n("Done")
             onClicked: page.timer.stop()
         }
 
         TextButton {
-            width: again.buttonWidth
+            width: again.widthOf(this)
             text: i18n("5 more min")
             onClicked: page.timer.startPlain(5)
         }
 
         TextButton {
-            width: again.buttonWidth
+            width: again.widthOf(this)
             text: i18n("Again, %1 min", page.timer.lengthMinutes)
             onClicked: page.timer.startPlain(page.timer.lengthMinutes)
         }
     }
 
     // When it is over: what next?
-    Row {
+    Answers {
         id: next
-
-        readonly property real buttonWidth: (width - 2 * spacing) / 3
 
         visible: page.timer.over && !page.timer.plain
         anchors.left: parent.left
@@ -144,21 +154,21 @@ Item {
         spacing: Theme.px(8)
 
         TextButton {
-            width: next.buttonWidth
+            width: next.widthOf(this)
             emphasized: page.timer.kind !== "break"
             text: i18n("Break, %1 min", page.timer.breakMinutes)
             onClicked: page.timer.start("break")
         }
 
         TextButton {
-            width: next.buttonWidth
+            width: next.widthOf(this)
             emphasized: page.timer.kind === "break"
             text: i18n("Focus, %1 min", page.timer.focusMinutes)
             onClicked: page.timer.start("focus")
         }
 
         TextButton {
-            width: next.buttonWidth
+            width: next.widthOf(this)
             text: i18n("Done")
             onClicked: page.timer.stop()
         }

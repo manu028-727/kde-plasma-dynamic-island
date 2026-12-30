@@ -11,6 +11,9 @@ MouseArea {
     required property var app
     property string glyph: ""
     property string title: ""
+    // For a tile that has no room for the whole title or subtitle.
+    property string titleShort: ""
+    property string subtitleShort: ""
     // What it is, for a screen reader, where the title only says how it is: "Connected".
     property string kind: ""
     // A click switches it on and off.
@@ -133,42 +136,32 @@ MouseArea {
         visible: !tile.symbolOnly
         x: tile.beside ? circle.x + circle.width + Theme.px(10) : Theme.tilePadding
         y: tile.beside ? circle.y + (circle.height - height) / 2 : tile.height - height - Theme.tilePadding + Theme.px(2)
-        width: tile.width - x - (tile.beside && corner.visible ? corner.width + Theme.px(14) : Theme.tilePadding)
+        width: tile.width - x - (tile.beside && corner.visible ? corner.width + Theme.px(14) : tile.large ? Theme.tilePadding : Theme.px(5))
 
-        PlasmaLabel {
+        Caption {
             width: parent.width
-            text: tile.title
-            textFormat: Text.PlainText
-            Accessible.ignored: true
+            words: tile.title
+            shortWords: tile.titleShort
             color: Theme.text
             font.pixelSize: tile.large && !tile.beside ? Theme.fontTitle : Theme.fontBody
             font.weight: Font.DemiBold
-            elide: Text.ElideRight
-            maximumLineCount: 1
         }
 
-        PlasmaLabel {
+        Caption {
             width: parent.width
             visible: text.length > 0 && tile.height >= Theme.line(31) + Theme.px(4)
-            text: tile.subtitle
-            textFormat: Text.PlainText
-            Accessible.ignored: true
+            words: tile.subtitle
+            shortWords: tile.subtitleShort
             color: Theme.textMuted
             font.pixelSize: tile.large && !tile.beside ? Theme.fontBody : Theme.fontSmall
-            elide: Text.ElideRight
-            maximumLineCount: 1
         }
 
-        PlasmaLabel {
+        Caption {
             width: parent.width
             visible: tile.large && !tile.beside && text.length > 0
-            text: tile.detail.split("\n")[0]
-            textFormat: Text.PlainText
-            Accessible.ignored: true
+            words: tile.detail.split("\n")[0]
             color: Theme.textMuted
             font.pixelSize: Theme.fontSmall
-            elide: Text.ElideRight
-            maximumLineCount: 1
         }
     }
 
@@ -178,7 +171,8 @@ MouseArea {
         anchors.right: parent.right
         anchors.rightMargin: Theme.px(8)
         y: tile.beside ? circle.y + (circle.height - height) / 2 : Theme.px(8)
-        visible: (tile.large || tile.wide && tile.width >= Theme.px(196)) && tile.actions.length > 0
+        // Next to the text, only where there is room for both. They are in the menu as well.
+        visible: (tile.large && !tile.beside || tile.wide && tile.width >= Theme.px(196)) && tile.actions.length > 0
         actions: tile.large ? tile.actions : tile.actions.slice(0, 1)
     }
 

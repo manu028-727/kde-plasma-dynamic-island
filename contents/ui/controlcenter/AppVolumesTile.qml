@@ -11,6 +11,7 @@ ListTile {
 
     glyph: "mixer"
     title: i18n("App volumes")
+    titleShort: i18nc("short for App volumes", "Apps")
     status: count === 0 ? "" : i18np("%1 app plays", "%1 apps play", count)
     active: count > 0
     count: audio.streams.length

@@ -197,7 +197,7 @@ Rectangle {
                     Accessible.ignored: true
                     text: card.app.layout.names[card.moduleId]
                     color: Theme.text
-                    font.pixelSize: Theme.fontBody
+                    font.pixelSize: card.moduleHeightUnits > 1 ? Theme.fontBody : Theme.fontSmall
                     horizontalAlignment: Text.AlignHCenter
                     wrapMode: Text.Wrap
                     maximumLineCount: 2

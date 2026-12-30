@@ -32,6 +32,8 @@ Item {
     readonly property bool usable: sliderEnabled && !app.layout.editing
     readonly property bool upright: height > width * 1.25
     readonly property bool large: width >= Theme.px(140) && height >= Theme.px(88)
+    // The heading has little room, so everything around it takes less.
+    readonly property bool tight: width < Theme.px(190)
     readonly property real ratio: maximum > 0 ? Math.max(0, Math.min(1, value / maximum)) : 0
     readonly property real keyboardStep: 5
 
@@ -55,33 +57,30 @@ Item {
     Keys.onUpPressed: adjustBy(keyboardStep)
     Keys.onDownPressed: adjustBy(-keyboardStep)
 
-    PlasmaLabel {
+    Caption {
         id: heading
 
         visible: tile.large
-        x: Theme.tilePadding
+        x: tile.tight ? Theme.px(10) : Theme.tilePadding
         anchors.verticalCenter: corner.verticalCenter
-        width: Math.min(implicitWidth, corner.x - x - Theme.px(8))
-        Accessible.ignored: true
-        text: tile.title
+        width: Math.min(naturalWidth, corner.x - x - Theme.px(tile.tight ? 4 : 8))
+        words: tile.title
         color: Theme.text
         font.pixelSize: Theme.fontBody
         font.weight: Font.DemiBold
-        elide: Text.ElideRight
     }
 
-    PlasmaLabel {
-        visible: tile.large
+    Caption {
+        // All of the number, or nothing.
+        visible: tile.large && naturalWidth <= width
         anchors.left: heading.right
         anchors.leftMargin: Theme.px(8)
         anchors.right: corner.left
         anchors.rightMargin: Theme.px(8)
         anchors.verticalCenter: corner.verticalCenter
-        Accessible.ignored: true
-        text: tile.valueText
+        words: tile.valueText
         color: Theme.textMuted
         font.pixelSize: Theme.fontBody
-        elide: Text.ElideRight
     }
 
     TileActions {
@@ -90,6 +89,7 @@ Item {
         anchors.right: parent.right
         anchors.top: parent.top
         anchors.margins: Theme.px(8)
+        anchors.rightMargin: Theme.px(tile.tight ? 6 : 8)
         visible: tile.large
         actions: tile.actions
     }
@@ -103,7 +103,7 @@ Item {
         x: tile.upright ? (track.width - width) / 2 : track.width - width - Theme.px(12)
         y: (tile.upright ? Theme.px(9) : (track.height - height) / 2) - atY
         Accessible.ignored: true
-        text: tile.upright ? Math.round(tile.value) + "%" : tile.valueText
+        text: tile.upright ? i18nc("a percentage", "%1%", Math.round(tile.value)) : tile.valueText
         font.pixelSize: tile.upright ? Theme.fontSmall : Theme.fontBody
         font.weight: Font.DemiBold
     }

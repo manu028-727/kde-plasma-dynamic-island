@@ -52,7 +52,7 @@ QtObject {
         if (name === "day")
             return made({ "ring": (clock.now.getHours() * 60 + clock.now.getMinutes()) / 1440, "hands": true });
         if (name === "battery" || name === "auto" && power.hasBattery)
-            return !power.hasBattery ? null : made({ "text": power.percent + "%", "ring": power.percent / 100, "color": power.low ? Theme.coral : Theme.mint, "glyph": power.pluggedIn ? "bolt" : "battery" });
+            return !power.hasBattery ? null : made({ "text": i18nc("a percentage", "%1%", power.percent), "ring": power.percent / 100, "color": power.low ? Theme.coral : Theme.mint, "glyph": power.pluggedIn ? "bolt" : "battery" });
         if (name === "auto")
             return thing("date");
         if (name === "phone")
@@ -60,7 +60,7 @@ QtObject {
         if (name === "headphones")
             return ofHeadphones();
         if (name === "volume")
-            return !app.audio.available ? null : made({ "text": app.audio.percent + "%", "ring": app.audio.muted ? 0 : Math.min(1, app.audio.percent / 100), "glyph": app.audio.muted ? "speaker-off" : "speaker" });
+            return !app.audio.available ? null : made({ "text": i18nc("a percentage", "%1%", app.audio.percent), "ring": app.audio.muted ? 0 : Math.min(1, app.audio.percent / 100), "glyph": app.audio.muted ? "speaker-off" : "speaker" });
         if (name === "layout")
             return app.keyboardLayouts.count < 2 ? null : made({ "text": app.keyboardLayouts.shortName.toUpperCase() });
         if (name === "picture")
@@ -78,11 +78,11 @@ QtObject {
 
         const charge = app.kdeConnect.chargeOf(phone);
         const color = !phone.reachable ? Theme.textFaint : phone.charging ? Theme.mint : charge <= 15 ? Theme.coral : Theme.progress;
-        return made({ "text": charge + "%", "ring": charge / 100, "color": color, "glyph": DeviceKind.glyph(phone.type) });
+        return made({ "text": i18nc("a percentage", "%1%", charge), "ring": charge / 100, "color": color, "glyph": DeviceKind.glyph(phone.type) });
     }
 
     function ofHeadphones() {
         const device = app.bluetooth.paired.find((one) => one.connected && one.battery >= 0);
-        return !device ? null : made({ "text": device.battery + "%", "ring": device.battery / 100, "color": device.battery <= 15 ? Theme.coral : Theme.progress, "glyph": device.glyph });
+        return !device ? null : made({ "text": i18nc("a percentage", "%1%", device.battery), "ring": device.battery / 100, "color": device.battery <= 15 ? Theme.coral : Theme.progress, "glyph": device.glyph });
     }
 }

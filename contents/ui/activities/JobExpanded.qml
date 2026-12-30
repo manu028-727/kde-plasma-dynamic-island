@@ -19,7 +19,7 @@ Item {
     }
 
     Kept on title {
-        value: page.job.title + (page.job.percentage >= 0 ? " " + page.job.percentage + "%" : "")
+        value: page.job.title + (page.job.percentage >= 0 ? " " + i18nc("a percentage", "%1%", page.job.percentage) : "")
     }
 
     Kept on name {

@@ -46,7 +46,7 @@ Item {
 
     function raiseBattery(alert, seconds) {
         raise(Object.assign({
-            "shortText": power.percent + "%",
+            "shortText": i18nc("a percentage", "%1%", power.percent),
             "progress": power.percent / 100
         }, alert), seconds);
     }

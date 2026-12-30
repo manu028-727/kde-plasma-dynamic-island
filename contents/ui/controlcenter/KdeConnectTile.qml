@@ -13,7 +13,9 @@ ListTile {
 
     glyph: "phone"
     title: i18n("KDE Connect")
+    titleShort: i18nc("short for KDE Connect", "Devices")
     status: kdeConnect.summary
+    statusShort: kdeConnect.summaryShort
     active: kdeConnect.reachableCount > 0
     count: kdeConnect.devices.length
     repeater: rows

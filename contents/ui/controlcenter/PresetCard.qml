@@ -117,7 +117,7 @@ MouseArea {
         color: card.chosen ? Theme.accent : Theme.textMuted
     }
 
-    PlasmaLabel {
+    Caption {
         id: label
 
         anchors.left: parent.left
@@ -125,14 +125,10 @@ MouseArea {
         anchors.bottom: parent.bottom
         anchors.margins: Theme.px(6)
         opacity: card.naming ? 0 : 1
-        Accessible.ignored: true
-        text: card.preset?.name ?? ""
-        textFormat: Text.PlainText
+        words: card.preset?.name ?? ""
         color: card.chosen ? Theme.text : Theme.textSoft
         font.pixelSize: Theme.fontSmall
         horizontalAlignment: Text.AlignHCenter
-        elide: Text.ElideRight
-        maximumLineCount: 1
     }
 
     // Its new name. Enter and a click beside it keep it, Esc doesn't.
