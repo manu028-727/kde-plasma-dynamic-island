@@ -20,9 +20,20 @@ Rectangle {
 
     onVisibleChanged: {
         settled = false;
-        if (visible)
+        if (visible) {
+            appearing.restart();
             Qt.callLater(() => settled = preview.visible);
+        }
+    }
 
+    NumberAnimation {
+        id: appearing
+
+        target: preview
+        property: "opacity"
+        from: 0
+        to: 1
+        duration: Theme.quickDuration
     }
 
     component Glide: NumberAnimation {

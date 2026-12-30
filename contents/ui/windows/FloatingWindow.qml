@@ -10,7 +10,7 @@ import org.kde.plasma.core as PlasmaCore
 // docks the one opened last is on top, so a window that stays open has to reopen() after a
 // panel has been added.
 //
-// On Wayland, two things need care:
+// On Wayland, LayerPlace.qml keeps it in place, if it can. If not, two things need care:
 //   - A new position only takes effect with the next frame, and a window whose content is
 //     still does not draw any. Every move therefore asks for one.
 //   - KWin moves a window out from under the panels when it opens, gets the focus or changes
@@ -25,6 +25,11 @@ PlasmaCore.Dialog {
     property bool wanted: true
     property bool takesInput: true
     property bool wantsFocus: false
+
+    // A LayerPlace, or null.
+    property var layer: null
+    property bool prepared: false
+    readonly property bool opens: wanted && !reopening && prepared
 
     // In place. The main item must be transparent until then.
     readonly property bool settled: step === stepSettled
@@ -48,6 +53,9 @@ PlasmaCore.Dialog {
     // counted, and at most two of those can still be from before a change.
     readonly property bool tellsBeginning: floatingWindow.afterAnimating !== undefined && floatingWindow.afterSynchronizing !== undefined
 
+    // Somebody else has closed it: a shortcut, or its screen is gone. It opens again, unless it
+    // isn't wanted anymore after this.
+    signal dismissed()
     // Answers requestDrawn(): what the window shows now has reached the screen.
     signal drawn()
     // A frame has taken over everything as it was. What changes now is in the next one, and there
@@ -65,10 +73,20 @@ PlasmaCore.Dialog {
     }
 
     function holdPosition() {
-        if (visible && settled)
+        if (layer)
+            keepPlace();
+        else if (visible && settled)
             nudged = true;
 
         needNewFrame();
+    }
+
+    function keepPlace() {
+        if (!layer || !visible)
+            return ;
+
+        layer.move();
+        update();
     }
 
     function reopen() {
@@ -77,7 +95,9 @@ PlasmaCore.Dialog {
     }
 
     function nextStep() {
-        if (step === stepOpening && wantsFocus)
+        if (layer)
+            step = stepSettled;
+        else if (step === stepOpening && wantsFocus)
             step = stepFocusing;
         else if (step < stepNudging)
             step = stepNudging;
@@ -95,11 +115,37 @@ PlasmaCore.Dialog {
     type: PlasmaCore.Dialog.Dock
     location: PlasmaCore.Types.Floating
     backgroundHints: PlasmaCore.Dialog.NoBackground
-    flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | (wantsFocus && step >= stepFocusing ? 0 : Qt.WindowDoesNotAcceptFocus) | (takesInput ? 0 : Qt.WindowTransparentForInput)
+    flags: Qt.FramelessWindowHint | Qt.WindowStaysOnTopHint | (wantsFocus && (layer || step >= stepFocusing) ? 0 : Qt.WindowDoesNotAcceptFocus) | (takesInput ? 0 : Qt.WindowTransparentForInput)
     hideOnWindowDeactivate: false
-    visible: wanted && !reopening
+    visible: false
     x: targetX
     y: targetY + (step === stepNudging || nudged ? 1 : 0)
+    Component.onCompleted: {
+        if (Qt.platform.pluginName.startsWith("wayland")) {
+            const component = Qt.createComponent("LayerPlace.qml");
+            const place = component.status === Component.Ready ? component.createObject(floatingWindow, {
+                "window": floatingWindow
+            }) : null;
+            if (place?.isUsable())
+                layer = place;
+            else
+                place?.destroy();
+        }
+        prepared = true;
+    }
+    onOpensChanged: {
+        if (opens && layer) {
+            layer.prepare();
+            layer.takeKeyboard(wantsFocus);
+        }
+        visible = opens;
+        if (opens && layer)
+            layer.opened();
+
+    }
+    onWantsFocusChanged: layer?.takeKeyboard(wantsFocus)
+    onTargetXChanged: keepPlace()
+    onTargetYChanged: keepPlace()
     onXChanged: update()
     onYChanged: update()
     onWidthChanged: holdPosition()
@@ -112,6 +158,12 @@ PlasmaCore.Dialog {
             patienceTimer.restart();
         else
             patienceTimer.stop();
+        if (!visible && opens) {
+            dismissed();
+            if (opens)
+                reopen();
+
+        }
     }
     onActiveChanged: {
         if (active && step === stepFocusing)

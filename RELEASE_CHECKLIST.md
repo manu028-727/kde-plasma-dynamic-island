@@ -56,6 +56,8 @@ Use this before publishing a new GitHub release or KDE Store update.
    - a second monitor, plugged in and out, and a fractional scale
    - animations switched off in Plasma, at twice the speed, and at half of it
    - every movement, recorded frame by frame: no step much larger than the one before, no frame without the island, nothing that appears or vanishes at once
+   - the same once more with the island over a panel, with a bubble, a double click and a click beside it: its upper edge never moves
+   - without `org.kde.layershell`, and on a Plasma before 6.6: it still opens, moves and closes
    - Wayland and X11
 
 8. Test what it shows:
@@ -95,8 +97,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.8.5-beta
-    git push origin v0.8.5-beta
+    git tag v0.8.6-beta
+    git push origin v0.8.6-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

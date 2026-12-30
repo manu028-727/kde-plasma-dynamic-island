@@ -162,6 +162,7 @@ These are optional. Without one, only what needs it is unavailable:
 | `org.kde.plasma.clock` | The time in the pill, without a timer of its own |
 | `org.kde.kdeconnect` | KDE Connect. Without it, only `kdeconnect-cli` is used, which knows less about the devices |
 | `QtQuick.Dialogs` | Choosing files to send |
+| `org.kde.layershell` | Keeping the island in its place over a panel, from Plasma 6.8 on |
 
 ## Development and testing
 

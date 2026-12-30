@@ -21,6 +21,7 @@ FloatingWindow {
     targetX: stage.area.x
     targetY: stage.area.y
     onDrawn: island.stageDrawn(stage)
+    onDismissed: island.vanish()
     onFramePassed: {
         if (!leads)
             return ;

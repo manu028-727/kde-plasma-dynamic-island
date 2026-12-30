@@ -2,6 +2,17 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.8.6
+
+### Fixed
+
+- An island that lies over a panel dropped to the panel's edge for a moment, and showed up twice. This happened when it opened or closed with a bubble next to it, went from the control center to another view and back, was double-clicked, or closed because of a click beside it. Since Plasma 6.8, KWin pushes ordinary windows out from under a panel when they get or lose the keyboard. The island now uses the same kind of window as Plasma's panels, which stays exactly where it is.
+
+### Changed
+
+- With that, the island opens a little sooner after a click.
+- In the edit mode, the place where a tile would go fades in.
+
 ## 0.8.5
 
 No more jumps, skips and flashes. Every movement was recorded and checked frame by frame.

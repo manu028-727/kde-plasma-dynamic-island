@@ -4,7 +4,7 @@ Run the JavaScript tests with Node.js 18 or later. They cover the output parsers
 for test in tests/*.test.cjs; do node "$test"; done
 ```
 
-Run the QML tests with Qt 6, Qt Quick Test and the Plasma QML modules installed. They cover opening and closing the island, with and without the bubble, the beat that it moves to, the focus timer, the network tile's sizing, live binding and mouse interaction, the media tile, the turns that notifications take, their list, setting a timer, the view of a device, and sending what is dropped on the island:
+Run the QML tests with Qt 6, Qt Quick Test and the Plasma QML modules installed. They cover opening and closing the island, with and without the bubble, the beat that it moves to, a window that somebody else closes, the focus timer, the network tile's sizing, live binding and mouse interaction, the media tile, the turns that notifications take, their list, setting a timer, the view of a device, and sending what is dropped on the island:
 
 ```bash
 QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software /usr/lib/qt6/bin/qmltestrunner -input tests
