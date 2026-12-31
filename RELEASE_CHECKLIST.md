@@ -53,23 +53,22 @@ Use this before publishing a new GitHub release or KDE Store update.
    - opening it near each corner, and clicking beside it: the window below gets the click
    - a widget that is still in a panel, and an upgrade from the last release with a saved layout
    - hiding behind a full-screen window, and hiding while idle
-   - a second monitor, plugged in and out, and a fractional scale
+   - a second monitor with another scale: dragging the island there, and plugging it in and out
    - animations switched off in Plasma, at twice the speed, and at half of it
    - every movement, recorded frame by frame: no step much larger than the one before, no frame without the island, nothing that appears or vanishes at once
    - the same once more with the island over a panel, with a bubble, a double click and a click beside it: its upper edge never moves
-   - without `org.kde.layershell`, and on a Plasma before 6.6: it still opens, moves and closes
-   - Wayland and X11
-
+   - without `org.kde.layershell`, without `org.kde.plasma.plasma5support`, and on a Plasma before 6.6: it still opens, moves and closes
+   - with a finger (KWin's fake input can send one): opening, closing, moving, the menu, swiping, scrolling with the finger on a wide slider, and arranging tiles
    - the accent colours: its own, the desktop's (also when only the accent changes there, and with a Plasma theme that has colours of its own), a very dark one, a yellow and a red one, and the one of the music over several songs
    - what the pill does while nothing is going on: all four ways, the pointer passing over it and resting on it, a click on it, and things that aren't there
    - every page of the settings: change something on each, apply it, and look at it again
-   - an upgrade with settings of the last release: all of them are kept
+   - an upgrade with settings of the last release: all of them are kept, and so are the position and the tiles
 
 8. Test what it shows:
 
    - media playback start, pause, previous, next, and the progress bar when the next song starts by itself, with more than one player, and closing the player, also while `playerctld` runs
    - a notification with a picture, one with buttons, and swiping one away
-   - ten notifications at once with a critical one among them, with Plasma's notification widget and without it
+   - ten notifications at once with a critical one among them, with Plasma's notification widget and without it, and the newest on top in the list, also with Plasma 6.3
    - notifications during a full-screen window and during Do not disturb: nothing opens until it is over
    - answering a message in the island, while another one arrives, and with Esc
    - jumping in a song, shuffle and repeat, two players, and a player that ignores a jump
@@ -88,7 +87,7 @@ Use this before publishing a new GitHub release or KDE Store update.
    - a swipe while another message waits: that one comes, with its text
    - a title, an application and a song that are called `<img src="http://…">`: nothing is loaded, and they are shown as they are
    - the sound server, Bluetooth and KDE Connect's service stopping and starting again
-   - both "Instead of Plasma's own pop-ups" settings: on, off, and removing the widget while they are on
+   - both "Instead of Plasma's own pop-ups" settings: on, off, and removing the widget while they are on, by hand, by a script and by uninstalling it
 
 9. Test the control center:
 
@@ -115,8 +114,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.9.3-beta
-    git push origin v0.9.3-beta
+    git tag v0.9.4-beta
+    git push origin v0.9.4-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

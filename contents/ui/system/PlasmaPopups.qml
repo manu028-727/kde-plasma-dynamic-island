@@ -180,9 +180,10 @@ Item {
 
     onWantsLevelsChanged: Qt.callLater(updateLevels)
 
-    // Without --notify where that isn't known yet, as with Plasma 6.2.
+    // Without --notify where that isn't known yet, as with Plasma 6.2. On its own, because it would
+    // be stopped halfway if the widget has just been removed.
     function writeConfig(change) {
-        commands.run("kwriteconfig6 --notify " + change + " || kwriteconfig6 " + change);
+        commands.run("{ kwriteconfig6 --notify " + change + " || kwriteconfig6 " + change + "; } >/dev/null 2>&1 &");
     }
 
     function updateLevels() {

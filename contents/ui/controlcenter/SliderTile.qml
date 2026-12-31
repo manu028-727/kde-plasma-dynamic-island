@@ -192,10 +192,8 @@ Item {
             color: !tile.sliderEnabled ? Theme.textFaint : tile.dimmed ? Theme.text : Theme.ink
         }
 
-        MouseArea {
+        SlideArea {
             id: area
-
-            property bool byMouse: false
 
             function valueAt(mouse) {
                 const length = (tile.upright ? height : width) - track.knob;
@@ -203,45 +201,15 @@ Item {
                 return Math.round(Math.max(0, Math.min(1, at / Math.max(1, length))) * tile.maximum);
             }
 
-            // On the symbol, which is a button as long as the pointer doesn't move.
-            function hitsSymbol(mouse) {
-                return tile.symbolAction !== null && (tile.upright ? height - mouse.y : mouse.x) < track.knob;
-            }
-
-            property bool clicking: false
-            property point start: Qt.point(0, 0)
-
             anchors.fill: parent
             hoverEnabled: true
             enabled: tile.usable
-            preventStealing: true
-            onPressed: (mouse) => {
-                byMouse = true;
-                tile.forceActiveFocus();
-                start = Qt.point(mouse.x, mouse.y);
-                clicking = hitsSymbol(mouse);
-                if (!clicking)
-                    tile.moved(valueAt(mouse));
-
-            }
-            onPositionChanged: (mouse) => {
-                if (!pressed)
-                    return ;
-
-                if (clicking && Math.abs(mouse.x - start.x) + Math.abs(mouse.y - start.y) > Theme.px(4))
-                    clicking = false;
-
-                if (!clicking)
-                    tile.moved(valueAt(mouse));
-
-            }
-            onReleased: {
-                if (clicking)
-                    tile.symbolAction.run();
-
-                clicking = false;
-            }
-            onCanceled: clicking = false
+            upright: tile.upright
+            // On the symbol, which is a button as long as the pointer doesn't move.
+            elsewhere: (point) => tile.symbolAction !== null && (tile.upright ? height - point.y : point.x) < track.knob
+            onPressed: tile.forceActiveFocus()
+            onSlid: (mouse) => tile.moved(valueAt(mouse))
+            onTapped: tile.symbolAction.run()
             // While the page scrolls, it goes on scrolling, whatever gets under the pointer.
             onWheel: (wheel) => {
                 if (Date.now() - tile.app.scrolledAt < 400) {

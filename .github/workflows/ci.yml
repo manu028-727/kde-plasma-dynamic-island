@@ -5,6 +5,9 @@ on:
     branches: [main]
     tags: ['v*']
   pull_request:
+  # Once a week also without a change here: an update of Plasma can break something, too.
+  schedule:
+    - cron: '17 5 * * 1'
 
 permissions:
   contents: read
@@ -53,6 +56,30 @@ jobs:
           chmod +x scripts/package.sh
           scripts/package.sh
           unzip -t dynamic-island-*.plasmoid
+
+  plasma:
+    name: QML tests with the current Plasma
+    runs-on: ubuntu-latest
+    # Arch has a new Plasma within days.
+    container: archlinux:latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Plasma
+        run: |
+          pacman -Syu --noconfirm --needed plasma-workspace plasma-pa plasma-nm powerdevil bluedevil kdeconnect kpipewire plasma5support layer-shell-qt noto-fonts
+          pacman -Q plasma-workspace libplasma qt6-declarative
+
+      - name: Run QML tests
+        run: |
+          export QT_QPA_PLATFORM=offscreen QT_QUICK_BACKEND=software QT_FORCE_STDERR_LOGGING=1
+          failed=0
+          for test in tests/tst_*.qml; do
+            echo "::group::$test"
+            timeout 120 /usr/lib/qt6/bin/qmltestrunner -input "$test" || { failed=1; echo "::error::$test"; }
+            echo "::endgroup::"
+          done
+          exit $failed
 
   release:
     name: Publish release

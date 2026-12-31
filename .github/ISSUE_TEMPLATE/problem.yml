@@ -1,0 +1,64 @@
+name: Something doesn't work
+description: The island does something wrong, looks wrong, or doesn't appear
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happens?
+      description: What did you do, what happened then, and what did you expect? A picture or a recording of the screen helps a lot.
+    validations:
+      required: true
+  - type: dropdown
+    id: often
+    attributes:
+      label: How often?
+      options:
+        - Every time
+        - Sometimes
+        - It happened once
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of the island
+      description: |
+        Right-click the island, choose "Settings…" and open the page "About". If it doesn't appear at all, run this:
+
+        ```
+        grep '"Version"' ~/.local/share/plasma/plasmoids/com.manu028.dynamicisland/metadata.json
+        ```
+      placeholder: 0.9.4
+    validations:
+      required: true
+  - type: textarea
+    id: system
+    attributes:
+      label: Your system
+      description: 'In System Settings, open "About this System" and choose "Copy Details". It has the versions of Plasma and Qt, and the graphics card.'
+      placeholder: |
+        Operating System: …
+        KDE Plasma Version: …
+        Qt Version: …
+        Graphics Platform: …
+        Graphics Processor: …
+    validations:
+      required: true
+  - type: input
+    id: monitors
+    attributes:
+      label: Monitors
+      description: How many, and with which scale? You find it in System Settings under "Display & Monitor".
+      placeholder: Two, the left one at 150 %, the right one at 100 %
+  - type: textarea
+    id: log
+    attributes:
+      label: Messages in the log
+      description: |
+        If you can, run this right after it has happened. Read it before you send it: file names in it can contain your user name.
+
+        ```
+        journalctl --user -b -u plasma-plasmashell.service | grep -i dynamicisland | tail -40
+        ```
+      render: text

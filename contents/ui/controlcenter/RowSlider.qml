@@ -51,22 +51,15 @@ Item {
         border.width: slider.activeFocus && !area.byMouse ? 2 : 0
     }
 
-    MouseArea {
+    SlideArea {
         id: area
-
-        property bool byMouse: false
 
         function at(mouse) {
             return Math.round(Math.max(0, Math.min(1, (mouse.x - Theme.px(6)) / Math.max(1, width - Theme.px(12)))) * 100);
         }
 
         anchors.fill: parent
-        preventStealing: true
-        onPressed: (mouse) => {
-            byMouse = true;
-            slider.moved(at(mouse));
-        }
-        onPositionChanged: (mouse) => slider.moved(at(mouse))
+        onSlid: (mouse) => slider.moved(at(mouse))
     }
 
     onActiveFocusChanged: {

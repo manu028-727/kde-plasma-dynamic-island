@@ -36,8 +36,13 @@ Item {
         all.forEach((job) => job.setSuspended(on));
     }
 
+    // Their keys end with a number that goes up. Plasma's own order is another one with 6.3.
+    function newerFirst(one, other) {
+        return Number(other.replace(/\D/g, "")) - Number(one.replace(/\D/g, ""));
+    }
+
     function refresh() {
-        const now = notifications.lines.filter((one) => one.running).map((one) => one.key);
+        const now = notifications.lines.filter((one) => one.running).map((one) => one.key).sort(newerFirst);
         if (now.join() === keys.join())
             return ;
 

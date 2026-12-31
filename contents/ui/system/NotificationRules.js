@@ -103,6 +103,11 @@ function isOver(turns) {
 
 // ---- The list ----
 
+// Plasma is asked for this order as well, but 6.3 gives them the other way round.
+function newestFirst(all) {
+    return Array.from(all).sort((one, other) => other.time - one.time);
+}
+
 // By application, the newest first, as they are in all. Not by what is new: then they would
 // change places as soon as one of them is opened.
 function groups(all, isNew) {

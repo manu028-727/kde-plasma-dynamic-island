@@ -73,10 +73,8 @@ Item {
         }
     }
 
-    MouseArea {
+    SlideArea {
         id: area
-
-        property bool byMouse: false
 
         function at(mouse) {
             return Math.max(0, Math.min(1, (mouse.x - Theme.px(4)) / Math.max(1, seekBar.width)));
@@ -90,17 +88,8 @@ Item {
         anchors.bottomMargin: -Theme.px(8)
         enabled: seekBar.media.canSeek
         hoverEnabled: true
-        preventStealing: true
-        onPressed: (mouse) => {
-            byMouse = true;
-            seekBar.wanted = at(mouse);
-        }
-        onPositionChanged: (mouse) => {
-            if (pressed)
-                seekBar.wanted = at(mouse);
-
-        }
-        onReleased: {
+        onSlid: (mouse) => seekBar.wanted = at(mouse)
+        onDone: {
             seekBar.media.seek(seekBar.wanted * seekBar.media.length);
             seekBar.wanted = -1;
         }

@@ -1,6 +1,6 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 and updated with 0.9.3 (30 December 2026). There are no dates: a version is released when its list is done.
+Written after 0.6.0 and updated with 0.9.4 (31 December 2026). There are no dates: a version is released when its list is done.
 
 | Version | What it is about |
 | --- | --- |
@@ -13,7 +13,7 @@ Written after 0.6.0 and updated with 0.9.3 (30 December 2026). There are no date
 | 0.9.1 | A control center as high as its tiles, a new default and presets. Done, see the [changelog](CHANGELOG.md). |
 | 0.9.2 | A guide for translators, drafts for three languages, and texts that fit. Done, see the [changelog](CHANGELOG.md). |
 | 0.9.3 | A round of bug fixes. Done, see the [changelog](CHANGELOG.md). |
-| [0.9.4](#094-every-system-it-says-it-supports) | Tried on every Plasma version it supports, with touch and two monitors, and the last known gaps |
+| 0.9.4 | Tried on every Plasma version from 6.2 to 6.8, with touch, two monitors and updates from older versions, and the last known gaps closed. Done, see the [changelog](CHANGELOG.md). |
 | [A month of use](#a-month-of-use) | Only fixes for what turns up |
 | [1.0.0](#100) | The same widget without the "beta" |
 
@@ -29,39 +29,11 @@ Written after 0.6.0 and updated with 0.9.3 (30 December 2026). There are no date
 
 ## The way to 1.0
 
-1.0 has no new features. It is a promise: the widget does what the README says, on the systems that the README names, and an update breaks nothing. Everything from 0.4 to 0.9.3 was released within three days, so what is missing most is time in everyday use.
-
-### 0.9.4: Every system it says it supports
-
-**Plasma versions**
-
-- [ ] The package asks for Plasma 6.2, as the README does. With 6.0 and 6.1, Plasma then says that the widget needs a newer version, instead of showing one with parts missing.
-- [ ] The same tests with the final code on Plasma 6.2, 6.3, 6.4, 6.5, 6.6, 6.7 and 6.8. So far 6.5 and 6.7 were never tried, and 6.3 and 6.4 not since 0.7 began.
-- [ ] CI also runs the QML tests, on a system with the current Plasma, and once a week without a change here. That way an update of Plasma that breaks something is noticed.
-
-**Setups**
-
-- [ ] The README says that the island is made for Wayland, and that X11 isn't supported. Plasma itself has no X11 session any more since 6.8.
-- [ ] Touch, with a pretend finger: opening, closing, moving, swiping, sliders, arranging tiles. What needs a right click or a resting pointer today gets another way or is written down.
-- [ ] Two monitors with different scales: dragging the island across, a panel on each, unplugging the one with the island, and plugging it in again.
-
-**Updates and removal**
-
-- [ ] Settings, positions and layouts saved by 0.4, 0.5, 0.6, 0.7 and 0.8 are loaded by the new version, tried with the real old packages. All their settings still exist with the same type; this is about what is stored in them.
-- [ ] Removing the widget, undoing that, and uninstalling it from the widget list while it is in use. Nothing of Plasma may stay switched off.
-
-**Known gaps**
-
-- [ ] With Plasma 6.2 and 6.3, the buttons of a notification only work until Plasma's own pop-up is gone. One more look for a way around it. Otherwise it stays in the README.
-- [ ] If the widget is removed by a script, Plasma's volume pop-ups stay switched off. The widget isn't told about that, so the README gets the command that puts them back.
-
-**Reports**
-
-- [ ] A form for new issues that asks for what is always needed: versions of Plasma and the island, monitors and scale, graphics card, what happened, and the lines from the log.
+1.0 has no new features. It is a promise: the widget does what the README says, on the systems that the README names, and an update breaks nothing. Everything from 0.4 to 0.9.4 was released within three days, so what is missing most is time in everyday use.
 
 ### A month of use
 
-It starts with 0.9.4. A serious bug starts it again with the release that fixes it: a crash of Plasma, lost settings, or something in the way of other windows. Small fixes don't.
+It starts with 0.9.4, on 31 December 2026. A serious bug starts it again with the release that fixes it: a crash of Plasma, lost settings, or something in the way of other windows. Small fixes don't.
 
 On real devices, by the maintainer:
 

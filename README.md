@@ -28,7 +28,7 @@ A KDE Plasma 6 widget inspired by the iOS/macOS Dynamic Island. You add it to th
 
 ## Beta
 
-This is beta software. It is used on a desktop computer with Plasma 6.8 on Wayland and on a laptop, and has been tried out with Plasma 6.2, 6.3, 6.4 and 6.6 in a test environment. Not much is known about other setups yet. Please [report](https://github.com/manu028-727/kde-plasma-dynamic-island/issues) what doesn't work on yours.
+This is beta software. It is used on a desktop computer with Plasma 6.8 and on a laptop, and has been tried out with every version from Plasma 6.2 to 6.8 in a test environment. Two monitors with different scales and a touch screen have only been tried out there as well. Please [report](https://github.com/manu028-727/kde-plasma-dynamic-island/issues/new/choose) what doesn't work on yours.
 
 ## Features
 
@@ -115,6 +115,8 @@ kpackagetool6 --type Plasma/LayoutTemplate --remove com.manu028.dynamicisland.pa
 | Right-click | Control center, swap pill and bubble, focus timer, plain timer, settings, lock position, reset position |
 | Esc, or click elsewhere | Closes it |
 
+With a touch screen, a tap is a click. Hold the pill or the bubble and let go without moving it to open the menu.
+
 In the control center, right-click a tile for what its small buttons do. Click the symbol of the volume to mute it.
 
 To arrange the tiles, right-click one and choose **Edit tiles**, or click the button below the last one. Drag a tile onto another one to swap them, use its corner to resize it, and drag it to the tray at the bottom to hide it. The tray also has the **Presets**: click one to see it, or save the tiles as they are with a name of your own. Nothing changes until you save.
@@ -142,16 +144,17 @@ Both are put back when you untick them or remove the widget.
 
 ## Good to know
 
-- With Plasma 6.2 and 6.3, the buttons of a notification only work until Plasma's own pop-up is gone, which is after about five seconds. Without Plasma's notification widget, they work for as long as the notification is there.
+- With Plasma 6.2 and 6.3, the buttons of a notification only work until Plasma's own pop-up is gone, which is after about five seconds. If the island shows notifications [instead of Plasma](#instead-of-plasmas-own-pop-ups), in either of the two ways, they work for as long as the notification is there.
 - On an iPhone, KDE Connect only works while its app is open on the screen. The island shows its last known battery until then.
 - Downloads appear when the application reports them to Plasma, as file copies and Plasma's browser integration do.
-- It is developed on Wayland. X11 has not been tested.
+- It is made for Wayland. X11 isn't supported.
+- After a menu has been closed with a tap on the desktop, the next tap does nothing. That is the same with Plasma's own menus.
 
 ## Requirements
 
 Plasma 6.2 or later. The island also starts with 6.0, but without the volume, the brightness, the battery and connected Bluetooth devices. It uses these parts of it, which most distributions install with the desktop:
 
-- `org.kde.plasma.plasmoid`, `org.kde.plasma.core`, `org.kde.plasma.extras`, `org.kde.plasma.plasma5support`
+- `org.kde.plasma.plasmoid`, `org.kde.plasma.core`, `org.kde.plasma.extras`
 - `org.kde.plasma.private.mpris`, `org.kde.notificationmanager`, `org.kde.taskmanager`, `org.kde.plasma.workspace.keyboardlayout`
 - `org.kde.kirigami`, `org.kde.coreaddons`, `org.kde.kcmutils`
 
@@ -159,6 +162,7 @@ These are optional. Without one, only what needs it is unavailable:
 
 | Module | Used for |
 | --- | --- |
+| `org.kde.plasma.plasma5support` | Everything that needs a command: network details and VPNs, the sound of the timers, the accent colour of the desktop, pages of the settings, and hiding Plasma's pop-ups for volume and brightness |
 | `org.kde.plasma.private.volume` | Volume, sound output, app volumes, and everything about the microphone |
 | `org.kde.plasma.private.brightnesscontrolplugin` | Brightness, light and dark |
 | `org.kde.plasma.private.battery`, `org.kde.plasma.private.batterymonitor` | Battery, power mode |
@@ -256,7 +260,7 @@ The QML tests can be run on a Plasma 6 system with `qmltestrunner`:
 qmltestrunner -input tests
 ```
 
-CI runs the Node tests, linting, and package validation on pushes and pull requests. Releases are built from `v*` tags; the numeric part of the tag must match `KPlugin.Version` in `metadata.json` (for example, `v0.5.0-beta` matches version `0.5.0`). Tags containing a suffix such as `-beta` are published as prereleases.
+CI runs the Node tests, linting, and package validation on pushes and pull requests. It also runs the QML tests with the current Plasma, and once a week without a change here, because an update of Plasma can break something, too. Releases are built from `v*` tags; the numeric part of the tag must match `KPlugin.Version` in `metadata.json` (for example, `v0.5.0-beta` matches version `0.5.0`). Tags containing a suffix such as `-beta` are published as prereleases.
 
 ## Releases
 
@@ -267,7 +271,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 Planned next. Items are not guaranteed and may change; [PLAN.md](PLAN.md) has the details.
 
 - **More 0.9.x** — only fixes, and new languages: German, Spanish and French are drafts that somebody has to read. See [Translations](#translations).
-- **1.0** — the first release that isn't a beta. Until then, reports from other setups help most: X11, several monitors, touch, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.
+- **1.0** — the first release that isn't a beta, after a month of everyday use without a serious bug. Until then, reports from other setups help most: several monitors, touch screens, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.
 
 ## Credits
 

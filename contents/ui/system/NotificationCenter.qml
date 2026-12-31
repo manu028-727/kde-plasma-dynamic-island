@@ -4,7 +4,7 @@ import "../TextUtils.js" as TextUtils
 import "../theme"
 import "NotificationRules.js" as Rules
 
-// Plasma's notifications and jobs. Both live in one model, newest first; rows of it are what
+// Plasma's notifications and jobs. Both live in one model; rows of it are what
 // most functions here take. A row moves when something new comes in, so whatever has to stay
 // with one notification keeps its key. NotificationTurns.qml decides which of them opens the
 // island, and Jobs.qml picks out the running job.
@@ -55,7 +55,7 @@ Item {
     // Those that stay until somebody dismisses them, newest first.
     readonly property var kept: {
         listRevision;
-        return lines.filter((one) => one.key.length > 0 && !one.running && !one.canceled && Rules.isKept(one, rules));
+        return Rules.newestFirst(lines.filter((one) => one.key.length > 0 && !one.running && !one.canceled && Rules.isKept(one, rules)));
     }
     readonly property int count: kept.length
 
@@ -145,13 +145,19 @@ Item {
 
     function readAll() {
         const before = entries;
-        entries = {};
-        lines = new Array(model.count);
-        for (let row = 0; row < lines.length; ++row) {
-            readInto(row);
-            keepButtons(row);
+        const found = {};
+        const all = [];
+        for (let row = 0; row < model.count; ++row) {
+            const one = read(row);
+            all.push(one);
+            found[one.key] = one;
         }
-        return lines.filter((one) => isNews(before[one.key], one));
+        // Only now, because whoever shows them looks at once.
+        entries = found;
+        lines = all;
+        for (let row = 0; row < all.length; ++row)
+            keepButtons(row);
+        return all.filter((one) => isNews(before[one.key], one));
     }
 
     function changed() {

@@ -2,6 +2,26 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.9.4
+
+The first step to 1.0: tried on every version of Plasma from 6.2 to 6.8, with a finger instead of a mouse, on two monitors with different scales, and as an update from 0.4, 0.5, 0.6, 0.7, 0.8 and 0.9.
+
+### New
+
+- **With a touch screen, hold the pill or the bubble and let go** to open its menu. Until now it needed a right click.
+- **A form for reporting problems** on GitHub, which asks for what is needed to find them.
+
+### Fixed
+
+- **Scrolling the control center with a finger changed the volume**, the brightness or the place in the song, if the finger came down on a wide slider. Now the slider waits until the finger moves along it.
+- **With Plasma 6.3, the list of notifications was upside down:** the oldest was on top, and a pile showed its oldest message. Several downloads were in the wrong order as well.
+- With Plasma 6.2, the pop-ups for volume and brightness stayed switched off if a script removed the widget while the island replaced them.
+- The island no longer depends on `plasma5support`, a part of Plasma that was made for the move from version 5 and may go one day. Without it, only the network details, the sound of the timers and a few other things are missing, instead of the whole island.
+
+### Changed
+
+- X11 isn't supported. The island is made for Wayland, and Plasma itself has no X11 session any more since 6.8.
+
 ## 0.9.3
 
 A round of bug fixes, after reading the code again and letting a script use the island at random for a long time.

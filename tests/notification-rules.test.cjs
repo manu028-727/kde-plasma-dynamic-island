@@ -124,3 +124,10 @@ test('groups by application, the newest first', () => {
     assert.deepEqual(groups.map((group) => [group.id, group.keys, group.fresh]), [['mail', ['1', '3'], 0], ['chat', ['2'], 1], ['phone', ['4'], 1], ['script', ['5'], 0]]);
     assert.deepEqual(plain(rules.namesOf(all)), ['Mail', 'Chat', 'Phone', 'script']);
 });
+
+test('the newest comes first, whatever the order of Plasma', () => {
+    const all = [note('old', { time: 1 }), note('new', { time: 9 }), note('middle', { time: 5 })];
+    assert.deepEqual(plain(rules.newestFirst(all)).map((one) => one.key), ['new', 'middle', 'old']);
+    assert.deepEqual(all.map((one) => one.key), ['old', 'new', 'middle']);
+    assert.deepEqual(plain(rules.newestFirst([note('a', { time: 3 }), note('b', { time: 3 })])).map((one) => one.key), ['a', 'b']);
+});
