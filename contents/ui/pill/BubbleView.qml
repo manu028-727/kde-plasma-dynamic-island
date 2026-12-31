@@ -39,7 +39,7 @@ Rectangle {
             readonly property var provider: bubble.app.activities.providerByKey(bubble.keys[index])
 
             anchors.fill: parent
-            anchors.margins: Theme.px(5)
+            anchors.margins: Theme.bubbleInset
             shown: bubble.current === index
             opacity: Math.max(faint, presence * bubble.contentOpacity)
 

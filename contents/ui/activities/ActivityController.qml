@@ -38,7 +38,10 @@ QtObject {
             hiddenKey = "";
 
     }
-    onBubbleKeyChanged: {
+    // Later: what is chosen depends on it.
+    onBubbleKeyChanged: Qt.callLater(forgetSwap)
+
+    function forgetSwap() {
         if (bubbleKey === "")
             swapped = "";
 

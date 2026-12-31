@@ -3,6 +3,7 @@ import "../activities"
 import "../placement"
 import "../placement/IslandPlacement.js" as Placement
 import "../theme"
+import "Trade.js" as Trade
 
 // What the island shows and how it gets there.
 //
@@ -66,6 +67,19 @@ Item {
     readonly property BubbleMotion bubble: BubbleMotion {
         onSettled: island.arrived()
     }
+    // It changes places with the pill.
+    readonly property TradeMotion trade: TradeMotion {
+        onSettled: {
+            if (!island.bubble.moving)
+                island.bubble.apart = island.bubble.out ? 1 : 0;
+
+            // Whatever has happened meanwhile has waited for this.
+            if (island.view === "pill" && island.nextFront === 0)
+                island.updatePill();
+
+            island.arrived();
+        }
+    }
     // The side it is on if there is room.
     property string preferredSide: "right"
     readonly property int bubbleSize: Theme.pillHeight
@@ -106,7 +120,7 @@ Item {
         if (!comes && !bubble.out && bubble.apart === 0)
             return false;
 
-        return comes !== bubble.out || bubble.moving || bubbleRectFor(rect, 1) !== bubbleRectFor(currentRect(), 1);
+        return comes !== bubble.out || bubble.moving || trade.active || bubbleRectFor(rect, 1) !== bubbleRectFor(currentRect(), 1);
     }
 
     onWantedBubbleChanged: Qt.callLater(updateBubble)
@@ -120,7 +134,7 @@ Item {
             return ;
         }
         // On its way. It looks again when it arrives.
-        if (nextFront > 0 || shape.moving || bubble.moving || !open)
+        if (nextFront > 0 || shape.moving || bubble.moving || trade.active || !open)
             return ;
 
         if (bubble.out && wantedBubble !== "")
@@ -129,8 +143,31 @@ Item {
             changeStage(view, [view]);
     }
 
+    // What is in the pill belongs into the bubble now, and the other way round.
+    function isTurned() {
+        return bubble.out && !bubble.moving && wantedBubble !== "" && wantedKey === bubbleKey && wantedBubble === pillKey;
+    }
+
+    function placesAt(progress) {
+        return Trade.places(progress, shape.width, bubbleSize, Theme.bubbleGap, bubbleSide === "left");
+    }
+
+    // Once the next window is there, or when something else has come up in between.
+    function followTrade() {
+        if (!trade.active)
+            return ;
+
+        if (view === "pill" && pillKey === trade.toPill && wantedBubble === trade.toBubble) {
+            trade.start();
+        } else {
+            trade.leave();
+            bubble.goOn();
+        }
+    }
+
     // Without a movement.
     function takeBubble() {
+        trade.cancel();
         bubbleKey = wantedBubble;
         bubble.jumpTo(wantedBubble !== "");
     }
@@ -272,10 +309,17 @@ Item {
 
     // The window in front gives it, and moves everything with it.
     readonly property Beat beat: Beat {
-        running: island.shape.moving || island.bubble.moving
+        running: island.shape.moving || island.bubble.moving || island.trade.moving
         onStep: (ms) => {
             island.shape.step(ms);
             island.bubble.step(ms);
+            if (!island.trade.moving)
+                return ;
+
+            island.trade.step(ms);
+            if (!island.bubble.moving)
+                island.bubble.apart = island.placesAt(island.trade.progress).apart;
+
         }
     }
 
@@ -338,9 +382,17 @@ Item {
         return Qt.rect(place.x, place.y, place.width, place.height);
     }
 
+    // How far out the bubble goes. After changing places it swings a little past that.
+    function reachOf(name) {
+        if (companionOf(name) === "")
+            return 0;
+
+        return trade.active ? 1 + (shape.overshoot + 1) / (bubbleSize + Theme.bubbleGap) : 1;
+    }
+
     // Whether a stage has room for going there.
     function hasRoom(stage, name, rect) {
-        return Placement.holds(stage.area, rect) && (!bubbleMoves(name, rect) || stage.bubble && Placement.holds(stage.area, bubbleRectFor(rect, companionOf(name) !== "" ? 1 : 0)));
+        return Placement.holds(stage.area, rect) && (!bubbleMoves(name, rect) || stage.bubble && Placement.holds(stage.area, bubbleRectFor(rect, reachOf(name))));
     }
 
     // Opens a stage for the way from here to there.
@@ -351,7 +403,7 @@ Item {
         const withBubble = bubbleMoves(name, rect);
         if (withBubble) {
             const from = bubbleRectFor(currentRect(), bubble.apart);
-            area = Placement.union(area, Placement.around(from, bubbleRectFor(rect, companionOf(name) !== "" ? 1 : 0), shape.overshoot + 1));
+            area = Placement.union(area, Placement.around(from, bubbleRectFor(rect, reachOf(name)), shape.overshoot + 1));
         }
         leaveDuration = 1.4 * Theme.fadeOutDuration;
         nextFront = number;
@@ -503,6 +555,7 @@ Item {
         if (wantedBubble !== "")
             bubbleKey = wantedBubble;
 
+        followTrade();
         const far = Math.max(Math.abs(rect.width - shape.width), Math.abs(rect.height - shape.height));
         shape.cornerTarget = view === "control" ? Theme.radiusControlCenter : Theme.radiusActivity;
         // What gets smaller lets its old content fade first, or the edge would run over it.
@@ -513,7 +566,7 @@ Item {
     }
 
     function arrived() {
-        if (front === 0 || nextFront !== 0 || shape.moving || bubble.moving)
+        if (front === 0 || nextFront !== 0 || shape.moving || bubble.moving || trade.active)
             return ;
 
         if (!bubble.out)
@@ -582,6 +635,7 @@ Item {
         if (swipedKey === "")
             swipe = 0;
 
+        trade.cancel();
         shape.jumpTo(pillRect);
         if (blocked)
             takeBubble();
@@ -880,8 +934,15 @@ Item {
         if (mover.lifted || pillKey === wantedKey && pillWidth === wantedWidth && bubbleIsRight)
             return ;
 
+        // It looks again afterwards.
+        if (trade.moving && view === "pill")
+            return ;
+
         if (front > 0 && view === "pill" && nextFront === 0) {
             // On its way there already.
+            if (isTurned() && stages[front - 1].bubble && !trade.active && !blocked)
+                trade.prepare(wantedKey, wantedBubble);
+
             takePill();
             pillReturning = false;
             bubbleReturning = false;
@@ -889,12 +950,15 @@ Item {
         } else if (front > 0 || nextFront > 0) {
             // It will when the island closes.
             return ;
-        } else if (blocked || !Theme.animated || presence < 0.5 || pillWidth === wantedWidth && bubble.out === (wantedBubble !== "")) {
+        } else if (blocked || !Theme.animated || presence < 0.5 || pillWidth === wantedWidth && bubble.out === (wantedBubble !== "") && !isTurned()) {
             takePill();
             takeBubble();
             shape.jumpTo(pillRect);
         } else {
             const place = mover.restFor(wantedWidth);
+            if (isTurned())
+                trade.prepare(wantedKey, wantedBubble);
+
             shape.jumpTo(pillRect);
             prepareStage(1, "pill", [], Qt.rect(place.x, place.y, wantedWidth, Theme.pillHeight));
         }

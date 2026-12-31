@@ -124,7 +124,7 @@ Item {
         app: surface.app
         live: visible
         filled: !outline.splitting
-        contentOpacity: Math.max(0, Math.min(1, (surface.island.bubble.apart - 0.3) / 0.4))
+        contentOpacity: Math.max(0, Math.min(1, (surface.island.bubble.apart - 0.3) / 0.4)) * (1 - surface.island.trade.share)
     }
 
     Rectangle {
@@ -217,6 +217,8 @@ Item {
                         live: parent.visible
                         seen: parent.presence > 0
                         end: surface.stage.onlyPill ? surface.shape.width : width
+                        pictureOpacity: 1 - surface.island.trade.share
+                        arrival: surface.island.trade.active && surface.island.pillKey === surface.island.trade.toPill ? surface.island.trade.arrival : 1
                     }
                 }
 
@@ -251,6 +253,18 @@ Item {
                     }
                 }
             }
+        }
+    }
+
+    Loader {
+        x: outline.x
+        y: bubble.y
+        width: outline.width
+        height: Theme.pillHeight
+        opacity: surface.island.trade.presence
+        active: surface.stage.bubble && surface.island.trade.active
+        sourceComponent: TradingPictures {
+            app: surface.app
         }
     }
 

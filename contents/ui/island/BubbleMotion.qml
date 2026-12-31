@@ -40,6 +40,20 @@ QtObject {
         moving = true;
     }
 
+    // Out from where it is, after something else has moved it.
+    function goOn() {
+        if (!out || apart === 1)
+            return ;
+
+        if (!Theme.animated) {
+            jumpTo(true);
+            return ;
+        }
+        from = apart;
+        time = 0;
+        moving = true;
+    }
+
     // By this many milliseconds, see Beat.qml.
     function step(ms) {
         if (!moving)

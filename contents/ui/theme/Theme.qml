@@ -112,9 +112,10 @@ QtObject {
     // ---- Distances ----
 
     readonly property int pillHeight: px(36)
-    // From the pill's edge to the round picture, and to a text.
-    // Between the pill and the bubble.
+    // Between the pill and the bubble, and from the bubble's edge to what is in it.
     readonly property int bubbleGap: px(7)
+    readonly property int bubbleInset: px(5)
+    // From the pill's edge to the round picture, and to a text.
     readonly property int pillInset: px(6)
     readonly property int pillPadding: px(15)
     readonly property int pillGap: px(9)
@@ -157,5 +158,7 @@ QtObject {
     // The bubble coming out of the pill, slowly enough to see how it lets go, and going back in.
     readonly property int splitDuration: Math.round(620 * speed)
     readonly property int mergeDuration: Math.round(420 * speed)
+    // The pill and the bubble changing places.
+    readonly property int tradeDuration: Math.round(760 * speed)
     readonly property int progressDuration: Math.round(260 * speed)
 }

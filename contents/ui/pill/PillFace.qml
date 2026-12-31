@@ -16,6 +16,10 @@ Item {
 
     // While it is out of sight, there is nothing to fade.
     property bool seen: true
+    // Less than 1 while TradingPictures.qml shows the round picture, and until the text of the
+    // new one may be seen.
+    property real pictureOpacity: 1
+    property real arrival: 1
 
     onKeyChanged: {
         if (!seen) {
@@ -120,7 +124,7 @@ Item {
             width: shown ? face.width : held
             height: face.height
             shown: face.current === index
-            opacity: Math.max(faint, presence * (1 - Math.min(1, Math.abs(swipe) / Math.max(1, width))))
+            opacity: Math.max(faint, presence * (shown ? face.arrival : 1) * (1 - Math.min(1, Math.abs(swipe) / Math.max(1, width))))
 
             PillContent {
                 anchors.fill: parent
@@ -128,6 +132,7 @@ Item {
                 key: slot.key
                 current: slot.shown
                 live: face.live && slot.visible
+                pictureOpacity: face.pictureOpacity
             }
         }
     }

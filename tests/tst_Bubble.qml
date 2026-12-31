@@ -122,9 +122,9 @@ Item {
                 asked = [];
                 now.forEach((which) => which === "pill" ? island.pillDrawn() : island.bubbleDrawn());
                 wait(5);
-                if (island.nextFront === 0 && asked.length === 0 && !island.shape.moving && !island.bubble.moving && !island.pillReturning && !island.bubbleReturning) {
+                if (island.nextFront === 0 && asked.length === 0 && !island.shape.moving && !island.bubble.moving && !island.trade.active && !island.pillReturning && !island.bubbleReturning) {
                     wait(0);
-                    if (island.nextFront === 0 && !island.shape.moving && !island.bubble.moving)
+                    if (island.nextFront === 0 && !island.shape.moving && !island.bubble.moving && !island.trade.active)
                         return ;
                 }
             }
@@ -337,6 +337,135 @@ Item {
             rest();
             compare([island.pillKey, island.bubbleKey], ["timer", "media"]);
             testActivities.swap();
+            wait(0);
+            rest();
+            compare([island.pillKey, island.bubbleKey], ["media", "timer"]);
+        }
+
+        // Until the two pictures are on their way. Returns the stage that shows it.
+        function trading() {
+            both();
+            testActivities.swap();
+            wait(0);
+            const stage = island.stages[island.nextFront - 1];
+            compare([island.trade.active, island.trade.moving, stage.bubble], [true, false, true]);
+            // Nothing has changed until that window is there.
+            compare([island.pillKey, island.bubbleKey, island.bubble.apart], ["media", "timer", 1]);
+            island.stageDrawn(stage);
+            island.stageDrawn(stage);
+            compare([island.trade.moving, island.trade.toPill, island.trade.toBubble], [true, "timer", "media"]);
+            tryVerify(() => island.trade.progress > 0.2, 1000);
+            return stage;
+        }
+
+        function test_theyTradePlaces() {
+            const stage = trading();
+            let nearest = 1;
+            let before = island.bubble.apart;
+            while (island.trade.moving) {
+                nearest = Math.min(nearest, island.bubble.apart);
+                verify(Math.abs(island.bubble.apart - before) < 0.4, "from " + before + " to " + island.bubble.apart);
+                before = island.bubble.apart;
+                // All of it fits the window.
+                const bubble = island.bubbleRectFor(island.currentRect(), island.bubble.apart);
+                verify(bubble.x >= stage.area.x && bubble.x + bubble.width <= stage.area.x + stage.area.width);
+                wait(8);
+            }
+            verify(nearest < 0.3, "the bubble has been inside: " + nearest);
+            rest();
+            compare([island.front, island.pillKey, island.bubbleKey, island.bubbleShown, island.bubble.apart], [0, "timer", "media", true, 1]);
+        }
+
+        // Then nothing but the pictures moves.
+        function test_theyTradePlacesInAPillOfTheSameWidth() {
+            timer.minimumWidth = 200;
+            media.minimumWidth = 200;
+            trading();
+            rest();
+            compare([island.pillWidth, island.pillKey, island.bubbleKey, island.bubble.apart], [200, "timer", "media", 1]);
+            timer.minimumWidth = 0;
+            media.minimumWidth = 0;
+        }
+
+        function test_turnedAroundTwice() {
+            trading();
+            testActivities.swap();
+            wait(0);
+            // First it finishes the one that it has begun.
+            compare([island.trade.toPill, island.pillKey], ["timer", "timer"]);
+            tryCompare(island.trade, "toPill", "media", 2000);
+            compare(island.trade.moving, true);
+            rest();
+            compare([island.front, island.pillKey, island.bubbleKey, island.bubbleShown, island.bubble.apart], [0, "media", "timer", true, 1]);
+        }
+
+        function test_openedWhileTheyTradePlaces_data() {
+            return [
+                { "tag": "control center", "open": () => island.showControlCenter(), "view": "control", "bubble": "" },
+                { "tag": "pill", "open": () => island.click(), "view": "timer", "bubble": "media" },
+                { "tag": "message", "open": () => {
+                    notice.active = true;
+                    island.present("notice");
+                }, "view": "notice", "bubble": "media" }
+            ];
+        }
+
+        function test_openedWhileTheyTradePlaces(data) {
+            trading();
+            data.open();
+            rest();
+            compare([island.view, island.bubbleKey, island.bubbleShown, island.bubble.apart, island.trade.active], [data.view, data.bubble, data.bubble !== "", data.bubble !== "" ? 1 : 0, false]);
+            notice.active = false;
+            island.close();
+            rest();
+            compare([island.front, island.pillKey, island.bubbleKey, island.bubbleShown, island.bubble.apart], [0, "timer", "media", true, 1]);
+        }
+
+        function test_oneEndsWhileTheyTradePlaces_data() {
+            return [{ "tag": "goes into the pill", "one": timer, "left": "media" }, { "tag": "goes into the bubble", "one": media, "left": "timer" }];
+        }
+
+        function test_oneEndsWhileTheyTradePlaces(data) {
+            trading();
+            data.one.active = false;
+            wait(0);
+            rest();
+            compare([island.front, island.pillKey, island.bubbleKey, island.bubbleShown, island.bubble.apart], [0, data.left, "", false, 0]);
+        }
+
+        // It is over before the window has come.
+        function test_notAfterAll() {
+            both();
+            testActivities.swap();
+            wait(0);
+            compare([island.trade.active, island.nextFront], [true, 1]);
+            testActivities.swap();
+            wait(0);
+            rest();
+            compare([island.front, island.pillKey, island.bubbleKey, island.bubbleShown, island.bubble.apart, island.trade.active], [0, "media", "timer", true, 1, false]);
+        }
+
+        function test_hiddenWhileTheyTradePlaces() {
+            trading();
+            island.vanish();
+            compare([island.front, island.trade.active, island.bubble.apart], [0, false, 1]);
+            wait(0);
+            rest();
+            compare([island.pillKey, island.bubbleKey, island.bubbleShown], ["timer", "media", true]);
+        }
+
+        // The next two begin as usual.
+        function test_theTurnIsForgotten() {
+            failOnWarning(/loop/);
+            both();
+            testActivities.swap();
+            wait(0);
+            rest();
+            timer.active = false;
+            wait(0);
+            rest();
+            compare(testActivities.swapped, "");
+            timer.active = true;
             wait(0);
             rest();
             compare([island.pillKey, island.bubbleKey], ["media", "timer"]);

@@ -12,6 +12,7 @@ Item {
     property bool live: true
     // Not one that is fading out: it keeps its text.
     property bool current: true
+    property real pictureOpacity: 1
     readonly property var provider: app.activities.providerByKey(key)
 
     Loader {
@@ -21,6 +22,7 @@ Item {
         y: Theme.pillInset
         width: Theme.pillHeight - 2 * Theme.pillInset
         height: width
+        opacity: content.pictureOpacity
         active: content.live
         sourceComponent: content.provider?.visualComponent ?? null
     }

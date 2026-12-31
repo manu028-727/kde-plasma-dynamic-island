@@ -14,6 +14,7 @@ Written after 0.6.0 and updated with 0.9.4 (31 December 2026). There are no date
 | 0.9.2 | A guide for translators, drafts for three languages, and texts that fit. Done, see the [changelog](CHANGELOG.md). |
 | 0.9.3 | A round of bug fixes. Done, see the [changelog](CHANGELOG.md). |
 | 0.9.4 | Tried on every Plasma version from 6.2 to 6.8, with touch, two monitors and updates from older versions, and the last known gaps closed. Done, see the [changelog](CHANGELOG.md). |
+| 0.9.5 | Swapping pill and bubble looks like it. Done, see the [changelog](CHANGELOG.md). |
 | [A month of use](#a-month-of-use) | Only fixes for what turns up |
 | [1.0.0](#100) | The same widget without the "beta" |
 

@@ -2,6 +2,12 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.9.5
+
+### Changed
+
+- **Swapping pill and bubble looks like it:** the bubble slides back into the pill and its picture runs to the other end, while the picture of the pill passes behind it and comes out as the new bubble. Before, both faded into each other where they were.
+
 ## 0.9.4
 
 The first step to 1.0: tried on every version of Plasma from 6.2 to 6.8, with a finger instead of a mouse, on two monitors with different scales, and as an update from 0.4, 0.5, 0.6, 0.7, 0.8 and 0.9.
