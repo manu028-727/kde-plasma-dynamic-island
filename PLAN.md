@@ -49,9 +49,9 @@ In a test environment:
 
 What needs other people doesn't hold up 1.0. Until somebody reports it, the README says that it is unknown:
 
-- A real touch screen
+- A real touch screen ([issue 3](https://github.com/manu028-727/kde-plasma-dynamic-island/issues/3))
 - A screen reader, used by somebody who depends on one
-- German, Spanish and French, until somebody who speaks the language has read them on screen. They can come with any later version.
+- German, Spanish and French, until somebody who speaks the language has read them on screen ([issue 2](https://github.com/manu028-727/kde-plasma-dynamic-island/issues/2)). They can come with any later version.
 
 ### 1.0.0
 
