@@ -119,7 +119,14 @@ With a touch screen, a tap is a click. Hold the pill or the bubble and let go wi
 
 In the control center, right-click a tile for what its small buttons do. Click the symbol of the volume to mute it.
 
-To arrange the tiles, right-click one and choose **Edit tiles**, or click the button below the last one. Drag a tile onto another one to swap them, use its corner to resize it, and drag it to the tray at the bottom to hide it. The tray also has the **Presets**: click one to see it, or save the tiles as they are with a name of your own. Nothing changes until you save.
+To arrange the tiles, right-click one and choose **Edit tiles**, or click the button below the last one. They keep showing what they always do, so you see at once what you get:
+
+- **Move** a tile by dragging it, wherever you take hold of it. A blue frame shows where it goes. Dropped on others, it changes places with them if they fit, and otherwise they make room.
+- **Resize** it at its left, right or lower edge, or at a lower corner. A click on it offers the sizes in which it shows something else.
+- **Hide** it with the minus in its corner. **Add tiles** has all that are hidden, with what each of them does: click one, or drag it out to where you want it.
+- **Presets** changes all of them at once, and saves the tiles as they are with a name of your own.
+
+Every change counts right away, and **Undo** (or Ctrl+Z) takes back one after the other until the island closes. A right click on a tile also hides it, or offers its sizes, without going there first. With a finger, tap a tile to choose it, or rest on it for a moment to pick it up.
 
 The settings cover the island's size, text size, transparency and accent colour, what the pill does while nothing is going on, the height and the title of the control center, what it shows and for how long, the bubble, the lengths of the focus timer, and the sound of the timers. A shortcut on the **Keyboard Shortcuts** page opens the control center.
 
@@ -127,7 +134,7 @@ The settings cover the island's size, text size, transparency and accent colour,
 
 Set a shortcut on the **Keyboard Shortcuts** page of the settings to open the control center. In it, Tab goes from tile to tile, Enter or Space uses one, the arrow keys change a slider, the menu key opens the menu of a tile, and Esc closes it. Delete dismisses a notification. While something is open next to the bubble, Ctrl+Tab switches between the two.
 
-While the tiles are edited, the arrow keys move the selected one, Shift and the arrow keys resize it, and Delete hides it. Enter on a hidden one brings it back. On a preset, Enter shows it, F2 renames it and Delete removes it.
+While the tiles are edited, the arrow keys move the selected one, Shift and the arrow keys resize it, Delete hides it, and Ctrl+Z takes back the last change. After the last tile, Tab goes to the buttons below. On the page with the other tiles, Enter adds one. On a preset, Enter shows it, F2 renames it and Delete removes it.
 
 Everything has a name for screen readers. With Qt 6.8 or later, alerts and the end of the focus timer are also spoken, and so are notifications and the volume if the island shows them instead of Plasma.
 
@@ -236,7 +243,7 @@ The widget speaks English and Italian. German, Spanish and French are waiting in
 
 What to look at on screen:
 
-- The control center (double-click the island), and there *Edit tiles* with both tabs, *Hidden tiles* and *Presets*.
+- The control center (double-click the island), and there *Edit tiles* with *Add tiles* and *Presets*.
 - The menu of the island (right-click it), a timer, and all pages of the settings.
 - Small tiles have little room. Where a text has a shorter version, that is a text of its own, with a note such as "short for Notifications".
 
@@ -272,7 +279,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Planned next. Items are not guaranteed and may change; [PLAN.md](PLAN.md) has the details.
 
-- **More 0.9.x** — only fixes, and new languages: German, Spanish and French are drafts that somebody has to read. See [Translations](#translations).
+- **0.9.7 to 0.9.9** — Wi-Fi networks nearby, Bluetooth pairing, buttons of your own, drives, and tiles for the computer itself. And new languages: German, Spanish and French are drafts that somebody has to read. See [Translations](#translations).
 - **1.0** — the first release that isn't a beta, after a month of everyday use without a serious bug. Until then, reports from other setups help most: several monitors, touch screens, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.
 
 ## Credits

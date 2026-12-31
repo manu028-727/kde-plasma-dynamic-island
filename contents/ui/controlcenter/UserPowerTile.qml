@@ -10,7 +10,6 @@ Item {
 
     required property var app
     readonly property var session: app.session
-    readonly property bool usable: !app.layout.editing
 
     // A single column.
     readonly property bool narrow: width < Theme.px(92)
@@ -80,7 +79,7 @@ Item {
         // The button doesn't fit, so the picture opens the menu.
         MouseArea {
             anchors.fill: parent
-            enabled: !tile.showsButton && tile.usable
+            enabled: !tile.showsButton
             onClicked: menu.popup()
         }
     }
@@ -141,7 +140,6 @@ Item {
                 size: tile.buttonSize
                 glyph: way?.glyph ?? ""
                 tooltipText: way?.text ?? ""
-                enabled: tile.usable
                 onClicked: way.run()
             }
         }
@@ -152,7 +150,6 @@ Item {
             size: tile.buttonSize
             glyph: "power"
             glyphColor: Theme.coral
-            enabled: tile.usable
             tooltipText: i18n("Power options")
             onClicked: menu.popup(power, 0, power.height + Theme.px(4))
         }
@@ -169,19 +166,16 @@ Item {
             {
                 "glyph": "palette",
                 "text": i18n("Appearance"),
-                "enabled": tile.usable,
                 "run": () => tile.session.openSettings("appearance")
             },
             {
                 "glyph": "settings",
                 "text": i18n("System Settings"),
-                "enabled": tile.usable,
                 "run": () => tile.session.openSettings("all")
             },
             {
                 "glyph": "more",
                 "text": i18n("Power options"),
-                "enabled": tile.usable,
                 "run": () => menu.popup(corner, 0, corner.height + Theme.px(4))
             }
         ]
@@ -189,7 +183,6 @@ Item {
 
     ChoiceGrid {
         visible: tile.roomy
-        enabled: tile.usable
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: face.bottom
@@ -202,6 +195,9 @@ Item {
     function openMenu() {
         menu.popup();
     }
+
+    // What the menu of every tile has.
+    signal hideWanted()
 
     QQC2.Menu {
         id: menu
@@ -261,6 +257,21 @@ Item {
             text: i18n("User settings")
             icon.name: "system-users"
             onTriggered: tile.session.openSettings("user")
+        }
+
+        QQC2.MenuSeparator {
+        }
+
+        PlasmaMenuItem {
+            text: i18n("Hide this tile")
+            icon.name: "view-hidden"
+            onTriggered: tile.hideWanted()
+        }
+
+        PlasmaMenuItem {
+            text: i18n("Change its size")
+            icon.name: "transform-scale"
+            onTriggered: tile.app.layout.beginResizing("userPower")
         }
 
         PlasmaMenuItem {

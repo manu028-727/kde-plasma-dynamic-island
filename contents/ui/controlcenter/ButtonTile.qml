@@ -45,7 +45,6 @@ MouseArea {
     signal triggered()
 
     hoverEnabled: true
-    enabled: !app.layout.editing
     activeFocusOnTab: enabled
     Accessible.role: Accessible.Button
     Accessible.name: kind.length > 0 && kind !== title ? kind + ": " + title : title

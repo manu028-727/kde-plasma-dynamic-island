@@ -707,9 +707,16 @@ Item {
     property double lastClick: 0
     property string viewBeforeClick: ""
 
+    // Something has just opened under the pointer, and a second click isn't meant for it.
+    readonly property bool awaitsSecondClick: secondClick.running
+    readonly property Timer secondClick: Timer {
+        interval: Qt.styleHints.mouseDoubleClickInterval
+    }
+
     function click() {
         const now = Date.now();
         if (now - lastClick < Qt.styleHints.mouseDoubleClickInterval) {
+            secondClick.stop();
             lastClick = 0;
             if (viewBeforeClick !== "control")
                 showControlCenter();
@@ -718,6 +725,7 @@ Item {
         }
         lastClick = now;
         viewBeforeClick = goal;
+        secondClick.restart();
         if (open)
             close();
         else if (activities.busy)
@@ -760,11 +768,21 @@ Item {
 
     // What is shown needs more or less room, for example for a longer notification.
     readonly property rect goalRect: rectOf(goal)
-    onGoalRectChanged: Qt.callLater(fitShape)
+    onGoalRectChanged: {
+        // At once: until it moves, what is in it keeps the size that the island has.
+        if (front > 0 && nextFront === 0 && open && view === goal && !shape.moving)
+            resizing = true;
+
+        Qt.callLater(fitShape);
+    }
 
     function fitShape() {
-        if (front === 0 || nextFront > 0 || !open || shape.target === goalRect)
+        if (front === 0 || nextFront > 0 || !open || shape.target === goalRect) {
+            if (nextFront === 0 && !shape.moving)
+                resizing = false;
+
             return ;
+        }
 
         resizing = true;
         moveShape();

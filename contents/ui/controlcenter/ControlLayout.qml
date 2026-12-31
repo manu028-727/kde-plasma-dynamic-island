@@ -1,17 +1,21 @@
 import QtQuick
 import "../theme"
+import "Arrange.js" as Arrange
 import "LayoutMath.js" as LayoutMath
 import "ModuleRegistry.js" as ModuleRegistry
 import "Presets.js" as Presets
 
-// The tiles of the control center: the saved ones, or a draft of them while they are edited.
+// The tiles of the control center, and what can be done with them. Every change counts at once and
+// is saved, and can be undone until the island closes.
 QtObject {
     id: layout
 
     property string savedText: ""
-    readonly property var saved: LayoutMath.parse(savedText)
+    readonly property var saved: LayoutMath.settle(LayoutMath.parse(savedText))
+    // While they are edited. What is saved comes back a moment later.
     property var draft: []
     property bool editing: false
+    readonly property var tiles: editing ? draft : saved
     // From 0 to 1 while it changes to the edit mode, and back. Here, because the page may go on
     // in another window meanwhile, and its tiles are often made anew.
     property real editPresence: editing ? 1 : 0
@@ -19,14 +23,11 @@ QtObject {
     property bool focusesButton: false
     property bool startedByKeyboard: false
 
-    // It has to grow for the hidden tiles.
-    readonly property bool growsToEdit: wholeHeight < Theme.px(560)
-
     Behavior on editPresence {
         SequentialAnimation {
             // Until the larger window is there. That takes a moment, in which nothing moves.
             PauseAnimation {
-                duration: layout.editing && layout.growsToEdit && Theme.animated ? 100 : 0
+                duration: layout.editing && layout.pageHeight > layout.wholeHeight && Theme.animated ? 100 : 0
             }
 
             NumberAnimation {
@@ -41,15 +42,23 @@ QtObject {
     property bool titled: false
     readonly property int pageWidth: Theme.px(440)
     readonly property int headHeight: Theme.px(56)
-    readonly property int cell: Math.max(1, Math.floor((pageWidth - 2 * Theme.padding - Theme.gap * (LayoutMath.COLUMNS - 1)) / LayoutMath.COLUMNS))
-    readonly property int tilesHeight: LayoutMath.pack(saved).rows * (cell + Theme.gap) - Theme.gap
-    readonly property int wholeHeight: (titled ? headHeight : Theme.padding) + tilesHeight + (titled ? 0 : Theme.gap + Theme.buttonHeight) + Theme.padding
-    // While the tiles are edited, it keeps its size, or it would change under the pointer. There
-    // has to be room for the hidden ones as well.
-    readonly property int pageHeight: editing ? Math.max(wholeHeight, Theme.px(560)) : wholeHeight
+    readonly property int gap: Theme.gap
+    readonly property int gridWidth: pageWidth - 2 * Theme.padding
+    readonly property int cell: Math.max(1, Math.floor((gridWidth - gap * (LayoutMath.COLUMNS - 1)) / LayoutMath.COLUMNS))
+    readonly property int tilesHeight: LayoutMath.pack(tiles).rows * (cell + gap) - gap
+    readonly property int wholeHeight: (titled ? headHeight : Theme.padding) + tilesHeight + (titled ? 0 : gap + Theme.buttonHeight) + Theme.padding
+    // While they are edited, the bar takes the place of that button. It may get higher then, but
+    // not lower: that would move things under the pointer.
+    readonly property int editHeight: Math.max(Theme.px(420), wholeHeight + (titled ? gap + Theme.buttonHeight : 0))
+    property int keptHeight: 0
+    readonly property int pageHeight: editing ? Math.max(editHeight, keptHeight) : wholeHeight
 
-    readonly property var tiles: editing ? draft : saved
-    readonly property bool changed: editing && !LayoutMath.same(draft, saved)
+    onEditHeightChanged: {
+        if (editing)
+            keptHeight = Math.max(keptHeight, editHeight);
+
+    }
+
     readonly property var modules: ModuleRegistry.allModules()
     // Here because ModuleRegistry.js has no access to the translations.
     readonly property var names: ({
@@ -77,45 +86,142 @@ QtObject {
         "settings": i18n("Settings")
     })
 
+    // What they do, on the page for adding them. In a few words.
+    readonly property var descriptions: ({
+        "userPower": i18n("Your name, and lock, sleep or shut down"),
+        "volume": i18n("How loud it is, with mute"),
+        "brightness": i18n("How bright the screen is"),
+        "wifi": i18n("Only switches Wi-Fi on and off"),
+        "wifiDevices": i18n("Your connections and VPNs, in a list"),
+        "bluetooth": i18n("Only switches Bluetooth on and off"),
+        "bluetoothDiscovery": i18n("Your devices, in a list to connect them"),
+        "soundOutput": i18n("Where the sound comes out"),
+        "appVolumes": i18n("A slider for each application"),
+        "microphone": i18n("How loud you are, with mute"),
+        "doNotDisturb": i18n("No notifications for a while"),
+        "notifications": i18n("What has come in, until you dismiss it"),
+        "batteryStatus": i18n("Whether it charges, with a ring"),
+        "batteryPercent": i18n("How full it is and how long it lasts"),
+        "powerMode": i18n("Save power, or go faster"),
+        "appearanceMode": i18n("Changes between light and dark"),
+        "theme": i18n("Opens the themes of Plasma"),
+        "media": i18n("What is playing, with its buttons"),
+        "kdeConnect": i18n("Your phone and other devices"),
+        "focusTimer": i18n("Work and breaks in turn"),
+        "plainTimer": i18n("Any time, with a sound at the end"),
+        "settings": i18n("Opens the pages of System Settings")
+    })
+    readonly property var groups: [
+        {
+            "id": "sound",
+            "name": i18nc("a group of tiles", "Sound")
+        },
+        {
+            "id": "devices",
+            "name": i18nc("a group of tiles", "Network and devices")
+        },
+        {
+            "id": "system",
+            "name": i18nc("a group of tiles", "System")
+        },
+        {
+            "id": "time",
+            "name": i18nc("a group of tiles", "Time")
+        }
+    ]
+    // Those that are not in the grid.
+    readonly property var hidden: modules.filter((module) => !LayoutMath.contains(tiles, module.id))
+
     signal saveRequested(string text)
+
+    // ---- Editing ----
+
+    // What is open besides the tiles: "add", "presets", or "" for nothing.
+    property string panel: ""
+    // The one with the ready-made sizes next to it.
+    property string chosenId: ""
+    // As they were before each change, the last one at the end.
+    property var history: []
+    readonly property bool undoable: history.length > 0
 
     // focused: the tile that gets the keyboard, "" if it isn't used.
     function beginEdit(focused = "") {
-        focusedId = focused;
+        if (editing)
+            return ;
+
         startedByKeyboard = focused !== "";
-        tray = "tiles";
+        panel = "";
+        chosenId = "";
+        keptHeight = 0;
         draft = saved;
         editing = true;
+        keptHeight = editHeight;
+        focusedId = focused;
     }
 
-    function saveEdit() {
-        naming = -1;
-        if (changed)
-            // The default isn't saved, so that it stays the default when that gets a better one.
-            saveRequested(ModuleRegistry.isDefault(draft) ? "" : JSON.stringify(draft));
+    // From the menu of a tile: its sizes are there at once.
+    function beginResizing(id) {
+        beginEdit();
+        chosenId = id;
+    }
 
+    function endEdit() {
+        naming = -1;
+        panel = "";
+        chosenId = "";
+        focusPlace = "";
         editing = false;
     }
 
-    function cancelEdit() {
-        naming = -1;
-        editing = false;
+    // With Esc: one thing after the other.
+    function goBack() {
+        if (panel !== "") {
+            panel = "";
+        } else if (chosenId !== "") {
+            chosenId = "";
+        } else {
+            focusesButton = startedByKeyboard;
+            endEdit();
+        }
     }
 
-    // With Esc.
-    function giveUp() {
-        focusesButton = startedByKeyboard;
-        cancelEdit();
+    // The island has closed. What was there before is no longer of interest.
+    function forget() {
+        history = [];
     }
 
-    function resetToDefault() {
-        draft = ModuleRegistry.defaultLayout();
+    // Every change goes through here. changedId: the tile that it is about.
+    function change(next, changedId = "") {
+        if (LayoutMath.samePlaces(next, tiles))
+            return false;
+
+        history = history.concat([tiles]).slice(-60);
+        keep(next);
+        if (!LayoutMath.contains(next, chosenId))
+            chosenId = "";
+
+        return true;
+    }
+
+    // The default isn't saved, so that it stays the default when that gets a better one.
+    function keep(next) {
+        draft = next;
+        saveRequested(ModuleRegistry.isDefault(next) ? "" : JSON.stringify(next));
+    }
+
+    function undo() {
+        if (!undoable)
+            return ;
+
+        const before = history[history.length - 1];
+        history = history.slice(0, -1);
+        chosenId = "";
+        keep(before);
+        said(i18n("Undone"));
     }
 
     // ---- Presets: layouts with a name ----
 
-    // In the tray: the hidden "tiles", or the "presets".
-    property string tray: "tiles"
     // Which of the own ones gets a new name, or -1.
     property int naming: -1
     property string presetsText: ""
@@ -142,8 +248,7 @@ QtObject {
     }
 
     function usePreset(index) {
-        focusedId = "";
-        setDraft(presets[index].tiles);
+        change(LayoutMath.settle(presets[index].tiles));
         said(presets[index].name);
     }
 
@@ -183,63 +288,59 @@ QtObject {
         said(i18nc("a preset", "%1 is removed", name));
     }
 
-    function setDraft(tiles) {
-        if (editing)
-            draft = LayoutMath.sanitize(LayoutMath.settle(tiles));
+    // ---- One tile ----
 
-    }
-
-    // At the first free cell.
+    // At the first gap that is large enough.
     function add(id) {
-        if (!LayoutMath.contains(tiles, id))
-            setDraft(tiles.concat([ModuleRegistry.defaultSize(id)]));
+        if (LayoutMath.contains(tiles, id))
+            return ;
 
+        change(Arrange.add(tiles, ModuleRegistry.defaultSize(id)));
+        panel = "";
+        said(i18n("%1 is shown", names[id]));
     }
 
-    function remove(index) {
-        setDraft(LayoutMath.without(tiles, index));
+    function hide(id) {
+        const order = LayoutMath.inReadingOrder(tiles).map((tile) => tile.id);
+        const at = order.indexOf(id);
+        // The next one gets the keyboard.
+        const next = order[at + 1] ?? order[at - 1] ?? "";
+        if (change(Arrange.remove(tiles, id)))
+            said(i18n("%1 is hidden", names[id]));
+
+        return next;
+    }
+
+    function setSize(id, w, h) {
+        change(Arrange.resize(tiles, id, {
+            "w": w,
+            "h": h
+        }), id);
     }
 
     // ---- With the keyboard ----
 
-    // The tiles are made anew with every change. This one gets the focus back.
+    // This one gets the focus as soon as it is there.
     property string focusedId: ""
+    // Where the keyboard is, see ControlCenterPage.qml.
+    property string focusPlace: ""
 
     signal said(string text)
 
     function placeOf(id) {
-        return LayoutMath.pack(tiles).tiles[id];
+        return tiles.find((tile) => tile.id === id);
     }
 
-    function moveBy(index, cols, rows) {
-        const id = tiles[index].id;
-        focusedId = id;
-        setDraft(LayoutMath.moveBy(tiles, index, cols, rows));
+    function moveBy(id, cols, rows) {
+        change(Arrange.step(tiles, id, cols, rows), id);
         const place = placeOf(id);
         said(i18n("Column %1, row %2", place.col + 1, place.row + 1));
     }
 
-    function growBy(index, cols, rows) {
-        const id = tiles[index].id;
+    function growBy(id, cols, rows) {
         const size = placeOf(id);
-        focusedId = id;
-        setDraft(LayoutMath.resize(tiles, index, size.w + cols, size.h + rows));
+        setSize(id, size.w + cols, size.h + rows);
         const place = placeOf(id);
         said(i18n("%1 wide, %2 high", place.w, place.h));
-    }
-
-    // The next one gets the focus.
-    function hide(index) {
-        const order = LayoutMath.inReadingOrder(tiles);
-        const at = order.findIndex((tile) => tile.index === index);
-        focusedId = (order[at + 1] ?? order[at - 1])?.id ?? "";
-        const name = names[tiles[index].id];
-        remove(index);
-        said(i18n("%1 is hidden", name));
-    }
-
-    function show(id) {
-        focusedId = id;
-        add(id);
     }
 }

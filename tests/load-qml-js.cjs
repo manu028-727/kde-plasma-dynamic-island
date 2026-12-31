@@ -7,6 +7,8 @@ function load(file, globals = {}) {
     const context = { console, ...globals };
     const source = fs.readFileSync(path.join(__dirname, '../contents/ui', file), 'utf8')
         .replace(/^\.pragma library$/m, '')
+        // QML gives constants to whoever imports the file, a context doesn't.
+        .replace(/^const (?=\w+ = )/gm, 'var ')
         .replace(/^\.import "(.+)" as (\w+)$/gm, (line, imported, name) => {
             context[name] = load(path.join(path.dirname(file), imported), globals);
             return '';

@@ -249,9 +249,6 @@ Item {
             compare(fakeApp.done, []);
             mouseClick(tile, 100, 20);
             compare(fakeApp.done, ["tile"]);
-            fakeApp.layout.editing = true;
-            mouseClick(cells[1]);
-            compare(names.length, 2);
         }
 
         function test_onlyWhatTheComputerCanDo() {

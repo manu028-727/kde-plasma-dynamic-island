@@ -72,7 +72,6 @@ ListTile {
             width: parent.width
             height: tile.rowHeight
             hoverEnabled: true
-            enabled: !tile.app.layout.editing
             activeFocusOnTab: enabled
             Accessible.role: Accessible.Button
             Accessible.name: device?.name ?? ""

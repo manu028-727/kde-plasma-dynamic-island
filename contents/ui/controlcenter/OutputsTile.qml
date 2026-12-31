@@ -21,7 +21,6 @@ ListTile {
         {
             "glyph": "settings",
             "text": i18n("Audio settings"),
-            "enabled": !app.layout.editing,
             "run": () => app.session.openSettings("audio")
         }
     ]
@@ -36,7 +35,6 @@ ListTile {
 
             width: parent.width
             height: tile.rowHeight
-            enabled: !tile.app.layout.editing
             exclusive: true
             chosen: modelData?.default ?? false
             glyph: tile.audio.glyphOf(modelData)

@@ -1,6 +1,5 @@
 import QtQuick
 import QtQuick.Controls as QQC2
-import "../controlcenter"
 import "../island"
 
 // A window for the open island, or for the pill while it changes its width. See
@@ -91,18 +90,5 @@ FloatingWindow {
             }
         }
 
-        // Tiles are dragged in the coordinates of this item.
-        Binding {
-            target: stageWindow.app.tileDrag
-            property: "host"
-            value: host
-            when: stageWindow.inFront
-            restoreMode: Binding.RestoreNone
-        }
-
-        DragGhost {
-            visible: stageWindow.inFront && opacity > 0
-            drag: stageWindow.app.tileDrag
-        }
     }
 }

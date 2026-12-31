@@ -98,11 +98,13 @@ Use this before publishing a new GitHub release or KDE Store update.
    - every tile at every size, with a long name, small and large text, and in every language, drafts as well (`scripts/translations.sh --try de`): nothing of our own texts is cut off
    - scrolling through the page with the pointer over the sliders: nothing changes but the page
    - its height: many tiles, two tiles, the limit at 40 and 100 %, an island at the bottom of the screen, and saving a layout that is higher or lower
-   - presets: choosing each, saving one, typing its name, renaming, replacing and removing it, cancelling, and nothing in the list that nobody has saved
+   - presets: choosing each, saving one, typing its name, renaming, replacing and removing it, undoing, and nothing in the list that nobody has saved
    - a small tile for each list: opening it, going on to a device or a message, and back step by step
    - dismissing one message, all of them, and one right before the control center is closed
-   - edit mode save/cancel/reset
-   - drag, drop-to-hide, adding from the tray, resize
+   - edit mode: beginning and ending it, with and without the heading, also with Esc and with a click beside the island: every change is still there
+   - dragging a tile onto another one, between two rows, and to the end of a page that scrolls; resizing it at each edge, and with the ready-made sizes
+   - hiding one, adding one with a click and by dragging it out, and undoing all of that
+   - the same with the keyboard and with a finger
    - tooltips next to their buttons, also after opening a device or the timer from its tile and going back
    - brightness and volume sliders, including a missing audio sink/backlight
    - network tile: connected/disconnected Ethernet and Wi-Fi, networking disabled, multiple adapters, IPv6, VPNs, the Wi-Fi switch, and compact sizes
@@ -114,8 +116,8 @@ Use this before publishing a new GitHub release or KDE Store update.
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.9.5-beta
-    git push origin v0.9.5-beta
+    git tag v0.9.6-beta
+    git push origin v0.9.6-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

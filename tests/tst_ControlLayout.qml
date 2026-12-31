@@ -1,6 +1,7 @@
 import QtQuick
 import QtTest
 import "../contents/ui/controlcenter"
+import "../contents/ui/controlcenter/ModuleRegistry.js" as ModuleRegistry
 import "../contents/ui/theme"
 
 Item {
@@ -23,10 +24,15 @@ Item {
         name: "ControlLayout"
 
         function init() {
-            layout.cancelEdit();
+            layout.endEdit();
+            layout.forget();
             layout.titled = false;
             layout.presetsText = "";
             layout.savedText = JSON.stringify([{ "id": "userPower", "w": 8, "h": 3, "col": 0, "row": 0, "v": 2 }, { "id": "volume", "w": 8, "h": 1, "col": 0, "row": 3, "v": 2 }]);
+        }
+
+        function saved() {
+            return JSON.parse(layout.savedText).map((tile) => tile.id);
         }
 
         // Exactly as much as the page needs, or it would scroll by a few pixels.
@@ -36,41 +42,123 @@ Item {
             compare(layout.pageHeight, 16 + tiles + 8 + Theme.buttonHeight + 16);
             layout.titled = true;
             compare(layout.pageHeight, 56 + tiles + 16);
+            // The bar comes on top of that, where there was no button.
+            for (const id of ["notifications", "kdeConnect"])
+                layout.add(id);
+            const whole = layout.pageHeight;
+            layout.beginEdit();
+            compare(layout.pageHeight, whole + 8 + Theme.buttonHeight);
         }
 
-        // It would change under the pointer.
-        function test_keepsItsSizeWhileEdited() {
-            const before = layout.pageHeight;
+        // It grows for what is new, but never gets lower under the pointer.
+        function test_heightWhileEdited() {
             layout.beginEdit();
-            // Room for the tray with the hidden ones.
-            compare(layout.pageHeight, 560);
+            // Room for the page with the other tiles.
+            compare(layout.pageHeight, 420);
             layout.add("notifications");
             layout.add("kdeConnect");
-            layout.add("media");
-            compare(layout.pageHeight, 560);
-            layout.saveEdit();
-            verify(layout.pageHeight > 560, layout.pageHeight);
-            layout.beginEdit();
             const high = layout.pageHeight;
-            layout.remove(0);
-            layout.remove(0);
+            verify(high > 700, high);
+            compare(high, layout.wholeHeight);
+            layout.hide("notifications");
+            layout.hide("kdeConnect");
             compare(layout.pageHeight, high);
-            layout.cancelEdit();
-            compare(layout.pageHeight, high);
-            verify(high > before);
+            layout.endEdit();
+            verify(layout.pageHeight < 420, layout.pageHeight);
+            layout.beginEdit();
+            compare(layout.pageHeight, 420);
+        }
+
+        // Nothing has to be saved, so nothing can get lost.
+        function test_everyChangeIsSaved() {
+            layout.beginEdit();
+            layout.add("theme");
+            compare(saved(), ["userPower", "volume", "theme"]);
+            layout.hide("volume");
+            compare(saved(), ["userPower", "theme"]);
+            layout.setSize("theme", 4, 1);
+            // As if the island had closed.
+            layout.endEdit();
+            compare(layout.tiles.map((tile) => [tile.id, tile.w, tile.h, tile.row]), [["userPower", 8, 3, 0], ["theme", 4, 1, 3]]);
+        }
+
+        function test_undo() {
+            const before = layout.savedText;
+            compare(layout.undoable, false);
+            layout.beginEdit();
+            layout.hide("volume");
+            layout.add("theme");
+            layout.moveBy("theme", 1, 0);
+            layout.usePreset(1);
+            // What changes nothing is no step.
+            layout.usePreset(1);
+            layout.setSize("theme", 1, 1);
+            compare(layout.history.length, 4);
+            for (let i = 0; i < 4; ++i)
+                layout.undo();
+            compare([layout.undoable, layout.savedText], [false, before]);
+            layout.undo();
+            compare(layout.savedText, before);
+            // Also after the edit mode, until the island closes.
+            layout.hide("volume");
+            layout.endEdit();
+            layout.undo();
+            compare(layout.savedText, before);
+            layout.hide("volume");
+            layout.forget();
+            compare(layout.undoable, false);
+        }
+
+        function test_theLastOneStays() {
+            layout.hide("volume");
+            layout.hide("userPower");
+            compare(layout.tiles.map((tile) => tile.id), ["userPower"]);
+        }
+
+        // One thing after the other.
+        function test_goingBack() {
+            layout.beginEdit();
+            layout.panel = "add";
+            layout.goBack();
+            compare([layout.panel, layout.editing], ["", true]);
+            layout.chosenId = "volume";
+            layout.goBack();
+            compare([layout.chosenId, layout.editing], ["", true]);
+            layout.goBack();
+            compare([layout.editing, layout.focusesButton], [false, false]);
+            layout.beginEdit("userPower");
+            layout.goBack();
+            compare([layout.editing, layout.focusesButton], [false, true]);
+            layout.beginResizing("volume");
+            compare([layout.editing, layout.chosenId], [true, "volume"]);
+            layout.hide("volume");
+            compare(layout.chosenId, "");
+        }
+
+        // Each has a name, a word on what it does, a group, and sizes that it can have.
+        function test_everyTileIsDescribed() {
+            const groups = layout.groups.map((group) => group.id);
+            for (const module of layout.modules) {
+                verify(layout.names[module.id] && layout.descriptions[module.id], module.id);
+                verify(groups.includes(module.group), module.id);
+                layout.savedText = JSON.stringify([{ "id": module.id, "w": 2, "h": 2, "col": 0, "row": 0, "v": 2 }]);
+                for (const [w, h] of ModuleRegistry.sizesOf(module.id)) {
+                    layout.setSize(module.id, w, h);
+                    compare([layout.tiles[0].w, layout.tiles[0].h], [w, h], module.id);
+                }
+            }
         }
 
         // Or a better one in a later version would never be seen.
         function test_theDefaultIsNotSaved() {
             layout.beginEdit();
-            layout.resetToDefault();
-            layout.saveEdit();
+            layout.usePreset(0);
             compare(layout.savedText, "");
             compare(layout.tiles.length, 12);
-            layout.beginEdit();
-            layout.remove(0);
-            layout.saveEdit();
-            compare(JSON.parse(layout.savedText).length, 11);
+            layout.hide("userPower");
+            compare(saved().length, 11);
+            layout.undo();
+            compare(layout.savedText, "");
         }
 
         function names() {
@@ -85,7 +173,7 @@ Item {
                 layout.usePreset(i);
                 compare([layout.chosenPreset, layout.isPreset], [i, true]);
             }
-            layout.saveEdit();
+            layout.endEdit();
             compare(layout.chosenPreset, 2);
             verify(layout.pageHeight <= 0.8 * 1080 && layout.pageHeight < 760, layout.pageHeight);
         }
@@ -98,7 +186,7 @@ Item {
             compare([names()[3], layout.naming, layout.chosenPreset], ["My layout", 0, 3]);
             layout.renamePreset(0, "  Evening  with\tmusic ");
             compare(names()[3], "Evening with music");
-            layout.remove(0);
+            layout.hide("userPower");
             layout.addPreset();
             compare(names().slice(3), ["Evening with music", "My layout"]);
             // No two have the same name, and an empty one is no name.
@@ -111,8 +199,9 @@ Item {
             compare(layout.presets[3].tiles.map((tile) => tile.id), ["volume", "theme"]);
             layout.removePreset(0);
             compare(names().slice(3), ["essentials 2"]);
-            // They are kept, also if the tiles are not.
-            layout.cancelEdit();
+            // They don't change with the tiles.
+            layout.undo();
+            layout.endEdit();
             compare(names().slice(3), ["essentials 2"]);
         }
 
@@ -120,15 +209,14 @@ Item {
         function test_onlyWhatHasBeenSaved() {
             layout.beginEdit();
             layout.usePreset(1);
-            layout.saveEdit();
+            layout.endEdit();
             compare([names().length, layout.presetsText], [3, ""]);
             layout.beginEdit();
             layout.usePreset(0);
-            layout.remove(2);
-            layout.saveEdit();
-            layout.beginEdit();
+            layout.hide("media");
             layout.usePreset(2);
-            layout.saveEdit();
+            layout.undo();
+            layout.endEdit();
             compare([names().length, layout.presetsText], [3, ""]);
         }
 

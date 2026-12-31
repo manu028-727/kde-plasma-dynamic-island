@@ -12,6 +12,10 @@ Item {
     // To be shown in the grid.
     signal wanted(int index)
 
+    function takeFocus() {
+        places.itemAt(0)?.forceActiveFocus();
+    }
+
     Flickable {
         id: view
 
@@ -35,6 +39,8 @@ Item {
             spacing: Theme.px(6)
 
             Repeater {
+                id: places
+
                 // The cards stay when one of them changes, and with them the keyboard.
                 model: list.layout.presets.length
 

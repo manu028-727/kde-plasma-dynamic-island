@@ -11,13 +11,18 @@ Rectangle {
     readonly property bool focusedByKeyboard: activeFocus && mouse.byKeyboard
     // White: the one thing most likely wanted here.
     property bool emphasized: false
+    // What it opens is open.
+    property bool chosen: false
+
+    // Of the text alone.
+    readonly property real wordWidth: label.naturalWidth
 
     signal clicked()
 
     implicitWidth: label.naturalWidth + Theme.px(28) + (glyph.length > 0 ? Theme.px(20) : 0)
     implicitHeight: Theme.buttonHeight
     radius: height / 2
-    color: emphasized ? mouse.pressed ? Theme.textMuted : mouse.containsMouse ? Theme.textSoft : Theme.text : mouse.pressed ? Theme.raisedPressed : mouse.containsMouse ? Theme.raisedHover : Theme.raised
+    color: emphasized ? mouse.pressed ? Theme.textMuted : mouse.containsMouse ? Theme.textSoft : Theme.text : mouse.pressed ? Theme.raisedPressed : mouse.containsMouse ? Theme.raisedHover : chosen ? Theme.raisedPressed : Theme.raised
     border.color: Theme.accent
     border.width: focusedByKeyboard ? 2 : 0
     activeFocusOnTab: enabled

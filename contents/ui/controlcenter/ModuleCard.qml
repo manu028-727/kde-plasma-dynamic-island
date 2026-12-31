@@ -1,65 +1,164 @@
 import QtQuick
 import ".."
 import "../theme"
-import "ModuleRegistry.js" as ModuleRegistry
 
-// The background of one tile. In edit mode it can be dragged, and resized by its corner.
-Rectangle {
+// One tile. While the tiles are edited, it still shows what it always does, but nothing in it can
+// be used: TileHandles.qml lies over it. It isn't switched off, or its icons would turn grey.
+Item {
     id: card
 
     required property var app
     required property string moduleId
-    required property int moduleIndex
-    // The size as saved, in cells. Its size on screen follows the preview while editing.
-    required property int moduleWidthUnits
-    required property int moduleHeightUnits
-    // From one cell to the next.
-    required property real gridPitch
-    readonly property bool fromPalette: false
+    readonly property var layout: app.layout
     readonly property TileDrag drag: app.tileDrag
-    readonly property bool editing: app.layout.editing
-    // Off while it has no place in the preview. It is there at once then, instead of coming from
-    // the corner of the grid.
-    property bool placed: true
+    readonly property bool editing: layout.editing
+
+    // Its place in the grid: { col, row, w, h }
+    property var place: ({ "col": 0, "row": 0, "w": 1, "h": 1 })
+    readonly property real pitch: drag.pitch
+    readonly property size room: Qt.size(place.w * pitch - layout.gap, place.h * pitch - layout.gap)
+
+    // It has been in its place before, so from now on it glides to another one.
     property bool settled: false
-
-    onPlacedChanged: settle()
-
-    function settle() {
-        if (placed)
-            Qt.callLater(() => settled = card.placed);
-        else
-            settled = false;
-    }
-
-    // What is in it goes before its name comes, and the other way round.
-    readonly property real contentPresence: 1 - smooth(app.layout.editPresence / 0.6)
-    readonly property real namePresence: smooth((app.layout.editPresence - 0.4) / 0.6)
-
-    function smooth(part) {
-        const at = Math.max(0, Math.min(1, part));
-        return at * at * (3 - 2 * at);
-    }
+    // Not just now: nobody sees it.
+    property bool still: false
+    readonly property bool glides: settled && !still
+    readonly property bool held: drag.heldId === moduleId
+    readonly property bool resized: drag.resizedId === moduleId
+    readonly property bool chosen: editing && layout.chosenId === moduleId
+    // Its handles can be seen: under the pointer, or chosen with a finger.
+    readonly property bool pointed: editing && !leaving && (resized || !drag.busy && (hover.hovered || chosen || activeFocus))
+    property bool leaving: false
 
     readonly property alias tile: tile
 
     // A right click, or the menu key while something in the tile has the focus.
     signal menuWanted()
+    signal hideWanted()
+    signal passed(bool forward)
+    signal wheeled(var wheel)
+
+    Component.onCompleted: {
+        Qt.callLater(() => settled = true);
+        if (!appears || !Theme.animated)
+            return ;
+
+        there = 0;
+        come(true);
+    }
+
+    Glider {
+        id: xNow
+
+        glides: card.glides
+        rest: card.place.col * card.pitch
+        held: card.resized ? card.drag.liveX : card.held ? card.drag.heldX : NaN
+    }
+
+    Glider {
+        id: yNow
+
+        glides: card.glides
+        rest: card.place.row * card.pitch
+        held: card.held ? card.drag.heldY : NaN
+    }
+
+    Glider {
+        id: widthNow
+
+        glides: card.glides
+        rest: card.room.width
+        held: card.resized ? card.drag.liveWidth : NaN
+    }
+
+    Glider {
+        id: heightNow
+
+        glides: card.glides
+        rest: card.room.height
+        held: card.resized ? card.drag.liveHeight : NaN
+    }
+
+    x: xNow.value
+    y: yNow.value
+    width: widthNow.value
+    height: heightNow.value
+    // Above the others, also on its way to its place.
+    z: held || resized || lift.running || lifted > 0 ? 2 : pointed ? 1 : 0
+
+    // It keeps that on its way back into the grid.
+    property real heldScale: 1
+
+    onHeldChanged: {
+        if (held)
+            heldScale = drag.heldScale;
+
+    }
+
+    // From 0, in the grid, to 1, in the hand.
+    property real lifted: held ? 1 : 0
+
+    Behavior on lifted {
+        NumberAnimation {
+            id: lift
+
+            duration: Theme.slideDuration
+            easing.type: Easing.OutCubic
+        }
+    }
+
+    scale: 0.9 + 0.1 * there
+    // Around the pointer.
+    transform: Scale {
+        readonly property real size: 1 + (card.heldScale - 1) * card.lifted
+
+        origin.x: card.drag.grabX
+        origin.y: card.drag.grabY
+        xScale: size
+        yScale: size
+    }
+    opacity: there
+
+    // From 0 to 1 when it is new, and back when it goes. With the page it is there at once: that
+    // may be made anew at any time, when the island goes on in another window.
+    property bool appears: false
+    property real there: 1
+
+    function come(isComing) {
+        coming.duration = isComing ? Theme.fadeInDuration : Theme.fadeOutDuration;
+        coming.to = isComing ? 1 : 0;
+        coming.restart();
+    }
+
+    onLeavingChanged: come(!leaving)
+
+    NumberAnimation {
+        id: coming
+
+        target: card
+        property: "there"
+        easing.type: Easing.OutQuad
+    }
+
+    // ---- With the keyboard: arrow keys move it, with Shift they resize it ----
 
     // Already heard, when it gets the focus back after a step.
     property bool explained: false
 
-    // Arrow keys move it, with Shift they resize it.
     function press(event) {
         const cols = event.key === Qt.Key_Left ? -1 : event.key === Qt.Key_Right ? 1 : 0;
         const rows = event.key === Qt.Key_Up ? -1 : event.key === Qt.Key_Down ? 1 : 0;
         if (cols || rows) {
+            explained = true;
             if (event.modifiers & Qt.ShiftModifier)
-                app.layout.growBy(moduleIndex, cols, rows);
+                layout.growBy(moduleId, cols, rows);
             else
-                app.layout.moveBy(moduleIndex, cols, rows);
+                layout.moveBy(moduleId, cols, rows);
         } else if (event.key === Qt.Key_Delete || event.key === Qt.Key_Backspace) {
-            app.layout.hide(moduleIndex);
+            hideWanted();
+        } else if (event.key === Qt.Key_Tab || event.key === Qt.Key_Backtab) {
+            // Not to what is in it.
+            passed(event.key === Qt.Key_Tab);
         } else {
             return ;
         }
@@ -69,7 +168,7 @@ Rectangle {
     activeFocusOnTab: editing
     Accessible.role: editing ? Accessible.Button : Accessible.NoRole
     Accessible.ignored: !editing
-    Accessible.name: app.layout.names[moduleId]
+    Accessible.name: layout.names[moduleId]
     Accessible.description: explained ? "" : i18n("Arrow keys move it, Shift and arrow keys resize it, Delete hides it.")
     Keys.onPressed: (event) => {
         if (editing) {
@@ -79,54 +178,67 @@ Rectangle {
             event.accepted = true;
         }
     }
-    Component.onCompleted: {
-        settle();
-        if (editing && app.layout.focusedId === moduleId) {
-            app.layout.focusedId = "";
-            explained = true;
-            forceActiveFocus();
+    onActiveFocusChanged: {
+        if (!activeFocus)
+            explained = false;
+
+    }
+
+    HoverHandler {
+        id: hover
+
+        // To the middle of the gap, where the sign for hiding it reaches.
+        margin: card.layout.gap / 2
+        enabled: card.editing
+    }
+
+    // ---- What is seen ----
+
+    // The tile for the user has a menu of its own.
+    Connections {
+        function onHideWanted() {
+            card.hideWanted();
         }
+
+        target: tile.item
+        ignoreUnknownSignals: true
     }
 
-    radius: Math.min(Theme.radiusTile, width / 2, height / 2)
-    color: Theme.tile
-    opacity: drag.active && drag.source === card ? 0 : 1
-
-    component Glide: NumberAnimation {
-        duration: Theme.fadeInDuration
-        easing.type: Easing.OutCubic
+    // While it is held, it is above the others.
+    Rectangle {
+        visible: card.lifted > 0
+        anchors.fill: background
+        anchors.topMargin: Theme.px(5) * card.lifted
+        anchors.bottomMargin: -Theme.px(5) * card.lifted
+        anchors.leftMargin: -Theme.px(2) * card.lifted
+        anchors.rightMargin: -Theme.px(2) * card.lifted
+        radius: background.radius + Theme.px(2)
+        color: Qt.alpha("black", 0.5 * card.lifted)
     }
 
-    Behavior on opacity {
-        Glide {
-        }
+    Rectangle {
+        id: background
+
+        anchors.fill: parent
+        radius: Math.min(Theme.radiusTile, width / 2, height / 2)
+        color: Theme.tile
     }
 
-    Behavior on x {
-        enabled: card.editing && card.settled
+    // While the tiles are edited. Below what is in the tile, or it would run across the number on
+    // a small symbol.
+    Rectangle {
+        anchors.fill: parent
+        visible: opacity > 0
+        opacity: card.layout.editPresence
+        radius: background.radius
+        color: "transparent"
+        border.color: card.held || card.resized || card.chosen || card.editing && card.activeFocus ? Theme.accent : card.pointed ? Theme.textFaint : Theme.raisedHover
+        border.width: card.chosen || card.activeFocus || card.resized ? 2 : 1
 
-        Glide {
-        }
-    }
-
-    Behavior on y {
-        enabled: card.editing && card.settled
-
-        Glide {
-        }
-    }
-
-    Behavior on width {
-        enabled: card.editing && card.settled
-
-        Glide {
-        }
-    }
-
-    Behavior on height {
-        enabled: card.editing && card.settled
-
-        Glide {
+        Behavior on border.color {
+            ColorAnimation {
+                duration: Theme.quickDuration
+            }
         }
     }
 
@@ -141,123 +253,66 @@ Rectangle {
         }
     }
 
-    ModuleTile {
-        id: tile
+    // What is in it has the room that it will have, not the one that the pointer gives it just now.
+    // With another size it may look quite different, so it fades from one to the other.
+    Item {
+        id: inside
 
+        property size laid: Qt.size(0, 0)
+        readonly property size wanted: card.room
+
+        onWantedChanged: {
+            if (!card.glides || !Theme.animated)
+                laid = wanted;
+            else
+                reshape.restart();
+
+        }
+        Component.onCompleted: laid = wanted
         anchors.fill: parent
-        app: card.app
-        moduleId: card.moduleId
-        opacity: card.contentPresence
-        visible: opacity > 0
+        clip: reshape.running || card.resized || widthNow.way.running || heightNow.way.running
+
+        ModuleTile {
+            id: tile
+
+            x: card.drag.atLeft && card.resized ? parent.width - width : 0
+            width: inside.laid.width
+            height: inside.laid.height
+            app: card.app
+            moduleId: card.moduleId
+        }
+
+        SequentialAnimation {
+            id: reshape
+
+            NumberAnimation {
+                target: tile
+                property: "opacity"
+                to: 0
+                duration: 0.6 * Theme.fadeOutDuration
+            }
+
+            ScriptAction {
+                script: inside.laid = card.room
+            }
+
+            NumberAnimation {
+                target: tile
+                property: "opacity"
+                to: 1
+                duration: Theme.fadeInDuration
+                easing.type: Easing.OutQuad
+            }
+        }
     }
 
     Loader {
         anchors.fill: parent
-        // They fade out when what is in the tile comes back.
-        active: card.editing || card.namePresence > 0
+        active: card.editing || card.layout.editPresence > 0
         enabled: card.editing
-        sourceComponent: editHandles
-    }
-
-    Component {
-        id: editHandles
-
-        Item {
-            id: handles
-
-            opacity: card.namePresence
-
-            Rectangle {
-                anchors.fill: parent
-                radius: card.radius
-                color: dragArea.containsMouse || resizeHandle.containsMouse ? Qt.alpha(Theme.text, 0.05) : "transparent"
-                border.color: card.activeFocus || dragArea.containsMouse || resizeHandle.containsMouse ? Theme.accent : Theme.raisedHover
-                border.width: card.activeFocus ? 2 : 1
-            }
-
-            // What it is, instead of what it shows.
-            Column {
-                anchors.centerIn: parent
-                width: parent.width - Theme.px(12)
-                spacing: Theme.px(5)
-
-                Glyph {
-                    anchors.horizontalCenter: parent.horizontalCenter
-                    visible: !label.visible || card.height >= Theme.px(70)
-                    name: ModuleRegistry.info(card.moduleId).glyph
-                    size: Theme.px(20)
-                    color: Theme.textSoft
-                }
-
-                PlasmaLabel {
-                    id: label
-
-                    width: parent.width
-                    visible: card.width >= Theme.px(80)
-                    Accessible.ignored: true
-                    text: card.app.layout.names[card.moduleId]
-                    color: Theme.text
-                    font.pixelSize: card.moduleHeightUnits > 1 ? Theme.fontBody : Theme.fontSmall
-                    horizontalAlignment: Text.AlignHCenter
-                    wrapMode: Text.Wrap
-                    maximumLineCount: 2
-                    elide: Text.ElideRight
-                }
-            }
-
-            MouseArea {
-                id: dragArea
-
-                anchors.fill: parent
-                hoverEnabled: true
-                preventStealing: true
-                cursorShape: pressed ? Qt.ClosedHandCursor : Qt.OpenHandCursor
-                onPressed: (mouse) => card.drag.begin(card, dragArea, mouse, Theme.px(56), Math.min(card.moduleWidthUnits - 1, Math.floor(mouse.x / card.gridPitch)), Math.min(card.moduleHeightUnits - 1, Math.floor(mouse.y / card.gridPitch)))
-                onPositionChanged: (mouse) => card.drag.move(dragArea, mouse)
-                onReleased: (mouse) => card.drag.drop(dragArea, mouse)
-                onCanceled: card.drag.reset()
-            }
-
-            MouseArea {
-                id: resizeHandle
-
-                property point start: Qt.point(0, 0)
-                property int startWidth: 1
-                property int startHeight: 1
-
-                anchors.right: parent.right
-                anchors.bottom: parent.bottom
-                width: Theme.px(26)
-                height: Theme.px(26)
-                hoverEnabled: true
-                cursorShape: Qt.SizeFDiagCursor
-                preventStealing: true
-                onPressed: (mouse) => {
-                    start = resizeHandle.mapToItem(card.drag.host, mouse.x, mouse.y);
-                    startWidth = card.moduleWidthUnits;
-                    startHeight = card.moduleHeightUnits;
-                    card.drag.beginResize(card);
-                }
-                onPositionChanged: (mouse) => {
-                    if (!pressed)
-                        return ;
-
-                    const point = resizeHandle.mapToItem(card.drag.host, mouse.x, mouse.y);
-                    card.drag.resize(startWidth + Math.round((point.x - start.x) / card.gridPitch), startHeight + Math.round((point.y - start.y) / card.gridPitch));
-                }
-                onReleased: card.drag.endResize()
-                onCanceled: card.drag.reset()
-
-                // The corner itself, drawn a little stronger.
-                Glyph {
-                    anchors.centerIn: parent
-                    anchors.horizontalCenterOffset: Theme.px(2)
-                    anchors.verticalCenterOffset: Theme.px(2)
-                    name: "corner"
-                    size: Theme.px(18)
-                    color: parent.containsMouse || parent.pressed ? Theme.accent : Theme.textMuted
-                }
-            }
+        opacity: card.layout.editPresence
+        sourceComponent: TileHandles {
+            owner: card
         }
     }
 }

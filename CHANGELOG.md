@@ -2,6 +2,32 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.9.6
+
+A new edit mode for the tiles of the control center.
+
+### New
+
+- **The tiles stay as they are while you arrange them.** Before, they turned into boxes with names, and only after saving one could see what a size looks like. Nothing moves when it begins, and a slim bar takes the place of the button below them.
+- **The tile itself follows the pointer**, and the others make room at once. A large one gets smaller in the hand, so that one sees where it goes. Near the edge, the page moves along.
+- **Resize a tile at its left, right or lower edge**, not only at one corner. While you pull, it shows its size and what it will look like. A tile in the last columns grows to the left.
+- **Ready-made sizes:** a click on a tile offers those in which it shows something else.
+- **A page for adding tiles** instead of a list of names, with a word on what each of them does. Click one, or drag it out to where you want it.
+- **Undo**, also with Ctrl+Z, takes back every change until the island closes.
+- A right click on a tile can hide it, or offer its sizes, without the edit mode.
+- With a finger: a tap chooses a tile, resting on it picks it up, and moving at once scrolls.
+
+### Changed
+
+- **Every change counts right away.** There is no saving any more. Before, Esc, a click beside the island and even one on its own edge threw all of them away without a question.
+- The button for the default layout is gone: the first preset, Essentials, is the default.
+- A row without any tile closes by itself. A gap in a row stays.
+
+### Fixed
+
+- **Dropping a tile on another one changes their places**, as the README has always said. Mostly, the other one ended up a row further down, and left a hole.
+- With the island at the bottom of the screen, the second click of a double-click landed on what had just opened, for example on the button that pauses the music.
+
 ## 0.9.5
 
 ### Changed

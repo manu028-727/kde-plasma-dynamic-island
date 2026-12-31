@@ -197,7 +197,7 @@ Item {
             verify(!home.chosen);
         }
 
-        function test_clicksAndEditMode() {
+        function test_clicks() {
             const tile = createTemporaryObject(tileComponent, testRoot);
             wait(30);
             mouseClick(row(tile, "<b>A very long network name</b>"));
@@ -206,10 +206,6 @@ Item {
             compare([testApp.wifiSwitched, testApp.settingsOpened], [1, 1]);
             mouseClick(button(tile, "settings"));
             compare(testApp.settingsOpened, 2);
-            testApp.layout.editing = true;
-            mouseClick(row(tile, "<b>A very long network name</b>"));
-            mouseClick(button(tile, "wifi"));
-            compare([testApp.wifiSwitched, testApp.settingsOpened], [1, 2]);
         }
     }
 }

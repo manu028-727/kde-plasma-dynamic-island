@@ -84,6 +84,14 @@ function same(left, right) {
     return JSON.stringify(sanitize(left || [])) === JSON.stringify(sanitize(right || []));
 }
 
+// Whether every tile is where it was, and as large.
+function samePlaces(left, right) {
+    return left.length === right.length && left.every(function(tile, i) {
+        const other = right[i];
+        return tile.id === other.id && tile.col === other.col && tile.row === other.row && tile.w === other.w && tile.h === other.h;
+    });
+}
+
 function contains(layout, id) {
     return layout.some(function(item) {
         return item && item.id === id;

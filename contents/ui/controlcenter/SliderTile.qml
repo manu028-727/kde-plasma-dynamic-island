@@ -29,7 +29,7 @@ Item {
     // A line across it, for the volume that is as loud as it was recorded. 0 for none.
     property real mark: 0
 
-    readonly property bool usable: sliderEnabled && !app.layout.editing
+    readonly property bool usable: sliderEnabled
     readonly property bool upright: height > width * 1.25
     readonly property bool large: width >= Theme.px(140) && height >= Theme.px(88)
     // The heading has little room, so everything around it takes less.

@@ -405,8 +405,10 @@ Item {
             if (data.wait)
                 draw();
 
+            // Whatever has opened under the pointer doesn't get the second one.
+            compare(island.awaitsSecondClick, true);
             island.click();
-            compare(island.goal, "control");
+            compare([island.goal, island.awaitsSecondClick], ["control", false]);
             finishMoving();
             // Two clicks on the open control center only close it.
             island.lastClick = 0;
@@ -570,6 +572,8 @@ Item {
             compare([island.view, island.shape.height], ["control", 300]);
             // Changed while it is open: it moves there.
             island.controlCenterHeight = 420;
+            // What is in it still has the old size then, and not for a moment the new one.
+            compare([island.resizing, island.shape.height], [true, 300]);
             wait(0);
             draw();
             finishMoving();

@@ -80,7 +80,6 @@ ListTile {
                 anchors.bottom: parent.bottom
                 anchors.bottomMargin: Theme.px(2)
                 height: Theme.px(14)
-                enabled: !tile.app.layout.editing
                 name: tile.audio.appOf(row.stream)
                 value: tile.audio.percentOf(row.stream)
                 dimmed: row.muted
@@ -95,7 +94,6 @@ ListTile {
                 anchors.verticalCenter: parent.verticalCenter
                 bare: true
                 size: Theme.px(30)
-                enabled: !tile.app.layout.editing
                 glyph: row.muted ? "speaker-off" : "speaker"
                 tooltipText: row.muted ? i18n("Unmute") : i18n("Mute")
                 Accessible.description: slider.name

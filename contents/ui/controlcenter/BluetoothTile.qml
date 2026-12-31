@@ -23,13 +23,12 @@ ListTile {
         {
             "glyph": "power",
             "text": bluetooth.powered ? i18n("Switch off") : i18n("Switch on"),
-            "enabled": !app.layout.editing && bluetooth.available,
+            "enabled": bluetooth.available,
             "run": () => bluetooth.togglePower()
         },
         {
             "glyph": "settings",
             "text": i18n("Bluetooth settings"),
-            "enabled": !app.layout.editing,
             "run": () => app.session.openSettings("bluetooth")
         }
     ]
@@ -48,7 +47,6 @@ ListTile {
 
             width: parent.width
             height: tile.rowHeight
-            enabled: !tile.app.layout.editing
             chosen: device?.connected ?? false
             waiting: device !== null && device.address === tile.bluetooth.busyAddress
             glyph: device?.glyph ?? "bluetooth"

@@ -133,7 +133,6 @@ ListTile {
             height: tile.rowHeight
             lines: tile.spacious ? 2 : 1
             app: tile.app
-            enabled: !tile.app.layout.editing
             onUnfolded: (byKeyboard) => tile.enter(entry.id, byKeyboard)
             onDismissed: (byKeyboard) => tile.dismiss(entry.keys, index, byKeyboard)
         }

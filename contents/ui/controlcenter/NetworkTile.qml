@@ -41,13 +41,11 @@ ListTile {
         {
             "glyph": network.wifiEnabled ? "wifi" : "wifi-off",
             "text": network.wifiEnabled ? i18n("Switch Wi-Fi off") : i18n("Switch Wi-Fi on"),
-            "enabled": !app.layout.editing,
             "run": () => network.toggleWifi()
         },
         {
             "glyph": "settings",
             "text": i18n("Network settings"),
-            "enabled": !app.layout.editing,
             "run": () => app.session.openSettings("network")
         }
     ].slice(network.wifiAvailable ? 0 : 1)
@@ -66,7 +64,6 @@ ListTile {
 
             width: parent.width
             height: tile.rowHeight
-            enabled: !tile.app.layout.editing
             plain: !entry?.vpn
             chosen: entry?.chosen ?? false
             waiting: (entry?.vpn ?? null) !== null && entry.vpn.uuid === tile.network.busyVpn

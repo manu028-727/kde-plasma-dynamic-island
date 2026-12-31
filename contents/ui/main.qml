@@ -686,7 +686,7 @@ PlasmoidItem {
         onPillFrameNeeded: pillWindow.requestDrawn()
         onClosing: {
             tileDrag.reset();
-            controlLayout.cancelEdit();
+            controlLayout.endEdit();
         }
         onClosed: {
             keyboardLayouts.stop();
@@ -696,6 +696,7 @@ PlasmoidItem {
             root.wantedTile = "";
             root.controlCenterScroll = 0;
             controlLayout.focusesButton = false;
+            controlLayout.forget();
         }
     }
 

@@ -121,6 +121,7 @@ msgstr "Ein Ping wurde gesendet"
 
 #: contents/ui/activities/DeviceExpanded.qml
 #: contents/ui/controlcenter/ListTile.qml
+#: contents/ui/controlcenter/TileGallery.qml
 msgid "Back"
 msgstr "Zurück"
 
@@ -247,6 +248,7 @@ msgid "Stop the timer"
 msgstr "Timer beenden"
 
 #: contents/ui/activities/TimerExpanded.qml
+#: contents/ui/controlcenter/EditBar.qml
 #: contents/ui/controlcenter/FocusTile.qml
 #: contents/ui/controlcenter/TimerTile.qml
 msgid "Done"
@@ -407,10 +409,6 @@ msgstr "Bluetooth-Einstellungen"
 msgid "Edit tiles"
 msgstr "Kacheln bearbeiten"
 
-#: contents/ui/controlcenter/ControlCenterPage.qml
-msgid "Not saved"
-msgstr "Nicht gespeichert"
-
 #: contents/ui/controlcenter/ControlCenterPage.qml contents/ui/main.qml
 #: contents/ui/system/NotificationTurns.qml
 msgid "%1 new notification"
@@ -419,29 +417,9 @@ msgstr[0] "%1 neue Benachrichtigung"
 msgstr[1] "%1 neue Benachrichtigungen"
 
 #: contents/ui/controlcenter/ControlCenterPage.qml
-#: contents/ui/settings/TilesPage.qml
-msgid "Back to the default layout"
-msgstr "Zurück zur Standardanordnung"
-
-#: contents/ui/controlcenter/ControlCenterPage.qml
-msgid "Cancel changes"
-msgstr "Änderungen verwerfen"
-
-#: contents/ui/controlcenter/ControlCenterPage.qml
-msgid "Exit edit mode"
-msgstr "Bearbeitung beenden"
-
-#: contents/ui/controlcenter/ControlCenterPage.qml
-msgid "Save layout"
-msgstr "Anordnung speichern"
-
-#: contents/ui/controlcenter/ControlCenterPage.qml
-msgid "No changes"
-msgstr "Keine Änderungen"
-
-#: contents/ui/controlcenter/ControlCenterPage.qml
-msgid "Edit layout"
-msgstr "Anordnung bearbeiten"
+#: contents/ui/controlcenter/EditBar.qml
+msgid "Undo"
+msgstr "Rückgängig"
 
 #: contents/ui/controlcenter/ControlLayout.qml
 msgid "User + Power"
@@ -524,6 +502,118 @@ msgid "Settings"
 msgstr "Einstellungen"
 
 #: contents/ui/controlcenter/ControlLayout.qml
+msgid "Your name, and lock, sleep or shut down"
+msgstr "Ihr Name, dazu Sperren, Standby und Ausschalten"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "How loud it is, with mute"
+msgstr "Wie laut es ist, mit Stummschalten"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "How bright the screen is"
+msgstr "Wie hell der Bildschirm ist"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Only switches Wi-Fi on and off"
+msgstr "Schaltet nur das WLAN ein und aus"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Your connections and VPNs, in a list"
+msgstr "Ihre Verbindungen und VPNs als Liste"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Only switches Bluetooth on and off"
+msgstr "Schaltet nur Bluetooth ein und aus"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Your devices, in a list to connect them"
+msgstr "Ihre Geräte als Liste zum Verbinden"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Where the sound comes out"
+msgstr "Wo der Ton herauskommt"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "A slider for each application"
+msgstr "Ein Regler für jede Anwendung"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "How loud you are, with mute"
+msgstr "Wie laut Sie sind, mit Stummschalten"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "No notifications for a while"
+msgstr "Eine Zeit lang keine Benachrichtigungen"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "What has come in, until you dismiss it"
+msgstr "Was gekommen ist, bis Sie es wegwischen"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Whether it charges, with a ring"
+msgstr "Ob er lädt, mit einem Ring"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "How full it is and how long it lasts"
+msgstr "Wie voll er ist und wie lange er hält"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Save power, or go faster"
+msgstr "Strom sparen oder schneller sein"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Changes between light and dark"
+msgstr "Wechselt zwischen hell und dunkel"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Opens the themes of Plasma"
+msgstr "Öffnet die Designs von Plasma"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "What is playing, with its buttons"
+msgstr "Was gerade läuft, mit den Tasten dafür"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Your phone and other devices"
+msgstr "Ihr Telefon und andere Geräte"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Work and breaks in turn"
+msgstr "Arbeit und Pausen im Wechsel"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Any time, with a sound at the end"
+msgstr "Eine beliebige Zeit, mit einem Ton am Ende"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Opens the pages of System Settings"
+msgstr "Öffnet die Seiten der Systemeinstellungen"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a group of tiles"
+msgid "Sound"
+msgstr "Ton"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a group of tiles"
+msgid "Network and devices"
+msgstr "Netzwerk und Geräte"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a group of tiles"
+msgid "System"
+msgstr "System"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a group of tiles"
+msgid "Time"
+msgstr "Zeit"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Undone"
+msgstr "Rückgängig gemacht"
+
+#: contents/ui/controlcenter/ControlLayout.qml
 msgctxt "a layout of the control center"
 msgid "Essentials"
 msgstr "Das Wichtigste"
@@ -548,16 +638,30 @@ msgid "%1 is removed"
 msgstr "%1 wurde entfernt"
 
 #: contents/ui/controlcenter/ControlLayout.qml
-msgid "Column %1, row %2"
-msgstr "Spalte %1, Zeile %2"
-
-#: contents/ui/controlcenter/ControlLayout.qml
-msgid "%1 wide, %2 high"
-msgstr "%1 breit, %2 hoch"
+msgid "%1 is shown"
+msgstr "%1 ist eingeblendet"
 
 #: contents/ui/controlcenter/ControlLayout.qml
 msgid "%1 is hidden"
 msgstr "%1 ist ausgeblendet"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Column %1, row %2"
+msgstr "Spalte %1, Zeile %2"
+
+#: contents/ui/controlcenter/ControlLayout.qml
+#: contents/ui/controlcenter/SizeStrip.qml
+msgid "%1 wide, %2 high"
+msgstr "%1 breit, %2 hoch"
+
+#: contents/ui/controlcenter/EditBar.qml
+#: contents/ui/controlcenter/TileGallery.qml
+msgid "Add tiles"
+msgstr "Kacheln hinzufügen"
+
+#: contents/ui/controlcenter/EditBar.qml
+msgid "Presets"
+msgstr "Vorlagen"
 
 #: contents/ui/controlcenter/FocusTile.qml contents/ui/system/FocusTimer.qml
 msgid "Focus"
@@ -592,34 +696,6 @@ msgid "Focus for %1 minute"
 msgid_plural "Focus for %1 minutes"
 msgstr[0] "%1 Minute Fokus"
 msgstr[1] "%1 Minuten Fokus"
-
-#: contents/ui/controlcenter/HiddenTiles.qml
-msgid "Hidden tiles"
-msgstr "Ausgeblendet"
-
-#: contents/ui/controlcenter/HiddenTiles.qml
-msgid "Presets"
-msgstr "Vorlagen"
-
-#: contents/ui/controlcenter/HiddenTiles.qml
-msgid "Let go to hide this tile"
-msgstr "Zum Ausblenden loslassen"
-
-#: contents/ui/controlcenter/HiddenTiles.qml
-msgid "One click shows it, saving keeps it."
-msgstr "Ein Klick zeigt sie, Speichern behält sie."
-
-#: contents/ui/controlcenter/HiddenTiles.qml
-msgid "Drag tiles in or out."
-msgstr "Kacheln hinein- oder herausziehen."
-
-#: contents/ui/controlcenter/HiddenTiles.qml
-msgid "Drop a tile here to hide it."
-msgstr "Kachel zum Ausblenden hier ablegen."
-
-#: contents/ui/controlcenter/HiddenTiles.qml
-msgid "Hidden. Press Enter to show it."
-msgstr "Ausgeblendet. Die Eingabetaste blendet sie ein."
 
 #: contents/ui/controlcenter/KdeConnectTile.qml
 msgid "KDE Connect"
@@ -906,6 +982,21 @@ msgstr "Bis morgen früh"
 #: contents/ui/controlcenter/QuietTile.qml
 msgid "Until I switch it off"
 msgstr "Bis ich es ausschalte"
+
+#: contents/ui/controlcenter/TileGallery.qml
+msgid "All tiles are in use."
+msgstr "Alle Kacheln sind in Gebrauch."
+
+#: contents/ui/controlcenter/TileHandles.qml
+#: contents/ui/controlcenter/TileMenu.qml
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Hide this tile"
+msgstr "Diese Kachel ausblenden"
+
+#: contents/ui/controlcenter/TileMenu.qml
+#: contents/ui/controlcenter/UserPowerTile.qml
+msgid "Change its size"
+msgstr "Größe ändern"
 
 #: contents/ui/controlcenter/TimerTile.qml
 msgid "Set one"
@@ -1369,6 +1460,10 @@ msgstr "Über den Kacheln anzeigen"
 #: contents/ui/settings/TilesPage.qml
 msgid "Tiles:"
 msgstr "Kacheln:"
+
+#: contents/ui/settings/TilesPage.qml
+msgid "Back to the default layout"
+msgstr "Zurück zur Standardanordnung"
 
 #: contents/ui/settings/TilesPage.qml
 msgid "To arrange the tiles or choose a preset, double-click the island to open the control center, then right-click a tile and choose Edit tiles."

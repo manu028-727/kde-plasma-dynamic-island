@@ -86,13 +86,11 @@ Loader {
                 {
                     "glyph": audio.muted ? "speaker" : "speaker-off",
                     "text": audio.muted ? i18n("Unmute") : i18n("Mute"),
-                    "enabled": !app.layout.editing,
                     "run": () => audio.toggleMute()
                 },
                 {
                     "glyph": "settings",
                     "text": i18n("Audio settings"),
-                    "enabled": !app.layout.editing,
                     "run": () => app.session.openSettings("audio")
                 }
             ]
@@ -116,13 +114,11 @@ Loader {
                 {
                     "glyph": "keyboard",
                     "text": i18n("Toggle keyboard brightness"),
-                    "enabled": !app.layout.editing,
                     "run": () => control.toggleKeyboard()
                 },
                 {
                     "glyph": "display",
                     "text": i18n("Display settings"),
-                    "enabled": !app.layout.editing,
                     "run": () => app.session.openSettings("display")
                 }
             ].slice(control.keyboardAvailable ? 0 : 1)
@@ -226,13 +222,11 @@ Loader {
                 {
                     "glyph": microphone.muted ? "mic" : "mic-off",
                     "text": microphone.muted ? i18n("Unmute") : i18n("Mute"),
-                    "enabled": !app.layout.editing,
                     "run": () => microphone.toggleMute()
                 },
                 {
                     "glyph": "settings",
                     "text": i18n("Audio settings"),
-                    "enabled": !app.layout.editing,
                     "run": () => app.session.openSettings("audio")
                 }
             ]

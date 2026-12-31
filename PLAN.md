@@ -1,6 +1,6 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 and updated with 0.9.4 (31 December 2026). There are no dates: a version is released when its list is done.
+Written after 0.6.0 and updated with 0.9.6 (31 December 2026). There are no dates: a version is released when its list is done.
 
 | Version | What it is about |
 | --- | --- |
@@ -15,6 +15,10 @@ Written after 0.6.0 and updated with 0.9.4 (31 December 2026). There are no date
 | 0.9.3 | A round of bug fixes. Done, see the [changelog](CHANGELOG.md). |
 | 0.9.4 | Tried on every Plasma version from 6.2 to 6.8, with touch, two monitors and updates from older versions, and the last known gaps closed. Done, see the [changelog](CHANGELOG.md). |
 | 0.9.5 | Swapping pill and bubble looks like it. Done, see the [changelog](CHANGELOG.md). |
+| 0.9.6 | A new edit mode for the tiles: real tiles, real swapping, resizing at every edge, and nothing to save. Done, see the [changelog](CHANGELOG.md). |
+| [0.9.7](#097-connecting) | Wi-Fi nearby, Bluetooth pairing, and no tile twice |
+| [0.9.8](#098-your-own-things) | A button of your own, keeping awake, night light, screenshots and recordings |
+| [0.9.9](#099-your-computer) | Drives, the computer itself, and the brightness of several monitors |
 | [A month of use](#a-month-of-use) | Only fixes for what turns up |
 | [1.0.0](#100) | The same widget without the "beta" |
 
@@ -28,13 +32,37 @@ Written after 0.6.0 and updated with 0.9.4 (31 December 2026). There are no date
 - What the system doesn't offer isn't shown, instead of showing a button that does nothing.
 - Before a release: the [release checklist](RELEASE_CHECKLIST.md), a try on Plasma 6.2 as well as the current version, and the idle load compared with the version before.
 
+## 0.9.7: connecting
+
+Some tiles do the same. After 1.0, no tile goes any more, so they become one now. Whoever has the old one gets the new one in its place, with its size, also in saved presets.
+
+- [ ] **Network** instead of Wi-Fi and Network. A click on its symbol switches Wi-Fi, a click beside it opens the list.
+- [ ] Networks nearby in that list: a click connects, a new one asks for its password right there. It only searches while the list is open. Hidden ones, and those that want a user name, open the system's settings.
+- [ ] **Bluetooth** instead of Bluetooth and Bluetooth Devices, in the same way.
+- [ ] Pairing in that list, which also searches only while it is open. A code is asked for by Plasma's own window.
+- [ ] **Batteries** instead of Battery Status and Battery %: also the mouse, the headphones and the phone.
+- [ ] **Timer** instead of Focus Timer and Timer. Both can still run at once.
+
+## 0.9.8: your own things
+
+- [ ] **A button of your own**, as many as you like: a page of System Settings, an application, or a command that you type, with a name and a symbol. The control center closes for pages and applications, and stays for commands.
+- [ ] **Keep awake:** no sleep and no screen lock.
+- [ ] **Night light:** pausing it. Where it isn't set up, its settings open.
+- [ ] **Screenshot and recording:** an area, the screen, or a recording, with Spectacle.
+
+## 0.9.9: your computer
+
+- [ ] **Drives:** opening and removing them safely. The pill says briefly when one is plugged in, and there is a setting for that.
+- [ ] **Computer:** processor, memory, graphics card, temperature, network and disk. Measured only while the control center is open.
+- [ ] A slider for each monitor in **Brightness**, and extending or mirroring them.
+
 ## The way to 1.0
 
-1.0 has no new features. It is a promise: the widget does what the README says, on the systems that the README names, and an update breaks nothing. Everything from 0.4 to 0.9.4 was released within three days, so what is missing most is time in everyday use.
+1.0 has no new features. It is a promise: the widget does what the README says, on the systems that the README names, and an update breaks nothing. Everything from 0.4 on was released within a few days, so what is missing most is time in everyday use.
 
 ### A month of use
 
-It starts with 0.9.4, on 31 December 2026. A serious bug starts it again with the release that fixes it: a crash of Plasma, lost settings, or something in the way of other windows. Small fixes don't.
+It starts with 0.9.9, the last version with something new. A serious bug starts it again with the release that fixes it: a crash of Plasma, lost settings, or something in the way of other windows. Small fixes don't.
 
 On real devices, by the maintainer:
 
@@ -76,7 +104,6 @@ After that, 1.0.x only fixes something, and 1.1 can bring something new. Setting
 - A sign while the screen is shared or recorded. KWin doesn't mark its recordings in a way that Plasma's own monitor finds (tried with 6.8), and they look the same as the previews in the task bar.
 - Incoming calls in the pill, and the mobile signal. KDE Connect only has them with Android, and nobody has offered to test that yet.
 - Writing text messages. KDE Connect has its own application for that, and messages can be answered already.
-- Joining new Wi-Fi networks. Plasma does that well, and the tile opens its settings.
 - Finding downloads that an app doesn't announce. That would need watching folders.
 - A third bubble, and a stopwatch
 - Calendar, weather, lyrics, clipboard history, prayer times, health reminders, GitHub checks, Claude Code integration

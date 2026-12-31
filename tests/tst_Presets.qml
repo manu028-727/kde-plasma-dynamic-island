@@ -57,7 +57,7 @@ Item {
         }
 
         function init() {
-            layout.cancelEdit();
+            layout.endEdit();
             layout.savedText = "";
             layout.presetsText = "";
             layout.beginEdit();
@@ -98,7 +98,7 @@ Item {
         }
 
         function test_savingWithAName() {
-            layout.remove(0);
+            layout.hide(layout.tiles[0].id);
             compare(cards().map((card) => card.chosen), [false, false, false]);
             mouseClick(add());
             tryVerify(() => cards().length === 4 && cards()[3].naming);
@@ -130,7 +130,7 @@ Item {
 
         // A click beside the field keeps what has been typed.
         function test_clickBeside() {
-            layout.remove(0);
+            layout.hide(layout.tiles[0].id);
             mouseClick(add());
             tryVerify(() => cards().length === 4 && cards()[3].naming);
             const field = all(cards()[3], (item) => item instanceof TextInput)[0];

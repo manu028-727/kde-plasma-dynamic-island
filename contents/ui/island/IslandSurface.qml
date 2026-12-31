@@ -88,7 +88,7 @@ Item {
         if (app.tileDrag.busy)
             app.tileDrag.reset();
         else if (app.layout.editing)
-            app.layout.giveUp();
+            app.layout.goBack();
         else if (app.activities.keepsTime(island.goal) || island.interrupted.includes("control"))
             island.goBack();
         else
@@ -146,7 +146,8 @@ Item {
             anchors.fill: parent
             app: surface.app
             onClicked: {
-                if (!swiped)
+                // Close to the edge, while the tiles are arranged: that isn't meant to end it.
+                if (!swiped && !surface.app.layout.editing)
                     surface.island.click();
             }
             // The control center scrolls itself, and in a list nobody means the volume.
@@ -254,6 +255,13 @@ Item {
                 }
             }
         }
+    }
+
+    // At the bottom of the screen, there is a button where the pill has been.
+    MouseArea {
+        enabled: surface.island.awaitsSecondClick
+        anchors.fill: outline
+        onClicked: surface.island.click()
     }
 
     Loader {

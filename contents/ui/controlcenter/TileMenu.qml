@@ -11,6 +11,10 @@ QQC2.Menu {
     required property var app
     // Those of the tile: { glyph, text, run }
     property var actions: []
+    // "" for a click beside the tiles.
+    property string moduleId: ""
+
+    signal hideWanted(string id)
 
     onAboutToShow: app.island.menuOpen = true
     onAboutToHide: app.island.menuOpen = false
@@ -35,6 +39,22 @@ QQC2.Menu {
     QQC2.MenuSeparator {
         visible: menu.actions.length > 0
         height: visible ? implicitHeight : 0
+    }
+
+    PlasmaMenuItem {
+        visible: menu.moduleId !== ""
+        height: visible ? implicitHeight : 0
+        text: i18n("Hide this tile")
+        icon.name: "view-hidden"
+        onTriggered: menu.hideWanted(menu.moduleId)
+    }
+
+    PlasmaMenuItem {
+        visible: menu.moduleId !== ""
+        height: visible ? implicitHeight : 0
+        text: i18n("Change its size")
+        icon.name: "transform-scale"
+        onTriggered: menu.app.layout.beginResizing(menu.moduleId)
     }
 
     PlasmaMenuItem {
