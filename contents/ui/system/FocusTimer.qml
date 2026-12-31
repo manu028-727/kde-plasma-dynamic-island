@@ -136,7 +136,8 @@ Item {
         kind = plain ? "plain" : saved.kind === "break" ? "break" : "focus";
         length = saved.length;
         // Never more than all of it, also if the clock has been set back meanwhile.
-        endsAt = Math.min(saved.endsAt, Date.now() + saved.length);
+        now = Date.now();
+        endsAt = Math.min(saved.endsAt, now + saved.length);
         pausedWith = Math.max(0, Math.min(saved.length, saved.left || 0));
         phase = saved.state;
     }

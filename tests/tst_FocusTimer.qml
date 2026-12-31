@@ -142,9 +142,10 @@ Item {
         // The clock may have been set back since, and the file may be damaged.
         function test_neverMoreThanAllOfIt() {
             const saved = (length, left) => JSON.stringify({ "kind": "focus", "state": "running", "length": length, "endsAt": Date.now() + left, "left": 0 });
-            create({ "savedText": saved(600000, 7200000) });
+            // On a slow computer, some time goes by while it is made.
+            create({ "savedText": saved(600000, 7200000), "now": Date.now() - 50 });
             compare(timer.phase, "running");
-            verify(timer.remaining <= 600000);
+            verify(timer.remaining <= 600000, timer.remaining);
             create({ "savedText": saved(1e300, 1e300) });
             compare(timer.phase, "");
             create({ "plain": true });

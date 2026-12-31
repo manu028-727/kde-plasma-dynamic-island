@@ -2,6 +2,12 @@
 
 All notable user-facing changes should be documented here.
 
+## Unreleased
+
+### Fixed
+
+- A timer that goes on after a restart of Plasma could show a minute too much for a moment, if the clock had been set back meanwhile.
+
 ## 0.9.7
 
 Connecting to things from the control center, and no two tiles for the same any more.
