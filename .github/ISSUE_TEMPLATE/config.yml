@@ -3,3 +3,6 @@ contact_links:
   - name: Translations
     url: https://github.com/manu028-727/kde-plasma-dynamic-island#translations
     about: How to correct a translation, or add your language
+  - name: A security problem
+    url: https://github.com/manu028-727/kde-plasma-dynamic-island/security/advisories/new
+    about: Please report it here, where only the maintainer can read it

@@ -1,0 +1,37 @@
+name: An idea
+description: Something the island could do, or do better
+labels: [enhancement]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Until 1.0 there are only fixes, so a new idea has to wait for a later version. It still helps to know about it.
+  - type: textarea
+    id: need
+    attributes:
+      label: What would you like to do?
+      description: What is missing, or takes too long today? That says more than a finished solution.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How could it look?
+      description: If you have something in mind. A sketch or a picture is welcome.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Would you like to build it?
+      options:
+        - No, it's only an idea
+        - Yes, if it fits
+        - I could test it
+    validations:
+      required: true
+  - type: checkboxes
+    id: plan
+    attributes:
+      label: Before you send it
+      options:
+        - label: It isn't in the list of what is [not planned](https://github.com/manu028-727/kde-plasma-dynamic-island/blob/main/PLAN.md#not-planned)
+          required: true

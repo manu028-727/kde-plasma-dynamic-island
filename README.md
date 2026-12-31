@@ -180,6 +180,8 @@ These are optional. Without one, only what needs it is unavailable:
 
 ## Development and testing
 
+If you would like to help, [CONTRIBUTING.md](CONTRIBUTING.md) says what is needed most and how to send a change.
+
 `contents/ui/main.qml` only creates the parts of the island and connects them:
 
 | Folder | What is in it |
