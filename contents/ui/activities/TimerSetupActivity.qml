@@ -23,7 +23,7 @@ ActivityProvider {
             }
         }
     }
-    expandedSize: Qt.size(Theme.px(360), Theme.px(66) + Math.max(Theme.px(30), Theme.line(17) + Theme.px(10)) + Theme.px(24))
+    expandedSize: Qt.size(Theme.px(360), Theme.px(66) + 2 * Theme.buttonHeight + Theme.px(32))
     expandedComponent: Component {
         TimerSetup {
             app: provider.app

@@ -31,6 +31,21 @@ function glyphFor(icon) {
     return known ? kinds[known] : "bluetooth";
 }
 
+// The Bluetooth devices nearby that aren't paired. The ones that were there before stay where they
+// are, so that nobody clicks on another one than they meant. New ones only come during a search.
+function follow(before, now, searching) {
+    const row = function(device) {
+        return { "address": device.address, "name": device.name, "glyph": glyphFor(device.icon), "paired": false, "connected": false, "battery": -1 };
+    };
+    const kept = before.map(function(old) {
+        return now.find(function(device) { return device.address === old.address; });
+    }).filter(function(device) { return device !== undefined; });
+    const fresh = !searching ? [] : now.filter(function(device) {
+        return device.near && !kept.includes(device);
+    });
+    return kept.concat(fresh).map(row);
+}
+
 // Where the sound comes out: a device of Plasma's sound list.
 function outputGlyph(device) {
     const kind = String((device && device.formFactor) || "");

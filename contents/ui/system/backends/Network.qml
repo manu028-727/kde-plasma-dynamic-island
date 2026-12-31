@@ -7,4 +7,6 @@ QtObject {
     }
     readonly property PlasmaNM.Handler handler: PlasmaNM.Handler {
     }
+    readonly property PlasmaNM.AvailableDevices devices: PlasmaNM.AvailableDevices {
+    }
 }

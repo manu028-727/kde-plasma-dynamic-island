@@ -28,10 +28,15 @@ MouseArea {
     property real progress: -1
     // Small buttons for the corner: { glyph, text, run }
     property var actions: []
+    // For the menu of a right click, where that is more than the buttons.
+    property var menuActions: actions
     // Buttons for a row or two of their own, see ChoiceGrid.qml.
     property var choices: []
     // A number on the symbol, while there is only that.
     property int badge: 0
+    // What a click on the symbol does, if that is something else: { text, run }. Not while the
+    // symbol is all there is.
+    property var symbolAction: null
 
     readonly property bool symbolOnly: width < Theme.px(92) || height < Theme.px(36) || height < Theme.px(54) && width < Theme.px(140)
     readonly property bool wide: !symbolOnly && width >= Theme.px(140)
@@ -107,6 +112,12 @@ MouseArea {
             name: tile.glyph
             size: Math.round(circle.width * 0.52)
             color: tile.progress >= 0 ? tile.accent : tile.active ? Theme.ink : Theme.textSoft
+        }
+
+        SymbolButton {
+            id: symbol
+
+            action: tile.symbolOnly ? null : tile.symbolAction
         }
     }
 
@@ -190,7 +201,7 @@ MouseArea {
     QQC2.ToolTip {
         id: toolTip
 
-        visible: tile.enabled && (tile.containsMouse || tile.activeFocus && highlight.byKeyboard) && !tile.large
+        visible: tile.enabled && !symbol.containsMouse && (tile.containsMouse || tile.activeFocus && highlight.byKeyboard) && !tile.large
         delay: 500
         text: [tile.title, tile.subtitle, tile.detail].filter((line) => line.length > 0).join("\n")
         contentItem: PlasmaLabel {

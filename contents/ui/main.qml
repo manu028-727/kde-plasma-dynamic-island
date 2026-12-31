@@ -45,6 +45,7 @@ PlasmoidItem {
     readonly property alias notifications: notifications
     readonly property alias outbox: outbox
     readonly property alias popups: popups
+    readonly property alias batteries: batteries
     readonly property alias plainTimer: plainTimer
     readonly property alias power: power
     readonly property alias session: session
@@ -147,6 +148,14 @@ PlasmoidItem {
         plainTimer.startPlain(minutes);
         settingTimer = false;
         // The pill shows it from now on. The control center comes back by itself.
+        if (island.goal === "setup" && island.interrupted.length === 0)
+            island.close();
+
+    }
+
+    function startFocus(kind) {
+        focusTimer.start(kind);
+        settingTimer = false;
         if (island.goal === "setup" && island.interrupted.length === 0)
             island.close();
 
@@ -322,6 +331,8 @@ PlasmoidItem {
 
     Bluetooth {
         id: bluetooth
+
+        pairing.onWindowWanted: session.openSettings("pairing")
     }
 
     Brightness {
@@ -586,12 +597,23 @@ PlasmoidItem {
         id: network
 
         commands: commandRunner
+        wifi.onWindowOpened: island.close()
+        // Nothing else opens while somebody types a password.
+        wifi.onAskingChanged: island.typing = network.wifi.asking !== ""
     }
 
     Power {
         id: power
 
         clock: root.clock
+    }
+
+    Batteries {
+        id: batteries
+
+        power: power
+        bluetooth: bluetooth
+        kdeConnect: kdeConnect
     }
 
     Session {
@@ -691,8 +713,9 @@ PlasmoidItem {
         onClosed: {
             keyboardLayouts.stop();
             // Next time, it is no news any more that something couldn't be connected.
-            bluetooth.failedAddress = "";
+            bluetooth.pairing.failedAddress = "";
             network.failedVpn = "";
+            network.wifi.reset();
             root.wantedTile = "";
             root.controlCenterScroll = 0;
             controlLayout.focusesButton = false;

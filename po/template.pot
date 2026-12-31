@@ -43,12 +43,13 @@ msgstr ""
 #: contents/ui/PlasmaSlider.qml contents/ui/activities/IdleThings.qml
 #: contents/ui/activities/JobActivity.qml
 #: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
+#: contents/ui/controlcenter/BatteryTile.qml
 #: contents/ui/controlcenter/ModuleTile.qml
 #: contents/ui/controlcenter/NetworkTile.qml
 #: contents/ui/controlcenter/SliderTile.qml contents/ui/system/Alerts.qml
-#: contents/ui/system/Bluetooth.qml contents/ui/system/KdeConnect.qml
-#: contents/ui/system/Levels.qml contents/ui/system/Network.qml
-#: contents/ui/system/Power.qml
+#: contents/ui/system/Batteries.qml contents/ui/system/Bluetooth.qml
+#: contents/ui/system/KdeConnect.qml contents/ui/system/Levels.qml
+#: contents/ui/system/Network.qml contents/ui/system/Power.qml
 msgctxt "a percentage"
 msgid "%1%"
 msgstr ""
@@ -146,7 +147,6 @@ msgstr ""
 
 #: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
 #: contents/ui/activities/TimerExpanded.qml
-#: contents/ui/controlcenter/FocusTile.qml
 #: contents/ui/controlcenter/TimerTile.qml
 msgid "Resume"
 msgstr ""
@@ -154,13 +154,13 @@ msgstr ""
 #: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
 #: contents/ui/activities/MediaControls.qml
 #: contents/ui/activities/TimerExpanded.qml
-#: contents/ui/controlcenter/FocusTile.qml
 #: contents/ui/controlcenter/KdeConnectTile.qml
 #: contents/ui/controlcenter/TimerTile.qml
 msgid "Pause"
 msgstr ""
 
 #: contents/ui/activities/JobExpanded.qml contents/ui/activities/JobRow.qml
+#: contents/ui/controlcenter/BluetoothTile.qml
 msgid "Cancel"
 msgstr ""
 
@@ -238,20 +238,17 @@ msgid "Sent later"
 msgstr ""
 
 #: contents/ui/activities/TimerExpanded.qml
-#: contents/ui/controlcenter/FocusTile.qml
 #: contents/ui/controlcenter/TimerTile.qml
 msgid "Five more minutes"
 msgstr ""
 
 #: contents/ui/activities/TimerExpanded.qml
-#: contents/ui/controlcenter/FocusTile.qml
 #: contents/ui/controlcenter/TimerTile.qml contents/ui/pill/PillMenu.qml
 msgid "Stop the timer"
 msgstr ""
 
 #: contents/ui/activities/TimerExpanded.qml
 #: contents/ui/controlcenter/EditBar.qml
-#: contents/ui/controlcenter/FocusTile.qml
 #: contents/ui/controlcenter/TimerTile.qml
 msgid "Done"
 msgstr ""
@@ -273,7 +270,6 @@ msgid "Focus, %1 min"
 msgstr ""
 
 #: contents/ui/activities/TimerSetup.qml
-#: contents/ui/controlcenter/FocusTile.qml
 #: contents/ui/controlcenter/TimerTile.qml contents/ui/settings/MinutesBox.qml
 msgid "%1 minute"
 msgid_plural "%1 minutes"
@@ -308,6 +304,21 @@ msgid "%1 min"
 msgid_plural "%1 min"
 msgstr[0] ""
 msgstr[1] ""
+
+#: contents/ui/activities/TimerSetup.qml
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/system/FocusTimer.qml
+msgid "Focus"
+msgstr ""
+
+#: contents/ui/activities/TimerSetup.qml
+msgctxt "a timer: Focus, 25 min"
+msgid "%1, %2 min"
+msgstr ""
+
+#: contents/ui/activities/TimerSetup.qml
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/system/FocusTimer.qml
+msgid "Break"
+msgstr ""
 
 #: contents/ui/activities/TimerSetupActivity.qml
 msgid "How long?"
@@ -368,18 +379,91 @@ msgid "Mute"
 msgstr ""
 
 #: contents/ui/controlcenter/BatteryTile.qml
+#: contents/ui/controlcenter/ControlLayout.qml
+msgid "Batteries"
+msgstr ""
+
+#: contents/ui/controlcenter/BatteryTile.qml contents/ui/system/Bluetooth.qml
+#: contents/ui/system/KdeConnect.qml
+msgid "%1 device"
+msgid_plural "%1 devices"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/controlcenter/BatteryTile.qml contents/ui/system/Alerts.qml
+#: contents/ui/system/Batteries.qml
+msgid "Charging"
+msgstr ""
+
+#: contents/ui/controlcenter/BatteryTile.qml
+msgid "Remaining"
+msgstr ""
+
+#: contents/ui/controlcenter/BatteryTile.qml
+msgid "None found"
+msgstr ""
+
+#: contents/ui/controlcenter/BatteryTile.qml
+msgid "Nothing with a battery is connected."
+msgstr ""
+
+#: contents/ui/controlcenter/BatteryTile.qml
 #: contents/ui/controlcenter/ModuleTile.qml
 msgid "Power settings"
 msgstr ""
 
 #: contents/ui/controlcenter/BluetoothTile.qml
-#: contents/ui/controlcenter/ControlLayout.qml
+msgctxt "a Bluetooth device"
+msgid "Pair"
+msgstr ""
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+#: contents/ui/controlcenter/NetworkTile.qml
+msgid "Disconnect"
+msgstr ""
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+#: contents/ui/controlcenter/NetworkTile.qml
+#: contents/ui/controlcenter/PasswordRow.qml
+msgid "Connect"
+msgstr ""
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+msgid "Forget this device"
+msgstr ""
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+msgid "Switch Bluetooth off"
+msgstr ""
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+msgid "Switch Bluetooth on"
+msgstr ""
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+msgid "Stop searching"
+msgstr ""
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+msgid "Search for new devices"
+msgstr ""
+
+#: contents/ui/controlcenter/BluetoothTile.qml
 #: contents/ui/controlcenter/ModuleTile.qml
+msgid "Bluetooth settings"
+msgstr ""
+
+#: contents/ui/controlcenter/BluetoothTile.qml
+#: contents/ui/controlcenter/ControlLayout.qml
 msgid "Bluetooth"
 msgstr ""
 
 #: contents/ui/controlcenter/BluetoothTile.qml
-#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Bluetooth.qml
+#: contents/ui/controlcenter/NetworkTile.qml
+msgid "Searching…"
+msgstr ""
+
+#: contents/ui/controlcenter/BluetoothTile.qml contents/ui/system/Bluetooth.qml
 msgid "No adapter"
 msgstr ""
 
@@ -389,19 +473,6 @@ msgstr ""
 
 #: contents/ui/controlcenter/BluetoothTile.qml
 msgid "No paired devices"
-msgstr ""
-
-#: contents/ui/controlcenter/BluetoothTile.qml
-msgid "Switch off"
-msgstr ""
-
-#: contents/ui/controlcenter/BluetoothTile.qml
-msgid "Switch on"
-msgstr ""
-
-#: contents/ui/controlcenter/BluetoothTile.qml
-#: contents/ui/controlcenter/ModuleTile.qml
-msgid "Bluetooth settings"
 msgstr ""
 
 #: contents/ui/controlcenter/ControlCenterPage.qml
@@ -439,17 +510,8 @@ msgid "Brightness"
 msgstr ""
 
 #: contents/ui/controlcenter/ControlLayout.qml
-#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Network.qml
-msgid "Wi-Fi"
-msgstr ""
-
-#: contents/ui/controlcenter/ControlLayout.qml
 #: contents/ui/controlcenter/NetworkTile.qml contents/ui/system/Network.qml
 msgid "Network"
-msgstr ""
-
-#: contents/ui/controlcenter/ControlLayout.qml
-msgid "Bluetooth Devices"
 msgstr ""
 
 #: contents/ui/controlcenter/ControlLayout.qml
@@ -470,14 +532,6 @@ msgid "Do Not Disturb"
 msgstr ""
 
 #: contents/ui/controlcenter/ControlLayout.qml
-msgid "Battery Status"
-msgstr ""
-
-#: contents/ui/controlcenter/ControlLayout.qml
-msgid "Battery %"
-msgstr ""
-
-#: contents/ui/controlcenter/ControlLayout.qml
 msgid "Power Mode"
 msgstr ""
 
@@ -492,10 +546,6 @@ msgstr ""
 
 #: contents/ui/controlcenter/ControlLayout.qml contents/ui/system/Media.qml
 msgid "Media"
-msgstr ""
-
-#: contents/ui/controlcenter/ControlLayout.qml
-msgid "Focus Timer"
 msgstr ""
 
 #: contents/ui/controlcenter/ControlLayout.qml
@@ -516,19 +566,11 @@ msgid "How bright the screen is"
 msgstr ""
 
 #: contents/ui/controlcenter/ControlLayout.qml
-msgid "Only switches Wi-Fi on and off"
+msgid "Wi-Fi nearby, your connections and VPNs"
 msgstr ""
 
 #: contents/ui/controlcenter/ControlLayout.qml
-msgid "Your connections and VPNs, in a list"
-msgstr ""
-
-#: contents/ui/controlcenter/ControlLayout.qml
-msgid "Only switches Bluetooth on and off"
-msgstr ""
-
-#: contents/ui/controlcenter/ControlLayout.qml
-msgid "Your devices, in a list to connect them"
+msgid "Your devices, and pairing new ones"
 msgstr ""
 
 #: contents/ui/controlcenter/ControlLayout.qml
@@ -552,11 +594,7 @@ msgid "What has come in, until you dismiss it"
 msgstr ""
 
 #: contents/ui/controlcenter/ControlLayout.qml
-msgid "Whether it charges, with a ring"
-msgstr ""
-
-#: contents/ui/controlcenter/ControlLayout.qml
-msgid "How full it is and how long it lasts"
+msgid "Of the computer, the mouse, the phone and more"
 msgstr ""
 
 #: contents/ui/controlcenter/ControlLayout.qml
@@ -580,11 +618,7 @@ msgid "Your phone and other devices"
 msgstr ""
 
 #: contents/ui/controlcenter/ControlLayout.qml
-msgid "Work and breaks in turn"
-msgstr ""
-
-#: contents/ui/controlcenter/ControlLayout.qml
-msgid "Any time, with a sound at the end"
+msgid "Any time, or work and breaks in turn"
 msgstr ""
 
 #: contents/ui/controlcenter/ControlLayout.qml
@@ -665,40 +699,6 @@ msgstr ""
 msgid "Presets"
 msgstr ""
 
-#: contents/ui/controlcenter/FocusTile.qml contents/ui/system/FocusTimer.qml
-msgid "Focus"
-msgstr ""
-
-#: contents/ui/controlcenter/FocusTile.qml
-msgid "Click to start"
-msgstr ""
-
-#: contents/ui/controlcenter/FocusTile.qml
-msgid "Start a break"
-msgstr ""
-
-#: contents/ui/controlcenter/FocusTile.qml contents/ui/system/FocusTimer.qml
-msgid "Break"
-msgstr ""
-
-#: contents/ui/controlcenter/FocusTile.qml
-#: contents/ui/controlcenter/TimerTile.qml contents/ui/system/Clock.qml
-#: contents/ui/system/NotificationCenter.qml
-msgctxt "minutes"
-msgid "%1 min"
-msgstr ""
-
-#: contents/ui/controlcenter/FocusTile.qml
-#: contents/ui/controlcenter/TimerTile.qml
-msgid "Stop"
-msgstr ""
-
-#: contents/ui/controlcenter/FocusTile.qml contents/ui/pill/PillMenu.qml
-msgid "Focus for %1 minute"
-msgid_plural "Focus for %1 minutes"
-msgstr[0] ""
-msgstr[1] ""
-
 #: contents/ui/controlcenter/KdeConnectTile.qml
 msgid "KDE Connect"
 msgstr ""
@@ -765,44 +765,15 @@ msgid "Display settings"
 msgstr ""
 
 #: contents/ui/controlcenter/ModuleTile.qml
-msgid "Signal %1%"
-msgstr ""
-
-#: contents/ui/controlcenter/ModuleTile.qml
-#: contents/ui/controlcenter/NetworkTile.qml
-msgid "Network settings"
-msgstr ""
-
-#: contents/ui/controlcenter/ModuleTile.qml
 msgid "No microphone"
-msgstr ""
-
-#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Power.qml
-msgid "Power"
-msgstr ""
-
-#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Alerts.qml
-msgid "Charging"
-msgstr ""
-
-#: contents/ui/controlcenter/ModuleTile.qml contents/ui/settings/PillPage.qml
-msgid "Battery"
-msgstr ""
-
-#: contents/ui/controlcenter/ModuleTile.qml
-msgid "Plugged in"
-msgstr ""
-
-#: contents/ui/controlcenter/ModuleTile.qml
-msgid "No battery"
-msgstr ""
-
-#: contents/ui/controlcenter/ModuleTile.qml
-msgid "Remaining"
 msgstr ""
 
 #: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Alerts.qml
 msgid "Power mode"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml contents/ui/system/Power.qml
+msgid "Power"
 msgstr ""
 
 #: contents/ui/controlcenter/ModuleTile.qml
@@ -835,6 +806,11 @@ msgid "System"
 msgstr ""
 
 #: contents/ui/controlcenter/ModuleTile.qml
+#: contents/ui/controlcenter/NetworkTile.qml
+msgid "Network settings"
+msgstr ""
+
+#: contents/ui/controlcenter/ModuleTile.qml
 #: contents/ui/controlcenter/NotificationsTile.qml
 msgid "Notification settings"
 msgstr ""
@@ -844,11 +820,19 @@ msgid "Settings of the island"
 msgstr ""
 
 #: contents/ui/controlcenter/NetworkTile.qml
+msgid "Forget this network"
+msgstr ""
+
+#: contents/ui/controlcenter/NetworkTile.qml
 msgid "Switch Wi-Fi off"
 msgstr ""
 
 #: contents/ui/controlcenter/NetworkTile.qml
 msgid "Switch Wi-Fi on"
+msgstr ""
+
+#: contents/ui/controlcenter/NetworkTile.qml
+msgid "Wi-Fi is off"
 msgstr ""
 
 #: contents/ui/controlcenter/NotificationRow.qml
@@ -910,6 +894,23 @@ msgstr ""
 #: contents/ui/controlcenter/OutputsTile.qml
 msgctxt "short for Sound output"
 msgid "Sound"
+msgstr ""
+
+#: contents/ui/controlcenter/PasswordRow.qml
+msgctxt "%1 is a Wi-Fi network"
+msgid "Password for %1"
+msgstr ""
+
+#: contents/ui/controlcenter/PasswordRow.qml
+msgid "Password"
+msgstr ""
+
+#: contents/ui/controlcenter/PasswordRow.qml
+msgid "Hide the password"
+msgstr ""
+
+#: contents/ui/controlcenter/PasswordRow.qml
+msgid "Show the password"
 msgstr ""
 
 #: contents/ui/controlcenter/PresetCard.qml
@@ -1001,11 +1002,43 @@ msgid "Change its size"
 msgstr ""
 
 #: contents/ui/controlcenter/TimerTile.qml
+msgid "Stop the focus timer"
+msgstr ""
+
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/pill/PillMenu.qml
+msgid "Stop the plain timer"
+msgstr ""
+
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/pill/PillMenu.qml
+msgid "Focus for %1 minute"
+msgid_plural "Focus for %1 minutes"
+msgstr[0] ""
+msgstr[1] ""
+
+#: contents/ui/controlcenter/TimerTile.qml contents/ui/system/Clock.qml
+#: contents/ui/system/NotificationCenter.qml
+msgctxt "minutes"
+msgid "%1 min"
+msgstr ""
+
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Show the other timer"
+msgstr ""
+
+#: contents/ui/controlcenter/TimerTile.qml
 msgid "Set one"
 msgstr ""
 
 #: contents/ui/controlcenter/TimerTile.qml
 msgid "Click to set it"
+msgstr ""
+
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Start a break"
+msgstr ""
+
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Set a plain timer"
 msgstr ""
 
 #: contents/ui/controlcenter/TimerTile.qml
@@ -1015,6 +1048,10 @@ msgstr ""
 #: contents/ui/controlcenter/TimerTile.qml
 msgctxt "another number of minutes"
 msgid "Other"
+msgstr ""
+
+#: contents/ui/controlcenter/TimerTile.qml
+msgid "Stop"
 msgstr ""
 
 #: contents/ui/controlcenter/UserPowerTile.qml
@@ -1117,10 +1154,6 @@ msgstr ""
 
 #: contents/ui/pill/PillMenu.qml
 msgid "Swap pill and bubble"
-msgstr ""
-
-#: contents/ui/pill/PillMenu.qml
-msgid "Stop the plain timer"
 msgstr ""
 
 #: contents/ui/pill/PillMenu.qml
@@ -1307,6 +1340,10 @@ msgstr ""
 
 #: contents/ui/settings/PillPage.qml
 msgid "Battery, or the date without one"
+msgstr ""
+
+#: contents/ui/settings/PillPage.qml
+msgid "Battery"
 msgstr ""
 
 #: contents/ui/settings/PillPage.qml
@@ -1519,37 +1556,13 @@ msgstr ""
 msgid "Connected"
 msgstr ""
 
-#: contents/ui/system/Bluetooth.qml contents/ui/system/Network.qml
-msgid "Disconnecting…"
+#: contents/ui/system/Batteries.qml
+msgid "Computer"
 msgstr ""
 
-#: contents/ui/system/Bluetooth.qml contents/ui/system/Network.qml
-msgid "Connecting…"
+#: contents/ui/system/Batteries.qml contents/ui/system/KdeConnect.qml
+msgid "%1%, charging"
 msgstr ""
-
-#: contents/ui/system/Bluetooth.qml contents/ui/system/Network.qml
-msgid "Could not connect"
-msgstr ""
-
-#: contents/ui/system/Bluetooth.qml
-msgctxt "a Bluetooth device"
-msgid "Not connected"
-msgstr ""
-
-#: contents/ui/system/Bluetooth.qml
-msgid "Connected, %1%"
-msgstr ""
-
-#: contents/ui/system/Bluetooth.qml
-msgctxt "a Bluetooth device"
-msgid "Connected"
-msgstr ""
-
-#: contents/ui/system/Bluetooth.qml contents/ui/system/KdeConnect.qml
-msgid "%1 device"
-msgid_plural "%1 devices"
-msgstr[0] ""
-msgstr[1] ""
 
 #: contents/ui/system/Bluetooth.qml
 msgid "Bluetooth adapter unavailable"
@@ -1565,6 +1578,50 @@ msgstr ""
 
 #: contents/ui/system/Bluetooth.qml
 msgid "No connected devices"
+msgstr ""
+
+#: contents/ui/system/BluetoothPairing.qml
+msgctxt "a Bluetooth device"
+msgid "Pairing…"
+msgstr ""
+
+#: contents/ui/system/BluetoothPairing.qml contents/ui/system/Network.qml
+#: contents/ui/system/WifiJoin.qml
+msgid "Disconnecting…"
+msgstr ""
+
+#: contents/ui/system/BluetoothPairing.qml contents/ui/system/Network.qml
+#: contents/ui/system/WifiJoin.qml
+msgid "Connecting…"
+msgstr ""
+
+#: contents/ui/system/BluetoothPairing.qml
+msgctxt "a Bluetooth device"
+msgid "Could not pair"
+msgstr ""
+
+#: contents/ui/system/BluetoothPairing.qml contents/ui/system/Network.qml
+#: contents/ui/system/WifiJoin.qml
+msgid "Could not connect"
+msgstr ""
+
+#: contents/ui/system/BluetoothPairing.qml
+msgctxt "a Bluetooth device"
+msgid "Not paired yet"
+msgstr ""
+
+#: contents/ui/system/BluetoothPairing.qml
+msgctxt "a Bluetooth device"
+msgid "Not connected"
+msgstr ""
+
+#: contents/ui/system/BluetoothPairing.qml contents/ui/system/WifiJoin.qml
+msgid "Connected, %1%"
+msgstr ""
+
+#: contents/ui/system/BluetoothPairing.qml
+msgctxt "a Bluetooth device"
+msgid "Connected"
 msgstr ""
 
 #: contents/ui/system/Camera.qml
@@ -1659,10 +1716,6 @@ msgid "Not paired"
 msgstr ""
 
 #: contents/ui/system/KdeConnect.qml
-msgid "%1%, charging"
-msgstr ""
-
-#: contents/ui/system/KdeConnect.qml
 msgctxt "a phone"
 msgid "Connected"
 msgstr ""
@@ -1691,6 +1744,10 @@ msgstr ""
 
 #: contents/ui/system/Network.qml
 msgid "Wired"
+msgstr ""
+
+#: contents/ui/system/Network.qml
+msgid "Wi-Fi"
 msgstr ""
 
 #: contents/ui/system/Network.qml
@@ -1868,4 +1925,24 @@ msgstr ""
 #: contents/ui/system/Session.qml
 msgctxt "the computer, %1 is a time like 3 h 20 min"
 msgid "On for %1"
+msgstr ""
+
+#: contents/ui/system/WifiJoin.qml
+msgctxt "a Wi-Fi network"
+msgid "Known"
+msgstr ""
+
+#: contents/ui/system/WifiJoin.qml
+msgctxt "a Wi-Fi network"
+msgid "Without a password"
+msgstr ""
+
+#: contents/ui/system/WifiJoin.qml
+msgctxt "a Wi-Fi network"
+msgid "With a user name"
+msgstr ""
+
+#: contents/ui/system/WifiJoin.qml
+msgctxt "a Wi-Fi network"
+msgid "With a password"
 msgstr ""

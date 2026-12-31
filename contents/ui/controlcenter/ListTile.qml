@@ -19,19 +19,28 @@ Item {
     property int count: 0
     // The number on the symbol, while there is only that.
     property int badge: count
+    // A ring around the symbol, from 0 to 1, or -1 for none.
+    property real progress: -1
+    // What a click on the symbol does, if it does something else: { text, run }
+    property var symbolAction: null
     property var actions: []
+    // For the menu of a right click, where that is more than the buttons.
+    property var menuActions: actions
     // What to say instead of rows.
     property string emptyText: ""
     property int rowHeight: Theme.px(44)
     readonly property int rowGap: Theme.px(4)
     readonly property int headerHeight: Theme.px(34)
-    // How many rows fit, leaving a line for "more" if they don't all.
-    readonly property int capacity: Math.max(1, Math.floor((height - headerHeight - 2 * Theme.tilePadding + Theme.px(4) - (count > fitting ? Theme.px(14) : 0)) / (rowHeight + rowGap)))
+    // How many rows fit, leaving a line for "more" if they don't all. In a view of its own, it
+    // has all of them, and scrolls.
+    readonly property int capacity: opened ? Math.max(1, count) : Math.max(1, Math.floor((height - headerHeight - 2 * Theme.tilePadding + Theme.px(4) - (count > fitting ? Theme.px(14) : 0)) / (rowHeight + rowGap)))
     readonly property int fitting: Math.max(1, Math.floor((height - headerHeight - 2 * Theme.tilePadding + Theme.px(4)) / (rowHeight + rowGap)))
+    readonly property bool scrolls: opened && count > fitting
     readonly property bool full: width >= Theme.px(140) && height >= Theme.px(100)
     // The heading has little room, so everything around it takes less.
     readonly property bool tight: width < Theme.px(190)
     default property alias rows: list.data
+    readonly property alias scroller: scroller
     // Which of them is the first one shown, when there are more than fit.
     property int first: 0
     readonly property int remaining: count - first - capacity
@@ -101,6 +110,8 @@ Item {
             active: tile.active
             accent: tile.accent
             badge: tile.badge
+            progress: tile.progress
+            symbolAction: tile.symbolAction
             actions: tile.actions
             onTriggered: tile.smallClicked()
         }
@@ -125,13 +136,25 @@ Item {
         width: tile.tight ? Theme.px(28) : tile.headerHeight
         height: width
         radius: width / 2
-        color: tile.active ? tile.accent : Theme.raised
+        color: tile.progress >= 0 ? "transparent" : tile.active ? tile.accent : Theme.raised
+
+        Ring {
+            anchors.fill: parent
+            visible: tile.progress >= 0
+            thickness: Theme.px(3)
+            value: tile.progress
+            color: tile.accent
+        }
 
         Glyph {
             anchors.centerIn: parent
             name: tile.glyph
             size: Math.round(parent.width * 0.54)
-            color: tile.active ? Theme.ink : Theme.textSoft
+            color: tile.progress >= 0 ? tile.accent : tile.active ? Theme.ink : Theme.textSoft
+        }
+
+        SymbolButton {
+            action: tile.symbolAction
         }
     }
 
@@ -174,17 +197,64 @@ Item {
         actions: tile.tight ? tile.actions.slice(0, 1) : tile.actions
     }
 
-    Column {
-        id: list
+    Flickable {
+        id: scroller
 
         visible: tile.full && tile.count > 0
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.top: parent.top
+        anchors.bottom: parent.bottom
         anchors.leftMargin: Theme.px(6)
         anchors.rightMargin: Theme.px(6)
         anchors.topMargin: Theme.tilePadding + tile.headerHeight + Theme.px(8)
-        spacing: tile.rowGap
+        boundsBehavior: Flickable.StopAtBounds
+        interactive: tile.scrolls
+        clip: tile.scrolls
+        contentWidth: width
+        // The last row stays clear of the round corners.
+        contentHeight: list.height + (tile.scrolls ? Theme.px(6) : 0)
+
+        // Brings what the keyboard has reached into view.
+        function reveal() {
+            const item = Window.window?.activeFocusItem ?? null;
+            let parent = item;
+            while (parent && parent !== list)
+                parent = parent.parent;
+
+            if (!parent || item === list)
+                return ;
+
+            const top = item.mapToItem(list, 0, 0).y;
+            const spare = Theme.px(20);
+            contentY = Math.max(0, Math.min(contentHeight - height, Math.max(top + item.height + spare - height, Math.min(contentY, top - spare))));
+        }
+
+        Column {
+            id: list
+
+            width: scroller.width
+            spacing: tile.rowGap
+        }
+    }
+
+    Connections {
+        function onActiveFocusItemChanged() {
+            scroller.reveal();
+        }
+
+        target: tile.scrolls ? tile.Window.window : null
+    }
+
+    Shade {
+        view: scroller
+        atTop: true
+        opacity: tile.scrolls && scroller.contentY > 0.5 ? 1 : 0
+    }
+
+    Shade {
+        view: scroller
+        opacity: tile.scrolls && !scroller.atYEnd ? 1 : 0
     }
 
     MouseArea {

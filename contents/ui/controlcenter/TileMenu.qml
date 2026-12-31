@@ -24,7 +24,7 @@ QQC2.Menu {
 
         delegate: PlasmaMenuItem {
             required property int index
-            readonly property var entry: menu.actions[index] ?? null
+            readonly property var entry: menu?.actions[index] ?? null
 
             // An "&" would underline the letter after it.
             text: TextUtils.literal(entry?.text).replace(/&/g, "&&")

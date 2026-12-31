@@ -359,7 +359,7 @@ Item {
             edit();
             mouseClick(called("Add tiles"));
             compare(layout.panel, "add");
-            compare(entry("Wi-Fi").Accessible.description, "Only switches Wi-Fi on and off");
+            compare(entry("Batteries").Accessible.description, "Of the computer, the mouse, the phone and more");
             // It goes to the first gap, and its sizes are offered.
             mouseClick(entry("Theme"));
             compare([placeOf("theme"), layout.panel, layout.chosenId], [[0, 0, 2, 2], "", "theme"]);

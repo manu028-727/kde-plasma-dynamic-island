@@ -41,6 +41,49 @@ function parseWifi(text) {
     return networks;
 }
 
+// ---- Wi-Fi nearby, as backends/NearbyNetworks.qml finds it ----
+
+// Whether this could be a password for a network of that kind, so that nobody waits for an answer
+// to one that is too short.
+function passwordFits(security, password) {
+    if (security === "wep")
+        return /^(?:.{5}|.{13}|[0-9a-f]{10}|[0-9a-f]{26})$/i.test(password);
+    if (security === "wpa")
+        return /^(?:.{8,63}|[0-9a-f]{64})$/i.test(password);
+    return password.length > 0;
+}
+
+// For a list: each network once, with the best signal, the one in use first, then those that are
+// known already, and then by their signal. One that is known but not here isn't in it.
+function nearbyFrom(networks) {
+    const byName = {};
+    networks.forEach(function(network) {
+        const here = network.specificPath !== "" && network.specificPath !== "/" || network.state !== "";
+        if (!here || network.ssid === "")
+            return;
+
+        const known = byName[network.ssid];
+        const better = !known || (network.state !== "") > (known.state !== "")
+            || (network.state !== "") === (known.state !== "") && ((network.uuid !== "") > (known.uuid !== "")
+            || (network.uuid !== "") === (known.uuid !== "") && network.signal > known.signal);
+        if (better)
+            byName[network.ssid] = network;
+    });
+    // In steps, or they would change places all the time.
+    const step = function(network) { return Math.ceil(network.signal / 25); };
+    return Object.keys(byName).map(function(ssid) {
+        const network = byName[ssid];
+        return Object.assign({}, network, { "known": network.uuid !== "" });
+    }).sort(function(left, right) {
+        return (right.state === "connected") - (left.state === "connected") || right.known - left.known
+            || step(right) - step(left) || left.ssid.localeCompare(right.ssid);
+    });
+}
+
+function signalGlyph(signal) {
+    return signal > 60 ? "wifi" : signal > 30 ? "wifi-middle" : "wifi-low";
+}
+
 // The VPNs that are set up, connected or not.
 function parseVpns(text) {
     const vpns = [];
@@ -72,6 +115,9 @@ function parseDevices(text) {
         const fields = splitFields(lines[i]);
         if (fields.length < 4 || !fields[1] || fields[0] === "loopback"
                 || (fields[2] !== "connected" && fields[2] !== "connected (externally)"))
+            continue;
+        // The bridge of a virtual machine or a container is no connection to anywhere.
+        if (fields[0] === "bridge" && fields[2] === "connected (externally)")
             continue;
         devices.push({ "type": fields[0], "device": fields[1], "name": fields[3] && fields[3] !== "--" ? fields[3] : fields[1] });
     }
@@ -134,6 +180,7 @@ function summarize(devices, addresses, wifi, networkingEnabled, wirelessEnabled,
     }).map(function(connection) {
         const point = connection.type !== "wifi" ? null : wifi.find(function(network) { return network.active && network.device === connection.device; });
         return {
+            "type": connection.type,
             "glyph": connection.type === "ethernet" ? "ethernet" : connection.type === "wifi" ? "wifi" : "network",
             "name": connection.name,
             "kind": connectionTitle(connection, words) + (point && point.signal >= 0 ? " " + words.percent(point.signal) : ""),
@@ -151,6 +198,7 @@ function summarize(devices, addresses, wifi, networkingEnabled, wirelessEnabled,
         "glyph": primary ? primary.type === "ethernet" ? "ethernet" : primary.type === "wifi" ? "wifi" : "network" : networkingEnabled && wirelessEnabled ? "wifi" : "wifi-off",
         "signal": primary && primary.type === "wifi" && accessPoint ? accessPoint.signal : -1,
         "wifiSignal": accessPoint ? accessPoint.signal : -1,
+        "wifiAddress": wireless ? addressFor(addresses, wireless.device) : "",
         "wifiSummary": wireless ? accessPoint ? accessPoint.ssid || words.hiddenNetwork : wireless.name : networkingEnabled && wirelessEnabled ? words.notConnected : words.disabled,
         "detail": details.length > 0 ? details.join("\n") : networkingEnabled ? words.noConnection : words.networkingDisabled
     };

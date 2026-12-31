@@ -33,20 +33,6 @@ function inOrder(tiles) {
     });
 }
 
-function closeRows(tiles) {
-    const used = [];
-    tiles.forEach(function(tile) {
-        for (let row = tile.row; row < tile.row + tile.h; ++row)
-            used[row] = true;
-    });
-    const above = [0];
-    for (let row = 0; row < rowsOf(tiles); ++row)
-        above.push(above[row] + (used[row] ? 0 : 1));
-    return tiles.map(function(tile) {
-        return moved(tile, 0, -above[tile.row]);
-    });
-}
-
 // Whatever is in the way goes straight down, and pushes what is there in turn.
 function pushDown(first, others) {
     const placed = [first];
@@ -210,7 +196,7 @@ function inThisOrder(tiles, order) {
 }
 
 function finished(tiles, order) {
-    return inThisOrder(closeRows(tiles), order);
+    return inThisOrder(LayoutMath.closeRows(tiles), order);
 }
 
 function orderOf(tiles, id) {
@@ -264,7 +250,7 @@ function drop(tiles, item, x, y, last, way) {
             break;
 
         const result = put(Object.assign({}, item, { "col": at.col, "row": at.row }), parts.one, parts.others);
-        const after = closeRows(result.tiles);
+        const after = LayoutMath.closeRows(result.tiles);
         const place = after.find(function(tile) {
             return tile.id === item.id;
         });
@@ -318,7 +304,7 @@ function add(tiles, item) {
 
 function remove(tiles, id) {
     const rest = split(tiles, id).others;
-    return rest.length > 0 ? closeRows(rest) : tiles;
+    return rest.length > 0 ? LayoutMath.closeRows(rest) : tiles;
 }
 
 // One step with an arrow key: to the next place in that direction where the others hardly have to

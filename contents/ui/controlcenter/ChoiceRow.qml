@@ -21,7 +21,13 @@ MouseArea {
     property string detail: ""
     // For where there is no room for all of it.
     property string detailShort: ""
+    // A small symbol at the end.
+    property string mark: ""
 
+    // It is also clicked with the right button.
+    property bool hasMenu: false
+
+    acceptedButtons: hasMenu ? Qt.LeftButton | Qt.RightButton : Qt.LeftButton
     hoverEnabled: true
     activeFocusOnTab: enabled
     Accessible.role: plain ? Accessible.Button : exclusive ? Accessible.RadioButton : Accessible.CheckBox
@@ -83,7 +89,7 @@ MouseArea {
     Column {
         anchors.left: dot.right
         anchors.leftMargin: Theme.px(10)
-        anchors.right: parent.right
+        anchors.right: marked.visible ? marked.left : parent.right
         anchors.rightMargin: Theme.px(8)
         anchors.verticalCenter: parent.verticalCenter
 
@@ -103,5 +109,17 @@ MouseArea {
             color: Theme.textMuted
             font.pixelSize: Theme.fontSmall
         }
+    }
+
+    Glyph {
+        id: marked
+
+        visible: row.mark !== ""
+        anchors.right: parent.right
+        anchors.rightMargin: Theme.px(10)
+        anchors.verticalCenter: parent.verticalCenter
+        name: row.mark || "lock"
+        size: Theme.px(14)
+        color: Theme.textFaint
     }
 }

@@ -23,35 +23,15 @@ Item {
         "connected": device.connected,
         "glyph": DeviceKind.glyphFor(device.icon)
     })).sort((left, right) => right.connected - left.connected || left.name.localeCompare(right.name))
-    // The one that is being connected or disconnected, and the one where that went wrong.
-    property string busyAddress: ""
-    property string failedAddress: ""
+    // Connecting them, and finding new ones.
+    readonly property alias pairing: pairing
+    readonly property var found: pairing.found
 
-    function toggleDevice(address) {
-        const device = Array.from(backend.item?.paired ?? []).find((one) => one.address === address);
-        if (!device || busyAddress.length > 0)
-            return ;
+    BluetoothPairing {
+        id: pairing
 
-        failedAddress = "";
-        busyAddress = address;
-        const wasConnected = device.connected;
-        const call = wasConnected ? device.disconnectFromDevice() : device.connectToDevice();
-        call.finished.connect((answer) => {
-            busyAddress = "";
-            if (answer.error)
-                failedAddress = address;
-
-        });
-    }
-
-    function stateOf(device) {
-        if (device.address === busyAddress)
-            return device.connected ? i18n("Disconnecting…") : i18n("Connecting…");
-        if (device.address === failedAddress && !device.connected)
-            return i18n("Could not connect");
-        if (!device.connected)
-            return i18nc("a Bluetooth device", "Not connected");
-        return device.battery >= 0 ? i18n("Connected, %1%", device.battery) : i18nc("a Bluetooth device", "Connected");
+        service: backend.item
+        powered: bluetooth.powered
     }
 
     readonly property string summary: {
@@ -88,8 +68,8 @@ Item {
 
     function compare() {
         const now = devices.map((device) => device.address);
-        if (now.includes(failedAddress))
-            failedAddress = "";
+        if (now.includes(pairing.failedAddress))
+            pairing.failedAddress = "";
 
         if (known !== null)
             devices.filter((device) => !known.includes(device.address)).forEach((device) => connected(device.name, device.address));

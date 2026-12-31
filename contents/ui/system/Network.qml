@@ -1,4 +1,5 @@
 import QtQuick
+import QtQml
 import "NetworkState.js" as NetworkState
 
 // Wired, wireless and mobile connections. The details come from nmcli, and are only fetched
@@ -10,7 +11,8 @@ Item {
 
     readonly property var radios: backend.item?.radios ?? null
     readonly property bool networkingEnabled: radios?.networkingEnabled ?? true
-    readonly property bool wifiAvailable: radios?.wirelessHwEnabled ?? false
+    // Without an adapter, the switch for it says that it is on.
+    readonly property bool wifiAvailable: (radios?.wirelessHwEnabled ?? false) && (backend.item?.devices.wirelessDeviceAvailable ?? true)
     readonly property bool wifiEnabled: radios?.wirelessEnabled ?? false
     readonly property var overview: NetworkState.summarize(devices, addresses, wifiNetworks, networkingEnabled, wifiEnabled && wifiAvailable, words)
     readonly property var words: ({
@@ -66,6 +68,65 @@ Item {
         return vpn.active ? i18nc("a VPN", "VPN, connected") : i18nc("a VPN", "VPN, not connected");
     }
 
+    // ---- Wi-Fi nearby ----
+
+    // How many lists of them are open. Without one, nobody searches.
+    property int watchers: 0
+    readonly property bool watched: watchers > 0 && wifiAvailable && wifiEnabled
+
+    onWatchedChanged: {
+        if (watched)
+            leaving.stop();
+        else
+            leaving.restart();
+    }
+
+    // The list may only have gone on in another window.
+    Timer {
+        id: leaving
+
+        interval: 1500
+    }
+
+    Instantiator {
+        id: finder
+
+        active: network.watched || leaving.running
+
+        delegate: Optional {
+            backend: "NearbyNetworks"
+        }
+    }
+
+    Timer {
+        interval: 12000
+        running: network.watched
+        repeat: true
+        triggeredOnStart: true
+        onTriggered: network.handler?.requestScan()
+    }
+
+    readonly property var handler: backend.item?.handler ?? null
+    readonly property var finding: finder.object?.item ?? null
+    readonly property var nearby: finding && wifiEnabled ? NetworkState.nearbyFrom(finding.networks) : []
+    readonly property bool searching: finding !== null && (handler?.scanning ?? false)
+    // Connecting to one of them.
+    readonly property alias wifi: wifi
+
+    onFindingChanged: {
+        if (!finding)
+            wifi.reset();
+
+    }
+
+    WifiJoin {
+        id: wifi
+
+        handler: network.handler
+        nearby: network.nearby
+        onSettled: refreshTimer.restart()
+    }
+
     function refresh() {
         const nmcli = "env LC_ALL=C nmcli --colors no -t -f ";
         commands.run(nmcli + "IN-USE,SSID,SIGNAL,DEVICE device wifi list --rescan no", (text) => wifiNetworks = NetworkState.parseWifi(text));
@@ -75,7 +136,7 @@ Item {
     }
 
     function toggleWifi() {
-        backend.item?.handler.enableWireless(!wifiEnabled);
+        handler?.enableWireless(!wifiEnabled);
         refreshTimer.restart();
     }
 

@@ -1,6 +1,6 @@
 # Plan: from 0.7 to 1.0
 
-Written after 0.6.0 and updated with 0.9.6 (31 December 2026). There are no dates: a version is released when its list is done.
+Written after 0.6.0 and updated with 0.9.7 (31 December 2026). There are no dates: a version is released when its list is done.
 
 | Version | What it is about |
 | --- | --- |
@@ -16,7 +16,7 @@ Written after 0.6.0 and updated with 0.9.6 (31 December 2026). There are no date
 | 0.9.4 | Tried on every Plasma version from 6.2 to 6.8, with touch, two monitors and updates from older versions, and the last known gaps closed. Done, see the [changelog](CHANGELOG.md). |
 | 0.9.5 | Swapping pill and bubble looks like it. Done, see the [changelog](CHANGELOG.md). |
 | 0.9.6 | A new edit mode for the tiles: real tiles, real swapping, resizing at every edge, and nothing to save. Done, see the [changelog](CHANGELOG.md). |
-| [0.9.7](#097-connecting) | Wi-Fi nearby, Bluetooth pairing, and no tile twice |
+| [0.9.7](#097-connecting) | Wi-Fi nearby, Bluetooth pairing, and no tile twice. Done, see the [changelog](CHANGELOG.md). |
 | [0.9.8](#098-your-own-things) | A button of your own, keeping awake, night light, screenshots and recordings |
 | [0.9.9](#099-your-computer) | Drives, the computer itself, and the brightness of several monitors |
 | [A month of use](#a-month-of-use) | Only fixes for what turns up |
@@ -36,12 +36,12 @@ Written after 0.6.0 and updated with 0.9.6 (31 December 2026). There are no date
 
 Some tiles do the same. After 1.0, no tile goes any more, so they become one now. Whoever has the old one gets the new one in its place, with its size, also in saved presets.
 
-- [ ] **Network** instead of Wi-Fi and Network. A click on its symbol switches Wi-Fi, a click beside it opens the list.
-- [ ] Networks nearby in that list: a click connects, a new one asks for its password right there. It only searches while the list is open. Hidden ones, and those that want a user name, open the system's settings.
-- [ ] **Bluetooth** instead of Bluetooth and Bluetooth Devices, in the same way.
-- [ ] Pairing in that list, which also searches only while it is open. A code is asked for by Plasma's own window.
-- [ ] **Batteries** instead of Battery Status and Battery %: also the mouse, the headphones and the phone.
-- [ ] **Timer** instead of Focus Timer and Timer. Both can still run at once.
+- [x] **Network** instead of Wi-Fi and Network. A click on its symbol switches Wi-Fi, a click beside it opens the list.
+- [x] Networks nearby in that list: a click connects, a new one asks for its password right there. It only searches while the list is open. One that wants a user name opens Plasma's own window for it, and hidden ones are in the system's settings.
+- [x] **Bluetooth** instead of Bluetooth and Bluetooth Devices, in the same way.
+- [x] Pairing in that list, which also searches only while it is open. A code is asked for by Plasma's own window, and a keyboard is paired in Plasma's window for new devices, the only one that shows the code to type.
+- [x] **Batteries** instead of Battery Status and Battery %: also the mouse, the headphones and the phone.
+- [x] **Timer** instead of Focus Timer and Timer. Both can still run at once.
 
 ## 0.9.8: your own things
 

@@ -17,9 +17,11 @@ ActivityProvider {
     // How many rows it will have. Later on, the list says so itself.
     function countOf(id) {
         if (id === "wifiDevices")
-            return app.network.overview.connections.length + app.network.vpns.length;
+            return Math.max(app.network.overview.connections.length, app.network.nearby.length) + app.network.vpns.length;
         if (id === "bluetoothDiscovery")
-            return app.bluetooth.powered ? app.bluetooth.paired.length : 0;
+            return app.bluetooth.powered ? app.bluetooth.paired.length + app.bluetooth.found.length : 0;
+        if (id === "batteryStatus")
+            return app.batteries.all.length;
         if (id === "soundOutput")
             return app.audio.outputs.length;
         if (id === "appVolumes")
@@ -36,8 +38,9 @@ ActivityProvider {
     active: shown !== ""
     priority: 40
     title: app.layout.names[shown] ?? ""
-    // The heading, and the rows as ListTile.qml has them, or the words that there are none.
-    expandedSize: Qt.size(Theme.px(380), Theme.px(34) + 2 * Theme.tilePadding + Theme.px(12) + (app.listRows > 0 ? Math.min(most, app.listRows) * (rowHeight + Theme.px(4)) + (app.listRows > most ? Theme.px(14) : 0) : Theme.px(64)))
+    // The heading, and the rows as ListTile.qml has them, or the words that there are none. Where
+    // there are more, half a row shows that it goes on.
+    expandedSize: Qt.size(Theme.px(380), Theme.px(34) + 2 * Theme.tilePadding + Theme.px(12) + (app.listRows > 0 ? Math.min(most, app.listRows) * (rowHeight + Theme.px(4)) + (app.listRows > most ? Math.round(rowHeight / 2) : 0) : Theme.px(64)))
     expandedComponent: Component {
         Item {
             id: page

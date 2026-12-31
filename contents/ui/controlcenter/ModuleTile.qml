@@ -13,9 +13,7 @@ Loader {
         "userPower": userPower,
         "volume": volume,
         "brightness": brightness,
-        "wifi": wifi,
         "wifiDevices": network,
-        "bluetooth": bluetooth,
         "bluetoothDiscovery": bluetoothDevices,
         "microphone": microphone,
         "soundOutput": outputs,
@@ -23,13 +21,11 @@ Loader {
         "doNotDisturb": quiet,
         "notifications": notifications,
         "batteryStatus": battery,
-        "batteryPercent": batteryPercent,
         "powerMode": powerMode,
         "appearanceMode": appearanceMode,
         "theme": globalTheme,
         "media": media,
         "kdeConnect": kdeConnect,
-        "focusTimer": focusTimer,
         "plainTimer": plainTimer,
         "settings": settings
     })
@@ -44,7 +40,7 @@ Loader {
     }
 
     // For the menu of a right click. The tile for the user has one of its own.
-    readonly property var actions: item?.actions ?? []
+    readonly property var actions: item?.menuActions ?? item?.actions ?? []
 
     sourceComponent: components[moduleId] ?? null
     onLoaded: {
@@ -127,48 +123,10 @@ Loader {
     }
 
     Component {
-        id: wifi
-
-        ButtonTile {
-            readonly property var network: app.network
-
-            app: tile.app
-            glyph: network.wifiEnabled && network.wifiAvailable ? "wifi" : "wifi-off"
-            title: i18n("Wi-Fi")
-            subtitle: !network.wifiAvailable ? i18n("No adapter") : network.overview.wifiSummary
-            detail: network.wifiEnabled && network.overview.wifiSignal >= 0 ? i18n("Signal %1%", network.overview.wifiSignal) : ""
-            active: network.wifiEnabled && network.wifiAvailable
-            available: network.wifiAvailable
-            toggles: available
-            actions: tile.settingsAction("network", i18n("Network settings"))
-            onTriggered: network.wifiAvailable ? network.toggleWifi() : app.session.openSettings("network")
-        }
-    }
-
-    Component {
         id: network
 
         NetworkTile {
             app: tile.app
-        }
-    }
-
-    Component {
-        id: bluetooth
-
-        ButtonTile {
-            readonly property var adapter: app.bluetooth
-
-            app: tile.app
-            glyph: "bluetooth"
-            title: i18n("Bluetooth")
-            subtitle: adapter.summary
-            detail: adapter.available && adapter.powered ? adapter.detail : ""
-            active: adapter.powered && adapter.available
-            available: adapter.available
-            toggles: available
-            actions: tile.settingsAction("bluetooth", i18n("Bluetooth settings"))
-            onTriggered: adapter.available ? adapter.togglePower() : app.session.openSettings("bluetooth")
         }
     }
 
@@ -247,20 +205,6 @@ Loader {
 
         BatteryTile {
             app: tile.app
-            title: !power.hasBattery ? i18n("Power") : power.pluggedIn ? i18n("Charging") : i18n("Battery")
-            subtitle: power.hasBattery ? power.text : i18n("Plugged in")
-        }
-    }
-
-    Component {
-        id: batteryPercent
-
-        BatteryTile {
-            app: tile.app
-            title: power.text
-            subtitle: !power.hasBattery ? i18n("No battery") : power.remainingText || (power.pluggedIn ? i18n("Charging") : i18n("Remaining"))
-            subtitleShort: power.remainingTime
-            detail: power.hasBattery && power.remainingText && power.pluggedIn ? i18n("Charging") : ""
         }
     }
 
@@ -330,14 +274,6 @@ Loader {
         id: kdeConnect
 
         KdeConnectTile {
-            app: tile.app
-        }
-    }
-
-    Component {
-        id: focusTimer
-
-        FocusTile {
             app: tile.app
         }
     }

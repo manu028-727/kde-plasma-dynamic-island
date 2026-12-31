@@ -8,8 +8,6 @@
 const COLUMNS = 8;
 const MAX_HEIGHT = 6;
 const MAX_ROWS = 64;
-// The id of the gap that is kept free under a dragged tile.
-const PLACEHOLDER = "__dropPlaceholder";
 
 function number(value, fallback) {
     const result = Number(value);
@@ -44,26 +42,66 @@ function clone(layout) {
     });
 }
 
-// Reads what an earlier version, or a person, may have written.
-function sanitize(layout) {
+// Reads what an earlier version, or a person, may have written. asTheyWere: with the names that
+// tiles had in earlier versions.
+function repair(layout, asTheyWere) {
     const out = [];
     const seen = {};
+    // The one that is there already keeps its place.
+    const present = layout.map(function(item) {
+        return item ? item.id : "";
+    });
     for (let i = 0; i < layout.length; ++i) {
         const item = layout[i] || {};
-        if (!ModuleRegistry.has(item.id) || seen[item.id])
+        const successor = ModuleRegistry.successorOf(item.id);
+        const id = asTheyWere || successor === "" ? item.id : successor;
+        const known = ModuleRegistry.has(id) || asTheyWere && successor !== "";
+        if (!known || seen[id] || id !== item.id && present.includes(id))
             continue;
 
         const scale = item.v === 2 ? 1 : 2;
-        const size = clampSize(item.id, number(item.w, 1) * scale, number(item.h, 1) * scale);
-        const tile = { "id": item.id, "w": size.w, "h": size.h, "v": 2 };
+        const size = clampSize(id, number(item.w, 1) * scale, number(item.h, 1) * scale);
+        const tile = { "id": id, "w": size.w, "h": size.h, "v": 2 };
         if (hasCell(item)) {
             tile.col = clampInt(item.col, 0, COLUMNS - size.w);
             tile.row = clampInt(item.row, 0, MAX_ROWS - size.h);
         }
-        seen[item.id] = true;
+        seen[id] = true;
         out.push(tile);
     }
-    return out.length > 0 ? out : ModuleRegistry.defaultLayout();
+    return out;
+}
+
+function sanitize(layout) {
+    const tiles = repair(layout, false);
+    return tiles.length > 0 ? tiles : ModuleRegistry.defaultLayout();
+}
+
+// Takes out the rows that no tile is in.
+function closeRows(tiles) {
+    const used = [];
+    let rows = 0;
+    tiles.forEach(function(tile) {
+        rows = Math.max(rows, tile.row + tile.h);
+        for (let row = tile.row; row < tile.row + tile.h; ++row)
+            used[row] = true;
+    });
+    const above = [0];
+    for (let row = 0; row < rows; ++row)
+        above.push(above[row] + (used[row] ? 0 : 1));
+    return tiles.map(function(tile) {
+        return Object.assign({}, tile, { "row": tile.row - above[tile.row] });
+    });
+}
+
+// A saved layout as it is used now. Where two tiles have become one, the place of the other one is
+// free, and a row that is empty then closes. Apart from that, everything stays where it was.
+function modern(layout) {
+    const tiles = settle(sanitize(layout));
+    const gone = layout.some(function(item) {
+        return item && ModuleRegistry.successorOf(item.id) !== "";
+    });
+    return gone ? closeRows(tiles) : tiles;
 }
 
 function parse(text) {
@@ -73,10 +111,13 @@ function parse(text) {
     } catch (e) {
         console.warn("Dynamic Island: ignoring a damaged control center layout:", e);
     }
-    if (!Array.isArray(layout) || layout.length === 0)
+    if (!Array.isArray(layout) || layout.length === 0 || ModuleRegistry.isDefault(repair(layout, true)))
         return ModuleRegistry.defaultLayout();
 
-    const tiles = sanitize(layout);
+    // Whatever has a place keeps it, also if it isn't the one that was saved.
+    const tiles = layout.some(function(item) {
+        return item && ModuleRegistry.successorOf(item.id) !== "";
+    }) ? modern(layout) : sanitize(layout);
     return ModuleRegistry.isDefault(tiles) ? ModuleRegistry.defaultLayout() : tiles;
 }
 
@@ -156,44 +197,6 @@ function settle(layout) {
     });
 }
 
-function overlaps(item, col, row, w, h) {
-    return hasCell(item) && col < item.col + widthOf(item) && col + w > item.col
-        && row < item.row + heightOf(item) && row + h > item.row;
-}
-
-// Puts a tile at a cell. Whatever is in its way, anywhere under it, comes after it in the
-// list and so makes room when the layout is packed.
-function insertAt(layout, item, col, row) {
-    const added = Object.assign({}, item, { "col": clampInt(col, 0, COLUMNS - widthOf(item)), "row": Math.max(0, Math.round(row)) });
-    const target = cellIndex(added.col, added.row);
-    const order = function(tile) {
-        return hasCell(tile) ? cellIndex(tile.col, tile.row) : Infinity;
-    };
-    const ordered = clone(layout).sort(function(left, right) {
-        return order(left) === order(right) ? 0 : order(left) - order(right);
-    });
-    const at = ordered.findIndex(function(tile) {
-        return overlaps(tile, added.col, added.row, widthOf(added), heightOf(added)) || order(tile) >= target;
-    });
-    ordered.splice(at < 0 ? ordered.length : at, 0, added);
-    return ordered;
-}
-
-// Changes a tile's size. It keeps its corner and the others make room.
-function resize(layout, index, w, h) {
-    const rest = clone(layout);
-    const item = rest.splice(index, 1)[0];
-    const place = pack([item].concat(rest)).tiles[item.id];
-    const size = clampSize(item.id, w, h);
-    return [Object.assign(item, size, { "col": clampInt(place.col, 0, COLUMNS - size.w), "row": place.row, "v": 2 })].concat(rest);
-}
-
-function without(layout, index) {
-    return clone(layout).filter(function(item, i) {
-        return i !== index;
-    });
-}
-
 // The tiles as they are read, line by line, each with its index in the layout.
 function inReadingOrder(layout) {
     const tiles = pack(layout).tiles;
@@ -202,13 +205,4 @@ function inReadingOrder(layout) {
     }).sort(function(left, right) {
         return tiles[left.id].row - tiles[right.id].row || tiles[left.id].col - tiles[right.id].col;
     });
-}
-
-// One step with the keyboard. It moves past whatever is in its way.
-function moveBy(layout, index, cols, rows) {
-    const item = layout[index];
-    const place = pack(layout).tiles[item.id];
-    const col = clampInt(place.col + cols, 0, COLUMNS - place.w);
-    const row = Math.max(0, place.row + rows);
-    return col === place.col && row === place.row ? layout : insertAt(without(layout, index), item, col, row);
 }

@@ -56,12 +56,15 @@ This is beta software. It is used on a desktop computer with Plasma 6.8 and on a
 
 - As high as its tiles, up to a share of the screen that you set.
 - Presets for the tiles: three come with it, and you can save your own with a name.
-- Small tiles for the network, Bluetooth, the sound, notifications and KDE Connect open their whole list with a click.
-- A grid of tiles that you can move, resize and hide: user and power, media, volume, sound output, app volumes, microphone, brightness, network, Bluetooth devices, do not disturb, notifications, KDE Connect, battery, power mode, light and dark, theme, focus timer, plain timer and settings.
+- Small tiles for the network, Bluetooth, batteries, the sound, notifications and KDE Connect open their whole list with a click.
+- A grid of tiles that you can move, resize and hide: user and power, media, volume, sound output, app volumes, microphone, brightness, network, Bluetooth, do not disturb, notifications, KDE Connect, batteries, power mode, light and dark, theme, timer and settings.
 - Phones, tablets and other computers through KDE Connect: their battery, also when they were last there, and a view for each with what it supports, such as sending files or the clipboard, ringing it, or opening its files. Music and videos that play on them are there too, and not in the pill.
 - Hold files, a link or text over the island to send them: it opens with a field for each device, and you drop them on the right one. For a phone that isn't there, they wait for up to ten minutes.
 - The larger a tile, the more it has: buttons for the usual timers, shortcuts to the pages of System Settings, or all ways to lock, leave and shut down. Restarting and shutting down go through Plasma, which asks first and lets applications save.
-- The network tile lists the active connections with their address and signal strength, and connects and disconnects the VPNs that are set up. It shows that there is a network, not whether the Internet can be reached.
+- Wi-Fi networks nearby: a click connects, and a new one asks for its password right in the list. The network tile also has the other connections with their address, and connects and disconnects the VPNs that are set up. It shows that there is a network, not whether the Internet can be reached.
+- Bluetooth: connect and disconnect your devices, and search for new ones and pair them. Both lists only search while you look at them.
+- The batteries of the computer, the mouse, the keyboard, headphones and the phone in one tile.
+- One tile for both timers, with the usual times, work and breaks.
 
 ## Install
 
@@ -152,6 +155,7 @@ Both are put back when you untick them or remove the widget.
 ## Good to know
 
 - With Plasma 6.2 and 6.3, the buttons of a notification only work until Plasma's own pop-up is gone, which is after about five seconds. If the island shows notifications [instead of Plasma](#instead-of-plasmas-own-pop-ups), in either of the two ways, they work for as long as the notification is there.
+- With a wrong Wi-Fi password, Plasma may also ask for it in a window of its own. Either way is fine: the password in one of them is enough.
 - On an iPhone, KDE Connect only works while its app is open on the screen. The island shows its last known battery until then.
 - Downloads appear when the application reports them to Plasma, as file copies and Plasma's browser integration do.
 - It is made for Wayland. X11 isn't supported.
@@ -173,8 +177,8 @@ These are optional. Without one, only what needs it is unavailable:
 | `org.kde.plasma.private.volume` | Volume, sound output, app volumes, and everything about the microphone |
 | `org.kde.plasma.private.brightnesscontrolplugin` | Brightness, light and dark |
 | `org.kde.plasma.private.battery`, `org.kde.plasma.private.batterymonitor` | Battery, power mode |
-| `org.kde.plasma.networkmanagement` and `nmcli` | Network |
-| `org.kde.bluezqt` | Bluetooth |
+| `org.kde.plasma.networkmanagement` and `nmcli` | Network, Wi-Fi networks nearby |
+| `org.kde.bluezqt`, and `bluedevil-wizard` for keyboards | Bluetooth, pairing |
 | `org.kde.plasma.private.sessions` | Which ways to leave the computer offers. Without it, they are all shown and use commands |
 | `org.kde.pipewire.monitor` | The sign for the camera |
 | `pw-play` or `paplay`, and a sound theme with `alarm-clock-elapsed` | The sound of the timers |
@@ -279,7 +283,7 @@ See [CHANGELOG.md](CHANGELOG.md) for release notes.
 
 Planned next. Items are not guaranteed and may change; [PLAN.md](PLAN.md) has the details.
 
-- **0.9.7 to 0.9.9** — Wi-Fi networks nearby, Bluetooth pairing, buttons of your own, drives, and tiles for the computer itself. And new languages: German, Spanish and French are drafts that somebody has to read. See [Translations](#translations).
+- **0.9.8 and 0.9.9** — buttons of your own, keeping the computer awake, screenshots, drives, and tiles for the computer itself. And new languages: German, Spanish and French are drafts that somebody has to read. See [Translations](#translations).
 - **1.0** — the first release that isn't a beta, after a month of everyday use without a serious bug. Until then, reports from other setups help most: several monitors, touch screens, and screen readers. The island has been tried out with Orca, but not by somebody who depends on one.
 
 ## Credits

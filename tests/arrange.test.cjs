@@ -47,11 +47,11 @@ test('two tiles of the same size change places, and nothing else moves', () => {
 
 test('a wide one changes places with all that are under it', () => {
     const { tiles } = drop(standard, 'media', 1, 8);
-    assert.deepEqual([at(tiles, 'media'), at(tiles, 'kdeConnect'), at(tiles, 'focusTimer')], [[0, 10], [0, 2], [4, 2]]);
+    assert.deepEqual([at(tiles, 'media'), at(tiles, 'kdeConnect'), at(tiles, 'plainTimer')], [[0, 10], [0, 2], [4, 2]]);
     check(tiles, standard);
     // A small one next to a wide one, in the same row.
     const row = drop(standard, 'settings', 0, 10).tiles;
-    assert.deepEqual([at(row, 'settings'), at(row, 'focusTimer'), at(row, 'kdeConnect')], [[0, 10], [6, 10], [2, 10]]);
+    assert.deepEqual([at(row, 'settings'), at(row, 'plainTimer'), at(row, 'kdeConnect')], [[0, 10], [6, 10], [2, 10]]);
     check(row, standard);
 });
 
@@ -86,9 +86,9 @@ test('at the edge between two places it stays with the one it had', () => {
 });
 
 test('without a place to change with, the others go aside or down', () => {
-    const gap = [tile('wifi', 2, 2, 0, 0), tile('theme', 2, 2, 2, 0), tile('settings', 8, 1, 0, 2)];
+    const gap = [tile('wifiDevices', 2, 2, 0, 0), tile('theme', 2, 2, 2, 0), tile('settings', 8, 1, 0, 2)];
     const beside = plain(arrange.drop(gap, tile('powerMode', 2, 2), 0, 0));
-    assert.deepEqual([beside.how, at(beside.tiles, 'powerMode'), at(beside.tiles, 'wifi'), at(beside.tiles, 'theme')], ['aside', [0, 0], [2, 0], [4, 0]]);
+    assert.deepEqual([beside.how, at(beside.tiles, 'powerMode'), at(beside.tiles, 'wifiDevices'), at(beside.tiles, 'theme')], ['aside', [0, 0], [2, 0], [4, 0]]);
     check(beside.tiles);
     const down = drop(standard, 'settings', 0, 4);
     assert.deepEqual([down.how, at(down.tiles, 'settings'), at(down.tiles, 'wifiDevices'), at(down.tiles, 'bluetoothDiscovery')], ['down', [0, 4], [0, 5], [2, 4]]);
@@ -134,7 +134,7 @@ test('an empty row closes, and a gap stays', () => {
     assert.deepEqual([rows(gap), at(gap, 'wifiDevices')], [11, [0, 4]]);
     check(gap);
     // The last one can't go.
-    assert.equal(plain(arrange.remove([tile('wifi', 2, 2, 0, 0)], 'wifi')).length, 1);
+    assert.equal(plain(arrange.remove([tile('wifiDevices', 2, 2, 0, 0)], 'wifiDevices')).length, 1);
 });
 
 test('a new one goes into the first gap, or to the end', () => {
@@ -145,13 +145,13 @@ test('a new one goes into the first gap, or to the end', () => {
 });
 
 test('one that grows moves its neighbours aside while there is room', () => {
-    const before = [tile('wifi', 2, 2, 0, 0), tile('theme', 2, 2, 2, 0), tile('settings', 2, 2, 4, 0), tile('media', 8, 2, 0, 2)];
-    const grown = plain(arrange.resize(before, 'wifi', { w: 4, h: 2 }));
+    const before = [tile('wifiDevices', 2, 2, 0, 0), tile('theme', 2, 2, 2, 0), tile('settings', 2, 2, 4, 0), tile('media', 8, 2, 0, 2)];
+    const grown = plain(arrange.resize(before, 'wifiDevices', { w: 4, h: 2 }));
     assert.deepEqual([at(grown, 'theme'), at(grown, 'settings'), at(grown, 'media')], [[4, 0], [6, 0], [0, 2]]);
     check(grown, before);
     // Then there is no room left. Whatever goes down begins at the left.
-    const more = plain(arrange.resize(before, 'wifi', { w: 6, h: 2 }));
-    assert.deepEqual([get(more, 'wifi').w, at(more, 'theme'), at(more, 'settings'), at(more, 'media')], [6, [0, 2], [2, 2], [0, 4]]);
+    const more = plain(arrange.resize(before, 'wifiDevices', { w: 6, h: 2 }));
+    assert.deepEqual([get(more, 'wifiDevices').w, at(more, 'theme'), at(more, 'settings'), at(more, 'media')], [6, [0, 2], [2, 2], [0, 4]]);
     check(more, before);
 });
 

@@ -2,6 +2,29 @@
 
 All notable user-facing changes should be documented here.
 
+## 0.9.7
+
+Connecting to things from the control center, and no two tiles for the same any more.
+
+### New
+
+- **Wi-Fi networks nearby** in the list of the network tile. A click connects. A new network asks for its password right there, with an eye to see what you type, and asks again if it was wrong. One that wants a user name opens Plasma's window for that.
+- **Pair Bluetooth devices** in the list of the Bluetooth tile: the magnifying glass shows what is nearby, and a click pairs and connects it. Codes are asked for by Plasma's own window. For a keyboard, Plasma's window for new devices opens, because it shows the code that has to be typed.
+- **Right-click** a network or a device to forget it.
+- **The symbol of these two tiles is a switch** for Wi-Fi and Bluetooth. A click beside it opens the list.
+- **The battery tile knows more than the computer:** also the mouse, the keyboard, headphones, the phone, and whatever else has a battery. On a computer without one it shows the one that is empty first.
+- **Lists that open from a tile scroll**, with the wheel, a touchpad, a finger or the keyboard. Before, they had pages.
+
+### Changed
+
+- **No tile twice:** Wi-Fi is a part of Network, the Bluetooth switch of Bluetooth, Battery % of Batteries, and Focus Timer of Timer. If you had one of them, the new one is in its place, with its size, also in your presets. If you had both, the one that shows less is gone.
+- **One tile for both timers:** it offers the usual times as well as work and breaks. Both can still run at once, then a button changes between them.
+- The search for networks and devices only runs while you look at the list.
+
+### Fixed
+
+- Without a connection, the network tile could say that it was connected to `virbr0` or `docker0`, the inner network of virtual machines and containers.
+
 ## 0.9.6
 
 A new edit mode for the tiles of the control center.

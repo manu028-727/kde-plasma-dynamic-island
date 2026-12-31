@@ -108,16 +108,19 @@ Use this before publishing a new GitHub release or KDE Store update.
    - tooltips next to their buttons, also after opening a device or the timer from its tile and going back
    - brightness and volume sliders, including a missing audio sink/backlight
    - network tile: connected/disconnected Ethernet and Wi-Fi, networking disabled, multiple adapters, IPv6, VPNs, the Wi-Fi switch, and compact sizes
+   - Wi-Fi nearby: a known network, an open one, a new one with a wrong and with the right password, one that wants a user name, disconnecting and forgetting, and that the search ends with the list
    - Bluetooth and KDE Connect lists with more than three devices
    - KDE Connect with a phone, an iPhone and another computer: battery, going away and coming back, sending a file with progress, the clipboard, ringing, and a file for a device that has just gone away
    - connecting and disconnecting a Bluetooth device, and one that is out of reach
+   - pairing: headphones, a phone with a code, a keyboard, cancelling, forgetting, and that the search ends with the list
+   - the battery tile with and without a battery in the computer, with a mouse, headphones and a phone
    - sound output, app volumes, microphone, and the three ways to be left alone
 
 10. Create a tag matching the metadata version, optionally with a prerelease suffix:
 
     ```bash
-    git tag v0.9.6-beta
-    git push origin v0.9.6-beta
+    git tag v0.9.7-beta
+    git push origin v0.9.7-beta
     ```
 
     CI builds the `.plasmoid`, validates the version, and publishes the GitHub release. Tags with a suffix are marked as prereleases.

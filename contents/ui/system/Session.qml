@@ -49,6 +49,7 @@ Item {
         "appearance": "kcmshell6 kcm_lookandfeel",
         "audio": "if command -v pavucontrol; then pavucontrol; else kcmshell6 kcm_pulseaudio; fi",
         "bluetooth": "kcmshell6 kcm_bluetooth",
+        "pairing": "bluedevil-wizard",
         "display": "kcmshell6 kcm_kscreen",
         "kdeconnect": "kdeconnect-app",
         "network": "kcmshell6 kcm_networkmanagement",

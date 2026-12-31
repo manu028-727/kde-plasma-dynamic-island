@@ -13,6 +13,10 @@ Item {
         return first === undefined ? text : text.replace("%1", first);
     }
 
+    function i18nc(context, text, first, second) {
+        return text.replace("%1", first).replace("%2", second);
+    }
+
     function i18np(one, many, count) {
         return (count === 1 ? one : many).replace("%1", count);
     }
@@ -23,6 +27,15 @@ Item {
         property int setupMinutes: 10
         property var started: []
         property var said: []
+        property var focused: []
+        readonly property QtObject focusTimer: QtObject {
+            property int focusMinutes: 25
+            property int breakMinutes: 5
+        }
+
+        function startFocus(kind) {
+            focused = focused.concat(kind);
+        }
 
         function startTimer(minutes) {
             started = started.concat(minutes);
@@ -39,7 +52,7 @@ Item {
         TimerSetup {
             app: fakeApp
             width: 360
-            height: 122
+            height: 170
         }
     }
 
@@ -49,10 +62,15 @@ Item {
         name: "TimerSetup"
         when: windowShown
 
+        function initTestCase() {
+            failOnWarning(/TypeError|ReferenceError/);
+        }
+
         function init() {
             fakeApp.setupMinutes = 10;
             fakeApp.started = [];
             fakeApp.said = [];
+            fakeApp.focused = [];
             page = createTemporaryObject(pageComponent, testRoot);
             page.forceActiveFocus();
             waitForRendering(page);
@@ -99,7 +117,7 @@ Item {
             compare(page.minutes, 7);
         }
 
-        function test_usualTimes() {
+        function buttons() {
             const buttons = [];
             const look = (item) => {
                 if (item instanceof TextButton)
@@ -108,9 +126,21 @@ Item {
                 Array.from(item.children).forEach(look);
             };
             look(page);
-            compare(buttons.map((button) => button.text), ["5 min", "10 min", "15 min", "30 min"]);
-            mouseClick(buttons[2]);
+            return buttons;
+        }
+
+        function test_usualTimes() {
+            compare(buttons().slice(0, 4).map((button) => button.text), ["5 min", "10 min", "15 min", "30 min"]);
+            mouseClick(buttons()[2]);
             compare(fakeApp.started, [15]);
+        }
+
+        // The other timer starts here, too.
+        function test_focus() {
+            compare(buttons().slice(4).map((button) => button.text), ["Focus, 25 min", "Break, 5 min"]);
+            mouseClick(buttons()[4]);
+            mouseClick(buttons()[5]);
+            compare([fakeApp.focused, fakeApp.started], [["focus", "break"], []]);
         }
     }
 }

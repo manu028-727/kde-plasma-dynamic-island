@@ -686,39 +686,14 @@ Item {
 
     // There is more above, or below.
     Shade {
-        anchors.top: gridView.top
-        rotation: 180
+        view: gridView
+        atTop: true
         opacity: gridView.contentY > 0.5 && gallery.presence === 0 ? 1 : 0
     }
 
     Shade {
-        anchors.bottom: gridView.bottom
+        view: gridView
         opacity: gridView.atYEnd || gallery.presence > 0 ? 0 : 1
-    }
-
-    component Shade: Rectangle {
-        anchors.left: gridView.left
-        anchors.right: gridView.right
-        height: Theme.px(28)
-        visible: opacity > 0
-
-        gradient: Gradient {
-            GradientStop {
-                position: 0
-                color: Qt.alpha(Theme.island, 0)
-            }
-
-            GradientStop {
-                position: 1
-                color: Theme.island
-            }
-        }
-
-        Behavior on opacity {
-            NumberAnimation {
-                duration: Theme.quickDuration
-            }
-        }
     }
 
     // New notifications, further down than one can see. With a heading, the bell in it says so.

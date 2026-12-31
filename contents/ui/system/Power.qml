@@ -41,6 +41,48 @@ Item {
             useProfile(profiles[(Math.max(0, profiles.indexOf(profile)) + 1) % profiles.length]);
     }
 
+    // The mouse, the keyboard and others, as the system knows them:
+    // { name, type, percent, charging }
+    property var peripherals: []
+
+    function readPeripherals() {
+        const all = [];
+        for (let i = 0; i < others.count; ++i) {
+            const one = others.objectAt(i);
+            if (one && !one.ofComputer && one.percent >= 0)
+                all.push({
+                    "name": one.name,
+                    "type": one.type,
+                    "percent": one.percent,
+                    "charging": one.charging
+                });
+
+        }
+        peripherals = all;
+    }
+
+    Instantiator {
+        id: others
+
+        model: battery.item
+
+        delegate: QtObject {
+            required property var model
+            readonly property bool ofComputer: model.IsPowerSupply ?? true
+            readonly property string name: model.PrettyName ?? ""
+            readonly property string type: model.Type ?? ""
+            readonly property int percent: model.Percent ?? -1
+            // 1 is charging, and 3 is full and still plugged in.
+            readonly property bool charging: model.ChargeState === 1
+            readonly property string all: [ofComputer, name, type, percent, charging].join("|")
+
+            onAllChanged: Qt.callLater(power.readPeripherals)
+        }
+
+        onObjectAdded: Qt.callLater(power.readPeripherals)
+        onObjectRemoved: Qt.callLater(power.readPeripherals)
+    }
+
     Optional {
         id: battery
 

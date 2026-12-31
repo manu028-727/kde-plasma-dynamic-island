@@ -13,9 +13,9 @@ function tilesFrom(value) {
 
     // One without any tile that is known would become the default.
     const known = value.some(function(item) {
-        return item && ModuleRegistry.has(item.id);
+        return item && (ModuleRegistry.has(item.id) || ModuleRegistry.successorOf(item.id) !== "");
     });
-    return known ? LayoutMath.settle(LayoutMath.sanitize(value)) : null;
+    return known ? LayoutMath.modern(value) : null;
 }
 
 // Reads what an earlier version, or a person, may have written.

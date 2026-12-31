@@ -110,7 +110,50 @@ test('VPNs are listed by name, connected or not, and nothing else is', () => {
 test('the list has every real connection, with its address, and no local bridges', () => {
     const { connections } = state(`${wifiDevice}\n${wiredDevice}\nbridge:virbr0:connected (externally):virbr0`, 'GENERAL.DEVICE:eth0\nIP4.ADDRESS[1]:192.0.2.7/24', '*:Home:80:wlan0');
     assert.deepEqual(JSON.parse(JSON.stringify(connections)), [
-        { glyph: 'ethernet', name: 'Office', kind: 'Wired', address: '192.0.2.7' },
-        { glyph: 'wifi', name: 'Home', kind: 'Wi-Fi 80%', address: '' }
+        { type: 'ethernet', glyph: 'ethernet', name: 'Office', kind: 'Wired', address: '192.0.2.7' },
+        { type: 'wifi', glyph: 'wifi', name: 'Home', kind: 'Wi-Fi 80%', address: '' }
     ]);
+});
+
+test('the bridge of a virtual machine is no connection', () => {
+    assert.equal(state('bridge:virbr0:connected (externally):virbr0').connected, false);
+    // One that somebody set up is.
+    assert.equal(state('bridge:br0:connected:Bridge').summary, 'Bridge');
+});
+
+const near = (ssid, more) => ({ name: ssid, ssid, signal: 60, security: 'wpa', state: '', connectionPath: '', devicePath: 'd', specificPath: 'ap', uuid: '', ...more });
+const names = (list) => Array.from(list).map((one) => one.ssid);
+
+test('Wi-Fi nearby: each network once, the one in use first, then the known ones, then the strongest', () => {
+    const list = network.nearbyFrom([
+        near('Weak', { signal: 10 }), near('Strong', { signal: 90 }), near('Known', { signal: 30, uuid: 'k' }), near('Mine', { signal: 40, uuid: 'm', state: 'connected' }),
+        // Another access point of the same one, and one that is set up but not here.
+        near('Mine', { signal: 95 }), near('Far away', { uuid: 'f', specificPath: '' }), near('Far too', { uuid: 'g', specificPath: '/' }), near('', { signal: 99 })
+    ]);
+    assert.deepEqual(names(list), ['Mine', 'Known', 'Strong', 'Weak']);
+    assert.deepEqual([list[0].known, list[0].state, list[2].known], [true, 'connected', false]);
+    assert.equal(network.nearbyFrom([]).length, 0);
+});
+
+test('a little more or less signal moves nothing', () => {
+    const at = (one, other) => names(network.nearbyFrom([near('Alpha', { signal: one }), near('Beta', { signal: other })]));
+    assert.deepEqual(at(60, 62), ['Alpha', 'Beta']);
+    assert.deepEqual(at(62, 60), ['Alpha', 'Beta']);
+    assert.deepEqual(at(20, 90), ['Beta', 'Alpha']);
+});
+
+test('what can be a password for a network', () => {
+    assert.equal(network.passwordFits('wpa', 'short12'), false);
+    assert.equal(network.passwordFits('wpa', 'long enough'), true);
+    assert.equal(network.passwordFits('wpa', 'x'.repeat(63)), true);
+    assert.equal(network.passwordFits('wpa', 'x'.repeat(64)), false);
+    assert.equal(network.passwordFits('wpa', 'a1'.repeat(32)), true, 'the key itself');
+    assert.equal(network.passwordFits('wep', 'abcde'), true);
+    assert.equal(network.passwordFits('wep', 'abcdef'), false);
+    assert.equal(network.passwordFits('sae', 'x'), true);
+    assert.equal(network.passwordFits('sae', ''), false);
+});
+
+test('the symbol says how strong it is', () => {
+    assert.deepEqual([100, 61, 60, 31, 30, 0].map((signal) => network.signalGlyph(signal)), ['wifi', 'wifi', 'wifi-middle', 'wifi-middle', 'wifi-low', 'wifi-low']);
 });

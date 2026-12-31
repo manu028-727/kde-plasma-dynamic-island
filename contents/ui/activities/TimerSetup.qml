@@ -154,9 +154,10 @@ Item {
 
         anchors.left: parent.left
         anchors.right: parent.right
-        anchors.bottom: parent.bottom
-        anchors.margins: Theme.padding
-        anchors.bottomMargin: Theme.px(14)
+        anchors.bottom: focusing.top
+        anchors.leftMargin: Theme.padding
+        anchors.rightMargin: Theme.padding
+        anchors.bottomMargin: Theme.px(8)
         spacing: Theme.px(8)
 
         Repeater {
@@ -168,6 +169,42 @@ Item {
                 width: (usual.width - (usual.times.length - 1) * usual.spacing) / usual.times.length
                 text: i18np("%1 min", "%1 min", modelData)
                 onClicked: page.start(modelData)
+            }
+        }
+    }
+
+    // Work and breaks, which have a length of their own in the settings.
+    Row {
+        id: focusing
+
+        anchors.left: parent.left
+        anchors.right: parent.right
+        anchors.bottom: parent.bottom
+        anchors.margins: Theme.padding
+        anchors.bottomMargin: Theme.px(14)
+        spacing: Theme.px(8)
+
+        Repeater {
+            model: [
+                {
+                    "kind": "focus",
+                    "glyph": "focus",
+                    "text": i18nc("a timer: Focus, 25 min", "%1, %2 min", i18n("Focus"), page.app.focusTimer.focusMinutes)
+                },
+                {
+                    "kind": "break",
+                    "glyph": "cup",
+                    "text": i18nc("a timer: Focus, 25 min", "%1, %2 min", i18n("Break"), page.app.focusTimer.breakMinutes)
+                }
+            ]
+
+            TextButton {
+                required property var modelData
+
+                width: (focusing.width - focusing.spacing) / 2
+                glyph: modelData.glyph
+                text: modelData.text
+                onClicked: page.app.startFocus(modelData.kind)
             }
         }
     }
